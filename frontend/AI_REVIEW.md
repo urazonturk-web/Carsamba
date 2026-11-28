@@ -3567,3 +3567,10 @@ CHANGED: src/game/rehber.ts (KEDI_UYKU_N, iskaSarj), app/index.tsx (kedi durum m
 EVIDENCE (asset alanları): Dosya: Kıvılcım kedi-pozlar3.png → bağlı bileşen kesimi → assets/environment/mahalle/tekir3-{hazir,hazirlanma,kalkis,havada,inis,uzanma,tutma,uyuma}.png. Ölçü/pivot: alfa>120 taraması; yer pozlarında en alt 8 satırdaki patilerin ortası, havada kutu ortası; uzanma ax=332 (ön pati), tutma ax=290 elle ön patilere kaydırıldı. Katman: 0-4 ve 7 kule havuzundan sonra (amcanın arkasında), 5-6 karakter sarmalayıcısından sonra (amcanın önünde). Simülatör: üç Release kaydı, kurtarış → uyku → uyanış → hak geri akışı gözlendi (ai_review_evidence/KEDI-FIKIR-2026-11-28/RAPOR.md). Fizik/kamera/iniş/kule üretimi/puan dosyalarına dokunulmadı; yalnız düşüş eşiğinde Şıp kalıbıyla yerleştirme.
 OPEN_ISSUES: Telefonda elle oynanmadı. Dar kulede kısmi üst üste binme. Kurtarışta çekilme animasyonu yok.
 NEXT: Kullanıcının telefon videosu.
+
+## KEDI-TUTTUM v1 — telefon videosu 16-53 denetimi — 2026-11-28
+TASK: Kullanıcı videosu: "inceleyin ve neyin olmadığını raporlayın".
+CHANGED: Kod değişmedi. ai_review_evidence/KEDI-VIDEO-1653-2026-11-28/ (DENETIM.md, kareler).
+EVIDENCE: Gözlem: 3 düşüşün 2'sinde "Tuttum!" yazısı çıkıyor ama amca ekranda görünmüyor ve oyun bitiyor (dusus1.jpg); 1'inde yazı yok. Oran ve peşinden gelme karşılanmış (yakin-kedi.jpg). Kod okuması: kamera geri gitmez, kurtarış kulesi zıplanan kule → uzun ıskada ekran dışı. Doğrulanmadı: silinen kule → yeniden düşüş zinciri.
+OPEN_ISSUES: Kurtarış uzun ıskada bozuk; simülatör kanıtı yalnız kısa ıskayı kapsıyordu. 6 puanlık koşuda tetiklenmeme sebebi bilinmiyor.
+NEXT: Onayla: kurtarış kulesini ekrandaki en yakın geri kule yap, uzun ıska ile de sim testi.
