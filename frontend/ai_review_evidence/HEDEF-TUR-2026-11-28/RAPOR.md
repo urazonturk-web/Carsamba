@@ -24,3 +24,18 @@ Her biri için editörün önerdiği 1 saatlik deneme (KEEP/KILL ölçütüyle) 
 
 ## Açık sorun
 Arda oyunu oynayamadı. agent-device "onay gerekiyor" dedi; Codex'i onaysız çalıştırdığımız için engellendi. Codex'te bu araca onaysız izin verilmesi gerekiyor. Bu bir ayar değişikliği, ayrıca onayın gerekir.
+
+## Arda oynayarak tekrarladı (agent-device onaylandı)
+- Ayar: `~/.codex/config.toml` içinde `[mcp_servers.agent-device]` için `default_tools_approval_mode = "approve"`. Yalnız bu araç; kullanıcı onayı "agent device onaylansın".
+- Arda "Codex iPhone 17" simülatöründe 15 kez zıpladı, en yüksek puan 14. Harem'e 3 kule kala düştü. Eski cevabı Arda-oynamadan.md.
+- Gözlemleri:
+  - 0,25-0,35 sn arası basışlar ilerletiyor; süre biraz değişince ya düşüyor ya kuleyi aşıyor, yeni oyuncuya belirsiz geliyor.
+  - Düşüş sonrası "biraz erken bırak" ipucu, fazla bastığını düşündüğü anlarda ters düşüyor gibi. Doğrulanmadı; ipucu mantığı kontrol edilmeli.
+  - Döngü kısa sürede tekrara biniyor. Manzara ve rastgele kedi/kurukafa olayları "neyi merak edeyim?" sorusuna cevap vermiyor.
+  - En çok merak uyandıran an: "Harem'e 3 kule kaldı" sayacı azalırken.
+  - Hedef eksikliği iki yerde: koşudan önce "neden bu durağa gidiyorum", durağa varınca "ne açılacak" görünmüyor.
+- Seçtiği kavram: **Kıyı rotasını tamamla.** Sıradaki durağı ve orada açılacak mahalle ayrıntısını koşudan ÖNCE göster; düşünce tamamlanan duraklar rota günlüğünde kalır.
+- Claude kavramları için yorumu:
+  - Vapura yetiş: zaman baskısı ritmi aceleye getirebilir.
+  - Kim yaptı?: cevap yalnız metinse oynanıştan kopar.
+  - Kartpostalı damgalat: tek başına damga toplama işine dönebilir.

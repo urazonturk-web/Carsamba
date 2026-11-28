@@ -1,27 +1,28 @@
-## OYNADIM:
+# OYNADIM:
 
-Oyunu açamadım; agent-device açma çağrısı “onay gerekiyor” yanıtı verdi ve bu oturumda onay politikası kapalı. Bu yüzden yalnız belirtilen UDID’yi hedefleyen çağrıda bile simülatöre erişemedim. Hiç zıplama yapmadım ve oyun hissi hakkında oynanış gözlemi iddia etmiyorum. Aşağıdaki fikirler yalnızca verdiğin brief’e dayanıyor.
+Belirttiğiniz **Codex iPhone 17** simülatöründe Byzantion’u açtım, menüde bekledim ve **Oyna**’ya bastım; toplam **15 kez** değişen sürelerle basılı tutup bıraktım. En yüksek puanım **14** oldu; oyun sonu ekranında Harem’e **3 kule kaldığı** yazıyordu, yani durağa ulaşamadım ama birkaç kez denedim. 0,25–0,35 saniye civarı tutuşlar bazen ilerletti; süreyi azıcık değiştirince düşmek ya da kuleyi aşmak, zamanlamayı yeni oyuncu için belirsiz hissettirdi. Düşüş sonrası verilen “biraz erken bırak” ipucu, fazla basmış olabileceğim anlarda ters düşüyor gibiydi. Kısa süre sonra kulelere zıplayıp puan artırma döngüsü tekrara bindi; manzara ve rastgele kedi/kurukafa olayları tek başına “şimdi neyi merak edeyim?” sorusuna cevap vermedi. Ama Harem’e kalan kule sayısı azaldıkça somut bir hedef belirdi; bu hedef koşunun en merak uyandıran kısmıydı. Oyunda hedef eksikliği, koşuya başlamadan önce *neden bu durağa gittiğimi* ve durağa varınca *ne açılacağını* göremediğim yerde hissediliyor.
 
 ## A) KAVRAMLAR
 
-1. **Haritada İz Bırak:** Şehir rotasındaki duraklara ulaş, her bölümde tek bir mahalle hedefini tamamla.
-2. **Günün Çatı Dizisini Çöz:** Her gün aynı kule dizisinde belirli iniş sırasını bul; puandan çok doğru sıra hedef olsun.
-3. **Üç Bölümlük Mahalle Hikâyesini Bitir:** Her bölümde kısa bir amaç ve final durağı olsun; düşüş bölümü yeniden başlatır.
-4. **Semt Atlasını Kur:** Duraklara ulaştıkça mahalle haritasındaki boş alanları doldur; her semtin görsel ve sesli izi atlası tamamlasın.
+- **Kıyı rotasını tamamla:** Bir rota seç, her koşuda sıradaki durağa ulaş ve ilerledikçe rota günlüğünde yeni bir mahalle ayrıntısı aç.
+- **Günün üç inişini çöz:** Günlük hedefte belirtilen üç iniş koşulunu aynı oturumda tamamla; düşersen o günlük denemeyi yeniden başlat.
+- **Bir mahalle bölümünü keşfet:** Her bölümde kısa bir soru ve birkaç ipucu gör; durağa varınca bölümün cevabını ve sonraki hedefi aç.
+- **Çatı panoramasını kur:** Koşularda kazandığın çatı öğelerini seçip bir semt siluetini tamamla; her tamamlanan bölüm yeni bir düzen parçası verir.
 
-## B) EN İYİSİ: Günün Çatı Dizisini Çöz
+## B) EN İYİSİ — Kıyı rotasını tamamla
 
-- **Çekirdek döngü:** Günün sabit kule dizisine gir → gözlenen işaretleri hatırla → doğru iniş sırasını sürdür → son durağa varıp sonucu gör.
-- **Hedef ve kaybetme:** İşaretli 6–8 kuleyi sırayla geçmek. Düşmek ya da sırayı bozmak günlük denemeyi bitirir; sonsuz moddaki toplam ilerleme etkilenmez.
-- **Sonsuz modla ilişkisi:** Yanında ayrı bir günlük mod olarak durur.
-- **İlk 60 saniye:** Oyuncu birkaç kulede işaretleri görür, sonra ilk gerçek seçiminde kısa mı güvenli mi bastığını tartar.
-- **Hedef anı:** Son doğru inişte kule işareti haritada yerine oturur, bölüm tamamlanma sesi ve kısa bir duraklama iniş başarısını hissettirir.
-- **Kanca:** Herkes aynı günlük rotayı dener; “diziyi çözdüm” arkadaşla paylaşılabilir.
+- **Çekirdek döngü:** Rota ve sonraki durağı gör → zıpla, kulelerde ilerle → durağa varınca yeni mahalle ayrıntısını aç → sıradaki durağı seç.
+- **Hedef ve kaybetme:** Hedef bir sonraki durağa varmak. Düşünce o etap başarısız olur; tamamlanmış duraklar rota günlüğünde kalır.
+- **Sonsuz modla ilişkisi:** Mevcut sonsuz koşunun yanında ayrı, isteğe bağlı hedefli mod.
+- **İlk 60 saniye:** Oyuncu ilk durağı ve etapta ne açılacağını görür, hemen koşuya girer; bir düşüşte de hangi etapta olduğunu anlar.
+- **Hissettiren an ve kanca:** Durağa varınca rota çizgisi tamamlanır, kısa bir ses ve harita vurgusu başarıyı hissettirir. Kanca, yeni yere ışınlanmak değil; aynı zıplamayla İstanbul rotasında gerçek bir sonraki noktaya yaklaşmaktır.
+
+**Claude önerileri:** “Vapura yetiş” zaman baskısı ekleyip zıplama ritmini aceleye getirebilir; “Kim yaptı?” merak uyandırabilir ama cevabı yalnızca metin ödülü olursa oynanıştan kopabilir; “Kartpostalı damgalat” durağı somutlaştırır fakat tek başına damga toplama işine dönüşebilir.
 
 ## C) EN RİSKLİ VARSAYIM VE EN KÜÇÜK DENEME
 
-Risk, oyuncunun işaretli rotayı amaç olarak anlayıp tekrar denemek istemesi. Mevcut kule dizisi ve fizik üzerinde, 6 kulelik tek bir günlük görev ekranı kurup başarı/düşüş sonrası yeniden denemeyi ölç. İlk 3 oyuncudan en az 2’si rotayı açıklamasız takip edip bir kez daha denemiyorsa fikri bırak.
+Risk: Rota ve açılacak ayrıntı, mevcut kule/puan hedefinden daha fazla merak uyandırıyor mu? Fizik ve kameraya dokunmadan mevcut durak göstergesine tek bir rota kartı ekleyen taslakla 5 yeni oyuncuya kısa koşu oynatın. Başlamadan hedefi kendi sözleriyle söyleyebiliyorlar mı, düştükten sonra etabı sürdürmek istiyorlar mı gözleyin; çoğu hedefi hatırlamıyor ya da devam etmek istemiyorsa fikri büyütmeyin.
 
 ## D) KULLANDIĞIM BECERİLER
 
-`brainstorm`, `game-feel`, `level-design`, `prototype-fast`.
+`brainstorm`, `level-design`, `game-feel`, `prototype-fast`.
