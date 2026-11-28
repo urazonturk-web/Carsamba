@@ -1,0 +1,788 @@
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/HEDEF-TUR-2026-11-28
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a222d4-b415-72d1-b336-353c5c5d18c3
+--------
+user
+Sen Arda'sın (Byzantion oyun tasarımı editörü).
+ÖNCE OYNA: agent-device MCP araçlarıyla YALNIZ 'Codex iPhone 17' simülatörünü (UDID 8F74D770-61AA-479D-9842-0EFF67EB4518) kullan; BA7ED582 ile başlayan simülatöre DOKUNMA. Uygulama: com.urazonturk.carsamba. Aç, menüde 'Oyna'ya bas, sonra ekrana basılı tut-bırak (uzun basış) ile 10-15 kez zıpla; farklı basış süreleri dene, düşünce 'Bir daha' ile yeniden başla. Ekranı okuyarak ne hissettirdiğini, nerede sıkıldığını, neyin merak uyandırmadığını not et. Oyun kodunu ya da dosyaları DEĞİŞTİRME. Araçlar çalışmazsa bunu yaz ve yalnız brifle devam et.
+Cevabının başına 'OYNADIM:' başlığıyla 4-5 cümlelik oyun notu ekle (araç çalıştı mı, kaç kez zıpladın, ne gözlemledin).
+# Byzantion — yeni fikir turu: "sonsuz oyunun yanında hedefi olan oyun" (2026-11-28)
+
+## Oyun bugün
+- iPhone, yan görünüş. Amca İstanbul sahil çatılarında bas-tut-bırak ile kuleden kuleye zıplar; tek dokunuş.
+- Düşen kaybeder. Puan kule başına; çok kule ve kusursuz iniş bonusu var.
+- Duraklar (Harem, Üsküdar, Kız Kulesi…) ve kartpostal koleksiyonu var; menüde "Kediler 9/12" kedi defteri var.
+- Kurukafa (kuleler daralır), martı, karga, sis gibi olaylar var.
+- Zıplama fiziği, kamera, kule üretimi, çarpışma DEĞİŞMEZ.
+
+## Kullanıcının isteği
+"Bunu sonsuz oyunun yanında, sanki hedefi olan bir oyunmuş gibi de düşünebiliriz. Ama fikirler çok kötü; daha yaratıcı fikirler."
+
+## Reddedilenler (tekrar önerme, benzerini de)
+- Işınlanma ve mekân değiştirme (Martı Kaptı, Kapalıçarşı): "heyecan katmadı".
+- Yol gösteren kedi (rehber).
+- Düşeni kurtaran kedi: "oyuna aykırı".
+- Kedinin 5 kurgusu ve "mama-haraç" paketleri: "çok kötü".
+- Ölçüt: kullanıcı tek tek mekanik süsü değil, oyuna AMAÇ ve MERAK katan bir yapı istiyor.
+
+## Yöntem (ZORUNLU)
+Projede yüklü becerileri kullan ve hangisini kullandığını yaz:
+- `brainstorm`: önce fiille başlayan ya da tür+tema karışımı TEK SATIRLIK kavramlar; sonra seçilene çekirdek döngü, hedef, kaybetme durumu, kancalar.
+- `game-feel`: o hedefin elde ettiği ANI hissettirme.
+- `level-design` / `puzzle`: hedef ve tempo yapısı.
+- `prototype-fast`: en riskli varsayımı ilk sınayan en küçük deneme.
+
+Gerçek oyunlardan yapı ilhamı serbesttir (sonsuz oyunlarda görev, sezon, bölüm, harita, günlük meydan okuma gibi). Ama oyunda başka oyunun adı, karakteri ya da görünüşü olmaz.
+
+Yasak: din motifi, Arapça ünlem, film ya da çizgi roman karakter adı, gerçek para.
+Cevap biçimi (Türkçe, en fazla 450 kelime):
+A) KAVRAMLAR: 4 tane tek satırlık kavram (fiille başlayan ya da tür+tema). Her biri birbirinden gerçekten farklı yapıda olsun (ör. biri harita/yolculuk, biri günlük bulmaca, biri hikâye bölümü, biri koleksiyon/inşa). Kedi zorunlu değil.
+B) EN İYİSİ: birini seç ve aç:
+   - çekirdek döngü (2-4 adım)
+   - HEDEF ve KAYBETME
+   - sonsuz modla ilişkisi (yanında mı, içinde mi)
+   - ilk 60 saniyede oyuncunun yaşadığı
+   - hedefe ulaşınca HİSSETTİREN an (game-feel)
+   - kanca (bunu türünden ayıran tek şey)
+C) EN RİSKLİ VARSAYIM ve onu sınayan en küçük deneme (prototype-fast; fizik ve kamera değişmeden).
+D) KULLANDIĞIN BECERİLER: adlarıyla.
+
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Önce yalnız belirtilen iPhone simülatöründe oyunu açıp 10–15 zıplamayı deneyeceğim. Sonra `brainstorm`, `game-feel`, `level-design` ve `prototype-fast` becerilerini kullanarak kavramları kuracağım.
+exec
+/bin/zsh -lc 'cat .claude/skills/brainstorm/SKILL.md .claude/skills/game-feel/SKILL.md .claude/skills/level-design/SKILL.md .claude/skills/prototype-fast/SKILL.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+ succeeded in 0ms:
+---
+name: brainstorm
+description: "Guides the user through finding and choosing a game concept. Use when the user wants game ideas, a new concept, a game jam idea, or to explore other directions, including dropping the current idea and starting over."
+argument-hint: "[genre or theme hint, or 'open'] [--review full|lean|solo]"
+user-invocable: true
+allowed-tools: Read, Glob, Grep, Write, WebSearch, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/brainstorm/../../hooks/yaml-helper.sh" resolve_config *)
+model: sonnet
+---
+
+!`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,docs.density,workflow`
+
+Resolved above; use as-is. No block → the defaults in `.claude/docs/config-resolution.md`
+(`workflow: minimal`, `review_mode: solo`, `automation: collaborative`, `docs.density: terse`), and
+say that the settings were not read.
+
+# Brainstorm
+
+Turns no idea, or a rough one, into a written design the next step builds from. How much it writes
+depends on `workflow`:
+
+- **`minimal`:** the Lean Brief flow below: a one-page `design/game-brief.md`, then stop. No
+  discovery questions, pillars, director gates or `game-concept.md`, and do not load
+  `references/full-concept.md`.
+- **`standard` or `full`:** read `references/full-concept.md` and follow it. It writes
+  `design/gdd/game-concept.md` from `.claude/docs/templates/game-concept.md`. Its gates follow
+  `.claude/docs/director-gates.md`; each director agent is given its own gate file,
+  `.claude/docs/director-gates/<gate-id in lower case>.md` (`cd-pillars.md`,
+  `ad-concept-visual.md`, `td-feasibility.md`, `pr-scope.md`), and you do not read those files
+  yourself.
+
+`--review` in the text typed after the skill name overrides `review_mode` for this run.
+`docs.density` sets each section's depth: `terse` = bullets; `balanced` = with brief rationale;
+`thorough` = rationale and alternatives. Questions follow `.claude/docs/automation-modes.md`
+(collaborative asks, guided asks only for major decisions, autonomous logs and proceeds; the
+always-ask categories always ask).
+
+Ask with the question tool. Without one, list the options numbered and end your turn to wait. The
+question is the last thing in the reply: no advice or lean after it. A skipped or dismissed
+question is not an answer: ask again in plain text.
+
+## Lean Brief flow (`workflow: minimal`)
+
+A few exchanges, not fifteen: capture the thinking that carries the game on one page, then get to
+a playable game. Write from the template `.claude/docs/templates/game-brief.md` (six required
+fields, the rest one line each). If `design/game-brief.md` exists, read it and refine it instead
+of starting over; its In your words section is never rewritten, only added to.
+
+1. **Concept.** From the hint typed after the skill name (or one quick open question if there is
+   none), propose **2 or 3 one-line concepts** (verb-first or a mashup of genre and theme), not
+   full concept cards. Ask the user to pick or combine them. This is the one creative question
+   every run asks.
+
+   **No engine set, at this tier:** the pick is the only question. (`engine.name` in
+   `project.yaml` absent, empty or `web`.) On the pick, write nothing and say, with the picked
+   concept and their hint in the brackets:
+   "Type `/prototype <the picked concept, in their words>` to build it: it asks one round of
+   questions, writes the one-page brief from the genre's sheet and builds a playable browser
+   game." End with `Verdict: COMPLETE — concept picked; /prototype writes
+   the brief.` Go on to step 2 only when they ask to write the brief here first ("write it
+   down", "formalize it", or `/start`'s `Formalize it first`).
+2. **Fill the brief** in conversation, several fields per exchange:
+   - **In your words:** everything the user writes about the game, word for word: the hint, their
+     descriptions, their changes. Never your concept lines; when they only picked one, it holds
+     their hint and which concept they picked.
+   - **Working title:** the brief's title line. Offer one from the chosen concept and let the user
+     change it; `/create-stories` names the epic folder after it.
+   - **Pitch:** the excited one-liner.
+   - **Genre**, **Controls** (how you play) and **Look** (how it looks and sounds, in their
+     words, under Look and references): one line each.
+   - **Question** (what a first playable build must answer) and **Hooks** (what makes it this
+     game and not its genre): propose them from the concept; the user changes them.
+   - **Core loop:** the 2 to 4 steps the player repeats.
+   - **Goal & fail state**: what the player tries to do, and how they lose. `/create-stories` turns
+     it into acceptance criteria.
+   - **Features:** the short list that makes it the game, each `[ ]` (not built yet); each becomes
+     a story. **More than 7 items: push back.** Say it is too long for an MVP, propose which items
+     to cut (the ones the core loop works without), and keep the brief to 7 or fewer.
+   - **Out of scope:** what they are deliberately not building (the cut items go here).
+   - **Avoid:** every removal in their words ("no combat", "no waiting"), and anything they reject.
+   - **Build order:** the riskiest or least proven part first.
+   - **Intent:** only from their words or a game they name ("no game over", "a toy, no goal");
+     usually empty.
+   - **Kill condition** (when to drop it), **Who it's for / what they feel**, **Games you love /
+     don't** (any number, a word on why each): one line each; offer, don't force.
+
+   Mark each field the user did not give *(guessed)*, or *(provisional)* when they said "you
+   pick". **Keep** stays empty: it fills after they play.
+3. **Show the filled brief in full.** Then ask, as its own question: "Brief is ready. May I write it
+   to `design/game-brief.md`?" `Yes — write it` / `Revise a field first`. Write only on an explicit
+   yes to this question; agreeing to a cut or saying "go on" is not a yes to the write. On a
+   revision, change the named field, show it before and after, and ask again. Then write
+   `design/game-brief.md`, creating folders as needed. Never write `design/gdd/game-concept.md`
+   at this tier.
+4. **Next steps.** Read `engine.name` in `project.yaml`:
+   - **Absent, empty or `web`:** one step, `/prototype`: it builds the brief as a playable
+     browser game, after a card of what it will build. Say "Type `/prototype` to build
+     it." and do not start it yourself: a typed `/brainstorm` runs its turn on this skill's model,
+     and the build must run on the session's.
+   - **An engine set:**
+     1. `/create-stories`: turn the Features list into stories. At `minimal` there is no separate
+        `/create-epics` or `/sprint-plan`; the build order is the plan.
+     2. `/dev-story`: the first line of game code.
+
+     Then one line: "`/prototype --path html` makes a browser sketch first; not recommended, since
+     the game is rebuilt in [engine]."
+
+   Then one summary line: the pitch, the number of Features, and `design/game-brief.md`. End with
+   the line `Verdict: COMPLETE — game brief written; next stop is code.`
+
+If the user stops before the write, say the brief was not written, so it lives only in this
+conversation.
+---
+name: game-feel
+description: >
+  Adds engine-neutral juice to a working mechanic: trauma-based screen shake, hit-stop, eased
+  tweens, squash and stretch, and knockback. Use when the game feels flat, weightless or not
+  punchy, or hits and jumps should feel satisfying. Not for coyote time (`platformer`), input
+  buffering (`input-systems`), camera follow (`camera-systems`) or HUD layout (`game-ui-ux`).
+---
+
+# Game feel (juice)
+
+Feedback sells an action: several small, brief, exaggerated responses fired together on one
+event. This skill adds that layer on top of a working mechanic. It never changes the
+simulation, so shake moves the camera and hit-stop scales time; neither moves bodies or stalls
+gameplay logic.
+
+## When to use
+
+- A hit, jump, landing, dash, pickup, death or button press works but feels weak.
+- Adding or tuning shake, hit-stop, easing, squash and stretch, flash, knockback, number pops.
+- Deciding how much juice is enough, and adding reduce-shake and reduce-flash options.
+
+**Not this skill:** jump controller math (`platformer`), generic input buffering and rebinding
+(`input-systems`), camera follow, deadzones and look-ahead (`camera-systems`, which exposes the
+offset this skill writes), mixing and ducking (`audio-design`), shader dissolves
+(`shader-programming`), tween and particle node APIs (`godot-animation`, `unity-animation`).
+
+## Workflow
+
+1. **Find the event hooks.** Juice attaches to discrete events (`hit`, `landed`, `picked_up`,
+   `died`). If the mechanic emits none, add signals or C# events first; never poll for them.
+2. **Assign each event a tier** (table below), then fire that tier's bundle from one
+   `feedback(tier, pos)` call so the whole game stays proportional.
+3. **Start with 2-3 channels per event** (sound, particles, shake), play, and add channels
+   until the event reads. Hit-stop and shake are the strongest and most abused; keep them for
+   impacts.
+4. **Ease everything that moves.** Overshoot (`back`) for pops, ease-out for settling,
+   ease-in only for anticipation.
+5. **Decide what runs during hit-stop.** Time scale slows timers, tweens and `_process`/`Update`
+   delta. Shake decay and UI tweens should usually use real time; the frozen pose should not.
+6. **Ship accessibility toggles**: shake strength 0-100 %, reduce flashing, reduce camera motion.
+7. **Verify with a headless check, then by eye.** Fire the event twice 30 ms apart and assert
+   time scale is back to 1.0 after the longer stop, trauma reaches 0 within `1 / decay`
+   seconds, and every scale tween ends at exactly its rest value. Then ask the user to play it
+   and report whether the hit reads, whether anything feels nauseating and whether input still
+   registers during the freeze.
+
+## Tiers
+
+| Tier | Trauma | Hit-stop | Particles | Extra | Example events |
+|------|:------:|:--------:|:---------:|-------|----------------|
+| small | 0.10-0.20 | none | 0-4 | tick SFX | footstep, coin, UI hover |
+| medium | 0.30-0.50 | 0.04-0.06 s | 6-12 | flash | normal hit, landing, pickup |
+| large | 0.70-1.00 | 0.10-0.15 s | 20-40 | flash, zoom, number | crit, boss hit, death, explosion |
+
+## Patterns
+
+### 1. Screen shake from decaying trauma
+
+```gdscript
+# Godot 4.7 Camera2D script. Shake = trauma^2, so light hits barely move and heavy hits punch.
+# Writes the camera OFFSET (visual only). Uses real time so the shake keeps decaying during
+# hit-stop instead of freezing the camera off-centre.
+# Camera2D.ignore_rotation defaults to true; set it false or the roll does nothing.
+extends Camera2D
+@export var decay := 1.2          # trauma lost per real second
+@export var max_offset := Vector2(12, 8)
+@export var max_roll := 0.1       # radians
+@export var strength := 1.0       # player setting, 0..1
+var trauma := 0.0
+var _t := 0.0
+
+func add_trauma(amount: float) -> void:
+    trauma = clampf(trauma + amount, 0.0, 1.0)   # hits add; they don't reset
+
+func _process(dt: float) -> void:
+    if trauma <= 0.0:
+        return
+    var real_dt := dt / maxf(Engine.time_scale, 0.0001)
+    trauma = maxf(trauma - decay * real_dt, 0.0)
+    var shake := trauma * trauma * strength
+    _t += real_dt * 30.0
+    # Summed sines at unrelated rates: smooth, never a per-frame random buzz.
+    offset = Vector2(max_offset.x * shake * sin(_t * 1.7), max_offset.y * shake * sin(_t * 2.3))
+    rotation = max_roll * shake * sin(_t * 1.1)
+    if trauma == 0.0:
+        offset = Vector2.ZERO
+        rotation = 0.0
+```
+
+Unity: drive `CinemachineBasicMultiChannelPerlin` `AmplitudeGain`/`FrequencyGain` from
+`trauma * trauma`, decaying with `Time.unscaledDeltaTime`; for one-off hits use a
+`CinemachineImpulseSource` on the hitter and a `CinemachineImpulseListener` on the camera.
+
+### 2. Hit-stop that survives overlapping hits
+
+```gdscript
+# Godot 4.7. Slow time, restore after a REAL-TIME delay; only the newest call restores.
+var _hit_stop_id := 0
+
+func hit_stop(duration := 0.08, slow := 0.05) -> void:
+    _hit_stop_id += 1
+    var my_id := _hit_stop_id
+    Engine.time_scale = slow
+    # 4th arg ignore_time_scale=true: the timer still fires while the game is slowed.
+    await get_tree().create_timer(duration, true, false, true).timeout
+    if my_id == _hit_stop_id:       # a newer hit-stop owns the restore
+        Engine.time_scale = 1.0
+```
+
+```csharp
+// Unity. WaitForSecondsRealtime ignores Time.timeScale; WaitForSeconds never finishes at 0.
+int _hitStopId;
+IEnumerator HitStop(float duration = 0.08f, float slow = 0.05f) {
+    int myId = ++_hitStopId;
+    Time.timeScale = slow;
+    yield return new WaitForSecondsRealtime(duration);
+    if (myId == _hitStopId) Time.timeScale = 1f;
+}
+```
+
+### 3. Squash, stretch and overshoot
+
+```gdscript
+# Godot 4.7. Keep area roughly constant: stretch one axis, squash the other, spring back.
+func pop(node: Node2D) -> void:
+    node.scale = Vector2(1.3, 0.7)
+    var tw := node.create_tween()
+    tw.tween_property(node, "scale", Vector2.ONE, 0.18) \
+      .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)   # overshoots past 1, settles
+```
+
+Kill or reuse the previous tween on the same property (`if _tw: _tw.kill()`) when the event can
+retrigger, or two tweens fight and the node ends at the wrong scale.
+
+## Gotchas
+
+- **Shaking the body instead of the camera** desyncs collision and aim. Shake the camera offset
+  or a visual-only pivot.
+- **Random offset every frame** buzzes like static. Use noise or summed sines under a decaying
+  trauma value.
+- **Hit-stop never ends**: Unity `WaitForSeconds` or a Godot timer without `ignore_time_scale`
+  does not advance at time scale 0, and barely at 0.05. Wait in real time.
+- **Overlapping hit-stops** (two hits 30 ms apart) let the first timer restore time during the
+  second freeze. Only the newest call restores.
+- **Shake freezes off-centre during hit-stop** when it decays with scaled delta. Decay with real
+  time (Godot `dt / Engine.time_scale`, Unity `Time.unscaledDeltaTime`).
+- **UI and menu tweens crawl during hit-stop.** Godot `Tween.set_ignore_time_scale(true)`; Unity
+  coroutines with `Time.unscaledDeltaTime`.
+- **Time scale does not slow audio** in Godot or Unity, so a long freeze plays the impact sound
+  over a frozen picture. Keep stops short or lower `AudioServer.playback_speed_scale` too.
+- **Hit-stop on every frame of a held or multi-hit attack** locks the game. One per impact, and
+  skip it on hits that land during an active stop.
+- **Juice that never returns to rest** (scale drift, shake that does not decay) stops reading as
+  feedback. Snap to the rest value at the end of every effect.
+- **Over-juicing routine actions** causes nausea and hides real impacts. Footsteps get the small
+  tier or nothing.
+- **Feedback that blocks input.** Long freezes and uncancellable animations feel like lag; keep
+  freezes under about 0.15 s and buffer input through them.
+- **Flashing past the photosensitivity limit.** Large bright flashes must stay at or under three
+  per second (WCAG 2.3.1), and a reduce-flashing option should replace them with a tint.
+
+## References
+
+- `references/feedback-recipes.md`: read when you need the easing cheat sheet, an eased pop for
+  Unity without a tween package, flash, knockback, number-pop and particle recipes, or the
+  per-engine binding summary (Godot, Unity, Phaser).
+
+## Related skills
+
+- `camera-systems`: owns follow and framing; this skill only writes the shake offset.
+- `godot-animation`, `unity-animation`: the tween, AnimationPlayer and particle APIs.
+- `audio-design`: the sound layer of each feedback bundle.
+- `physics-tuning`: knockback forces and a stable timestep.
+- `platformer`: jump feel controls that juice sits on top of.
+
+## Version notes
+
+Last verified: 2026-11-11.
+
+- Godot 4.7: `SceneTree.create_timer(time_sec, process_always, process_in_physics,
+  ignore_time_scale)`, `Tween.set_ignore_time_scale()`, `Camera2D.ignore_rotation` (default
+  `true`); `Engine.time_scale` scales `_process`/`_physics_process` delta, `Timer` and
+  `SceneTreeTimer` but not audio (https://docs.godotengine.org/en/4.7/classes/class_engine.html).
+- Unity 6.3 LTS with Cinemachine 3.1 (3.1.7 is the latest release, June 2026):
+  `CinemachineBasicMultiChannelPerlin`, `CinemachineImpulseSource`,
+  `CinemachineImpulseListener` (https://packages.unity.com/com.unity.cinemachine).
+- WCAG 2.2 success criterion 2.3.1, three flashes or below threshold
+  (https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html).
+- Trauma-based shake follows Squirrel Eiserloh's GDC 2016 talk "Math for Game Programmers:
+  Juicing Your Cameras With Math".
+---
+name: level-design
+description: >
+  Engine-neutral level design with Godot checks: player metrics from the real controller, key and
+  ability gating with a soft-lock check, and pacing. Use when laying out a level or metroidvania
+  gates, or players get lost or a key sits behind its own door. Not for generation
+  (`procedural-gen`), painting tiles (`godot-tilemap`, `unity-tilemap-2d`) or jump tuning
+  (`platformer`).
+---
+
+# Level design
+
+A level is a sequence of intended experiences delivered through space. The order that works:
+measure the character, block out with primitives, check reachability and pacing, get playtest
+reports, then dress. This skill is engine-neutral with Godot 4.7 checks. Painting the grid is
+`godot-tilemap` or `unity-tilemap-2d`; generating layouts is `procedural-gen`.
+
+## When to use
+
+- Planning a level's structure: critical path, optional branches, gating order, encounters, and
+  where a mechanic is taught versus tested.
+- Building a blockout and checking that every required jump and gate is possible.
+- Reviewing a level that confuses, bores or soft-locks players.
+
+**Not this skill:** layout generators and dungeon algorithms (`procedural-gen`), jump and
+movement tuning (`platformer`, the engine movement skill), enemy behaviour in the space
+(`game-ai`), camera framing (`camera-systems`).
+
+## Core workflow
+
+1. **Measure the metrics from the game, not from memory.** Read the movement constants from the
+   player script, then run the jump measurement (Pattern 1) to get the real apex, reach and
+   airtime. Size every gap, ledge and corridor in those units.
+2. **Block out the whole level** with untextured primitives at true scale: Godot `CSGBox3D` and
+   friends with `use_collision` on, Unity ProBuilder (`com.unity.probuilder`), Unreal Modeling
+   Mode, or a plain grey tileset in 2D. CSG is for prototyping only; bake it with
+   `bake_static_mesh()` and `bake_collision_shape()` before shipping.
+3. **Write the room graph** (rooms, exits, what each exit needs, what each room grants) and the
+   beat list next to the level. Both are small data files the checks below read.
+4. **Lay the critical path, then the golden path** (the route most players will take), then
+   optional branches that rejoin it.
+5. **Pace and teach.** Intensity rises in a sawtooth with a rest before each spike. Each
+   mechanic appears first where failure is cheap, then under pressure.
+6. **Gate with intent** using keys, abilities and one-way drops. Guide with light, leading
+   lines and landmarks rather than walls.
+7. **Run the checks** (see "Check it"), fix the blockout, and only then ask the user for a
+   playtest with specific questions.
+8. **Dress last**, and re-run the checks after any geometry change.
+
+## Patterns
+
+### 1. Measure the real jump (headless)
+
+```gdscript
+# tools/measure_jump.gd: godot --headless --path . --script res://tools/measure_jump.gd
+# Runs the real player scene on flat ground with run + jump held and prints the reach.
+extends SceneTree
+
+const PLAYER := "res://player.tscn"            # the game's player scene
+const RUN := &"move_right"
+const JUMP := &"jump"
+
+func _initialize() -> void:
+    var ground := StaticBody2D.new()
+    var shape := CollisionShape2D.new()
+    shape.shape = WorldBoundaryShape2D.new()     # infinite floor at y = 0, normal up
+    ground.add_child(shape)
+    root.add_child(ground)
+    var player: CharacterBody2D = load(PLAYER).instantiate()
+    player.position = Vector2(0, -64)
+    root.add_child(player)
+    for i in 30:                                 # let the player land and settle
+        await physics_frame
+    Input.action_press(RUN)
+    for i in 30:                                 # reach full run speed
+        await physics_frame
+    var start := player.position
+    Input.action_press(JUMP)
+    var apex := 0.0
+    var ticks := 0
+    var airborne := false
+    while ticks < 600:
+        await physics_frame
+        ticks += 1
+        apex = maxf(apex, start.y - player.position.y)
+        if not player.is_on_floor():
+            airborne = true
+        elif airborne:
+            break                                # landed back on the same height
+    Input.action_release(JUMP)
+    Input.action_release(RUN)
+    var dt := 1.0 / Engine.physics_ticks_per_second
+    print("JUMP apex=%.1f distance=%.1f airtime=%.3fs" % [apex, player.position.x - start.x, ticks * dt])
+    quit(0 if airborne else 1)
+```
+
+Holding jump measures the full jump; release it after one tick to measure the short hop if the
+controller has variable height. The formulas `h = v² / 2g` and `d = run_speed * 2v / g` are
+only the ideal arc: a controller with `RUN_SPEED` 240, `JUMP_VELOCITY` 420 and gravity 980 gives
+90 px and 206 px on paper and measured 93.6 px apex and 212 px reach here, because the fixed
+step integrates in whole ticks. Fall gravity, air acceleration, collider width and landing
+higher all change the number again. Size required gaps at about 0.7 of the measured reach and
+keep gaps near 0.95 for optional challenges. For 3D, swap in `StaticBody3D`,
+`WorldBoundaryShape3D` and `CharacterBody3D`.
+
+### 2. Pacing as data, with a check
+
+```gdscript
+# Author the level as beats with an intended intensity (0..1), then check the curve.
+const BEATS := [
+    { "room": "entry",      "type": "teach",   "intensity": 0.1 },
+    { "room": "hall_1",     "type": "combat",  "intensity": 0.5 },
+    { "room": "vista",      "type": "rest",    "intensity": 0.1 },  # breather + reward
+    { "room": "gauntlet",   "type": "combat",  "intensity": 0.8 },
+    { "room": "save_room",  "type": "rest",    "intensity": 0.2 },  # before the boss
+    { "room": "boss",       "type": "climax",  "intensity": 1.0 },
+]
+
+# Returns the pacing problems in a beat list; empty means it passes.
+func pacing_problems(beats: Array, high := 0.7, max_high_run := 2) -> PackedStringArray:
+    var problems := PackedStringArray()
+    var run := 0
+    for i in beats.size():
+        var beat: Dictionary = beats[i]
+        run = run + 1 if beat["intensity"] >= high else 0
+        if run > max_high_run:
+            problems.append("%s: %d high-intensity beats in a row" % [beat["room"], run])
+        if beat["type"] == "climax" and (i == 0 or beats[i - 1]["type"] != "rest"):
+            problems.append("%s: no rest beat right before the climax" % beat["room"])
+    if not beats.is_empty() and beats[0]["type"] != "teach":
+        problems.append("%s: the level does not open with a teach beat" % beats[0]["room"])
+    return problems
+```
+
+The thresholds are a starting point for the user's game. Drive spawn density and music
+intensity from the same table so the built level matches the plan.
+
+### 3. Gating and the critical path (a small graph)
+
+```gdscript
+# Model the level as rooms + gated connections. Validate that the goal is
+# reachable with the keys/abilities the player can actually obtain in order.
+const ROOMS := {
+    "entry":   { "exits": [ { "to": "hall_1" } ] },
+    "hall_1":  { "exits": [ { "to": "vista", "needs": "double_jump" },
+                            { "to": "side_room" } ] },           # optional branch
+    "side_room": { "exits": [ { "to": "hall_1" } ], "grants": "double_jump" },
+    "vista":   { "exits": [ { "to": "boss", "needs": "red_key" } ] },
+}
+
+# Search (room, held keys) states: keys from mutually exclusive one-way branches
+# must not be combined. Keys are never consumed and doors never re-lock; model
+# consumable keys as counts and persistent door changes as additional state.
+# States grow exponentially with distinct keys; fine for hand-built room graphs.
+func goal_reachable(rooms: Dictionary, start: String, goal: String) -> bool:
+    var pending: Array[Dictionary] = [{"room": start, "keys": {}}]
+    var visited := {}                             # "room|sorted keys" -> true
+    while not pending.is_empty():
+        var state: Dictionary = pending.pop_back()
+        var room: String = state["room"]
+        var have: Dictionary = state["keys"].duplicate()
+        var info: Dictionary = rooms.get(room, {})
+        var grant = info.get("grants")
+        if grant != null:
+            have[grant] = true
+        var names := PackedStringArray(have.keys())
+        names.sort()
+        var id := room + "|" + ",".join(names)
+        if visited.has(id):
+            continue                              # cycles stop only at an equivalent state
+        visited[id] = true
+        if room == goal:
+            return true
+        for exit in info.get("exits", []):
+            var open: bool = not exit.has("needs") or have.has(exit["needs"])
+            if open:
+                pending.append({"room": exit["to"], "keys": have})
+    return false
+# goal_reachable(ROOMS, "entry", "boss") is FALSE for the table above: no room
+# grants "red_key". That is exactly the soft-lock this check exists to catch.
+```
+
+Exits are one-way: write both directions for a normal door and one direction for a drop. Also
+call `goal_reachable` from every room the player can reach back to the start or a save point if
+the level must never trap them; a one-way drop into a dead end fails that call.
+
+## Check it
+
+1. **Reachability:** run `goal_reachable` for start to goal in a headless test (follow
+   `godot-gdscript-headless-testing`), plus from each one-way drop's landing room back to a save
+   or exit. Any `false` is a soft-lock to fix before anything else.
+2. **Metrics:** run Pattern 1 after every movement change. List each required gap and ledge in
+   the blockout and compare it to the measured reach; anything above about 0.7 of the reach on
+   the critical path needs a reason.
+3. **Pacing:** `pacing_problems(BEATS)` returns empty, or each remaining line is a deliberate
+   choice you can explain to the user.
+4. **Playtest by proxy.** You cannot watch players, so ask the user for specific reports, for
+   example: "Play from the start to the boss once without help. Tell me where you were unsure
+   where to go, any jump you failed more than three times, any room that felt like a chore, and
+   how long the run took." Map each report to the room graph and fix the blockout, not the art.
+
+## Gotchas
+
+- **Dressing before it plays.** Art on an unvalidated blockout is the most expensive work on the
+  layout most likely to change.
+- **Metrics from formulas only.** The ideal arc overstates or understates the real reach
+  depending on the step, fall gravity and collider. Measure the real controller.
+- **Validating connectivity but not order.** A flood fill says every room is connected while
+  the key still sits behind its own door. Track held keys, as Pattern 3 does.
+- **Two-way edges written as one-way** (or the reverse) make the check pass on a level that
+  traps players, or fail on one that does not. Write each exit as the player can use it.
+- **Flat pacing.** Wall-to-wall combat or wall-to-wall calm numbs players. Alternate, and put a
+  rest and a save before the climax.
+- **Testing a mechanic before teaching it.** The first meeting with a hazard should be safe.
+- **Guidance by wall.** Lost players usually need a sightline, light or landmark, not a barrier.
+- **One-way drops with no signposting** strand or surprise players. Telegraph irreversible moves.
+- **Authored pacing expected from a generator.** Generation gives variety, not intent; use
+  `procedural-gen` for variety and author the beats that need intent.
+
+## References
+
+- `references/pacing-and-flow.md`: read when shaping the tension curve, designing the
+  introduce-develop-twist-test loop for a new mechanic, choosing gating tools, guiding players
+  through 2D or 3D space, or running a blockout review.
+
+## Related skills
+
+- `platformer`: jump tuning that produces the metrics; re-measure after it changes.
+- `procedural-gen`: generated layouts that complement authored structure.
+- `godot-tilemap`, `unity-tilemap-2d`: painting the 2D grid.
+- `game-ai`: enemies that navigate the space; `camera-systems`: what the player can see.
+
+## Version notes
+
+Last verified: 2026-11-11.
+
+- Godot 4.7: `CSGShape3D` docs say CSG has a significant CPU cost and is meant for prototyping;
+  `bake_static_mesh()` and `bake_collision_shape()` turn it into static resources
+  (https://github.com/godotengine/godot/blob/4.7-stable/modules/csg/doc_classes/CSGShape3D.xml).
+- The jump measurement, pacing check and reachability check were run on Godot 4.7.2 headless.
+---
+name: prototype-fast
+description: >
+  Builds a throwaway playable prototype in about an hour to answer one question, usually "is this
+  mechanic fun?": a one-question brief, a greybox, a debug HUD, a playtest and a keep, kill or
+  retune call. Use for "prototype this", "just get something playable" or whether to keep
+  prototype code. Not for a timed jam (`game-jam`) or level blockouts (`level-design`).
+---
+
+# Prototype Fast
+
+Get a mechanic playable fast to learn whether it is worth building. The output is a
+**decision** (keep, kill or retune) written down in the repo, not a product. The agent writes
+the brief, builds the smallest thing that answers it, instruments it, and asks the user to play;
+the user's report decides.
+
+## When to use
+
+- Validating one mechanic or "what if", a quick slice of one interaction, or de-risking an idea
+  before committing real time.
+
+**Not for:** a jam with a deadline and submission (`game-jam`); level layout and blockout
+(`level-design`); shipping (`steam-publish`, `itch-publish`); the production build of a
+validated feature (engine or genre skill).
+
+## Workflow
+
+1. **Write the brief first** to `prototypes/<idea>/BRIEF.md` (Pattern 1) and confirm it with the
+   user: one question, the core verb, keep and kill signals, a timebox. Two questions means two
+   prototypes; one that tests everything decides nothing.
+2. **Default to throwaway.** Hard-code values, one file is fine, no architecture. Choose "keep"
+   structure only when the user says the code will grow, because prototypes that pretend to be
+   production code rot into the shipping codebase.
+3. **Contain it.** Build in `prototypes/<idea>/` (a separate project or folder the main game
+   never imports) or on a throwaway branch.
+4. **Greybox everything but the verb.** Boxes, circles, capsules, the engine's default font,
+   no audio or one debug beep. Spend nothing on what the question does not depend on.
+5. **Instrument the question.** Draw a debug HUD with the values being judged (speed, jump
+   height, timing window, time to first success) and expose the tuning values as named
+   constants at the top of the file, so a retune is a one-line change.
+6. **Run it yourself first** (Verify), then **ask the user to play** without explanation and
+   report: did they do the core verb unprompted, how long it took, did they replay, what felt
+   off. If someone else can play, ask the user to watch them and report the same.
+7. **Make the call against the brief** and append it to `BRIEF.md`: keep (schedule a rewrite in
+   the real project), kill (one line on what was learned), or retune (change one constant and
+   play again).
+
+## Patterns
+
+### 1. `BRIEF.md`
+
+```text
+QUESTION:   The one thing this must prove, ideally yes/no.
+CORE VERB:  The single action the player repeats.
+THROWAWAY:  yes (default) | no, because ...
+TIMEBOX:    e.g. 60 min; stop when it ends, even if unfinished.
+KEEP IF:    observable signal (see Pattern 3).
+KILL IF:    observable signal.
+RESULT:     <date> keep | kill | retune - evidence from the playtest
+```
+
+### 2. Only the verb is real (engine-neutral pseudocode)
+
+```text
+const RUN_SPEED = 8.0, JUMP_VELOCITY = 12.0, GRAB_WINDOW = 0.15   # tune here
+
+on update(dt):
+    read_input()
+    apply_core_mechanic(dt)                  # the only thing being tested
+    draw_box(player)                         # a box, not a sprite
+    draw_debug_hud(speed, airtime, window_hits, time_to_first_success)
+    # enemies, menus, saves, audio, art: stubbed or absent
+```
+
+### 3. Keep, kill or retune
+
+```text
+KEEP when, with placeholder art:
+  - a fresh player does the core verb on purpose within about 30 s, unprompted, and
+  - they replay the loop without being asked.
+KILL when:
+  - the verb only feels good after it is explained, or
+  - making it fun needs systems far beyond the prototype, or
+  - art or levels are being added to avoid admitting the verb is flat.
+RETUNE when one value is clearly off (too slow, window too tight): change it, play again.
+```
+
+## Verify
+
+Run these yourself before handing the prototype to the user:
+
+1. It launches from the command line (the engine's run or headless command, or a local web
+   server on `127.0.0.1`) with no errors in the log or console.
+2. The loop completes: start, perform the verb, succeed or fail, restart. Drive it with a
+   scripted input or a short automated run where the engine allows; otherwise play it once.
+3. The debug HUD shows the values named in the brief and they change as expected.
+4. `git status` (or a search for imports) shows nothing outside `prototypes/<idea>/` changed
+   and the main game does not import it.
+5. `BRIEF.md` has a RESULT line after the user's playtest.
+
+## Gotchas
+
+- **Polishing too early.** Art, menus and audio make a flat verb look finished and delay the
+  verdict.
+- **No kill criteria.** Without a written "kill if", every prototype "has potential" and nothing
+  is cut. Decide the signal before anyone is attached to the code.
+- **Building systems instead of the mechanic.** Inventory, saves and settings are not the
+  question. Stub them.
+- **The spike becomes the product.** A keep authorizes a rewrite in the real project, not a
+  copy-paste of prototype code and its assumptions.
+- **Prototyping inside the real codebase.** It tangles experiments with shipping systems and
+  makes the spike expensive to delete.
+- **Only the author playtests.** The author knows the controls and the intent. One uncoached
+  player reveals more in two minutes than an hour of self-play, so always ask the user for a
+  report rather than judging it yourself.
+
+## Related skills
+
+- `game-jam`: the same scope discipline under a deadline with a submission.
+- `level-design`: when the question is about a level's layout rather than a mechanic.
+- `game-feel`: juice, only after the verb is proven.
+- Engine cores (`godot-gdscript`, `phaser-core`, `love2d-core`, `unity-csharp-scripting`, ...)
+  for the greybox itself and for the rewrite after a keep.
+
+mcp: agent-device/open started
+mcp: agent-device/open (failed)
+MCP tool call requires approval, but approval policy is never
+codex
+## OYNADIM:
+
+Oyunu açamadım; agent-device açma çağrısı “onay gerekiyor” yanıtı verdi ve bu oturumda onay politikası kapalı. Bu yüzden yalnız belirtilen UDID’yi hedefleyen çağrıda bile simülatöre erişemedim. Hiç zıplama yapmadım ve oyun hissi hakkında oynanış gözlemi iddia etmiyorum. Aşağıdaki fikirler yalnızca verdiğin brief’e dayanıyor.
+
+## A) KAVRAMLAR
+
+1. **Haritada İz Bırak:** Şehir rotasındaki duraklara ulaş, her bölümde tek bir mahalle hedefini tamamla.
+2. **Günün Çatı Dizisini Çöz:** Her gün aynı kule dizisinde belirli iniş sırasını bul; puandan çok doğru sıra hedef olsun.
+3. **Üç Bölümlük Mahalle Hikâyesini Bitir:** Her bölümde kısa bir amaç ve final durağı olsun; düşüş bölümü yeniden başlatır.
+4. **Semt Atlasını Kur:** Duraklara ulaştıkça mahalle haritasındaki boş alanları doldur; her semtin görsel ve sesli izi atlası tamamlasın.
+
+## B) EN İYİSİ: Günün Çatı Dizisini Çöz
+
+- **Çekirdek döngü:** Günün sabit kule dizisine gir → gözlenen işaretleri hatırla → doğru iniş sırasını sürdür → son durağa varıp sonucu gör.
+- **Hedef ve kaybetme:** İşaretli 6–8 kuleyi sırayla geçmek. Düşmek ya da sırayı bozmak günlük denemeyi bitirir; sonsuz moddaki toplam ilerleme etkilenmez.
+- **Sonsuz modla ilişkisi:** Yanında ayrı bir günlük mod olarak durur.
+- **İlk 60 saniye:** Oyuncu birkaç kulede işaretleri görür, sonra ilk gerçek seçiminde kısa mı güvenli mi bastığını tartar.
+- **Hedef anı:** Son doğru inişte kule işareti haritada yerine oturur, bölüm tamamlanma sesi ve kısa bir duraklama iniş başarısını hissettirir.
+- **Kanca:** Herkes aynı günlük rotayı dener; “diziyi çözdüm” arkadaşla paylaşılabilir.
+
+## C) EN RİSKLİ VARSAYIM VE EN KÜÇÜK DENEME
+
+Risk, oyuncunun işaretli rotayı amaç olarak anlayıp tekrar denemek istemesi. Mevcut kule dizisi ve fizik üzerinde, 6 kulelik tek bir günlük görev ekranı kurup başarı/düşüş sonrası yeniden denemeyi ölç. İlk 3 oyuncudan en az 2’si rotayı açıklamasız takip edip bir kez daha denemiyorsa fikri bırak.
+
+## D) KULLANDIĞIM BECERİLER
+
+`brainstorm`, `game-feel`, `level-design`, `prototype-fast`.
+tokens used
+13.896.430
+## OYNADIM:
+
+Oyunu açamadım; agent-device açma çağrısı “onay gerekiyor” yanıtı verdi ve bu oturumda onay politikası kapalı. Bu yüzden yalnız belirtilen UDID’yi hedefleyen çağrıda bile simülatöre erişemedim. Hiç zıplama yapmadım ve oyun hissi hakkında oynanış gözlemi iddia etmiyorum. Aşağıdaki fikirler yalnızca verdiğin brief’e dayanıyor.
+
+## A) KAVRAMLAR
+
+1. **Haritada İz Bırak:** Şehir rotasındaki duraklara ulaş, her bölümde tek bir mahalle hedefini tamamla.
+2. **Günün Çatı Dizisini Çöz:** Her gün aynı kule dizisinde belirli iniş sırasını bul; puandan çok doğru sıra hedef olsun.
+3. **Üç Bölümlük Mahalle Hikâyesini Bitir:** Her bölümde kısa bir amaç ve final durağı olsun; düşüş bölümü yeniden başlatır.
+4. **Semt Atlasını Kur:** Duraklara ulaştıkça mahalle haritasındaki boş alanları doldur; her semtin görsel ve sesli izi atlası tamamlasın.
+
+## B) EN İYİSİ: Günün Çatı Dizisini Çöz
+
+- **Çekirdek döngü:** Günün sabit kule dizisine gir → gözlenen işaretleri hatırla → doğru iniş sırasını sürdür → son durağa varıp sonucu gör.
+- **Hedef ve kaybetme:** İşaretli 6–8 kuleyi sırayla geçmek. Düşmek ya da sırayı bozmak günlük denemeyi bitirir; sonsuz moddaki toplam ilerleme etkilenmez.
+- **Sonsuz modla ilişkisi:** Yanında ayrı bir günlük mod olarak durur.
+- **İlk 60 saniye:** Oyuncu birkaç kulede işaretleri görür, sonra ilk gerçek seçiminde kısa mı güvenli mi bastığını tartar.
+- **Hedef anı:** Son doğru inişte kule işareti haritada yerine oturur, bölüm tamamlanma sesi ve kısa bir duraklama iniş başarısını hissettirir.
+- **Kanca:** Herkes aynı günlük rotayı dener; “diziyi çözdüm” arkadaşla paylaşılabilir.
+
+## C) EN RİSKLİ VARSAYIM VE EN KÜÇÜK DENEME
+
+Risk, oyuncunun işaretli rotayı amaç olarak anlayıp tekrar denemek istemesi. Mevcut kule dizisi ve fizik üzerinde, 6 kulelik tek bir günlük görev ekranı kurup başarı/düşüş sonrası yeniden denemeyi ölç. İlk 3 oyuncudan en az 2’si rotayı açıklamasız takip edip bir kez daha denemiyorsa fikri bırak.
+
+## D) KULLANDIĞIM BECERİLER
+
+`brainstorm`, `game-feel`, `level-design`, `prototype-fast`.
