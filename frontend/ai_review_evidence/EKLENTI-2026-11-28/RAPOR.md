@@ -33,3 +33,11 @@ Not (5): Claude ile aynı simülatörü sürmemesi için ayrı bir simülatör g
 - simulator-use: Codex'in verdiği depo adresi GitHub'da yok.
 - storm: oyuna özgü değil (Codex de önermedi).
 - Game Trend Skills: Anthropic kataloğunda var ama depo 1★ ve çok yeni. İstersen katalog kartından denenebilir.
+
+## Kurulum yapıldı (kullanıcı "Evet, hepsini kur")
+1. Codex beceri erişimi: `Carsamba/.agents/skills` ve `~/.agents/skills` → `frontend/.claude/skills`. Doğrulama: Codex'e "hangi becerileri görüyorsun" soruldu; carsamba-studio, brainstorm, game-feel, puzzle, react-native-best-practices vb. hepsini listeledi.
+2. gamedev-skills (Apache-2.0): game-feel, physics-tuning, audio-design, prototype-fast, level-design, procedural-gen, puzzle. Yalnız md dosyaları; betik yok.
+3. callstack react-native-best-practices (MIT): md dosyaları ve resimler.
+4. MobileBuildMCP 2.7.1: `~/.local/npm-araclar`. Claude Code'a yerel olarak eklendi ("mobilebuild"); `claude mcp list` ile ✔ Connected.
+5. agent-device 0.21.44: `~/.local/npm-araclar`, `~/.codex/config.toml` içinde (yedek alındı). Node yolu için PATH eklendi. Codex araçları görüyor (list-apps, get-screen, tap). Codex'e ayrı simülatör açıldı: "Codex iPhone 17".
+Not: global npm klasörüne yazma izni olmadığı için sudo kullanılmadı. Beceriler git dışında (`frontend/.claude` .gitignore'da). Kaynak ve lisans kaydı: `frontend/.claude/docs/KAYNAK-GAME-STUDIOS.md`.
