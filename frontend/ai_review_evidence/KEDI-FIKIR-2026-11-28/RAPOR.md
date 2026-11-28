@@ -49,3 +49,10 @@ Akış: kedi amcanın indiği kulenin arka ucuna (%16) sıçrar. Düşüş kesin
 Ölçek: TEKIR_S = 81/345 → oturan kedi ≈ amca boyunun %40'ı (video 15-43'te ~%67).
 Simülatör kanıtı (otomatik pilot, Release): sim-tuttum.mp4; sim/kurtaris-yakin3.jpg (kurtarış anı, 6 kare/sn), sim/kurtaris-yakin.jpg ve kurtaris-yakin2.jpg (ilk iki deneme: kedi amcanın bacaklarının arkasında kalıyordu → amca %25'e, kurtarış pozları amcanın önüne alındı), sim/sheet3.jpg (uyanış 7. puanda, hak geri 11. puanda), sim/tam3.jpg (tam akış).
 Riskler: çok dar kulede kedi ile amca yine kısmen üst üste; kurtarışta amca anında kuleye konur (çekilme animasyonu yok); telefonda elle oynanmadı; Kurukafa daraltmasında dar kulede görünüm denenmedi.
+
+## Düzeltme: "Tuttum!" v2 (2026-11-28, video 16-53 sonrası, kullanıcı "Evet, düzelt")
+Sorun: kurtarış amcayı zıpladığı kuleye geri koyuyordu; uzun ıskada kamera ileri kaymış (geri gitmez), kule ekran dışında → amca görünmez, oyun biter.
+Değişiklik (app/index.tsx düşüş bloğu): kurtarış kulesi = sağ kenarı amcanın x'inin solunda kalan, amcanın konacağı nokta (kule %25'i) render kamerasının sol kenarının en az 10 birim sağında olan, deniz olmayan EN YAKIN kule. Kedi o kuleye geçer (rehberId/rehberEski) ve ön kenarda tutar. "Kedi zıplanan kulede olmalı" koşulu kaldırıldı (16-53'teki tetiklenmeme vakasını da kapsar; asıl sebebi doğrulanmadı).
+Kanıt pilotu: rehber.ts iskaSarj(..., uzun=true): en az iki kule öteye inen bir şarjdan sonra gelen boş şarjların ortası; pilot hak geri gelince bir kez uzun ıska yapar.
+Simülatör (Release, otomatik pilot, 80 sn): sim-tuttum-v2.mp4; sim4/tam.jpg (2 puanda kısa ıska kurtarışı, 7'de uyanış, 11'de hak geri, 11'de uzun ıska kurtarışı, 33 puana kadar oyun sonu yok); sim4/uzun-iska.jpg (35-39 sn: amca birkaç kule öteye uçup düşüyor, ekrandaki geri kuleye çekiliyor, kedi ön kenarda).
+BUILD_TAG "KEDI TUTTUM v2". Telefonda elle oynanmadı.

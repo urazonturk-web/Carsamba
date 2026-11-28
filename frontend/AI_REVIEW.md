@@ -3574,3 +3574,10 @@ CHANGED: Kod değişmedi. ai_review_evidence/KEDI-VIDEO-1653-2026-11-28/ (DENETI
 EVIDENCE: Gözlem: 3 düşüşün 2'sinde "Tuttum!" yazısı çıkıyor ama amca ekranda görünmüyor ve oyun bitiyor (dusus1.jpg); 1'inde yazı yok. Oran ve peşinden gelme karşılanmış (yakin-kedi.jpg). Kod okuması: kamera geri gitmez, kurtarış kulesi zıplanan kule → uzun ıskada ekran dışı. Doğrulanmadı: silinen kule → yeniden düşüş zinciri.
 OPEN_ISSUES: Kurtarış uzun ıskada bozuk; simülatör kanıtı yalnız kısa ıskayı kapsıyordu. 6 puanlık koşuda tetiklenmeme sebebi bilinmiyor.
 NEXT: Onayla: kurtarış kulesini ekrandaki en yakın geri kule yap, uzun ıska ile de sim testi.
+
+## KEDI-TUTTUM v2 — uzun ıska düzeltmesi — 2026-11-28
+TASK: Video 16-53: kurtarış uzun ıskada çalışmıyor → "Evet, düzelt".
+CHANGED: app/index.tsx (kurtarış kulesi seçimi: amcanın gerisindeki ekrandaki en yakın kule; kedi oraya geçer; otomatik pilota uzun ıska), src/game/rehber.ts (iskaSarj uzun kipi). Fizik/kamera/iniş/kule üretimi değişmedi.
+EVIDENCE: Simülasyon (Release, REHBER_OTO=true, telefon sürümünde false): kısa ve uzun ıska kurtarışı, uyku → uyanış → hak geri, 80 sn'de oyun sonu yok (ai_review_evidence/KEDI-FIKIR-2026-11-28/sim4/). Cihazda elle test edilmedi.
+OPEN_ISSUES: 16-53'teki tetiklenmeme vakasının asıl sebebi doğrulanmadı (koşul gevşetildi). Kurukafa daraltmasında görünüm denenmedi.
+NEXT: Kullanıcının telefon videosu.

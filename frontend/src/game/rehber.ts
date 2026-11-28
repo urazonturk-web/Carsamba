@@ -93,13 +93,14 @@ export function ortaSarj(list: readonly P[], fromId: number, startX: number, tar
 export const KEDI_UYKU_N = 5;
 
 /** YALNIZ KANIT VİDEOSU: fromId'den hiçbir aday kuleye (from..from+2) inmeyen, from+1'e inen ilk şarjdan küçük bir şarj. */
-export function iskaSarj(list: readonly P[], fromId: number, startX: number, screenW: number, footW: number) {
+export function iskaSarj(list: readonly P[], fromId: number, startX: number, screenW: number, footW: number, uzun = false) {
   const a = bul(list, fromId);
   if (!a) return -1;
   const aday: P[] = [];
-  for (let id = fromId; id <= fromId + 2; id++) { const q = bul(list, id); if (q) aday.push(q); }
+  for (let id = fromId; id <= fromId + (uzun ? 10 : 2); id++) { const q = bul(list, id); if (q) aday.push(q); }
   const PH = CONFIG.playerHeight, dt = 1 / 120;
   const bos: number[] = [];
+  let ilkIsabet = false;
   for (let k = 1; k <= ADIM; k++) {
     const v = jumpVelocity(k / ADIM, screenW);
     let x = startX, y = a.topY - PH / 2, vy = v.vy, sonuc = -1;
@@ -110,8 +111,10 @@ export function iskaSarj(list: readonly P[], fromId: number, startX: number, scr
       if (vy > 0) { const c = findFootLanding(aday, prevX, x, prevBottom, y + PH / 2, footW); if (c) { sonuc = aday[c.index].id; break; } }
       if (y > 3000) break;
     }
-    if (sonuc === fromId + 1) break;
-    if (sonuc < 0) bos.push(k / ADIM);
+    if (!uzun && sonuc === fromId + 1) break;
+    if (sonuc >= fromId + 2) ilkIsabet = true;
+    // Uzun ıska: en az iki kule öteye inen bir şarjdan SONRA gelen boşluk (amca uzağa uçup aradan düşer).
+    if (sonuc < 0 && (!uzun || ilkIsabet)) bos.push(k / ADIM);
   }
   return bos.length ? bos[Math.floor(bos.length / 2)] : -1;
 }

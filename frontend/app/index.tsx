@@ -395,7 +395,7 @@ const AnimatedImage = Animated.createAnimatedComponent(Image);
 const BG_SCROLL_TEST = true as boolean;
 const BG_SCROLL_RATIO = 0.45;
 const BG_SCROLL_TILES = 4;
-const BUILD_TAG = PERF_PROBE ? "" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v1") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
+const BUILD_TAG = PERF_PROBE ? "" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
 const DIAG_MAX_EXAMPLES = 6;
 const HOUSE_AB_FROZEN = false as boolean;
 // REVIZYON-066 experiment (one variable): expo-linear-gradient's iOS layer
@@ -2907,6 +2907,7 @@ export default function Game() {
 
   // PEŞİMDEKİ KEDİ kanıt videosu otomatik pilotu (REHBER_OTO false iken hiç çalışmaz).
   const otoAdimRef = useRef(0);
+  const otoUzunRef = useRef(false);
   const otoZipla = useCallback(() => {
     if (!REHBER_OTO) return;
     const list = platforms.value;
@@ -2917,7 +2918,10 @@ export default function Game() {
     const adim = otoAdimRef.current;
     otoAdimRef.current += 1;
     const hedef = kediBorcRef.current && rehberId.value > from ? rehberId.value : from + 1;
-    const c = adim === 2 ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : ortaSarj(list, from, px.value, hedef, W, CHARACTER_WIDTH * 0.8);
+    // Hak geri geldikten sonraki ilk zıplayış bilerek UZUN ıska (video 16-53 durumu).
+    const uzun = adim > 2 && kediHak.value === 1 && !otoUzunRef.current;
+    if (uzun) otoUzunRef.current = true;
+    const c = adim === 2 ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : uzun ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8, true) : ortaSarj(list, from, px.value, hedef, W, CHARACTER_WIDTH * 0.8);
     if (c < 0) return;
     runOnUI((cc: number) => {
       "worklet";
@@ -3477,12 +3481,18 @@ export default function Game() {
           const ll = KURUKAFA_ON && effectLeft.value > 0 ? scaledPlatforms(el, effectK.value) : el;
           if (dususKesin(vy.value, py.value + PH / 2, ll)) {
             dusus.value = 1; dususAt.value = frame.timestamp;
-            // TUTTUM!: hakkı olan uyanık kedi, amcanın zıpladığı kuledeyse onu kendi kulesine geri çeker
-            // (Şıp ile aynı yerleştirme; fizik/kamera/iniş değişmez). Deniz bölümünde önce Şıp.
+            // TUTTUM!: hakkı olan uyanık kedi amcayı, düştüğü yerin hemen GERİSİNDEKİ ekranda görünen kuleye çeker
+            // (Şıp ile aynı yerleştirme; fizik/kamera/iniş değişmez). Video 16-53: zıplanan kuleye geri koymak uzun
+            // ıskada kamera ileri kaydığı için amcayı ekran dışına atıyordu (kamera geri gitmez). Deniz bölümünde önce Şıp.
             const denizde = MARTI_ON && denizIlk.value >= 0 && lastLandedId.value >= denizIlk.value - 1 && lastLandedId.value < denizSon.value + 1;
-            if (REHBER_ON && !denizde && kediHak.value === 1 && kediUyku.value === 0 && rehberId.value >= 0 && rehberId.value === lastLandedId.value) {
+            if (REHBER_ON && !denizde && kediHak.value === 1 && kediUyku.value === 0 && rehberId.value >= 0) {
               let kp: any = null;
-              for (let i = 0; i < list.length; i++) if (list[i].id === rehberId.value) kp = list[i];
+              for (let i = 0; i < list.length; i++) {
+                const q = list[i];
+                if (q.deniz || q.x + q.width > px.value) continue;
+                if (q.x + q.width * 0.25 < camXR.value + 10) continue; // amcanın konacağı yer ekranda olmalı
+                if (!kp || q.x > kp.x) kp = q;
+              }
               if (kp) {
                 px.value = kp.x + kp.width * 0.25; // kedi ön kenarda tutuyor; amca arkasına çekilir
                 py.value = kp.topY - PH / 2;
@@ -3496,6 +3506,8 @@ export default function Game() {
                 ayakOfs.value = 0;
                 kediHak.value = 0;
                 kediUyku.value = 1;
+                rehberEski.value = kp.id;
+                rehberId.value = kp.id; // kedi kurtarış kulesine geçer (ön kenarda tutar)
                 rehberHop.value = 1;
                 kediTut.value = 0;
                 kediTut.value = withTiming(1, { duration: 1500, easing: Easing.linear });
