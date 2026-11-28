@@ -1,0 +1,304 @@
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/EKLENTI-2026-11-28
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a222b5-4ee7-7462-842f-af7d34e7e292
+--------
+user
+# Byzantion eklenti denetimi (2026-11-28)
+Proje: Byzantion, Expo/React Native (Reanimated worklet) iPhone oyunu; amca İstanbul çatılarında bas-tut-bırak ile kuleden kuleye zıplar (sonsuz oyun; hedefli mod düşünülüyor). Ekip: Claude Code (kod, entegrasyon, simülatör/telefon derleme, kanıt videoları) + Codex (Arda: oyun tasarımı editörü, Ada: anlatı editörü, Kıvılcım: görsel üretim, gpt-image). Türkçe. iOS önce, Android sonra. GitHub, TestFlight, Xcode kullanılıyor.
+Sorun: son kedi/mekanik fikirleri kullanıcıya "çok kötü, yaratıcı değil" geldi. Hedef: fikir üretimi, oyun tasarımı, denge, oyun hissi (juice), görsel/animasyon, ses, mobil oyun pazarı/trend, oyun testi için eksik eklenti kalmasın.
+
+## CLAUDE CODE'DA KURULU
+- claude.ai eklentisi: data
+- Yerel eklentiler: claude-code-setup, frontend-design, codex-claude-council
+- Proje becerileri: carsamba-studio, physics-evidence, claudex-loop, brainstorm, design-review, balance-check (son üçü Donchitos/Claude-Code-Game-Studios'tan)
+- Yerleşik: simülatör kontrolü, tarayıcı, bilgisayar kontrolü, artifact (sunum/belge)
+- Önerilmiş ama kurulmamış katalog eklentileri: Game Trend Skills, storm
+
+## CODEX'TE KURULU (config.toml)
+visualize, documents, pdf, spreadsheets, presentations, template-creator, google-calendar, slack, codex-app-tools, browser, unified-computer-use, chrome, computer-use, computer-history, game-studio (openai-curated), expo (openai-curated), superpowers (openai-curated), build-ios-apps (openai-curated). MCP: computer-use, node_repl. Kullanıcı becerisi yok.
+Sen Codex'sin. Soru: CLAUDE CODE tarafına bu proje için hangi eklentiler/beceriler/MCP sunucuları eksik? Gerekirse web'de ara (gerçek, var olan depolar/eklentiler; uydurma isim yok). Her öneri için: ad, kaynak (URL ya da katalog), neyi çözer (yukarıdaki hedeflerden hangisi), kurulumu, güvenilirlik (yıldız/yayıncı), riski. En fazla 8 öneri, önceliğe göre. Zaten kurulu olanı önerme. Ayrıca Codex tarafında senin bildiğin ama kurulu olmayan bir şey varsa ayrı başlıkta en fazla 3 tane yaz. Türkçe, kısa.
+
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Önce proje hafızasındaki oyun tercihlerini ve mevcut kurulum sınırlarını tarayacağım; ardından yalnızca doğrulayabildiğim gerçek eklenti/beceri kaynaklarını güncel web’den kontrol edeceğim.
+exec
+/bin/zsh -lc 'rg -n -i "Byzantion|Carsamba|eklenti|game-studio|brainstorm|balance-check" /Users/bekirurazonturk/.codex/memories/MEMORY.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/EKLENTI-2026-11-28
+ succeeded in 0ms:
+1:# Task Group: Carsamba Peşimdeki Kedi and Tuttum rescue
+4:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed reported game state on 2026-11-28; verify current checkout, device and decisions before continuing.
+10:- extensions/skysight/resources/2026-11-28T06-00-00-IAAN-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T06-00-00-IAAN-6h-memory-summary.md, updated_at=2026-11-28T06:00:00+00:00, consolidated activity; reported simulator and installation) [skysight memory]
+11:- extensions/skysight/resources/2026-11-28T11-50-00-fMcg-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T11-50-00-fMcg-10min-memory-summary.md, updated_at=2026-11-28T11:50:00+00:00, reported commit and simulator; manual phone test pending) [skysight memory]
+21:- extensions/skysight/resources/2026-11-28T13-10-00-ntsn-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T13-10-00-ntsn-10min-memory-summary.md, updated_at=2026-11-28T13:10:00+00:00, integration approved; completion unobserved) [skysight memory]
+22:- extensions/skysight/resources/2026-11-28T13-00-00-mAJP-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T13-00-00-mAJP-10min-memory-summary.md, updated_at=2026-11-28T13:00:00+00:00, rescue proposal and pose approvals) [skysight memory]
+43:# Task Group: Carsamba jump animation and TestFlight builds 5–7
+46:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed November 26–27 activity and assistant reports; verify current code, device and App Store Connect state.
+52:- extensions/skysight/resources/2026-11-27T06-50-00-mXkT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T06-50-00-mXkT-10min-memory-summary.md, updated_at=2026-11-27T06:50:00+00:00, phone feedback and landing fix) [skysight memory]
+53:- extensions/skysight/resources/2026-11-27T06-30-00-pwZb-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T06-30-00-pwZb-10min-memory-summary.md, updated_at=2026-11-27T06:30:00+00:00, segmented animation rejected after phone test) [skysight memory]
+54:- extensions/skysight/resources/2026-11-27T08-00-00-slxV-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T08-00-00-slxV-10min-memory-summary.md, updated_at=2026-11-27T08:00:00+00:00, later landing smoothing reported) [skysight memory]
+55:- extensions/skysight/resources/2026-11-26T18-30-00-flsh-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T18-30-00-flsh-10min-memory-summary.md, updated_at=2026-11-26T18:30:00+00:00, drawing approved, completion not observed) [skysight memory]
+56:- extensions/skysight/resources/2026-11-26T18-10-00-ocvN-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T18-10-00-ocvN-10min-memory-summary.md, updated_at=2026-11-26T18:10:00+00:00, simulator and limitations reported) [skysight memory]
+57:- extensions/skysight/resources/2026-11-26T12-00-00-qhtP-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T12-00-00-qhtP-6h-memory-summary.md, updated_at=2026-11-26T12:00:00+00:00, broader animation arc) [skysight memory]
+67:- extensions/skysight/resources/2026-11-27T08-20-00-ZDVL-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T08-20-00-ZDVL-10min-memory-summary.md, updated_at=2026-11-27T08:20:00+00:00, build 7 Testing reported) [skysight memory]
+68:- extensions/skysight/resources/2026-11-27T07-30-00-EYAV-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T07-30-00-EYAV-10min-memory-summary.md, updated_at=2026-11-27T07:30:00+00:00, build 6 adoption snapshot) [skysight memory]
+69:- extensions/skysight/resources/2026-11-26T18-10-00-ocvN-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T18-10-00-ocvN-10min-memory-summary.md, updated_at=2026-11-26T18:10:00+00:00, new frames excluded from build 5) [skysight memory]
+70:- extensions/skysight/resources/2026-11-26T17-50-00-RYBK-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T17-50-00-RYBK-10min-memory-summary.md, updated_at=2026-11-26T17:50:00+00:00, Testing displayed) [skysight memory]
+74:- Byzantion, TestFlight, 1.0.0 (5), 1.0.0 (6), 1.0.0 (7), Arkadaşlar, Testing, App Store Connect, new frames
+80:- extensions/skysight/resources/2026-11-27T10-50-00-LBTi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T10-50-00-LBTi-10min-memory-summary.md, updated_at=2026-11-27T10:50:00+00:00, rooftop ideas requested) [skysight memory]
+81:- extensions/skysight/resources/2026-11-27T10-30-00-AuCf-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T10-30-00-AuCf-10min-memory-summary.md, updated_at=2026-11-27T10:30:00+00:00, v2 and concept feedback) [skysight memory]
+82:- extensions/skysight/resources/2026-11-27T10-10-00-wGrF-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T10-10-00-wGrF-10min-memory-summary.md, updated_at=2026-11-27T10:10:00+00:00, phone feedback) [skysight memory]
+83:- extensions/skysight/resources/2026-11-27T09-50-00-PsKb-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-50-00-PsKb-10min-memory-summary.md, updated_at=2026-11-27T09:50:00+00:00, phone installation report) [skysight memory]
+84:- extensions/skysight/resources/2026-11-27T09-30-00-wJDi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-30-00-wJDi-10min-memory-summary.md, updated_at=2026-11-27T09:30:00+00:00, simulator report) [skysight memory]
+85:- extensions/skysight/resources/2026-11-27T09-10-00-XCqE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-10-00-XCqE-10min-memory-summary.md, updated_at=2026-11-27T09:10:00+00:00, trial approved; result not observed) [skysight memory]
+86:- extensions/skysight/resources/2026-11-27T09-00-00-dAcY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-00-00-dAcY-10min-memory-summary.md, updated_at=2026-11-27T09:00:00+00:00, Ada and Arda idea round) [skysight memory]
+87:- extensions/skysight/resources/2026-11-27T08-30-00-IknP-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T08-30-00-IknP-10min-memory-summary.md, updated_at=2026-11-27T08:30:00+00:00, earlier idea rejected) [skysight memory]
+89:- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_joint_idea_review_marti_kapti.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-27T09:09:45+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+90:- rollout_summaries/2026-10-31T07-59-00-SE6Z-t120_visual_qa_byzantion_ideation.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/10/31/rollout-2026-10-31T10-59-00-01a190f8-1742-7240-9ca4-6f95c1a87051.jsonl, updated_at=2026-11-27T09:09:28+00:00, thread_id=01a190f8-1742-7240-9ca4-6f95c1a87051)
+91:- extensions/skysight/resources/2026-11-27T19-00-00-zJkx-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T19-00-00-zJkx-10min-memory-summary.md, updated_at=2026-11-27T19:00:00+00:00, phone review and requested disable) [skysight memory]
+92:- extensions/skysight/resources/2026-11-27T18-40-00-cMkl-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T18-40-00-cMkl-10min-memory-summary.md, updated_at=2026-11-27T18:40:00+00:00, art and integration) [skysight memory]
+96:- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+107:- The user requested a fresh round with Arda after changing models and asked “hangisi daha güzel bir değerlendirme yapın”; compare alternatives against the stated goal and name a winner. For surprise and a different destination, reviewers chose Martı Kaptı; Çayı Dökmeden was the smaller mechanics experiment. This advisory comparison preceded phone testing and the user questioning the experience. Game briefs live in `Carsamba/frontend/ai_review_evidence/MERAK2-2026-11-27/` even when the active chat is the book workspace. [Task 3]
+147:# Task Group: Carsamba game purchase and gameplay feedback November 26
+150:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed activity and reported status; verify current checkout and device.
+156:- extensions/skysight/resources/2026-11-26T12-00-00-qhtP-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T12-00-00-qhtP-6h-memory-summary.md, updated_at=2026-11-26T12:00:00+00:00, later glide integration reported) [skysight memory]
+157:- extensions/skysight/resources/2026-11-26T06-00-00-TMjL-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T06-00-00-TMjL-6h-memory-summary.md, updated_at=2026-11-26T06:00:00+00:00, reported purchase) [skysight memory]
+158:- extensions/skysight/resources/2026-11-26T12-40-00-UBKX-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T12-40-00-UBKX-10min-memory-summary.md, updated_at=2026-11-26T12:40:00+00:00, integration unobserved) [skysight memory]
+159:- extensions/skysight/resources/2026-11-26T12-30-00-ZjpT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T12-30-00-ZjpT-10min-memory-summary.md, updated_at=2026-11-26T12:30:00+00:00, edge landing unverified) [skysight memory]
+160:- extensions/skysight/resources/2026-11-26T12-10-00-hscR-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T12-10-00-hscR-10min-memory-summary.md, updated_at=2026-11-26T12:10:00+00:00, fog prototype unverified on phone) [skysight memory]
+196:- rollout_summaries/2026-10-31T07-59-00-SE6Z-t120_visual_qa_byzantion_ideation.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/10/31/rollout-2026-10-31T10-59-00-01a190f8-1742-7240-9ca4-6f95c1a87051.jsonl, updated_at=2026-11-27T09:09:28+00:00, thread_id=01a190f8-1742-7240-9ca4-6f95c1a87051)
+276:# Task Group: Carsamba tea support App Store Connect setup
+279:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed November 25 status; verify current App Store Connect and test state before acting.
+285:- extensions/skysight/resources/2026-11-25T17-50-00-mDMW-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T17-50-00-mDMW-10min-memory-summary.md, updated_at=2026-11-25T17:50:00+00:00, application received) [skysight memory]
+286:- extensions/skysight/resources/2026-11-25T17-40-00-uaQF-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T17-40-00-uaQF-10min-memory-summary.md, updated_at=2026-11-25T17:40:00+00:00, bank processing) [skysight memory]
+287:- extensions/skysight/resources/2026-11-25T16-50-00-IGez-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T16-50-00-IGez-10min-memory-summary.md, updated_at=2026-11-25T16:50:00+00:00, product setup reported) [skysight memory]
+288:- extensions/skysight/resources/2026-11-25T17-10-00-Lnzo-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T17-10-00-Lnzo-10min-memory-summary.md, updated_at=2026-11-25T17:10:00+00:00, sensitive form fields) [skysight memory]
+289:- extensions/skysight/resources/2026-11-25T22-10-00-nemC-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T22-10-00-nemC-10min-memory-summary.md, updated_at=2026-11-25T22:10:00+00:00, sandbox creation result not observed) [skysight memory]
+304:# Task Group: Carsamba seasonal Istanbul skyline and tea support
+307:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=reported November 25 state; verify branch, store configuration and current device build.
+313:- extensions/skysight/resources/2026-11-25T06-00-00-gHaT-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T06-00-00-gHaT-6h-memory-summary.md, updated_at=2026-11-25T06:00:00+00:00, simulator checks and skyline push reported) [skysight memory]
+314:- extensions/skysight/resources/2026-11-25T12-30-00-SxTT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T12-30-00-SxTT-10min-memory-summary.md, updated_at=2026-11-25T12:30:00+00:00, phone install reported; gameplay unverified) [skysight memory]
+324:- extensions/skysight/resources/2026-11-25T13-00-00-Uvey-10min-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-11-25T13-00-00-Uvey-10min-memory-summary.md, updated_at=2026-11-25T13:00:00+00:00, launch approach chosen) [skysight memory]
+325:- extensions/skysight/resources/2026-11-25T13-10-00-nJVm-10min-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-11-25T13-10-00-nJVm-10min-memory-summary.md, updated_at=2026-11-25T13:10:00+00:00, simulator reported; push and phone build pending) [skysight memory]
+359:# Task Group: Carsamba seasonal facades and neighborhood art
+362:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed November 24 status and reported tests; verify current assets, branch and device state before work.
+368:- extensions/skysight/resources/2026-11-24T10-00-00-eRNv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T10-00-00-eRNv-10min-memory-summary.md, updated_at=2026-11-24T10:00:00+00:00) [skysight memory]
+369:- extensions/skysight/resources/2026-11-24T09-10-00-NobN-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T09-10-00-NobN-10min-memory-summary.md, updated_at=2026-11-24T09:10:00+00:00) [skysight memory]
+370:- extensions/skysight/resources/2026-11-24T08-40-00-aOex-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T08-40-00-aOex-10min-memory-summary.md, updated_at=2026-11-24T08:40:00+00:00) [skysight memory]
+371:- extensions/skysight/resources/2026-11-24T08-20-00-zrtr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T08-20-00-zrtr-10min-memory-summary.md, updated_at=2026-11-24T08:20:00+00:00) [skysight memory]
+381:- extensions/skysight/resources/2026-11-24T12-30-00-zzIf-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T12-30-00-zzIf-10min-memory-summary.md, updated_at=2026-11-24T12:30:00+00:00, follow-up tests and phone build pending) [skysight memory]
+382:- extensions/skysight/resources/2026-11-24T11-40-00-OSfr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T11-40-00-OSfr-10min-memory-summary.md, updated_at=2026-11-24T11:40:00+00:00, phone video prompted further fixes) [skysight memory]
+383:- extensions/skysight/resources/2026-11-24T11-10-00-ycZO-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T11-10-00-ycZO-10min-memory-summary.md, updated_at=2026-11-24T11:10:00+00:00, integration reported) [skysight memory]
+384:- extensions/skysight/resources/2026-11-24T10-20-00-wzpK-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T10-20-00-wzpK-10min-memory-summary.md, updated_at=2026-11-24T10:20:00+00:00) [skysight memory]
+385:- extensions/skysight/resources/2026-11-24T10-00-00-eRNv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T10-00-00-eRNv-10min-memory-summary.md, updated_at=2026-11-24T10:00:00+00:00) [skysight memory]
+499:- rollout_summaries/2026-10-31T07-59-00-SE6Z-t120_visual_qa_byzantion_ideation.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/10/31/rollout-2026-10-31T10-59-00-01a190f8-1742-7240-9ca4-6f95c1a87051.jsonl, updated_at=2026-11-27T09:09:28+00:00, thread_id=01a190f8-1742-7240-9ca4-6f95c1a87051)
+521:# Task Group: Carsamba landing reactions, crow behavior and restart smoke
+524:applies_to: cwd=Carsamba game project; reuse_rule=observed November 23 status; verify current branch, device build and actual tests.
+530:- extensions/skysight/resources/2026-11-23T11-40-00-roYC-10min-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-11-23T11-40-00-roYC-10min-memory-summary.md, updated_at=2026-11-23T11:40:00+00:00, restart smoke fix simulated; deployment pending) [skysight memory]
+531:- extensions/skysight/resources/2026-11-23T11-00-00-ZHDp-10min-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-11-23T11-00-00-ZHDp-10min-memory-summary.md, updated_at=2026-11-23T11:00:00+00:00, phone feedback) [skysight memory]
+532:- extensions/skysight/resources/2026-11-23T06-00-00-EkFn-6h-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-11-23T06-00-00-EkFn-6h-memory-summary.md, updated_at=2026-11-23T06:00:00+00:00, broader activity arc) [skysight memory]
+536:- Carsamba, amca, landing, düşüş, karga, takılma, restart smoke, 195be17, mahalle sesleri, iPhone
+542:- extensions/skysight/resources/2026-11-23T18-30-00-ATGG-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T18-30-00-ATGG-10min-memory-summary.md, updated_at=2026-11-23T18:30:00+00:00, phone installation reported; push unverified) [skysight memory]
+543:- extensions/skysight/resources/2026-11-23T18-20-00-QHzv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T18-20-00-QHzv-10min-memory-summary.md, updated_at=2026-11-23T18:20:00+00:00, combined raincoat and holiday-hat bug) [skysight memory]
+544:- extensions/skysight/resources/2026-11-23T18-10-00-Kkoh-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T18-10-00-Kkoh-10min-memory-summary.md, updated_at=2026-11-23T18:10:00+00:00, accessory alignment) [skysight memory]
+545:- extensions/skysight/resources/2026-11-23T18-00-00-FAsM-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T18-00-00-FAsM-10min-memory-summary.md, updated_at=2026-11-23T18:00:00+00:00, rain and winter simulation) [skysight memory]
+546:- extensions/skysight/resources/2026-11-23T12-00-00-TxTm-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T12-00-00-TxTm-6h-memory-summary.md, updated_at=2026-11-23T12:00:00+00:00, rain poses approved for integration) [skysight memory]
+563:# Task Group: Carsamba game-over screen and Claudex Loop trial
+566:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed 2026-11-23; inspect checkout, tool installation and phone.
+572:- extensions/skysight/resources/2026-11-23T08-10-00-GLud-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T08-10-00-GLud-10min-memory-summary.md, updated_at=2026-11-23T08:10:00+00:00, simulator and phone install reported; phone visual check pending) [skysight memory]
+573:- extensions/skysight/resources/2026-11-23T08-00-00-XtSi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T08-00-00-XtSi-10min-memory-summary.md, updated_at=2026-11-23T08:00:00+00:00, review and coordination) [skysight memory]
+574:- extensions/skysight/resources/2026-11-23T07-50-00-ZYBX-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T07-50-00-ZYBX-10min-memory-summary.md, updated_at=2026-11-23T07:50:00+00:00, project-local trial reported) [skysight memory]
+617:# Task Group: Carsamba crow placement and skull timing
+620:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed November 22–23 status; inspect current checkout and phone before claiming completion.
+626:- extensions/skysight/resources/2026-11-23T07-50-00-ZYBX-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T07-50-00-ZYBX-10min-memory-summary.md, updated_at=2026-11-23T07:50:00+00:00, simulator flight reported; phone test pending) [skysight memory]
+627:- extensions/skysight/resources/2026-11-23T07-30-00-OaWV-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T07-30-00-OaWV-10min-memory-summary.md, updated_at=2026-11-23T07:30:00+00:00, user feedback) [skysight memory]
+628:- extensions/skysight/resources/2026-11-22T18-40-00-UhJY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-22T18-40-00-UhJY-10min-memory-summary.md, updated_at=2026-11-22T18:40:00+00:00, video review and accepted crow placement proposal; implementation not shown) [skysight memory]
+629:- extensions/skysight/resources/2026-11-22T18-20-00-SJZE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-22T18-20-00-SJZE-10min-memory-summary.md, updated_at=2026-11-22T18:20:00+00:00, reported phone install; device test and commit pending) [skysight memory]
+630:- extensions/skysight/resources/2026-11-22T18-00-00-ttSE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-22T18-00-00-ttSE-10min-memory-summary.md, updated_at=2026-11-22T18:00:00+00:00, user timing request) [skysight memory]
+631:- extensions/skysight/resources/2026-11-22T12-00-00-zHhS-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-22T12-00-00-zHhS-6h-memory-summary.md, updated_at=2026-11-22T12:00:00+00:00, crow poses and phone installation) [skysight memory]
+731:# Task Group: Carsamba window neighbors and dialogue feedback
+734:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed project discussion on 2026-11-21; verify actual checkout, assets and phone test.
+740:- extensions/skysight/resources/2026-11-21T06-00-00-OGpC-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-21T06-00-00-OGpC-6h-memory-summary.md, updated_at=2026-11-21T06:00:00+00:00, user feedback and editor reports) [skysight memory]
+741:- extensions/skysight/resources/2026-11-21T12-40-00-ByYE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-21T12-40-00-ByYE-10min-memory-summary.md, updated_at=2026-11-21T12:40:00+00:00, visual request in progress) [skysight memory]
+742:- extensions/skysight/resources/2026-11-21T13-50-00-yLOr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-21T13-50-00-yLOr-10min-memory-summary.md, updated_at=2026-11-21T13:50:00+00:00, reported scale fix; phone test pending) [skysight memory]
+743:- extensions/skysight/resources/2026-11-21T13-40-00-CCMR-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-21T13-40-00-CCMR-10min-memory-summary.md, updated_at=2026-11-21T13:40:00+00:00, phone recording feedback) [skysight memory]
+753:- extensions/skysight/resources/2026-11-21T20-10-00-NDfx-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-21T20-10-00-NDfx-10min-memory-summary.md, updated_at=2026-11-21T20:10:00+00:00, reported fix; device test pending) [skysight memory]
+757:- game-over freeze, oyun sonu, sıralama, iOS 26, Game Center, ByzantionGameCenterModule.swift, worklet, telefon
+765:- A game-over video showed a stationary 12-point card. An old leaderboard invisibly blocking touches on iOS 26 was a hypothesis, not a confirmed diagnosis; no crash log and no Game Center account in simulator prevented reproduction. A change to `ByzantionGameCenterModule.swift`, typecheck/worklet test and phone installation were reported; opening and closing rankings then replaying on phone remained unverified, and no commit was reported. Verify current checkout and device. [Task 2] [skysight memory]
+828:# Task Group: Carsamba simulator audit and special-day game visuals
+831:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed 2026-11-20 via project status; verify checkout, remote and physical device before claiming current completion.
+837:- extensions/skysight/resources/2026-11-20T12-00-00-xuot-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T12-00-00-xuot-6h-memory-summary.md, updated_at=2026-11-20T12:00:00+00:00, device audit and visual work) [skysight memory]
+838:- extensions/skysight/resources/2026-11-20T14-40-00-pITJ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T14-40-00-pITJ-10min-memory-summary.md, updated_at=2026-11-20T14:40:00+00:00, fix and commit report) [skysight memory]
+848:- extensions/skysight/resources/2026-11-20T17-50-00-vias-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T17-50-00-vias-10min-memory-summary.md, updated_at=2026-11-20T17:50:00+00:00, video and phone test) [skysight memory]
+849:- extensions/skysight/resources/2026-11-20T17-30-00-JkkJ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T17-30-00-JkkJ-10min-memory-summary.md, updated_at=2026-11-20T17:30:00+00:00, assets and preview) [skysight memory]
+850:- extensions/skysight/resources/2026-11-20T15-20-00-zBDa-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T15-20-00-zBDa-10min-memory-summary.md, updated_at=2026-11-20T15:20:00+00:00, second visual batch) [skysight memory]
+954:# Task Group: Carsamba fog, rain, wind and two-minute game flow
+957:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed 2026-11-18 through project status; inspect checkout and test the current physical device before asserting completion.
+963:- extensions/skysight/resources/2026-11-20T05-30-00-SLBL-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T05-30-00-SLBL-10min-memory-summary.md, updated_at=2026-11-20T05:30:00+00:00, later session reported commit, clean workspace and no push) [skysight memory]
+965:- extensions/skysight/resources/2026-11-18T20-00-00-NEiv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T20-00-00-NEiv-10min-memory-summary.md, updated_at=2026-11-18T20:00:00+00:00, rain and wind installed; final wind visibility unverified) [skysight memory]
+966:- extensions/skysight/resources/2026-11-18T19-20-00-ZHjH-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T19-20-00-ZHjH-10min-memory-summary.md, updated_at=2026-11-18T19:20:00+00:00, fog simulator check and phone install) [skysight memory]
+967:- extensions/skysight/resources/2026-11-18T19-10-00-dQpt-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T19-10-00-dQpt-10min-memory-summary.md, updated_at=2026-11-18T19:10:00+00:00, short game and visual ratings requested) [skysight memory]
+988:# Task Group: Carsamba shareable score postcard and push status
+990:scope: Byzantion game-over share card and November 18 GitHub Desktop push.
+991:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed status is time-specific; verify checkout, current device and remote before relying on it.
+997:- extensions/skysight/resources/2026-11-18T18-50-00-aOGq-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T18-50-00-aOGq-10min-memory-summary.md, updated_at=2026-11-18T18:50:00+00:00, simulator and phone install; real share pending) [skysight memory]
+998:- extensions/skysight/resources/2026-11-18T18-40-00-oDPb-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T18-40-00-oDPb-10min-memory-summary.md, updated_at=2026-11-18T18:40:00+00:00, sharing implementation) [skysight memory]
+999:- extensions/skysight/resources/2026-11-18T18-00-00-UVtQ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T18-00-00-UVtQ-10min-memory-summary.md, updated_at=2026-11-18T18:00:00+00:00, push reported complete) [skysight memory]
+1014:# Task Group: Carsamba rain outfit preview and integration status
+1017:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=check current checkout and device testing; source generation and later reported integration are separate stages.
+1023:- extensions/skysight/resources/2026-11-17T12-00-00-TDcE-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T12-00-00-TDcE-6h-memory-summary.md, updated_at=2026-11-17T18:00:00+00:00, later reported integration and commit) [skysight memory]
+1037:# Task Group: Byzantion weather, winter effects and startup feedback
+1040:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed through 2026-11-17; verify current checkout, device and commit state.
+1046:- extensions/skysight/resources/2026-11-17T09-40-00-XAlL-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T09-40-00-XAlL-10min-memory-summary.md, updated_at=2026-11-17T09:40:00+00:00, background inconsistency) [skysight memory]
+1047:- extensions/skysight/resources/2026-11-17T09-30-00-oTbJ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T09-30-00-oTbJ-10min-memory-summary.md, updated_at=2026-11-17T09:30:00+00:00, physical test pending) [skysight memory]
+1048:- extensions/skysight/resources/2026-11-17T09-10-00-jnCN-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T09-10-00-jnCN-10min-memory-summary.md, updated_at=2026-11-17T09:10:00+00:00, snow effects approved) [skysight memory]
+1049:- extensions/skysight/resources/2026-11-17T09-00-00-IXTh-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T09-00-00-IXTh-10min-memory-summary.md, updated_at=2026-11-17T09:00:00+00:00, clothing integration reported) [skysight memory]
+1050:- extensions/skysight/resources/2026-11-17T08-30-00-BPtJ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T08-30-00-BPtJ-10min-memory-summary.md, updated_at=2026-11-17T08:30:00+00:00, WeatherKit verification ongoing) [skysight memory]
+1051:- extensions/skysight/resources/2026-11-17T07-30-00-rfJv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T07-30-00-rfJv-10min-memory-summary.md, updated_at=2026-11-17T07:30:00+00:00, implementation status) [skysight memory]
+1055:- Byzantion, WeatherKit, istanbul.ts, WeatherLayer.tsx, b01bf04, bere, atkı, kar, seasonal backgrounds, physical phone
+1061:- extensions/skysight/resources/2026-11-17T08-20-00-bgVY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T08-20-00-bgVY-10min-memory-summary.md, updated_at=2026-11-17T08:20:00+00:00, splash feedback) [skysight memory]
+1062:- extensions/skysight/resources/2026-11-17T07-50-00-oCBP-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T07-50-00-oCBP-10min-memory-summary.md, updated_at=2026-11-17T07:50:00+00:00, threshold requested) [skysight memory]
+1066:- BYZANTION, splash, blue screen, character head, temperature separator, battery, 21%
+1072:- extensions/skysight/resources/2026-11-17T14-40-00-Ymsy-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T14-40-00-Ymsy-10min-memory-summary.md, updated_at=2026-11-17T14:40:00+00:00) [skysight memory]
+1073:- extensions/skysight/resources/2026-11-17T14-00-00-lJOT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T14-00-00-lJOT-10min-memory-summary.md, updated_at=2026-11-17T14:00:00+00:00) [skysight memory]
+1074:- extensions/skysight/resources/2026-11-17T13-30-00-PnSq-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T13-30-00-PnSq-10min-memory-summary.md, updated_at=2026-11-17T13:30:00+00:00) [skysight memory]
+1075:- extensions/skysight/resources/2026-11-17T13-00-00-RbrY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T13-00-00-RbrY-10min-memory-summary.md, updated_at=2026-11-17T13:00:00+00:00) [skysight memory]
+1085:- The user requested “BYZANTION” and the character’s head on the blue startup screen, battery response below 21% instead of 15%, and flagged an ambiguous temperature minus sign; verify implementation. [Task 2] [skysight memory]
+1130:# Task Group: Byzantion three-bridge route, postcards and multiplayer testing
+1133:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed activity through 2026-11-16; verify the current checkout, builds and device results before claiming implementation or release.
+1139:- extensions/skysight/resources/2026-11-16T06-00-00-wHbS-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T06-00-00-wHbS-6h-memory-summary.md, updated_at=2026-11-16T12:00:00+00:00, activity overview) [skysight memory]
+1149:- extensions/skysight/resources/2026-11-16T13-10-00-irCg-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T13-10-00-irCg-10min-memory-summary.md, updated_at=2026-11-16T13:10:00+00:00, race duration decision) [skysight memory]
+1150:- extensions/skysight/resources/2026-11-16T12-50-00-JCoi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T12-50-00-JCoi-10min-memory-summary.md, updated_at=2026-11-16T12:50:00+00:00, ghost-race direction) [skysight memory]
+1151:- extensions/skysight/resources/2026-11-16T12-10-00-RHwr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T12-10-00-RHwr-10min-memory-summary.md, updated_at=2026-11-16T12:10:00+00:00, send side observed; receive untested) [skysight memory]
+1152:- extensions/skysight/resources/2026-11-16T12-00-00-BBBX-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T12-00-00-BBBX-10min-memory-summary.md, updated_at=2026-11-16T12:00:00+00:00, TestFlight group selection) [skysight memory]
+1162:- extensions/skysight/resources/2026-11-16T12-00-00-ufcu-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T12-00-00-ufcu-6h-memory-summary.md, updated_at=2026-11-16T18:00:00+00:00, activity overview) [skysight memory]
+1163:- extensions/skysight/resources/2026-11-16T17-00-00-GzEr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T17-00-00-GzEr-10min-memory-summary.md, updated_at=2026-11-16T17:00:00+00:00, simulator status reported) [skysight memory]
+1164:- extensions/skysight/resources/2026-11-16T20-10-00-avRv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T20-10-00-avRv-10min-memory-summary.md, updated_at=2026-11-16T20:10:00+00:00, earlier simulator status viewed; phone test and commit not observed) [skysight memory]
+1296:# Task Group: Byzantion Game Center and one-step difficulty adjustment
+1298:scope: Game Center delivery and difficulty follow-up in the Carsamba game.
+1299:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=build and device state are time-sensitive; verify current checkout and TestFlight.
+1305:- extensions/skysight/resources/2026-11-15T13-00-00-QKzx-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-15T13-00-00-QKzx-10min-memory-summary.md, updated_at=2026-11-15T13:00:00+00:00, new difficulty and feature evaluation requested) [skysight memory]
+1306:- extensions/skysight/resources/2026-11-15T13-50-00-jdCy-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-15T13-50-00-jdCy-10min-memory-summary.md, updated_at=2026-11-15T13:50:00+00:00, phone installation reported; real-device play and commit pending) [skysight memory]
+1308:- extensions/skysight/resources/2026-11-15T11-50-00-AHsu-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-15T11-50-00-AHsu-10min-memory-summary.md, updated_at=2026-11-15T11:50:00+00:00, reported phone installation and simulation) [skysight memory]
+1311:- extensions/skysight/resources/2026-11-16T06-50-00-KGPV-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T06-50-00-KGPV-10min-memory-summary.md, updated_at=2026-11-16T06:50:00+00:00, phone test reported; analysis requested) [skysight memory]
+1312:- extensions/skysight/resources/2026-11-16T00-00-00-GyXE-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T00-00-00-GyXE-6h-memory-summary.md, updated_at=2026-11-16T00:00:00+00:00, easier first 14 towers; release installation reported) [skysight memory]
+1316:- Byzantion, Game Center, 362ba26, TestFlight, Arkadaşlar, 1.0.0 (3), src/game/config.ts, difficulty, typecheck
+
+exec
+/bin/zsh -lc "sed -n '1,25p' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/EKLENTI-2026-11-28
+ succeeded in 0ms:
+# Task Group: Carsamba Peşimdeki Kedi and Tuttum rescue
+
+scope: Cat follow animation, phone feedback, final postcard and proposed rescue in the game.
+applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed reported game state on 2026-11-28; verify current checkout, device and decisions before continuing.
+
+## Task 1: Peşimdeki Kedi prototype, animation and final
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-11-28T06-00-00-IAAN-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T06-00-00-IAAN-6h-memory-summary.md, updated_at=2026-11-28T06:00:00+00:00, consolidated activity; reported simulator and installation) [skysight memory]
+- extensions/skysight/resources/2026-11-28T11-50-00-fMcg-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T11-50-00-fMcg-10min-memory-summary.md, updated_at=2026-11-28T11:50:00+00:00, reported commit and simulator; manual phone test pending) [skysight memory]
+
+### keywords
+
+- Peşimdeki Kedi, Tekir’in penceresi, 60f732f, cat scale, simulator, phone recording
+
+## Task 2: Tuttum rescue and consistent cat poses
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-11-28T13-10-00-ntsn-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T13-10-00-ntsn-10min-memory-summary.md, updated_at=2026-11-28T13:10:00+00:00, integration approved; completion unobserved) [skysight memory]
+- extensions/skysight/resources/2026-11-28T13-00-00-mAJP-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T13-00-00-mAJP-10min-memory-summary.md, updated_at=2026-11-28T13:00:00+00:00, rescue proposal and pose approvals) [skysight memory]
+
+### keywords
+
+
+web search: 
+web search: site:github.com Claude Code game development skills game design balance skills ...
+web search: 
+web search: GitHub MCP server mobile game playtesting Maestro MCP Claude Code ...
+web search: 
+web search: 
+web search: 
+web search: "Game Trend Skills" Claude Code plugin ...
+web search: 
+web search: https://github.com/malicaki/game-trend-skills
+exec
+/bin/zsh -lc "sed -n '1,5p' /Users/bekirurazonturk/.codex/memories/extensions/skysight/resources/2026-11-28T13-00-00-mAJP-10min-memory-summary.md" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/EKLENTI-2026-11-28
+ succeeded in 0ms:
+---
+title: Kedi oyunu tasarımı ve Zenivox giriş denemesi
+description: Peşimdeki Kedi için kurtarma fikrinin raporunu ve beş karelik taslağını incelediniz, ardından yeni kedi pozlarının çizilmesini onayladınız. Zenivox Web Player’a giriş denemesinde cihaz sınırı uyarısıyla karşılaştınız.
+applications: [com.apple.Safari, com.apple.dock, com.anthropic.claudefordesktop]
+---
+
+codex
+## Claude Code: öncelikli öneriler
+
+Bunlar eksikleri tamamlayabilir; eklenti sayısını artırmak tek başına daha yaratıcı fikir garantisi vermez. Özellikle kedi fikirleri için her öneriyi Byzantion’un bas-tut-bırak zıplama döngüsüne ve önceki retlere göre elemek gerekir.
+
+1. **Game Trend Skills** — [GitHub](https://github.com/malicaki/game-trend-skills). Mobil oyun trend taraması, fikirleri pazar kanıtıyla değerlendirme ve KPI/launch brief’i; **pazar ve fikir üretimi** için. Kurulum: `/plugin marketplace add malicaki/game-trend-skills` ardından `/plugin install game-trend-skills@game-trend-skills`. Güvenilirlik: MIT, fakat GitHub’da **1 yıldız** ve çok yeni; yayıncı bağımsız geliştirici. Risk: trend ve mağaza verisini kaynaklardan ayrıca doğrulayın.
+
+2. **game-development danışman becerisi** — [GitHub](https://github.com/sbenson2/game-development). GDC konuşmaları ve araştırmalara dayalı **oyun hissi, zıplama, sistem ve üretim** değerlendirmesi. Kurulum: depodaki `skills/game-development` becerisini proje becerilerine ekleyin; depoda Claude eklenti yapısı da var. Güvenilirlik: MIT, 216 commit, **1 yıldız**; kaynak izleme yaklaşımı artı. Risk: kaynaklı rehberlik, gerçek telefon oyun testinin yerini tutmaz.
+
+3. **Game-Sound-Effect-for-Claude (`game-sfx`)** — [GitHub](https://github.com/GhazaGG/Game-Sound-Effect-for-Claude). **Ses/juice** için varyasyon, WAV sentezi ve spektrum/seviye kontrolleri. Kurulum: `/plugin marketplace add GhazaGG/Game-Sound-Effect-for-Claude` ardından `/plugin install game-sfx@game-sfx`. Güvenilirlik: MIT, **5 yıldız**. Risk: Expo/React Native entegrasyonu proje ses hattına uyarlanmalı; son karar kulakla dinlenmeli.
+
+4. **game-dev-skills** — [GitHub](https://github.com/ThiagoFdaSLopes/game-dev-skills). Planlama, kod inceleme, test ve performans iş akışı; **denge ve oyun testi disiplinini** tamamlar. Kurulum: `/plugin marketplace add ThiagoFdaSLopes/game-dev-skills` ardından `/plugin install game-dev-skills@game-dev-skills`. Güvenilirlik: MIT, **2 yıldız**; Claude Code’da test edildiğini belirtiyor. Risk: küçük ve yeni; projeye uyarlanmadan otomatik kurallarına güvenmeyin.
+
+5. **gamedev-skills – `game-designer`** — [GitHub](https://github.com/setcodes/gamedev-skills). Motor bağımsız oyun tasarım becerisi; **mekanik tasarım ve sistemleri** gözden geçirmek için. Kurulum: `claude plugin marketplace add setcodes/gamedev-skills` ardından `claude plugin install gamedev-skills@setcode-gamedev-skills`. Güvenilirlik: MIT, **11 yıldız**; tek geliştirici. Risk: koleksiyondaki Blender/Godot becerileri Byzantion’a doğrudan uymuyor; yalnızca `game-designer`’ı kullanın.
+
+6. **simulator-use MCP** — [Proje sitesi](https://simulator-use.dev/) / [GitHub bağlantısı](https://github.com/NoMacOrg/simulator-use). iOS simülatöründe ekranı okuyup dokunma/kaydırma ve XCTest çalıştırma; **tekrarlanabilir mobil test** için. Kurulum: `claude mcp add simulator-use -- npx -y simulator-use mcp`. Güvenilirlik: MIT, açık kaynak. Risk: mevcut simülatör kontrolünüzle örtüşebilir; basılı tutma ve bırakma fiziğini gerçek iPhone’da ayrıca sınamak gerekir.
+
+**“storm” notu:** Bulduğum STORM eklentileri çok bakışlı araştırma ve kaynaklı makale üretimi yapıyor; oyun için özel fikir üretme veya denge aracı olduklarını doğrulayamadım. Bu nedenle kurulum önermiyorum. Önerilmiş katalogdaki **Game Trend Skills** ise gerçek bir depo; ancak henüz çok yeni ve yıldız sayısı düşük.
+
+## Codex’te kurulu olmayan, en fazla üç seçenek
+
+- **Game Trend Skills** — yukarıdaki depo Codex’i de destekliyor; pazar araştırması için ayrıca Codex’e kurulabilir.
+- **game-development** — yukarıdaki kaynaklı tasarım/oyun hissi becerisi Codex’te de kullanılabilir.
+- **game-sfx** — yukarıdaki ses becerisi Codex’te de kullanılabilir.
+
+Codex’te `game-studio` zaten kurulu olduğu için Donchitos paketini tekrar önermedim. Bu üçü yeni ürün değil; Claude tarafındaki önerilerin Codex’e de taşınabilecek olanlarıdır.
+
+### Kaynaklar
+
+Kurulum ve kapsam bilgileri doğrudan [Game Trend Skills](https://github.com/malicaki/game-trend-skills), [game-development](https://github.com/sbenson2/game-development), [game-sfx](https://github.com/GhazaGG/Game-Sound-Effect-for-Claude), [game-dev-skills](https://github.com/ThiagoFdaSLopes/game-dev-skills), [gamedev-skills](https://github.com/setcodes/gamedev-skills) ve [simulator-use](https://simulator-use.dev/) kaynaklarından kontrol edildi. Star sayıları kontrol anındaki GitHub değerleridir. Son listede proje tercihleri için önceki hafızadan da yararlandım.
+
+
+tokens used
+62.408
+## Claude Code: öncelikli öneriler
+
+Bunlar eksikleri tamamlayabilir; eklenti sayısını artırmak tek başına daha yaratıcı fikir garantisi vermez. Özellikle kedi fikirleri için her öneriyi Byzantion’un bas-tut-bırak zıplama döngüsüne ve önceki retlere göre elemek gerekir.
+
+1. **Game Trend Skills** — [GitHub](https://github.com/malicaki/game-trend-skills). Mobil oyun trend taraması, fikirleri pazar kanıtıyla değerlendirme ve KPI/launch brief’i; **pazar ve fikir üretimi** için. Kurulum: `/plugin marketplace add malicaki/game-trend-skills` ardından `/plugin install game-trend-skills@game-trend-skills`. Güvenilirlik: MIT, fakat GitHub’da **1 yıldız** ve çok yeni; yayıncı bağımsız geliştirici. Risk: trend ve mağaza verisini kaynaklardan ayrıca doğrulayın.
+
+2. **game-development danışman becerisi** — [GitHub](https://github.com/sbenson2/game-development). GDC konuşmaları ve araştırmalara dayalı **oyun hissi, zıplama, sistem ve üretim** değerlendirmesi. Kurulum: depodaki `skills/game-development` becerisini proje becerilerine ekleyin; depoda Claude eklenti yapısı da var. Güvenilirlik: MIT, 216 commit, **1 yıldız**; kaynak izleme yaklaşımı artı. Risk: kaynaklı rehberlik, gerçek telefon oyun testinin yerini tutmaz.
+
+3. **Game-Sound-Effect-for-Claude (`game-sfx`)** — [GitHub](https://github.com/GhazaGG/Game-Sound-Effect-for-Claude). **Ses/juice** için varyasyon, WAV sentezi ve spektrum/seviye kontrolleri. Kurulum: `/plugin marketplace add GhazaGG/Game-Sound-Effect-for-Claude` ardından `/plugin install game-sfx@game-sfx`. Güvenilirlik: MIT, **5 yıldız**. Risk: Expo/React Native entegrasyonu proje ses hattına uyarlanmalı; son karar kulakla dinlenmeli.
+
+4. **game-dev-skills** — [GitHub](https://github.com/ThiagoFdaSLopes/game-dev-skills). Planlama, kod inceleme, test ve performans iş akışı; **denge ve oyun testi disiplinini** tamamlar. Kurulum: `/plugin marketplace add ThiagoFdaSLopes/game-dev-skills` ardından `/plugin install game-dev-skills@game-dev-skills`. Güvenilirlik: MIT, **2 yıldız**; Claude Code’da test edildiğini belirtiyor. Risk: küçük ve yeni; projeye uyarlanmadan otomatik kurallarına güvenmeyin.
+
+5. **gamedev-skills – `game-designer`** — [GitHub](https://github.com/setcodes/gamedev-skills). Motor bağımsız oyun tasarım becerisi; **mekanik tasarım ve sistemleri** gözden geçirmek için. Kurulum: `claude plugin marketplace add setcodes/gamedev-skills` ardından `claude plugin install gamedev-skills@setcode-gamedev-skills`. Güvenilirlik: MIT, **11 yıldız**; tek geliştirici. Risk: koleksiyondaki Blender/Godot becerileri Byzantion’a doğrudan uymuyor; yalnızca `game-designer`’ı kullanın.
+
+6. **simulator-use MCP** — [Proje sitesi](https://simulator-use.dev/) / [GitHub bağlantısı](https://github.com/NoMacOrg/simulator-use). iOS simülatöründe ekranı okuyup dokunma/kaydırma ve XCTest çalıştırma; **tekrarlanabilir mobil test** için. Kurulum: `claude mcp add simulator-use -- npx -y simulator-use mcp`. Güvenilirlik: MIT, açık kaynak. Risk: mevcut simülatör kontrolünüzle örtüşebilir; basılı tutma ve bırakma fiziğini gerçek iPhone’da ayrıca sınamak gerekir.
+
+**“storm” notu:** Bulduğum STORM eklentileri çok bakışlı araştırma ve kaynaklı makale üretimi yapıyor; oyun için özel fikir üretme veya denge aracı olduklarını doğrulayamadım. Bu nedenle kurulum önermiyorum. Önerilmiş katalogdaki **Game Trend Skills** ise gerçek bir depo; ancak henüz çok yeni ve yıldız sayısı düşük.
+
+## Codex’te kurulu olmayan, en fazla üç seçenek
+
+- **Game Trend Skills** — yukarıdaki depo Codex’i de destekliyor; pazar araştırması için ayrıca Codex’e kurulabilir.
+- **game-development** — yukarıdaki kaynaklı tasarım/oyun hissi becerisi Codex’te de kullanılabilir.
+- **game-sfx** — yukarıdaki ses becerisi Codex’te de kullanılabilir.
+
+Codex’te `game-studio` zaten kurulu olduğu için Donchitos paketini tekrar önermedim. Bu üçü yeni ürün değil; Claude tarafındaki önerilerin Codex’e de taşınabilecek olanlarıdır.
+
+### Kaynaklar
+
+Kurulum ve kapsam bilgileri doğrudan [Game Trend Skills](https://github.com/malicaki/game-trend-skills), [game-development](https://github.com/sbenson2/game-development), [game-sfx](https://github.com/GhazaGG/Game-Sound-Effect-for-Claude), [game-dev-skills](https://github.com/ThiagoFdaSLopes/game-dev-skills), [gamedev-skills](https://github.com/setcodes/gamedev-skills) ve [simulator-use](https://simulator-use.dev/) kaynaklarından kontrol edildi. Star sayıları kontrol anındaki GitHub değerleridir. Son listede proje tercihleri için önceki hafızadan da yararlandım.
+
+
