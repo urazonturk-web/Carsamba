@@ -23,6 +23,11 @@ type Native = {
   storePurchase?(id: string): Promise<StorePurchaseResult>;
   storeOwned?(): Promise<string[]>;
   storeRestore?(): Promise<string[]>;
+  multiplayerRestricted?(): boolean;
+  findMatch?(mode: string, timeoutMs: number): Promise<RealMatchResult>;
+  cancelFind?(): Promise<boolean>;
+  sendData?(base64: string, reliable: boolean): Promise<boolean>;
+  disconnect?(): Promise<boolean>;
   addListener?(event: string, cb: (e: any) => void): { remove(): void };
 };
 
@@ -165,4 +170,45 @@ export async function storeRestore(): Promise<string[]> {
 export function onStoreUpdate(cb: (e: { id: string; revoked: boolean }) => void): { remove(): void } | null {
   if (!native?.addListener) return null;
   return native.addListener("onStoreUpdate", cb);
+}
+
+// CANLI YARIŞ 2. aşama (2026-11-29): Game Center gerçek zamanlı maç (GKMatch).
+export type RealMatchPlayer = { id: string; name: string };
+export type RealMatchResult = { status: "found" | "cancelled" | "timeout" | "error"; players?: RealMatchPlayer[]; localId?: string; message?: string };
+/** Modül bu derlemede GKMatch destekliyor mu (eski ikilide false). */
+export const realMatchAvailable = typeof native?.findMatch === "function";
+/** Ekran Süresi çok oyunculuyu kapattıysa true. */
+export function multiplayerRestricted(): boolean {
+  if (!native?.multiplayerRestricted) return false;
+  try { return native.multiplayerRestricted(); } catch { return false; }
+}
+/** "invite": Apple'ın arkadaş davet ekranı. "auto": ekransız rastgele rakip; timeoutMs dolunca iptal. */
+export async function findMatch(mode: "invite" | "auto", timeoutMs = 30_000): Promise<RealMatchResult> {
+  if (!native?.findMatch) return { status: "error", message: "unavailable" };
+  try { return await native.findMatch(mode, timeoutMs); } catch (e: any) { return { status: "error", message: String(e?.message ?? e) }; }
+}
+export async function cancelFind(): Promise<void> {
+  if (!native?.cancelFind) return;
+  try { await native.cancelFind(); } catch {}
+}
+/** base64 veriyi maçtaki diğer oyuncuya gönderir. */
+export async function sendData(base64: string, reliable = true): Promise<boolean> {
+  if (!native?.sendData) return false;
+  try { return await native.sendData(base64, reliable); } catch { return false; }
+}
+export async function disconnect(): Promise<void> {
+  if (!native?.disconnect) return;
+  try { await native.disconnect(); } catch {}
+}
+export type MatchDataEvent = { from: string; data: string };
+export type PlayerStateEvent = { id: string; state: "connected" | "disconnected" | "unknown" };
+/** Maç olayları: veri, oyuncu bağlantı durumu, hata, davet kabulüyle kurulan maç. Aboneliği kaldıran işlev döner. */
+export function onRealMatch(event: "onMatchData", cb: (e: MatchDataEvent) => void): () => void;
+export function onRealMatch(event: "onPlayerState", cb: (e: PlayerStateEvent) => void): () => void;
+export function onRealMatch(event: "onMatchError", cb: (e: { message: string }) => void): () => void;
+export function onRealMatch(event: "onMatchFound", cb: (e: RealMatchResult) => void): () => void;
+export function onRealMatch(event: string, cb: (e: any) => void): () => void {
+  if (!native?.addListener) return () => {};
+  const sub = native.addListener(event, cb);
+  return () => sub.remove();
 }

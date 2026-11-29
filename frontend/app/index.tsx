@@ -82,7 +82,8 @@ import { SEMSIYE_ON, SEMSIYE_TEST, umbrellaMode } from "../src/game/semsiye";
 import { OPEN_METEO_FALLBACK, fromApple, seasonFor, SEASON_NAME, type Season } from "../src/game/istanbul";
 import { ISTANBUL_ON, WEATHER_TEST_TAP, WEATHER_CACHE_KEY, WEATHER_TOAST_KEY, WEATHER_STALE_MS, WEATHER_REFRESH_MS, WEATHER_TEST_CYCLE, realSkyStep, moonInfo, fetchWeather, parseWeather, weatherStamp, weatherLine, trDayKey, type IstWeather } from "../src/game/istanbul";
 import { SkyWeather, PrecipLayer } from "../src/game/WeatherLayer";
-import { CANLI_ON, CANLI_OTO, CANLI_TEST_RAKIP, CANLI_BITIS, CANLI_KEDI_KULE, CANLI_BALIK, CANLI_GECIKME_MS, BEN, RAKIP, KIMSE, canliYeni, canliInis, canliDusus, canliDogus, kediSonucMetni, testRakipYeni, testRakipAdim, type CanliDurum, type TestRakip, type Sahip } from "../src/game/canli";
+import { CANLI_ON, CANLI_OTO, CANLI_TEST_RAKIP_IZIN, CANLI_BITIS, CANLI_KEDI_KULE, CANLI_BALIK, CANLI_GECIKME_MS, BEN, RAKIP, KIMSE, canliYeni, canliInis, canliDusus, canliDogus, kediSonucMetni, testRakipYeni, testRakipAdim, type CanliDurum, type TestRakip, type Sahip, type Kim, type KediOlay } from "../src/game/canli";
+import { AG_SURUM, AG_ARAMA_MS, AG_HAKEM_BEKLE_MS, AG_KOPMA_MS, AG_GERI_SAYIM_MS, mesajYaz, mesajCoz, hakemMi, misafirGeriSayim, hakemYeni, hakemAdim, misafirUygula, type Hakem, type Mesaj, type MsgDurum } from "../src/game/canli-ag";
 import { YARIS_ON, RACE_MS, RESPAWN_MS, EV_LAUNCH, EV_LAND, EV_FALL, EV_RESPAWN, pushEvent, encodeRace, decodeRace, compareRace, clockText, type RaceData, type RaceLog, type RaceSummary } from "../src/game/yaris";
 // AÇILIŞ (2026-11-17, kullanıcı videosu 10-52-11: "ilk 2 saniye kötü gözüküyor"): iPhone açılış ekranındaki
 // görsel küçük bir kutuda çıkıyor, ardından eski, farklı ölçekli bulanık bir geçiş görseli geliyordu. Artık açılış
@@ -396,7 +397,7 @@ const AnimatedImage = Animated.createAnimatedComponent(Image);
 const BG_SCROLL_TEST = true as boolean;
 const BG_SCROLL_RATIO = 0.45;
 const BG_SCROLL_TILES = 4;
-const BUILD_TAG = PERF_PROBE ? "" : CANLI_TEST_RAKIP ? "CANLI YARIS v1 (TEST RAKIBI)" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
+const BUILD_TAG = PERF_PROBE ? "" : CANLI_ON ? "CANLI YARIS v2 (GAME CENTER)" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
 const DIAG_MAX_EXAMPLES = 6;
 const HOUSE_AB_FROZEN = false as boolean;
 // REVIZYON-066 experiment (one variable): expo-linear-gradient's iOS layer
@@ -832,8 +833,20 @@ type RaceState = {
   seed: number; startedAt: number; pausedAt: number; pausedTotal: number; ended: boolean; waiting: boolean;
   far: number; best: number; runs: number; log: RaceLog;
   ghost: RaceData | null; oppName: string; matchID?: string;
-  // CANLI YARIŞ: kurallar durumu + rakip olay akışı (1. aşamada test rakibi doldurur, 2. aşamada GKMatch).
-  canli?: { d: CanliDurum; rivalLog: RaceLog; bot: TestRakip | null; respawnAt: number };
+  // CANLI YARIŞ: kurallar durumu + rakip olay akışı (test rakibi = bot, yalnız geliştirme; ya da GKMatch: ag).
+  canli?: { d: CanliDurum; rivalLog: RaceLog; bot: TestRakip | null; respawnAt: number; ag: boolean };
+};
+// CANLI YARIŞ 2. aşama: Game Center maç oturumu (eşleşmeden kopuşa kadar). Yarış içi hakem alanları yarış başında sıfırlanır.
+type CanliAgOturum = {
+  localId: string; rakipId: string; rakipAd: string; host: boolean;
+  asama: "hello" | "geri" | "yaris" | "bitti";
+  helloGeldi: boolean; startGitti: boolean;
+  bekleyenEv: [number, number, number, number][];
+  hakem: Hakem | null; sonS: number; dusus: number; dogusBekle: number;
+  kopukTimer: ReturnType<typeof setTimeout> | null;
+  helloTimer: ReturnType<typeof setInterval> | null;
+  geriTimer: ReturnType<typeof setInterval> | null;
+  basladi: number;
 };
 function raceElapsed(rc: RaceState) {
   return (rc.pausedAt || Date.now()) - rc.startedAt - rc.pausedTotal;
@@ -895,7 +908,7 @@ const RaceHud = memo(function RaceHud(props: {
             <View style={{ position: "absolute", top: -3, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: "#ff9a3c", borderWidth: 2, borderColor: "#fff", left: pos(d.ben) }} />
             <Text style={{ position: "absolute", top: -6, right: -10, fontSize: 12 }}>🏁</Text>
           </View>
-          {CANLI_TEST_RAKIP && <Text style={{ color: "#ffd66b", fontSize: 11, fontWeight: "900", textAlign: "center", marginTop: 2 }}>TEST RAKİBİ</Text>}
+          {!!rc.canli.bot && <Text style={{ color: "#ffd66b", fontSize: 11, fontWeight: "900", textAlign: "center", marginTop: 2 }}>TEST RAKİBİ</Text>}
         </View>
       </View>
     );
@@ -1392,7 +1405,22 @@ export default function Game() {
   const raceRef = useRef<RaceState | null>(null);
   const ghostRef = useRef({ idx: 0, tower: 0, far: 0, falling: false });
   const [raceOn, setRaceOn] = useState(false);
-  const [raceResult, setRaceResult] = useState<null | { me: RaceSummary; opp: RaceSummary | null; oppName: string; seed: number; race: string; canli?: { kazanan: Sahip; ben: number; rakip: number; kedi: Sahip } }>(null);
+  const [raceResult, setRaceResult] = useState<null | { me: RaceSummary; opp: RaceSummary | null; oppName: string; seed: number; race: string; canli?: { kazanan: Sahip; ben: number; rakip: number; kedi: Sahip; test: boolean; ayrildi: boolean } }>(null);
+  // CANLI YARIŞ 2. aşama: lobi (seçim / rastgele arama 30 sn / bağlanıyor / 3-2-1) ve Game Center maç oturumu.
+  const [canliLobi, setCanliLobi] = useState<null | { asama: "secim" | "araniyor" | "baglaniyor" | "geri"; kalan: number; not?: string; rakip?: string }>(null);
+  const agRef = useRef<CanliAgOturum | null>(null);
+  const geriSayimRef = useRef(false); // geri sayımda dokunuş yok sayılır
+  const aramaNoRef = useRef(0);
+  const aramaTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const agOnBellek = useRef<{ t: number; e: GameCenter.MatchDataEvent }[]>([]); // oturum kurulmadan gelen mesajlar
+  const agGonderRef = useRef<(m: Mesaj) => void>(() => {});
+  const agKapatRef = useRef<() => void>(() => {});
+  // Kendi olayımızı (log'un son 4 sayısı) online rakibe gönderir; online değilse hiçbir şey yapmaz.
+  const agEvRef = useRef((rc: RaceState) => {
+    if (!rc.canli?.ag || rc.log.length < 4) return;
+    const n = rc.log.length;
+    agGonderRef.current({ k: "E", e: [rc.log[n - 4], rc.log[n - 3], rc.log[n - 2], rc.log[n - 1]] });
+  });
   const [sheetMode, setSheetMode] = useState<"score" | "race">("score");
   const respawnTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const restartRef = useRef<() => void>(() => {});
@@ -2056,7 +2084,7 @@ export default function Game() {
     sonPatladiRef.current = false; // ipucu: yalnız son zıplamanın patlaması sayılır
     let durakKonustu = false; // HAREKET "tek sözcü": durak bandı/komşu konuşuyorsa amca poz yapmaz
     const rcL = raceRef.current;
-    if (YARIS_ON && rcL && !rcL.ended) pushEvent(rcL.log, raceElapsed(rcL), EV_LAND, landedId, ratio);
+    if (YARIS_ON && rcL && !rcL.ended) { pushEvent(rcL.log, raceElapsed(rcL), EV_LAND, landedId, ratio); agEvRef.current(rcL); }
     if (YARIS_ON && rcL && !rcL.ended && rcL.canli) canliOlayRef.current(BEN, "inis", landedId, ratio);
     if (DURAK_SEFER) {
       lastTowerRef.current = landedId;
@@ -2299,7 +2327,7 @@ export default function Game() {
 
   const onRaceLaunch = useCallback(() => {
     const rc = raceRef.current;
-    if (rc && !rc.ended) pushEvent(rc.log, raceElapsed(rc), EV_LAUNCH, lastTowerRef.current);
+    if (rc && !rc.ended) { pushEvent(rc.log, raceElapsed(rc), EV_LAUNCH, lastTowerRef.current); agEvRef.current(rc); }
   }, []);
 
   const onGameOver = useCallback(() => {
@@ -2308,6 +2336,7 @@ export default function Game() {
     if (YARIS_ON && rc) {
       if (rc.ended) return;
       pushEvent(rc.log, raceElapsed(rc), EV_FALL, lastTowerRef.current);
+      agEvRef.current(rc);
       rc.far = Math.max(rc.far, lastTowerRef.current);
       rc.best = Math.max(rc.best, scoreRef.current);
       rc.runs += 1;
@@ -2323,14 +2352,24 @@ export default function Game() {
       if (SFX_ON) playSfx("fall");
       if (SFX_ON) mahalleSes({ tur: "oyunSonu", rekor: false }); // yarışta düşüş: panjur (rekor anı yok)
       if (respawnTimer.current) clearTimeout(respawnTimer.current);
-      respawnTimer.current = setTimeout(() => {
+      const yeniden = () => {
         const r = raceRef.current;
         if (!r || r.ended) return;
+        // CANLI YARIŞ misafir: doğuş kulesini hakem söyler; en çok 1,5 sn beklenir, sonra yerel hesap.
+        const ag = r.canli?.ag ? agRef.current : null;
+        if (ag && !ag.host && ag.dogusBekle && Date.now() - ag.dogusBekle < AG_HAKEM_BEKLE_MS) {
+          respawnTimer.current = setTimeout(yeniden, 100);
+          return;
+        }
+        if (ag) ag.dogusBekle = 0;
+        const kule = r.canli ? r.canli.respawnAt : dogus;
         r.waiting = false;
-        pushEvent(r.log, raceElapsed(r), EV_RESPAWN, dogus);
-        if (r.canli) canliOlayRef.current(BEN, "dogus", dogus, 0.5);
+        pushEvent(r.log, raceElapsed(r), EV_RESPAWN, kule);
+        agEvRef.current(r);
+        if (r.canli) canliOlayRef.current(BEN, "dogus", kule, 0.5);
         restartRef.current();
-      }, RESPAWN_MS);
+      };
+      respawnTimer.current = setTimeout(yeniden, RESPAWN_MS);
       return;
     }
     if (POSTCARDS_ON) setRunNewCards(runNewCardsRef.current);
@@ -2545,7 +2584,7 @@ export default function Game() {
   restartRef.current = restart;
 
   // HAYALET YARIŞ: başlat / hayaleti ilerlet / bitir.
-  const startRace = useCallback((opts: { seed?: number; ghost?: RaceData | null; oppName?: string; matchID?: string; canli?: boolean }) => {
+  const startRace = useCallback((opts: { seed?: number; ghost?: RaceData | null; oppName?: string; matchID?: string; canli?: boolean; online?: boolean }) => {
     challengeRef.current = null;
     setChallenge(null);
     if (respawnTimer.current) clearTimeout(respawnTimer.current);
@@ -2553,8 +2592,14 @@ export default function Game() {
     raceRef.current = {
       seed, startedAt: Date.now(), pausedAt: 0, pausedTotal: 0, ended: false, waiting: false,
       far: 0, best: 0, runs: 0, log: [], ghost: opts.ghost ?? null, oppName: opts.oppName ?? "", matchID: opts.matchID,
-      canli: opts.canli ? { d: canliYeni(), rivalLog: [], bot: CANLI_TEST_RAKIP ? testRakipYeni(seed ^ 0x5bd1e995) : null, respawnAt: 0 } : undefined,
+      // Test rakibi yalnız "Test rakibi (tek telefon)" seçilince (geliştirme paketi); online yarışta rakip GKMatch'ten gelir.
+      canli: opts.canli ? { d: canliYeni(), rivalLog: [], bot: opts.online ? null : testRakipYeni(seed ^ 0x5bd1e995), respawnAt: 0, ag: !!opts.online } : undefined,
     };
+    const agS = agRef.current;
+    if (opts.online && agS && raceRef.current.canli) {
+      agS.hakem = agS.host ? hakemYeni(raceRef.current.canli.d) : null;
+      agS.sonS = 0; agS.dusus = 0; agS.dogusBekle = 0;
+    }
     cKedi.value = opts.canli ? KIMSE : -2;
     if (CANLI_OTO && opts.canli) setTimeout(() => canliOtoRef.current(), 1800);
     ghostRef.current = { idx: 0, tower: TEST_START_TOWER, far: 0, falling: false };
@@ -2611,10 +2656,10 @@ export default function Game() {
         g.falling = false;
         g.tower = tw;
         g.far = Math.max(g.far, tw);
-        if (ca) canliOlayRef.current(RAKIP, "inis", tw, r);
+        if (ca && !ca.ag) canliOlayRef.current(RAKIP, "inis", tw, r); // online: kurallar mesaj gelince uygulanır
       } else if (k === EV_FALL) {
         if (!g.falling) fall();
-        if (ca) canliOlayRef.current(RAKIP, "dusus", tw, 0);
+        if (ca && !ca.ag) canliOlayRef.current(RAKIP, "dusus", tw, 0);
       } else if (k === EV_RESPAWN) {
         // Eski hayalet kayıtlarında kule = TEST_START_TOWER; canlı yarışta doğuş kulesi olayda gelir.
         cancelAnimation(gProg);
@@ -2624,7 +2669,7 @@ export default function Game() {
         gProg.value = 0;
         g.falling = false;
         g.tower = tw;
-        if (ca) canliOlayRef.current(RAKIP, "dogus", tw, 0.5);
+        if (ca && !ca.ag) canliOlayRef.current(RAKIP, "dogus", tw, 0.5);
       }
       g.idx += 4;
       if (rc.ended) break;
@@ -2669,10 +2714,20 @@ export default function Game() {
   }, []);
 
   // CANLI YARIŞ: 25. kuleye ilk inen kazanır; sonuç kartı kedinin kimde kaldığını söyler (puan/Jeton yok).
-  const endCanli = useCallback(() => {
+  const endCanli = useCallback((ayrildi = false) => {
     const rc = raceRef.current;
     if (!rc || rc.ended || !rc.canli) return;
     rc.ended = true;
+    if (rc.canli.ag) {
+      // Son mesaj gider, kısa süre sonra bağlantı kapanır (yeni oturum açıldıysa dokunulmaz).
+      const ag = agRef.current;
+      if (ag) {
+        ag.asama = "bitti";
+        if (ag.kopukTimer) { clearTimeout(ag.kopukTimer); ag.kopukTimer = null; }
+        if (!ayrildi) agGonderRef.current({ k: "B", n: "bitti" });
+        setTimeout(() => { if (agRef.current === ag) agKapatRef.current(); }, 2000);
+      }
+    }
     if (respawnTimer.current) clearTimeout(respawnTimer.current);
     runOnUI(() => {
       "worklet";
@@ -2691,31 +2746,52 @@ export default function Game() {
     if (SFX_ON) playSfx("record");
     if (Platform.OS !== "web") Haptics.notificationAsync(d.kazanan === BEN ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
     setRaceOn(false);
+    const test = !!rc.canli.bot;
     setRaceResult({
-      me: { far: d.ben, best: scoreRef.current, runs: rc.runs }, opp: null, oppName: CANLI_TEST_RAKIP ? "TEST RAKİBİ" : rc.oppName, seed: rc.seed, race: "",
-      canli: { kazanan: d.kazanan, ben: d.ben, rakip: ghostRef.current.tower, kedi: d.kedi },
+      me: { far: d.ben, best: scoreRef.current, runs: rc.runs }, opp: null, oppName: test ? "TEST RAKİBİ" : rc.oppName, seed: rc.seed, race: "",
+      canli: { kazanan: ayrildi ? KIMSE : d.kazanan, ben: d.ben, rakip: rc.canli.ag ? d.rakip : ghostRef.current.tower, kedi: d.kedi, test, ayrildi },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const kediToast = useCallback((kim: Kim, olay: KediOlay) => {
+    if (olay === "aldi") showToast(kim === BEN ? "🐈 Kedi seninle geliyor!" : "🐈 Kediyi rakip kaptı");
+    else if (olay === "caldi") showToast(kim === BEN ? "🐟 Kıl payı! Kediyi geri aldın" : "🐟 Rakip kıl payı indi, kedi ona geçti");
+    else if (olay === "gecti") showToast(kim === BEN ? "🐈 Düştün, kedi rakibe geçti" : "🐈 Rakip düştü, kedi sana geçti");
+  }, [showToast]);
   const canliOlay = useCallback((kim: 0 | 1, tur: "inis" | "dusus" | "dogus", kule: number, oran: number) => {
     const rc = raceRef.current;
     const ca = rc?.canli;
     if (!rc || rc.ended || !ca) return 0;
     let sonuc = 0;
-    let olay: string | null = null;
-    if (tur === "inis") olay = canliInis(ca.d, kim, kule, oran);
-    else if (tur === "dusus") { const r = canliDusus(ca.d, kim); sonuc = r.kule; olay = r.olay; }
-    else canliDogus(ca.d, kim, kule);
+    let olay: KediOlay = null;
+    const ag = ca.ag ? agRef.current : null;
+    if (ag && ag.host && ag.hakem) {
+      // HAKEM: iki oyuncunun olayını da kurallara uygular, sonucu DURUM olarak yayar.
+      const r = hakemAdim(ag.hakem, kim, tur === "inis" ? EV_LAND : tur === "dusus" ? EV_FALL : EV_RESPAWN, kule, oran);
+      olay = r.olay;
+      sonuc = r.dogus;
+      if (r.durum) agGonderRef.current(r.durum);
+    } else {
+      // Test rakibi ya da misafirin yerel tahmini (misafirde kedi/kazanan/doğuş sonra hakemden gelir).
+      if (tur === "inis") olay = canliInis(ca.d, kim, kule, oran);
+      else if (tur === "dusus") { const r = canliDusus(ca.d, kim); sonuc = r.kule; olay = r.olay; }
+      else canliDogus(ca.d, kim, kule);
+      if (ag && kim === BEN && tur === "dusus") { ag.dusus += 1; ag.dogusBekle = Date.now(); }
+    }
     cKedi.value = ca.d.kedi;
     if (CANLI_OTO && kim === BEN && tur !== "dusus") setTimeout(() => canliOtoRef.current(), tur === "dogus" ? 1500 : 900);
-    if (olay === "aldi") showToast(kim === BEN ? "🐈 Kedi seninle geliyor!" : "🐈 Kediyi rakip kaptı");
-    else if (olay === "caldi") showToast(kim === BEN ? "🐟 Kıl payı! Kediyi geri aldın" : "🐟 Rakip kıl payı indi, kedi ona geçti");
-    else if (olay === "gecti") showToast(kim === BEN ? "🐈 Düştün, kedi rakibe geçti" : "🐈 Rakip düştü, kedi sana geçti");
-    if (ca.d.bitti) setTimeout(() => endCanli(), kim === BEN ? 500 : 0);
+    const misafir = !!ag && !ag.host;
+    if (!misafir) kediToast(kim, olay);
+    if (ca.d.bitti) {
+      if (misafir) {
+        // Misafir: kazananı hakem söyler; 1,5 sn içinde cevap gelmezse yerel sonuçla biter.
+        setTimeout(() => { const r2 = raceRef.current; if (r2 && !r2.ended && r2.canli === ca) endCanli(); }, AG_HAKEM_BEKLE_MS);
+      } else setTimeout(() => endCanli(), kim === BEN ? 500 : 0);
+    }
     return sonuc;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showToast, endCanli]);
+  }, [kediToast, endCanli]);
   canliOlayRef.current = canliOlay;
 
   const closeRace = useCallback(() => {
@@ -2727,6 +2803,13 @@ export default function Game() {
   // Kullanıcı: "2 dakikalık oyundan çıkmak istediğimde çıkış yapamıyorum" -> yarıştan çık (sonuç gönderilmez).
   const quitRace = useCallback(() => {
     const rc = raceRef.current;
+    // CANLI YARIŞ: rakibe "vazgeçti" gider, bağlantı kısa süre sonra kapanır.
+    const agQ = rc?.canli?.ag && !rc.ended ? agRef.current : null;
+    if (agQ) {
+      agGonderRef.current({ k: "B", n: "vazgecti" });
+      agQ.asama = "bitti";
+      setTimeout(() => { if (agRef.current === agQ) agKapatRef.current(); }, 500);
+    }
     if (rc) rc.ended = true;
     if (respawnTimer.current) clearTimeout(respawnTimer.current);
     runOnUI(() => {
@@ -2750,15 +2833,16 @@ export default function Game() {
   const askQuitRace = useCallback(() => {
     const rc = raceRef.current;
     if (!rc || rc.ended) return;
-    // Soru açıkken saat durur; "Devam et" ile kaldığı yerden sürer.
-    if (!rc.pausedAt) rc.pausedAt = Date.now();
+    const online = !!rc.canli?.ag;
+    // Soru açıkken saat durur; "Devam et" ile kaldığı yerden sürer. Canlı yarışta rakip sürdüğü için saat durmaz.
+    if (!online && !rc.pausedAt) rc.pausedAt = Date.now();
     const resume = () => {
       const r = raceRef.current;
       if (r && r.pausedAt) { r.pausedTotal += Date.now() - r.pausedAt; r.pausedAt = 0; }
     };
     Alert.alert(
       "Yarıştan çıkılsın mı?",
-      rc.matchID ? "Yarış yarıda kalır, arkadaşına sonuç gitmez." : "Bu yarış sayılmaz.",
+      online ? "Canlı yarış biter, rakibine \"ayrıldı\" görünür." : rc.matchID ? "Yarış yarıda kalır, arkadaşına sonuç gitmez." : "Bu yarış sayılmaz.",
       [
         { text: "Devam et", style: "cancel", onPress: resume },
         { text: "Çık", style: "destructive", onPress: quitRace },
@@ -2767,9 +2851,268 @@ export default function Game() {
     );
   }, [quitRace]);
 
+  // ---- CANLI YARIŞ 2. aşama: Game Center maç oturumu (lobi, el sıkışma, geri sayım, hakem, kopma) ----
+  agGonderRef.current = (m: Mesaj) => { if (agRef.current) GameCenter.sendData(mesajYaz(m), true); };
+  /** Yalnız JS tarafını temizler (native bağlantıya dokunmaz). */
+  const agTemizle = () => {
+    const ag = agRef.current;
+    if (!ag) return;
+    if (ag.kopukTimer) clearTimeout(ag.kopukTimer);
+    if (ag.helloTimer) clearInterval(ag.helloTimer);
+    if (ag.geriTimer) clearInterval(ag.geriTimer);
+    agRef.current = null;
+    geriSayimRef.current = false;
+  };
+  agKapatRef.current = () => {
+    const vardi = !!agRef.current;
+    agTemizle();
+    if (vardi) GameCenter.disconnect();
+  };
+  /** Yarış başlamadan biten oturum: lobi kapanır, kısa mesaj, tek kişilik menüye dönülür. */
+  const agBitirLobi = (mesaj: string) => {
+    agKapatRef.current();
+    aramaNoRef.current++;
+    if (aramaTimer.current) { clearInterval(aramaTimer.current); aramaTimer.current = null; }
+    setCanliLobi(null);
+    showToast(mesaj);
+    setMenuOpen(true);
+  };
+  const KISITLI_NOT = "Bu cihazda çok oyunculu oyun kısıtlı (Ayarlar > Ekran Süresi).";
+  const canliAra = async (mode: "invite" | "auto") => {
+    let p = gcPlayer;
+    if (!p?.authenticated) {
+      // Giriş en çok 8 sn beklenir (Apple giriş penceresi açılmazsa sonsuza dek bekleme olmasın).
+      setCanliLobi({ asama: "secim", kalan: 0, not: "Game Center'a bağlanılıyor…" });
+      const zamanAsimi = new Promise<GameCenter.GameCenterPlayer>((res) => setTimeout(() => res({ authenticated: false, displayName: "", underage: false }), 8000));
+      p = await Promise.race([GameCenter.authenticate(), zamanAsimi]);
+      if (p.authenticated) setGcPlayer(p);
+    }
+    if (!p.authenticated) { setCanliLobi({ asama: "secim", kalan: 0, not: "Canlı yarış için Game Center'a giriş yap (Ayarlar > Game Center)." }); return; }
+    if (GameCenter.multiplayerRestricted()) { setCanliLobi({ asama: "secim", kalan: 0, not: KISITLI_NOT }); return; }
+    agTemizle(); // eski oturum; native taraf yeni aramada eski maçı kendisi bırakır
+    agOnBellek.current = [];
+    const no = ++aramaNoRef.current;
+    if (aramaTimer.current) { clearInterval(aramaTimer.current); aramaTimer.current = null; }
+    if (mode === "auto") {
+      const bitis = Date.now() + AG_ARAMA_MS;
+      setCanliLobi({ asama: "araniyor", kalan: Math.ceil(AG_ARAMA_MS / 1000) });
+      aramaTimer.current = setInterval(() => {
+        if (aramaNoRef.current !== no) return;
+        const kalan = Math.max(0, Math.ceil((bitis - Date.now()) / 1000));
+        setCanliLobi((l) => (l && l.asama === "araniyor" && l.kalan !== kalan ? { ...l, kalan } : l));
+      }, 250);
+    }
+    const r = await GameCenter.findMatch(mode, AG_ARAMA_MS);
+    if (aramaNoRef.current !== no) { if (r.status === "found") GameCenter.disconnect(); return; }
+    if (aramaTimer.current) { clearInterval(aramaTimer.current); aramaTimer.current = null; }
+    if (r.status === "found") { eslesmeKur(r); return; }
+    if (r.status === "timeout") { agBitirLobi("Rakip bulunamadı"); return; }
+    if (r.status === "cancelled") { setCanliLobi({ asama: "secim", kalan: 0 }); return; }
+    setCanliLobi({ asama: "secim", kalan: 0, not: r.message === "not_signed_in" ? "Canlı yarış için Game Center'a giriş yap." : `Eşleşme açılamadı${r.message ? `: ${r.message}` : ""}` });
+  };
+  const canliVazgec = () => {
+    const l = canliLobi;
+    if (l?.asama === "araniyor") { GameCenter.cancelFind(); return; } // findMatch "cancelled" döner → seçim ekranı
+    if (l?.asama === "baglaniyor") {
+      agGonderRef.current({ k: "B", n: "vazgecti" });
+      const ag = agRef.current;
+      agTemizle();
+      setTimeout(() => { if (!agRef.current && ag) GameCenter.disconnect(); }, 400);
+      setCanliLobi({ asama: "secim", kalan: 0 });
+      return;
+    }
+    aramaNoRef.current++;
+    setCanliLobi(null);
+  };
+  const eslesmeKur = (r: GameCenter.RealMatchResult) => {
+    const localId = r.localId ?? "";
+    const rakip = (r.players ?? []).find((x) => x.id && x.id !== localId);
+    if (!localId || !rakip) { GameCenter.disconnect(); setCanliLobi({ asama: "secim", kalan: 0, not: "Rakip bilgisi alınamadı, tekrar dene." }); return; }
+    agTemizle();
+    const ag: CanliAgOturum = {
+      localId, rakipId: rakip.id, rakipAd: rakip.name || "Rakip", host: hakemMi(localId, rakip.id), asama: "hello",
+      helloGeldi: false, startGitti: false, bekleyenEv: [], hakem: null, sonS: 0, dusus: 0, dogusBekle: 0,
+      kopukTimer: null, helloTimer: null, geriTimer: null, basladi: Date.now(),
+    };
+    agRef.current = ag;
+    setCanliLobi({ asama: "baglaniyor", kalan: 0, rakip: ag.rakipAd });
+    // HELLO her saniye yinelenir (karşı taraf oturumunu biraz geç kurmuş olabilir); hakem HELLO aldıysa PING de atar.
+    const hello = () => {
+      if (agRef.current !== ag || ag.asama !== "hello") { if (ag.helloTimer) clearInterval(ag.helloTimer); ag.helloTimer = null; return; }
+      if (Date.now() - ag.basladi > 12_000) { agBitirLobi("Rakibe bağlanılamadı"); return; }
+      agGonderRef.current({ k: "H", v: AG_SURUM, ad: gcNameRef.current });
+      if (ag.host && ag.helloGeldi) agGonderRef.current({ k: "P", t: Date.now() });
+    };
+    hello();
+    ag.helloTimer = setInterval(hello, 1000);
+    const eski = agOnBellek.current.splice(0);
+    for (const x of eski) if (Date.now() - x.t < 15_000) agMesajRef.current(x.e);
+  };
+  const geriSayimBasla = (ms: number, tohum: number) => {
+    const ag = agRef.current;
+    if (!ag) return;
+    ag.asama = "geri";
+    if (ag.helloTimer) { clearInterval(ag.helloTimer); ag.helloTimer = null; }
+    geriSayimRef.current = true;
+    const bitis = Date.now() + ms;
+    setCanliLobi({ asama: "geri", kalan: Math.ceil(ms / 1000), rakip: ag.rakipAd });
+    ag.geriTimer = setInterval(() => {
+      if (agRef.current !== ag) { if (ag.geriTimer) clearInterval(ag.geriTimer); ag.geriTimer = null; return; }
+      const kalan = bitis - Date.now();
+      if (kalan > 0) {
+        const sn = Math.ceil(kalan / 1000);
+        setCanliLobi((l) => (l && l.asama === "geri" && l.kalan !== sn ? { ...l, kalan: sn } : l));
+        return;
+      }
+      if (ag.geriTimer) clearInterval(ag.geriTimer);
+      ag.geriTimer = null;
+      geriSayimRef.current = false;
+      setCanliLobi(null);
+      ag.asama = "yaris";
+      startRace({ canli: true, online: true, seed: tohum >>> 0, oppName: ag.rakipAd });
+      for (const e of ag.bekleyenEv.splice(0)) rakipEv(e);
+    }, 50);
+  };
+  /** Rakibin olayı: görüntü için gecikmeli akışa eklenir, kurallar hemen uygulanır (hakemde yetkili). */
+  const rakipEv = (e: [number, number, number, number]) => {
+    const rc = raceRef.current;
+    const ca = rc?.canli;
+    if (!rc || rc.ended || !ca || !ca.ag) return;
+    const [t, k, tw, r] = e;
+    const son = ca.rivalLog.length >= 4 ? ca.rivalLog[ca.rivalLog.length - 4] : 0;
+    ca.rivalLog.push(Math.max(t, son), k, tw, r); // zaman sırası korunur
+    if (k === EV_LAND) canliOlayRef.current(RAKIP, "inis", tw, r / 1000);
+    else if (k === EV_FALL) canliOlayRef.current(RAKIP, "dusus", tw, 0);
+    else if (k === EV_RESPAWN) canliOlayRef.current(RAKIP, "dogus", tw, 0.5);
+  };
+  /** Misafir: hakemin kararı (kedi sahibi, kazanan, kendi doğuş kulesi). */
+  const hakemDurumu = (m: MsgDurum) => {
+    const rc = raceRef.current;
+    const ca = rc?.canli;
+    const ag = agRef.current;
+    if (!rc || rc.ended || !ca || !ca.ag || !ag) return;
+    const r = misafirUygula(ca.d, m, ag.sonS, ag.dusus);
+    if (!r) return;
+    ag.sonS = m.s;
+    cKedi.value = ca.d.kedi;
+    if (r.dogus !== null && ag.dogusBekle) { ca.respawnAt = r.dogus; ag.dogusBekle = 0; }
+    if (r.olay) kediToast(r.olay.kim, r.olay.olay);
+    if (r.bitti) setTimeout(() => endCanli(), ca.d.kazanan === BEN ? 300 : 0);
+  };
+  const rakipAyrildi = () => {
+    const ag = agRef.current;
+    if (!ag) return;
+    if (ag.asama === "yaris") {
+      const rc = raceRef.current;
+      agKapatRef.current();
+      if (rc && !rc.ended && rc.canli?.ag) { showToast("Rakip ayrıldı"); endCanli(true); }
+      return;
+    }
+    if (ag.asama === "bitti") { agKapatRef.current(); return; }
+    agBitirLobi("Rakip ayrıldı");
+  };
+  const agMesajRef = useRef<(e: GameCenter.MatchDataEvent) => void>(() => {});
+  agMesajRef.current = (e: GameCenter.MatchDataEvent) => {
+    const ag = agRef.current;
+    if (!ag) {
+      // Oturum henüz kurulmadı (karşı taraf daha hızlı): kısa süre saklanır.
+      const b = agOnBellek.current;
+      b.push({ t: Date.now(), e });
+      if (b.length > 30) b.shift();
+      return;
+    }
+    if (!e || e.from !== ag.rakipId) return;
+    const m = mesajCoz(e.data);
+    if (!m) return; // bozuk / aralık dışı veri yok sayılır
+    switch (m.k) {
+      case "H":
+        if (m.v !== AG_SURUM) { agBitirLobi("Rakibin oyun sürümü farklı. İki telefonda da son TestFlight sürümü olmalı."); return; }
+        if (m.ad) {
+          ag.rakipAd = m.ad;
+          if (ag.asama === "hello") setCanliLobi((l) => (l && l.asama === "baglaniyor" ? { ...l, rakip: m.ad } : l));
+        }
+        if (!ag.helloGeldi) {
+          ag.helloGeldi = true;
+          if (ag.host && ag.asama === "hello") agGonderRef.current({ k: "P", t: Date.now() });
+        }
+        return;
+      case "P":
+        if (!ag.host) agGonderRef.current({ k: "Q", t: m.t });
+        return;
+      case "Q": {
+        if (!ag.host || ag.asama !== "hello" || ag.startGitti) return;
+        ag.startGitti = true;
+        const tohum = (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
+        agGonderRef.current({ k: "S", tohum, ms: misafirGeriSayim(Date.now() - m.t) });
+        geriSayimBasla(AG_GERI_SAYIM_MS, tohum);
+        return;
+      }
+      case "S":
+        if (ag.host || ag.asama !== "hello") return;
+        geriSayimBasla(m.ms, m.tohum);
+        return;
+      case "E":
+        if (ag.asama === "geri" || ag.asama === "hello") { if (ag.bekleyenEv.length < 200) ag.bekleyenEv.push(m.e); return; }
+        if (ag.asama === "yaris") rakipEv(m.e);
+        return;
+      case "D":
+        if (!ag.host && ag.asama === "yaris") hakemDurumu(m);
+        return;
+      case "B":
+        if (m.n === "vazgecti") rakipAyrildi();
+        return;
+    }
+  };
+  const agOyuncuRef = useRef<(e: GameCenter.PlayerStateEvent) => void>(() => {});
+  agOyuncuRef.current = (e: GameCenter.PlayerStateEvent) => {
+    const ag = agRef.current;
+    if (!ag || !e || e.id !== ag.rakipId) return;
+    if (e.state === "disconnected") {
+      // 5 sn içinde dönmezse "Rakip ayrıldı" (Apple bu sürede yeniden bağlamayı dener).
+      if (!ag.kopukTimer) ag.kopukTimer = setTimeout(() => { if (agRef.current === ag) { ag.kopukTimer = null; rakipAyrildi(); } }, AG_KOPMA_MS);
+    } else if (e.state === "connected" && ag.kopukTimer) {
+      clearTimeout(ag.kopukTimer);
+      ag.kopukTimer = null;
+    }
+  };
+  // Arkadaşın davetini kabul edince (Apple ekranı) kurulan maç.
+  const agDavetRef = useRef<(r: GameCenter.RealMatchResult) => void>(() => {});
+  agDavetRef.current = (r: GameCenter.RealMatchResult) => {
+    if (!r || r.status !== "found") return;
+    aramaNoRef.current++;
+    if (aramaTimer.current) { clearInterval(aramaTimer.current); aramaTimer.current = null; }
+    const rc = raceRef.current;
+    if (rc && !rc.ended && rc.canli?.ag) { agTemizle(); quitRace(); }
+    eslesmeKur(r);
+  };
+  // Uygulama arka plana geçince canlı yarış/arama biter (bağlantı kesilir).
+  const agArkaPlanRef = useRef<() => void>(() => {});
+  agArkaPlanRef.current = () => {
+    if (canliLobi?.asama === "araniyor") GameCenter.cancelFind();
+    const ag = agRef.current;
+    if (!ag) return;
+    agGonderRef.current({ k: "B", n: "vazgecti" });
+    const rc = raceRef.current;
+    if (ag.asama === "yaris" && rc && !rc.ended && rc.canli?.ag) {
+      agKapatRef.current();
+      quitRace();
+      showToast("Uygulama arka plana geçti, canlı yarış bitti");
+    } else if (ag.asama === "hello" || ag.asama === "geri") {
+      agBitirLobi("Canlı yarış iptal: uygulama arka plana geçti");
+    } else agKapatRef.current();
+  };
+  useEffect(() => {
+    const a = GameCenter.onRealMatch("onMatchData", (e) => agMesajRef.current(e));
+    const b = GameCenter.onRealMatch("onPlayerState", (e) => agOyuncuRef.current(e));
+    const c = GameCenter.onRealMatch("onMatchError", () => { const ag = agRef.current; if (ag) agOyuncuRef.current({ id: ag.rakipId, state: "disconnected" }); });
+    const d = GameCenter.onRealMatch("onMatchFound", (r) => agDavetRef.current(r));
+    return () => { a(); b(); c(); d(); };
+  }, []);
+
   // Uygulama arka plandayken yarış saati durur.
   useEffect(() => {
     const sub = AppState.addEventListener("change", (st) => {
+      if (st === "background") agArkaPlanRef.current(); // CANLI YARIŞ: bağlantı kesilir
       const rc = raceRef.current;
       if (!rc || rc.ended) return;
       if (st !== "active") {
@@ -2873,6 +3216,7 @@ export default function Game() {
   // Use native event timestamps so JS/UI queue delays do not add jump power.
   // ------------------------------------------------------------------------
   const onPressIn = useCallback((event: GestureResponderEvent) => {
+    if (geriSayimRef.current) return; // CANLI YARIŞ: 3-2-1 sırasında dokunuş yok sayılır
     const timestamp = event.nativeEvent.timestamp;
     runOnUI((startedAt: number) => {
       "worklet";
@@ -4786,7 +5130,7 @@ export default function Game() {
             </Animated.View>
             <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: 220, alignItems: "center" }, ghostLabelStyle]}>
               <View style={{ paddingHorizontal: 14, paddingVertical: 4, borderRadius: 18, backgroundColor: "rgba(60,40,120,0.75)" }}>
-                <Text style={{ color: "#fff", fontSize: 28, fontWeight: "800" }} numberOfLines={1}>{raceRef.current?.canli ? (CANLI_TEST_RAKIP ? "TEST RAKİBİ" : raceRef.current.oppName || "Rakip") : `👻 ${raceRef.current?.oppName || "Rakip"}`}</Text>
+                <Text style={{ color: "#fff", fontSize: 28, fontWeight: "800" }} numberOfLines={1}>{raceRef.current?.canli ? (raceRef.current.canli.bot ? "TEST RAKİBİ" : raceRef.current.oppName || "Rakip") : `👻 ${raceRef.current?.oppName || "Rakip"}`}</Text>
               </View>
             </Animated.View>
           </>
@@ -5300,9 +5644,9 @@ export default function Game() {
                     </Pressable>
                   )}
                   {CANLI_ON && YARIS_ON && (
-                    <Pressable testID="menu-canli" style={({ pressed }) => [styles.modeBtn, styles.iconBtn, pressed && styles.playBtnPressed]} onPress={() => startRace({ canli: true, oppName: "TEST RAKİBİ" })}>
+                    <Pressable testID="menu-canli" style={({ pressed }) => [styles.modeBtn, styles.iconBtn, pressed && styles.playBtnPressed]} onPress={() => setCanliLobi({ asama: "secim", kalan: 0 })}>
                       <Ico name="person.2.fill" size={18} color="#1f4e79" />
-                      <Text style={[styles.modeBtnText, { color: "#1f4e79" }]}>Canlı yarış (test)</Text>
+                      <Text style={[styles.modeBtnText, { color: "#1f4e79" }]}>Canlı yarış</Text>
                     </Pressable>
                   )}
                   <View style={[styles.pcIconRow, { marginTop: 10 }]}>
@@ -5365,10 +5709,11 @@ export default function Game() {
                   {raceResult.canli && (() => {
                     const c = raceResult.canli;
                     const win = c.kazanan === BEN;
+                    const rakipKazandi = c.kazanan === RAKIP;
                     return (
                       <View testID="canli-sonuc" style={{ alignItems: "center" }}>
                         <Text style={styles.pcGreetingC} numberOfLines={1} adjustsFontSizeToFit>Canlı yarış · 25. kule</Text>
-                        <Text style={[styles.pcVerdict, { color: win ? "#2f7d32" : "#c0472b" }]} numberOfLines={1} adjustsFontSizeToFit>{win ? "Kazandın!" : `${raceResult.oppName || "Rakip"} kazandı`}</Text>
+                        <Text style={[styles.pcVerdict, { color: win ? "#2f7d32" : "#c0472b" }]} numberOfLines={1} adjustsFontSizeToFit>{c.ayrildi ? "Rakip ayrıldı" : win ? "Kazandın!" : `${raceResult.oppName || "Rakip"} kazandı`}</Text>
                         <View style={styles.pcMiniRow}>
                           <View style={[styles.pcMini, { transform: [{ rotate: "-3deg" }] }]}>
                             <Text style={styles.pcMiniWho} numberOfLines={1}>Sen</Text>
@@ -5378,14 +5723,15 @@ export default function Game() {
                           <View style={[styles.pcMini, { transform: [{ rotate: "3deg" }] }]}>
                             <Text style={styles.pcMiniWho} numberOfLines={1} adjustsFontSizeToFit>{raceResult.oppName || "Rakip"}</Text>
                             <Text style={styles.pcMiniBig} numberOfLines={1} adjustsFontSizeToFit>{Math.min(c.rakip, CANLI_BITIS)}. kule</Text>
-                            {!win && <Postmark delay={250} styles={styles} label="KAZANDI" small />}
+                            {rakipKazandi && <Postmark delay={250} styles={styles} label="KAZANDI" small />}
                           </View>
                         </View>
+                        {c.ayrildi && <Text style={[styles.pcHand, { fontSize: 16 }]}>{raceResult.oppName || "Rakip"} yarıştan ayrıldı</Text>}
                         <Text style={[styles.pcHand, { fontSize: 20, marginTop: 6 }]}>🐈 {kediSonucMetni(c.kedi)}</Text>
-                        <Pressable style={({ pressed }) => [styles.trPlayBtn, styles.iconBtn, styles.pcTicket, { marginTop: 12 }, pressed && styles.playBtnPressed]} onPress={() => startRace({ canli: true, oppName: "TEST RAKİBİ" })} testID="canli-tekrar">
+                        <Pressable style={({ pressed }) => [styles.trPlayBtn, styles.iconBtn, styles.pcTicket, { marginTop: 12 }, pressed && styles.playBtnPressed]} onPress={() => { if (c.test) startRace({ canli: true, oppName: "TEST RAKİBİ" }); else { closeRace(); setMenuOpen(true); setCanliLobi({ asama: "secim", kalan: 0 }); } }} testID="canli-tekrar">
                           <View pointerEvents="none" style={[styles.pcNotch, { left: -9 }]} /><View pointerEvents="none" style={[styles.pcNotch, { right: -9 }]} />
                           <Ico name="arrow.counterclockwise" size={18} color="#fff8ec" />
-                          <Text style={styles.playBtnText}>Tekrar yarış</Text>
+                          <Text style={styles.playBtnText}>{c.test ? "Tekrar yarış" : "Yeni canlı yarış"}</Text>
                         </Pressable>
                       </View>
                     );
@@ -5449,6 +5795,63 @@ export default function Game() {
           </Animated.View>
         </View>
       )}
+      {CANLI_ON && canliLobi && (() => {
+        const l = canliLobi;
+        // Apple: kısıt bilgisi yalnız giriş yapılmış oyuncuda geçerli (girişsiz simülatörde true döner).
+        const kisitli = !!gcPlayer?.authenticated && GameCenter.multiplayerRestricted();
+        const yok = !GameCenter.realMatchAvailable;
+        const kapali = kisitli || yok;
+        return (
+          <View style={[styles.albumOverlay, { zIndex: 95 }]} testID="canli-lobi">
+            <View style={styles.albumCard}>
+              {l.asama === "secim" && (<>
+                <Text style={styles.albumTitle}>Canlı yarış</Text>
+                <Text style={styles.albumSub}>25. kuleye ilk varan kazanır · Kedi kimin?</Text>
+                {kisitli && <Text style={styles.friendMsg} testID="canli-kisitli">{KISITLI_NOT}</Text>}
+                {yok && !kisitli && <Text style={styles.friendMsg}>Bu sürümde Game Center canlı yarışı yok.</Text>}
+                {!!l.not && <Text style={styles.friendMsg} testID="canli-not">{l.not}</Text>}
+                <Pressable testID="canli-davet" disabled={kapali} style={({ pressed }) => [styles.modeBtn, styles.iconBtn, kapali && { opacity: 0.45 }, pressed && styles.playBtnPressed]} onPress={() => canliAra("invite")}>
+                  <Ico name="person.crop.circle.badge.plus" size={18} color="#c0472b" />
+                  <Text style={styles.modeBtnText}>Arkadaşını davet et</Text>
+                </Pressable>
+                <Pressable testID="canli-rastgele" disabled={kapali} style={({ pressed }) => [styles.modeBtn, styles.iconBtn, kapali && { opacity: 0.45 }, pressed && styles.playBtnPressed]} onPress={() => canliAra("auto")}>
+                  <Ico name="shuffle" size={18} color="#c0472b" />
+                  <Text style={styles.modeBtnText}>Rastgele rakip</Text>
+                </Pressable>
+                {CANLI_TEST_RAKIP_IZIN && (
+                  <Pressable testID="canli-test" style={({ pressed }) => [styles.modeBtn, styles.iconBtn, pressed && styles.playBtnPressed]} onPress={() => { setCanliLobi(null); startRace({ canli: true, oppName: "TEST RAKİBİ" }); }}>
+                    <Ico name="iphone" size={18} color="#1f4e79" />
+                    <Text style={[styles.modeBtnText, { color: "#1f4e79" }]}>Test rakibi (tek telefon)</Text>
+                  </Pressable>
+                )}
+                <Pressable testID="canli-vazgec" style={({ pressed }) => [styles.modeBtn, pressed && styles.playBtnPressed]} onPress={canliVazgec}>
+                  <Text style={styles.modeBtnText}>Vazgeç</Text>
+                </Pressable>
+              </>)}
+              {l.asama === "araniyor" && (<>
+                <Text style={styles.albumTitle}>Rakip aranıyor…</Text>
+                <Text style={styles.albumSub}>Bulunamazsa tek kişilik oyuna dönülür</Text>
+                <Text style={{ fontSize: 56, fontWeight: "900", color: "#c0472b", textAlign: "center", marginVertical: 8 }} testID="canli-sayac">{l.kalan}</Text>
+                <Pressable testID="canli-vazgec" style={({ pressed }) => [styles.modeBtn, pressed && styles.playBtnPressed]} onPress={canliVazgec}>
+                  <Text style={styles.modeBtnText}>Vazgeç</Text>
+                </Pressable>
+              </>)}
+              {l.asama === "baglaniyor" && (<>
+                <Text style={styles.albumTitle}>Rakibe bağlanılıyor…</Text>
+                <Text style={styles.albumSub} numberOfLines={1}>{l.rakip || "Rakip"}</Text>
+                <Pressable testID="canli-vazgec" style={({ pressed }) => [styles.modeBtn, pressed && styles.playBtnPressed]} onPress={canliVazgec}>
+                  <Text style={styles.modeBtnText}>Vazgeç</Text>
+                </Pressable>
+              </>)}
+              {l.asama === "geri" && (<>
+                <Text style={styles.albumTitle} numberOfLines={1} adjustsFontSizeToFit>Rakip: {l.rakip || "Rakip"}</Text>
+                <Text style={styles.albumSub}>25. kuleye ilk varan kazanır</Text>
+                <Text style={{ fontSize: 88, fontWeight: "900", color: "#c0472b", textAlign: "center" }} testID="canli-geri-sayim">{Math.max(1, l.kalan)}</Text>
+              </>)}
+            </View>
+          </View>
+        );
+      })()}
       {MEYDAN_ON && friendSheet && (
         <View style={styles.albumOverlay} testID="friend-sheet">
           <View style={styles.albumCard}>

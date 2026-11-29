@@ -64,7 +64,8 @@ ok(C.dogusKulesi(1, 0) === 0, "1 ve 0 → 0 (eksiye inmez)");
   for (let t = 0; t < 600000 && b.durum !== 3; t += 100) C.testRakipAdim(b, t, log, 0, true);
   for (let i = 0; i < log.length; i += 4) if (log[i + 1] === Y.EV_LAND && C.balikKulesi(log[i + 2]) && log[i + 3] >= 880) calma++;
   ok(calma > 0, `oyuncuda kedi varken bot balık kulesinde kıl payı dener (${calma})`); }
-ok(load("canli", false).CANLI_ON === false, "__DEV__ kapalıyken CANLI_ON kapalı");
+// 2026-11-29 2. aşama: CANLI_ON yayında açık (kullanıcı kararı); yayında kapalı kalan artık yalnız test rakibi seçeneği.
+ok(load("canli", false).CANLI_TEST_RAKIP_IZIN === false && load("canli", true).CANLI_TEST_RAKIP_IZIN === true, "__DEV__ kapalıyken test rakibi seçeneği kapalı");
 
 console.log(fail ? `${fail} KALDI` : "HEPSİ GEÇTİ");
 process.exit(fail ? 1 : 0);

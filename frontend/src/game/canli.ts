@@ -6,10 +6,11 @@ import { EV_LAUNCH, EV_LAND, EV_FALL, EV_RESPAWN, pushEvent, type RaceLog } from
 
 declare const __DEV__: boolean;
 
-/** Menüde "Canlı yarış (test)" düğmesi. Yalnız geliştirme paketinde açık. */
-export const CANLI_ON: boolean = typeof __DEV__ !== "undefined" && __DEV__;
-/** Rakip olaylarını test rakibi (bot) üretir. Online rakip gelince kapanacak. */
-export const CANLI_TEST_RAKIP: boolean = CANLI_ON;
+/** Menüde "Canlı yarış" düğmesi. TestFlight iki telefon denemesi için yayın paketinde de açık. */
+export const CANLI_ON = true as boolean;
+/** 2. aşama: "Test rakibi (tek telefon)" seçeneği yalnız geliştirme paketinde görünür; yayında gerçek
+ *  Game Center rakibi kullanılır. "TEST RAKİBİ" yazısı yarışa göre çalışma anında belirlenir (bot var mı). */
+export const CANLI_TEST_RAKIP_IZIN: boolean = typeof __DEV__ !== "undefined" && __DEV__;
 /** Yalnız simülatör kanıtı için otomatik pilot (oyuncu yerine zıplar, 8. ve 16. adımda bilerek düşer). Kapalı kalır. */
 export const CANLI_OTO = false as boolean;
 

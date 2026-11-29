@@ -36,6 +36,50 @@ final class TurnListener: NSObject, GKLocalPlayerListener {
   func player(_ player: GKPlayer, matchEnded match: GKTurnBasedMatch) {
     module?.handleMatchEnded(match)
   }
+  // CANLI YARIŞ: arkadaşın gerçek zamanlı davetini kabul edince Apple'ın eşleşme ekranı açılır.
+  func player(_ player: GKPlayer, didAccept invite: GKInvite) {
+    DispatchQueue.main.async { self.module?.handleInvite(invite) }
+  }
+}
+
+// CANLI YARIŞ 2. aşama (2026-11-29): Game Center gerçek zamanlı maç (GKMatch).
+// Eşleşme ekranı (arkadaş daveti) ve maç olayları. Tüm çağrılar ana kuyruğa alınır.
+final class RealMatchHandler: NSObject, GKMatchmakerViewControllerDelegate, GKMatchDelegate {
+  weak var module: ByzantionGameCenterModule?
+  func matchmakerViewControllerWasCancelled(_ viewController: GKMatchmakerViewController) {
+    DispatchQueue.main.async {
+      viewController.dismiss(animated: true)
+      self.module?.findFinished(["status": "cancelled"])
+    }
+  }
+  func matchmakerViewController(_ viewController: GKMatchmakerViewController, didFailWithError error: Error) {
+    DispatchQueue.main.async {
+      viewController.dismiss(animated: true)
+      self.module?.findFinished(["status": "error", "message": error.localizedDescription])
+    }
+  }
+  func matchmakerViewController(_ viewController: GKMatchmakerViewController, didFind match: GKMatch) {
+    DispatchQueue.main.async {
+      viewController.dismiss(animated: true)
+      self.module?.matchReady(match)
+    }
+  }
+  func match(_ match: GKMatch, didReceive data: Data, fromRemotePlayer player: GKPlayer) {
+    let id = player.gamePlayerID
+    DispatchQueue.main.async { self.module?.matchData(match, data, id) }
+  }
+  func match(_ match: GKMatch, player: GKPlayer, didChange state: GKPlayerConnectionState) {
+    let id = player.gamePlayerID
+    DispatchQueue.main.async { self.module?.matchPlayerState(match, id, state) }
+  }
+  func match(_ match: GKMatch, didFailWithError error: Error?) {
+    let msg = error?.localizedDescription ?? "match"
+    DispatchQueue.main.async { self.module?.matchFailed(match, msg) }
+  }
+  // 2 kişilik maçta kopan oyuncuyu Apple yeniden bağlamayı dener.
+  func match(_ match: GKMatch, shouldReinviteDisconnectedPlayer player: GKPlayer) -> Bool {
+    return true
+  }
 }
 
 public class ByzantionGameCenterModule: Module {
@@ -47,6 +91,16 @@ public class ByzantionGameCenterModule: Module {
   private var pendingSend: (promise: Promise, payload: [String: Any])?
   private weak var matchmakerVC: UIViewController?
   private var friendCache: [String: GKPlayer] = [:]
+  // CANLI YARIŞ (GKMatch)
+  private let realHandler = RealMatchHandler()
+  private var realMatch: GKMatch?
+  private var waitingReady: GKMatch?
+  private var pendingFind: Promise?
+  private var findToken = 0
+  private var findTimeout: DispatchWorkItem?
+  private weak var realVC: UIViewController?
+  // TestFlight denemesi mağaza oyuncularıyla eşleşmesin (yayından önce değiştirilecek).
+  private let realPlayerGroup = 9001
 
   private func isLocal(_ p: GKTurnBasedParticipant?) -> Bool {
     guard let id = p?.player?.gamePlayerID else { return false }
@@ -63,6 +117,7 @@ public class ByzantionGameCenterModule: Module {
     listenerRegistered = true
     matchmakerDelegate.module = self
     turnListener.module = self
+    realHandler.module = self
     GKLocalPlayer.local.register(turnListener)
   }
 
@@ -112,6 +167,80 @@ public class ByzantionGameCenterModule: Module {
     }
   }
 
+  // ---- CANLI YARIŞ yardımcıları (hepsi ana kuyrukta çağrılır) ----
+  private func realRequest() -> GKMatchRequest {
+    let r = GKMatchRequest()
+    r.minPlayers = 2
+    r.maxPlayers = 2
+    r.playerGroup = realPlayerGroup
+    r.inviteMessage = "Byzantion'da canlı yarış: 25. kuleye ilk varan kazanır!"
+    return r
+  }
+
+  private func matchInfo(_ m: GKMatch) -> [String: Any] {
+    return [
+      "status": "found",
+      "localId": GKLocalPlayer.local.gamePlayerID,
+      "players": m.players.map { ["id": $0.gamePlayerID, "name": $0.displayName] },
+    ]
+  }
+
+  func findFinished(_ result: [String: Any]) {
+    findTimeout?.cancel()
+    findTimeout = nil
+    if let p = pendingFind {
+      pendingFind = nil
+      p.resolve(result)
+    }
+  }
+
+  private func dropMatch(_ m: GKMatch?) {
+    guard let m = m else { return }
+    m.delegate = nil
+    m.disconnect()
+  }
+
+  func matchReady(_ m: GKMatch) {
+    if let old = realMatch, old !== m { dropMatch(old) }
+    realMatch = m
+    m.delegate = realHandler
+    if m.expectedPlayerCount == 0 { deliverFound(m) } else { waitingReady = m }
+  }
+
+  private func deliverFound(_ m: GKMatch) {
+    waitingReady = nil
+    let info = matchInfo(m)
+    if pendingFind != nil { findFinished(info) } else { sendEvent("onMatchFound", info) }
+  }
+
+  func handleInvite(_ invite: GKInvite) {
+    guard let vc = GKMatchmakerViewController(invite: invite) else { return }
+    // Bekleyen arama varsa bırakılır; davet önceliklidir.
+    GKMatchmaker.shared().cancel()
+    findFinished(["status": "cancelled"])
+    realVC?.dismiss(animated: false)
+    vc.matchmakerDelegate = realHandler
+    realVC = vc
+    appContext?.utilities?.currentViewController()?.present(vc, animated: true)
+  }
+
+  func matchData(_ m: GKMatch, _ data: Data, _ from: String) {
+    guard m === realMatch, data.count > 0, data.count <= 3000 else { return }
+    sendEvent("onMatchData", ["from": from, "data": data.base64EncodedString()])
+  }
+
+  func matchPlayerState(_ m: GKMatch, _ id: String, _ state: GKPlayerConnectionState) {
+    guard m === realMatch else { return }
+    if state == .connected, waitingReady === m, m.expectedPlayerCount == 0 { deliverFound(m) }
+    let st = state == .connected ? "connected" : state == .disconnected ? "disconnected" : "unknown"
+    sendEvent("onPlayerState", ["id": id, "state": st])
+  }
+
+  func matchFailed(_ m: GKMatch, _ message: String) {
+    guard m === realMatch else { return }
+    sendEvent("onMatchError", ["message": message])
+  }
+
   private func playerInfo() -> [String: Any] {
     let p = GKLocalPlayer.local
     return [
@@ -154,7 +283,103 @@ public class ByzantionGameCenterModule: Module {
   public func definition() -> ModuleDefinition {
     Name("ByzantionGameCenter")
 
-    Events("onChallenge", "onChallengeResult", "onStoreUpdate")
+    Events("onChallenge", "onChallengeResult", "onStoreUpdate", "onMatchData", "onPlayerState", "onMatchError", "onMatchFound")
+
+    // ---- CANLI YARIŞ (GKMatch) ----
+    // Ekran Süresi / ebeveyn denetimi çok oyunculuyu kapattıysa true.
+    Function("multiplayerRestricted") { () -> Bool in
+      GKLocalPlayer.local.isMultiplayerGamingRestricted
+    }
+
+    // mode "invite": Apple'ın arkadaş davet ekranı (yalnız davet). mode "auto": ekransız rastgele eşleşme,
+    // timeoutMs dolunca cancel(). Sonuç: {status: found|cancelled|timeout|error, players, localId}.
+    AsyncFunction("findMatch") { (mode: String, timeoutMs: Double, promise: Promise) in
+      guard GKLocalPlayer.local.isAuthenticated else {
+        promise.resolve(["status": "error", "message": "not_signed_in"])
+        return
+      }
+      self.registerListenerIfNeeded()
+      self.findFinished(["status": "cancelled"])
+      self.dropMatch(self.realMatch)
+      self.realMatch = nil
+      self.waitingReady = nil
+      self.findToken += 1
+      let token = self.findToken
+      self.pendingFind = promise
+      let request = self.realRequest()
+      if mode == "invite" {
+        guard let presenter = self.appContext?.utilities?.currentViewController(),
+              let vc = GKMatchmakerViewController(matchRequest: request) else {
+          self.findFinished(["status": "error", "message": "presenter"])
+          return
+        }
+        vc.matchmakingMode = .inviteOnly
+        vc.matchmakerDelegate = self.realHandler
+        self.realVC = vc
+        presenter.present(vc, animated: true)
+        return
+      }
+      let work = DispatchWorkItem { [weak self] in
+        guard let self = self, token == self.findToken, self.pendingFind != nil else { return }
+        GKMatchmaker.shared().cancel()
+        self.dropMatch(self.waitingReady)
+        if self.waitingReady === self.realMatch { self.realMatch = nil }
+        self.waitingReady = nil
+        self.findFinished(["status": "timeout"])
+      }
+      self.findTimeout = work
+      DispatchQueue.main.asyncAfter(deadline: .now() + max(1, timeoutMs) / 1000.0, execute: work)
+      GKMatchmaker.shared().findMatch(for: request) { match, error in
+        DispatchQueue.main.async {
+          guard token == self.findToken, self.pendingFind != nil else {
+            self.dropMatch(match)
+            return
+          }
+          if let m = match {
+            self.matchReady(m)
+          } else {
+            let ns = error as NSError?
+            let cancelled = ns?.domain == GKErrorDomain && ns?.code == GKError.Code.cancelled.rawValue
+            self.findFinished(cancelled ? ["status": "cancelled"] : ["status": "error", "message": error?.localizedDescription ?? "match"])
+          }
+        }
+      }
+    }.runOnQueue(.main)
+
+    AsyncFunction("cancelFind") { (promise: Promise) in
+      self.findToken += 1
+      GKMatchmaker.shared().cancel()
+      self.realVC?.dismiss(animated: true)
+      self.realVC = nil
+      if let w = self.waitingReady {
+        self.dropMatch(w)
+        if w === self.realMatch { self.realMatch = nil }
+      }
+      self.waitingReady = nil
+      self.findFinished(["status": "cancelled"])
+      promise.resolve(true)
+    }.runOnQueue(.main)
+
+    // Tüm oyunculara gönderir (2 kişilik maç). Ana kuyrukta sırayla gider.
+    AsyncFunction("sendData") { (base64: String, reliable: Bool, promise: Promise) in
+      guard let m = self.realMatch, let data = Data(base64Encoded: base64), data.count <= 3000 else {
+        promise.resolve(false)
+        return
+      }
+      do {
+        try m.sendData(toAllPlayers: data, with: reliable ? .reliable : .unreliable)
+        promise.resolve(true)
+      } catch {
+        promise.resolve(false)
+      }
+    }.runOnQueue(.main)
+
+    AsyncFunction("disconnect") { (promise: Promise) in
+      self.dropMatch(self.realMatch)
+      self.realMatch = nil
+      self.waitingReady = nil
+      promise.resolve(true)
+    }.runOnQueue(.main)
 
     // CAY (2026-11-25, kullanıcı: "Ara yol (çayla çık)" -> "Evet, 2 çizimle"): "Amcaya çay ısmarla",
     // StoreKit 2, kalıcı (tüketilmeyen) üç ürün. Apple'ın kendi ödeme sayfası; biz kart/para görmeyiz.
