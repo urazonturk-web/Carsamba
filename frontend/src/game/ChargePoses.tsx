@@ -12,7 +12,7 @@ import Animated, { useAnimatedStyle, type SharedValue } from "react-native-reani
 import { KOL_K } from "./hareket";
 import { CHARGE_POSES, poseOpacity, REACTION_POSES, reactionVisible, reactionPivotFix, FALL_POSES, FALL_POSES_YAGMUR, FALL_POSES_KIS, FALL_KIS_H, FALL_KIS_TOP, FALL_POSES_SEMSIYE, FALL_SEMSIYE_H, FALL_SEMSIYE_TOP, FALL_BOXES, fallVisible } from "./character-pose";
 import { HAT_BOX, HAT_SOURCE, SLIPPER_BOXES, SLIPPER_SOURCE } from "./pijama";
-import { RAIN_POSE_SOURCES, RAIN_CAP_SOURCE, RAIN_CAP_BOX } from "./yagmur";
+import { RAIN_POSE_SOURCES, RAIN_CAP_SOURCE, RAIN_CAP_BOX, RAIN_SAYFA, sayfaYagmurda } from "./yagmur";
 import { UMB_OPEN, UMB_CLOSED, UMB_FABRIC, UMB_FABRIC_LIGHT, UMB_LINE, UMB_WOOD } from "./semsiye";
 import { WINTER_HAT_BOX, WINTER_HAT_SOURCE, WINTER_SCARF_BOX, WINTER_SCARF_SOURCE, SNOW_A, SNOW_B, SNOW_C, SNOW_D, NOSE_RED, BREATH, type SnowBlob } from "./kis";
 
@@ -87,6 +87,7 @@ const DIRT_SPOTS = [
 const DIRT_COLORS = ["rgba(150,104,48,0.92)", "rgba(126,86,40,0.92)", "rgba(171,124,62,0.9)"];
 
 function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, strain, dirty, pajama, winter, snow, nose, breath, rain, rainLayers, eventHat, umbrella, umbOpen, umbFlip, offsetX, offsetY, tepki, phase, dusus, ucusKol, ...cb }: Props & { i: number }) {
+  const yagmurKatman = !!(rain && rainLayers); // UCUS-SAYFA-YAGMUR: ReactionLayer yağmurluklu sayfa karesini yalnız bu durumda çizer
   const pose = CHARGE_POSES[i];
   const style = useAnimatedStyle(() => {
     // Squash toward the FOOT line (feetHalf), not the sprite's own center,
@@ -108,7 +109,11 @@ function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, l
     const outfit = Math.max(rain ? rain.value : 0, winter ? winter.value : 0, pajama ? pajama.value : 0, dirty ? dirty.value : 0,
       umbrella ? umbrella.value : 0, snow ? snow.value : 0, eventHat ? 1 : 0);
     const giysi = 0; // hiçbir kıyafet düşüşü engellemez
-    const kolAcik = !!ucusKol && ucusKol.value >= 1 && outfit <= 0.01;
+    // UCUS-SAYFA-YAGMUR: yağmurda (başka kıyafet yokken) sayfa uçuş kareleri yağmurluklu çizilir -> şarj pozu gizlenir.
+    const digerKiyafet = Math.max(winter ? winter.value : 0, pajama ? pajama.value : 0, dirty ? dirty.value : 0,
+      umbrella ? umbrella.value : 0, snow ? snow.value : 0, eventHat ? 1 : 0);
+    const ukP = ucusKol ? ucusKol.value : 0;
+    const kolAcik = ukP >= 1 && (outfit <= 0.01 || (yagmurKatman && sayfaYagmurda(KOL_K[ukP], digerKiyafet)));
     const hideAll = reactionVisible(tk, ph, outfit) || fallVisible(dusus ? dusus.value : 0, giysi) || kolAcik; // tepki/düşüş/uçuş kolu varken şarj/idle pozu çizilmez
     return {
       opacity: hideAll ? 0 : poseOpacity(i, poseCharge.value),
@@ -328,8 +333,11 @@ function SnowLump({ b, scale }: { b: SnowBlob; scale: number }) {
 
 // BEDEN DİLİ: tepki pozu katmanı (k = 1..3). PoseLayer ile aynı dönüşüm ve hale; kıyafet katmanı yok
 // (kıyafet görünürken reactionVisible false olur, tepki hiç çizilmez).
-function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay }: Props & { k: number }) {
+function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay }: Props & { k: number }) {
   const pose = REACTION_POSES[k - 1];
+  // UCUS-SAYFA-YAGMUR: yağmurluklu sayfa karesi (k 12–17); eşofmanlı kare 1−yağmur, yağmurluklu kare yağmur opaklığında.
+  const rs = rain && rainLayers ? RAIN_SAYFA[k] : undefined;
+  const rsVar = !!rs;
   const style = useAnimatedStyle(() => {
     const tk = tepki ? tepki.value : 0;
     const ph = phase ? phase.value : 0;
@@ -340,7 +348,10 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
     // Başka bir tepki pozu (silkele/oh be) çiziliyorsa kollu poz eklenmez: aynı anda iki gövde yok.
     // ucusKol: 1 = kollar açık denge pozu (k 2), 2 = süzülme (k 4), 3 = fırlama (k 5), 4 = dalış (k 6).
     const uk = ucusKol ? ucusKol.value : 0;
-    const kolAcik = uk > 0 && KOL_K[uk] === k && outfit <= 0.01 && (tk === 0 || tk === 2 || ph !== 0);
+    const digerKiyafet = Math.max(winter ? winter.value : 0, pajama ? pajama.value : 0, dirty ? dirty.value : 0,
+      umbrella ? umbrella.value : 0, snow ? snow.value : 0, eventHat ? 1 : 0);
+    const giyimUygun = outfit <= 0.01 || (rsVar && sayfaYagmurda(k, digerKiyafet));
+    const kolAcik = uk > 0 && KOL_K[uk] === k && giyimUygun && (tk === 0 || tk === 2 || ph !== 0);
     const on = ((tk === k && reactionVisible(tk, ph, outfit)) || kolAcik) && !dusuyor;
     const pulse = landPulse ? landPulse.value : 0;
     const sq = 1 - pulse * 0.14;
@@ -360,15 +371,33 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
       ],
     };
   });
-  return (
-    <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: pose.w * scale, height: pose.h * scale }, style]}>
+  const plainStyle = useAnimatedStyle(() => ({ opacity: rsVar ? 1 - (rain ? rain.value : 0) : 1 }));
+  const rainStyle = useAnimatedStyle(() => ({ opacity: rsVar && rain ? rain.value : 0 }));
+  const govde = (source: number, top: number, h: number) => (
+    <>
       {halo && LIVE_RN_IMAGE
         ? HALO_OFFSETS.map(([dx, dy], j) => (
-            <Image key={`h${j}`} source={pose.source} resizeMode="stretch" fadeDuration={0} tintColor={HALO_COLOR}
-              style={{ position: "absolute", left: dx * HALO_PX * scale, top: dy * HALO_PX * scale, width: "100%", height: "100%" }} />
+            <Image key={`h${j}`} source={source} resizeMode="stretch" fadeDuration={0} tintColor={HALO_COLOR}
+              style={{ position: "absolute", left: dx * HALO_PX * scale, top: top + dy * HALO_PX * scale, width: "100%", height: h }} />
           ))
         : null}
-      <Image source={pose.source} resizeMode="stretch" fadeDuration={0} style={{ width: "100%", height: "100%" }} />
+      <Image source={source} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", left: 0, top, width: "100%", height: h }} />
+    </>
+  );
+  return (
+    <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: pose.w * scale, height: pose.h * scale }, style]}>
+      {rs ? (
+        <>
+          <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, plainStyle]}>
+            {govde(pose.source, 0, pose.h * scale)}
+          </Animated.View>
+          <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, rainStyle]}>
+            {govde(rs.source, -rs.ust * scale, rs.h * scale)}
+          </Animated.View>
+        </>
+      ) : (
+        govde(pose.source, 0, pose.h * scale)
+      )}
     </Animated.View>
   );
 }

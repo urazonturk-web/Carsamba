@@ -9,6 +9,8 @@ import { advanceFlight, jumpVelocity } from "./jump";
 import { findFootLanding } from "./landing";
 
 export const REHBER_ON = true as boolean;
+/** TUTTUM! kurtarışı (2026-11-29, kullanıcı: "düşen amcaya kedi bir hak tanıyor o özelliği kapatalım, amca düşmüşse oyun biter"). Kedi peşinden gelmeye devam eder, düşeni tutmaz. */
+export const KEDI_TUTTUM_ON = false as boolean;
 /** Kaç kez izleyince pencere finali. */
 export const REHBER_N = 4;
 /** Kedinin iki kule ileri gitmesi için hedefe indiren şarj aralığının en az genişliği (0..1; 1 = 0,45 sn tam basış). */

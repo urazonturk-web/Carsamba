@@ -3581,3 +3581,19 @@ CHANGED: app/index.tsx (kurtarış kulesi seçimi: amcanın gerisindeki ekrandak
 EVIDENCE: Simülasyon (Release, REHBER_OTO=true, telefon sürümünde false): kısa ve uzun ıska kurtarışı, uyku → uyanış → hak geri, 80 sn'de oyun sonu yok (ai_review_evidence/KEDI-FIKIR-2026-11-28/sim4/). Cihazda elle test edilmedi.
 OPEN_ISSUES: 16-53'teki tetiklenmeme vakasının asıl sebebi doğrulanmadı (koşul gevşetildi). Kurukafa daraltmasında görünüm denenmedi.
 NEXT: Kullanıcının telefon videosu.
+
+## UCUS-SAYFA-YAGMUR — 6 uçuş karesinin yağmurluklu hâli oyuna bağlandı — 2026-11-29
+TASK: kullanıcı 29.11 videosunda "zıplama görselleri gitmiş" dedi. Neden: yağmurda Amca yağmurluk giydiği için `outfit > 0.01` kuralı uçuş karelerini gizliyordu (27.11'den beri). Kullanıcı yağmurluklu kareler istedi. Kıvılcım için 1 görsel çağrısı onaylıydı. Önizleme sonrası kabul: "Evet, bağla".
+CHANGED: assets/characters/yagmur/amca-sayfa-{1-itis…6-comelme}-yagmur.png eklendi. src/game/yagmur.ts: RAIN_SAYFA, RAIN_SAYFA_ON, sayfaYagmurda eklendi. src/game/ChargePoses.tsx:
+- ReactionLayer k 12–17 kareleri yağmurda (başka kıyafet yokken) çiziliyor.
+- Eşofmanlı kare 1−yağmur, yağmurluklu kare yağmur opaklığında; hale yağmurluklu kareyi de izliyor.
+- PoseLayer aynı koşulda şarj pozunu gizliyor.
+- Kış, pijama, kir, kar ve özel gün şapkasında eski davranış sürüyor (uçuşta dik şarj pozu).
+config, jump, landing, procedural-course, reference-course, kamera ve fizik değişmedi.
+EVIDENCE:
+1) Dosya: Kıvılcım (codex exec, 1 üretim) 1536×1024, 3×2 hücre. Kıvılcım "arka plan şeffaf değil" deyip kaydetmeden durdu. Ham dosya ~/.codex/generated_images/01a22804…/ altından alındı. Ölçüm: piksellerin %73'ünde alfa < 8, yani arka plan gerçekten şeffaf.
+2) Ölçü/pivot: scripts/ucus-sayfa-yagmur-kes.py, UCUS-SAYFA ile aynı kesimi kullanıyor (×2,5). Hiza bacak/ayakkabı bölgesinin alfa farkından alındı (hizalama.json: fark 0,010–0,025, kayma ≤ 18 px). Tuval özgün kareninki. Kasket taştığı için 1., 5. ve 6. karede tuval üstten 37/7/46 px büyüdü; bu karelerde kare top = −ust ile çiziliyor, pivot değişmiyor. Karşılaştırma: karsilastir.jpg.
+3) Katman: mevcut ReactionLayer, aynı anda tek gövde.
+4) Simülatör (Release, iPhone 17, hava test döngüsü "yağmur", geçici otomatik pilot): sim-yagmur.mp4, sim-yagmur-ziplama.jpg (10,50–11,85 sn, 20 fps). İtiş → yükseliş → süzülme → düşüş → uzanma kareleri yağmurluk ve kasketle akıyor. Geçici bayraklar (REHBER_OTO, weatherTest başlangıcı) kayıttan sonra geri alındı. tsc'de yalnız önceden var olan theme.ts hataları var.
+RISK: 6 yeni görsel (~5 MB) eklendi. Çömelme karesi (6) kayıt kırpımında görünmedi. Telefonda denenmedi.
+OPEN_ISSUES: Kış, pijama ve şapkalı günlerde uçuş karesi yok; bu sonraki iş.

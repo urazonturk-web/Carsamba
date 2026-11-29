@@ -103,7 +103,7 @@ function hideOpening() {
 }
 setTimeout(hideOpening, 6000); // güvenlik: bir şey takılırsa açılış ekranında kalmasın
 const MENU_ON = true; // açılış menüsü
-import { REHBER_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU_N, iskaSarj } from "../src/game/rehber";
+import { REHBER_ON, KEDI_TUTTUM_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU_N, iskaSarj } from "../src/game/rehber";
 import { MARTI_ON, MARTI_TETIK_ID, SIMIT_LIFT, SIMIT_SIZE, SIMIT_HIT_R, TASIMA_MS, TASIMA_YAY, PHASE_CARRIED, BOLUM_N, KONTEYNER_N, BOLUM_TEMA, bolumSigar, bolumUret, denizX, hareketliListe } from "../src/game/deniz";
 import { KURUKAFA_ON, SKULL_SOURCE, SKULL_SIZE, SKULL_HIT_R, skullTouches, skullAfter, skullLift, skullPoint, scaledPlatforms, rollSkullEffect } from "../src/game/kurukafa";
 import { referencePlatform, referenceTowerWidth } from "../src/game/reference-course";
@@ -3976,7 +3976,7 @@ export default function Game() {
             // (Şıp ile aynı yerleştirme; fizik/kamera/iniş değişmez). Video 16-53: zıplanan kuleye geri koymak uzun
             // ıskada kamera ileri kaydığı için amcayı ekran dışına atıyordu (kamera geri gitmez). Deniz bölümünde önce Şıp.
             const denizde = MARTI_ON && denizIlk.value >= 0 && lastLandedId.value >= denizIlk.value - 1 && lastLandedId.value < denizSon.value + 1;
-            if (REHBER_ON && !denizde && kediHak.value === 1 && kediUyku.value === 0 && rehberId.value >= 0) {
+            if (REHBER_ON && KEDI_TUTTUM_ON && !denizde && kediHak.value === 1 && kediUyku.value === 0 && rehberId.value >= 0) {
               let kp: any = null;
               for (let i = 0; i < list.length; i++) {
                 const q = list[i];
