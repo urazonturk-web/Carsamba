@@ -1,0 +1,384 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/TEKRAR-OYNAMA-2026-11-29
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22654-9434-7ae0-b128-08c025d05ab9
+--------
+user
+# Byzantion — araştırma turu: "Kedi hangi koşulda 'bir daha' dedirtir?"
+
+Bu tur bir fikir yarışması DEĞİL, bir araştırma. Soru tek:
+**Kediyi hangi koşullarda kullanırsak oyuncu oyunu kapatmak yerine "bir daha" der?**
+
+## Oyun bugün
+- Telefon oyunu. İstanbul'da, deniz kıyısında yaşlı bir amca kuleden kuleye zıplıyor.
+- Ekrana basılı tutup bırakıyorsun. Ne kadar uzun basarsan o kadar uzağa sıçrıyor.
+- Her geçilen kule puan getiriyor. Düşünce oyun bitiyor ve baştan başlıyorsun.
+- Çatılarda kediler var. Bugün çoğunlukla süs olarak duruyorlar.
+- Denenip beğenilmeyenler:
+  - Düşen amcayı kedinin tutup kurtarması.
+  - Mama ya da haraç toplama turu.
+  - Hedefli tur.
+  - Kediye göre kural değiştiren soyut fikirler. Bunların kâğıtta ilginç durup oynarken eğlence vaat etmediği söylendi.
+
+## Kullanıcının zevki (kalibrasyon)
+En sevdiği oyunlar Super Mario Bros, Snow Bros ve Superfrog; "insan bunları oynarken sıkılmıyor" diyor. Bu oyunları KOPYALAMAYACAĞIZ. Ama onları sıkılmadan tekrar oynatan şeyin ne olduğunu çözmek bu turun yarısı.
+
+## Görev
+1. **Teşhis:** Bu üç oyunda ve tekrar oynatan başarılı tek dokunuşlu mobil oyunlarda, oyuncuyu "bir daha" dedirten koşullar neler? Örnek: Crossy Road, Flappy Bird, Alto, Jetpack Joyride, Stack, Neko Atsume. Her koşul için oyunda yaşanan somut bir an yaz. "Ödül sistemi" gibi genel laf yetmez; ekranda ne oluyor?
+2. **Kedi ile eşleme:** Her koşul için kedi Byzantion'da bu koşulu NASIL tetikleyebilir? Tek somut kullanım yaz: oyuncu ne görüyor, ne yapıyor, ne hissediyor.
+3. **Öldürenler:** Kedinin hangi kullanımı tekrar oynama isteğini ÖLDÜRÜR? Sıkıcı, cezalandırıcı ya da kafa karıştırıcı olan neler?
+4. **Seçim:** Byzantion için en güçlü 3 koşulu seç. Her birini en fazla 3 cümleyle gerekçelendir.
+
+## Kurallar
+- Türkçe yaz.
+- Koşul sayısı en fazla 8 olsun.
+- Kısa yaz: her madde en fazla 3 cümle.
+- Kaynak gösterebiliyorsan göster: oyun adı, tasarımcı röportajı, araştırma.
+- Uydurma istatistik yazma.
+- Oyun adları serbest. Film ya da çizgi roman karakter adı, din motifi ve Arapça ünlem yok.
+- Tek dokunuşla oynanan bir telefon oyunu kalmalı.
+- Dosya ya da kod değiştirme.
+
+## Senin bakış açın
+Görsel ve duygu tasarımcısı gözüyle bak: kedinin karakteri, kişiliği, sürprizi, sevimliliği, paylaşılabilir anı ve oyuncunun kediye bağlanması tekrar oynatmayı nasıl doğurur?
+İstersen web araması yap; kaynak adını yaz.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Carsamba atölye yönergesini ve önceki Byzantion kararlarını kısaca kontrol edip, ardından oyun tasarımı kaynaklarıyla somut anlara dayalı bir araştırma özeti çıkarıyorum. Dosya veya kod değiştirmeyeceğim.
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/carsamba-studio/SKILL.md && rg -n -i "Byzantion|Mario|Snow Bros|Superfrog|tekrar oyn|Neko Atsume|Crossy Road" /Users/bekirurazonturk/.codex/memories/MEMORY.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/TEKRAR-OYNAMA-2026-11-29
+ succeeded in 0ms:
+---
+name: carsamba-studio
+description: Carsamba oyununda çalışma düzenini standardize eder — hangi görevin hangi "atölye"ye ait olduğunu, karar/kanıt kayıtlarının nereye yazılacağını ve hangi sınırların değiştirilemeyeceğini belirler. GORSEL-*, DIYALOG-*, GAME_STUDIO.md, AI_REVIEW.md ile ilgili herhangi bir Carsamba görevine başlarken, ya da hangi atölyenin sorumlu olduğu belirsizse kullan.
+---
+
+# Carsamba Studio — çalışma düzeni
+
+Bu beceri **genel bir agent paketi değildir**; yalnızca bu proje (Carsamba) için rol/kayıt/sınır tanımlarını tek yerde toplar. Yeni bir kod, asset veya davranış üretmez — mevcut çalışma biçimini standardize eder.
+
+## Dört atölye
+
+- **Atölye** — kod ve entegrasyon (fizik, oynanış, UI, asset'lerin koda bağlanması). Ana geliştirici rolü budur.
+- **Görsel** — asset üretimi (sprite, arka plan, çevre elemanları). Asset'i üretmez, üretilmiş asset'i teslim alıp **entegre eder**.
+- **Diyalog** — metin/yazı (oyun içi replikler, bildirimler, kopya metni). `src/game/copy.ts` gibi merkezi sabitlere yazılır.
+- **Antigravity** — salt-okunur QA/tanı. Kod değiştirmez; yalnız okur, ölçer, teşhis eder (örn. koordinat/render zinciri incelemesi). Bulgusu bir sonraki adımı belirler, kendisi düzeltme yapmaz.
+
+Bir görev hangi atölyeye aitse yalnız onun sınırları içinde kal; diğer atölyelerin açık görevlerine, dosyalarına veya kararlarına müdahale etme.
+
+## İki kayıt dosyası, iki farklı amaç
+
+- **`GAME_STUDIO.md`** — karar ve kapsam kaydı: hangi görsel/diyalog/tasarım kararı alındı, hangi aşamadayız, sıradaki teslim ne. `TESLIM_HAZIR:` satırları buraya yazılır (bkz. aşağıdaki kural).
+- **`AI_REVIEW.md`** — teknik kanıt kaydı: ölçüm, kod değişikliği, test sonucu, açık risk. Fizik/matematik incelemeleri için ayrıca `physics-evidence` becerisindeki yöntemi kullan (gerçek kodu çalıştır, gözlem/ölçüm/varsayım/simülasyon ayrımını koru).
+
+İkisini karıştırma: bir karar `AI_REVIEW.md`'ye, bir ölçüm/kanıt `GAME_STUDIO.md`'ye yazılmaz.
+
+## TESLIM_HAZIR satırı
+
+Bir iş **gerçekten bittiğinde** (ara ilerleme değil), `GAME_STUDIO.md`'nin SONUNA tek satır ekle:
+
+```
+TESLIM_HAZIR: <görev kimliği> — <teslimin kısa adı ve dosya/rapor konumu>; <bekleyen kullanıcı kararı varsa belirt>.
+```
+
+Bu satır koordinasyon tarafının otomatik bildirim alması içindir.
+
+## Platform sırası
+
+Doğrulama ve kabul her zaman **önce iPhone, sonra Android** sırasıyla ilerler. Android henüz doğrulanmamışsa bunu açıkça "doğrulanmadı" diye belirt; iPhone sonucunu Android için de geçerliymiş gibi sunma.
+
+## Asset entegrasyonu kuralı
+
+Kullanıcı kabulü olmadan hiçbir asset seti **aktif** (gerçek render ağacına bağlı) hale getirilmez. Kullanıcı bir set için "kabul edildi" demeden onu placeholder olarak bile oyuna bağlama; mimariyi/planı hazırlamak serbesttir, asset'i bağlamak değildir.
+
+## Asset teslim raporu zorunlu alanları
+
+Bir asset entegre edildiğinde `AI_REVIEW.md` girdisinde şu dört alan bulunmalı:
+1. **Dosya** — hangi PNG/kaynak, nereden kopyalandı, nereye konuldu.
+2. **Ölçü/pivot** — piksel ölçüleri, pivot/ankor noktası, hangi yöntemle (alpha taraması, JSON) belirlendiği.
+3. **Katman** — z-sırası, hangi bileşenin neyin önünde/arkasında çizildiği, karışım/geçiş yöntemi.
+4. **Risk** — bilinen sınırlama, cihazda doğrulanmamış nokta, olası yan etki.
+
+## Değişmeyen çekirdek (yeni kanıt olmadan)
+
+Şunlar bir görevin doğal kapsamı içinde bile **varsayılan olarak değişmez**; değiştirmek için ayrı, açık kullanıcı onayı ve yeni kanıt/ölçüm gerekir:
+- fizik sabitleri ve formülleri (`src/game/config.ts`, `jump.ts`, `landing.ts`)
+- collision / `footSoles`
+- procedural course üretimi (`procedural-course.ts`, `reference-course.ts`)
+- camera
+- charge → jump → landing matematiği (charge okuma, launch power hesabı, iniş tespiti)
+
+Bir görev bu dosyalardan birine dokunmayı gerektiriyor gibi görünüyorsa, önce durup kullanıcıya sor.
+
+## GORSEL-009 zorunlu kısıtları
+
+GORSEL-009 (veya onu genişleten bir görev) kapsamında:
+- Paralaks katmanları **ayrı PNG dosyaları** olarak gelir/entegre edilir (tek düzleştirilmiş görsel değil).
+- Kolon üstü **düz ve okunaklı** olmalı (karakterin iniş yaptığı yüzey net seçilebilir olmalı).
+- Kediler (veya benzer dekoratif hareketli öğeler) **çarpışma/iniş yolundan uzak** konumlandırılmalı; footSoles/iniş tespiti alanına görsel olarak bile girmemeli.
+
+## Commit/push/deploy
+
+**Commit ve push (GitHub):** kullanıcı talimatı (2026-11-23): "githubda bunun gibi işlemleri yapmak için benden onay bekleme". Doğrulanmış bir iş bitince onay beklemeden commit + push yapılır (push: GitHub Desktop; `git ls-remote origin main` ile doğrula) ve sonuç bildirilir. Yine de önce sorulur: force-push, push edilmiş geçmişi yeniden yazma, dal/etiket silme, gizli bilgi içeren dosyalar, büyük ham/üçüncü taraf içerik.
+
+**Deploy (TestFlight/App Store), para ve hesap işlemleri:** yalnızca kullanıcının o an açıkça istediği durumda; bir önceki onay sonrakine geçmez.
+92:- Byzantion, TestFlight, 1.0.0 (5), 1.0.0 (6), 1.0.0 (7), Arkadaşlar, Testing, App Store Connect, new frames
+107:- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+113:- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+206:- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+784:- game-over freeze, oyun sonu, sıralama, iOS 26, Game Center, ByzantionGameCenterModule.swift, worklet, telefon
+792:- A game-over video showed a stationary 12-point card. An old leaderboard invisibly blocking touches on iOS 26 was a hypothesis, not a confirmed diagnosis; no crash log and no Game Center account in simulator prevented reproduction. A change to `ByzantionGameCenterModule.swift`, typecheck/worklet test and phone installation were reported; opening and closing rankings then replaying on phone remained unverified, and no commit was reported. Verify current checkout and device. [Task 2] [skysight memory]
+1017:scope: Byzantion game-over share card and November 18 GitHub Desktop push.
+1064:# Task Group: Byzantion weather, winter effects and startup feedback
+1082:- Byzantion, WeatherKit, istanbul.ts, WeatherLayer.tsx, b01bf04, bere, atkı, kar, seasonal backgrounds, physical phone
+1093:- BYZANTION, splash, blue screen, character head, temperature separator, battery, 21%
+1112:- The user requested “BYZANTION” and the character’s head on the blue startup screen, battery response below 21% instead of 15%, and flagged an ambiguous temperature minus sign; verify implementation. [Task 2] [skysight memory]
+1157:# Task Group: Byzantion three-bridge route, postcards and multiplayer testing
+1321:# Task Group: Byzantion Game Center and one-step difficulty adjustment
+1341:- Byzantion, Game Center, 362ba26, TestFlight, Arkadaşlar, 1.0.0 (3), src/game/config.ts, difficulty, typecheck
+
+exec
+/bin/zsh -lc "sed -n '88,120p' /Users/bekirurazonturk/.codex/memories/MEMORY.md && sed -n '1,120p' /Users/bekirurazonturk/.codex/memories/rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/TEKRAR-OYNAMA-2026-11-29
+ succeeded in 0ms:
+- extensions/skysight/resources/2026-11-26T17-50-00-RYBK-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T17-50-00-RYBK-10min-memory-summary.md, updated_at=2026-11-26T17:50:00+00:00, Testing displayed) [skysight memory]
+
+### keywords
+
+- Byzantion, TestFlight, 1.0.0 (5), 1.0.0 (6), 1.0.0 (7), Arkadaşlar, Testing, App Store Connect, new frames
+
+## Task 3: New game experiences and Martı Kaptı gray-box trial
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-11-27T10-50-00-LBTi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T10-50-00-LBTi-10min-memory-summary.md, updated_at=2026-11-27T10:50:00+00:00, rooftop ideas requested) [skysight memory]
+- extensions/skysight/resources/2026-11-27T10-30-00-AuCf-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T10-30-00-AuCf-10min-memory-summary.md, updated_at=2026-11-27T10:30:00+00:00, v2 and concept feedback) [skysight memory]
+- extensions/skysight/resources/2026-11-27T10-10-00-wGrF-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T10-10-00-wGrF-10min-memory-summary.md, updated_at=2026-11-27T10:10:00+00:00, phone feedback) [skysight memory]
+- extensions/skysight/resources/2026-11-27T09-50-00-PsKb-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-50-00-PsKb-10min-memory-summary.md, updated_at=2026-11-27T09:50:00+00:00, phone installation report) [skysight memory]
+- extensions/skysight/resources/2026-11-27T09-30-00-wJDi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-30-00-wJDi-10min-memory-summary.md, updated_at=2026-11-27T09:30:00+00:00, simulator report) [skysight memory]
+- extensions/skysight/resources/2026-11-27T09-10-00-XCqE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-10-00-XCqE-10min-memory-summary.md, updated_at=2026-11-27T09:10:00+00:00, trial approved; result not observed) [skysight memory]
+- extensions/skysight/resources/2026-11-27T09-00-00-dAcY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-00-00-dAcY-10min-memory-summary.md, updated_at=2026-11-27T09:00:00+00:00, Ada and Arda idea round) [skysight memory]
+- extensions/skysight/resources/2026-11-27T08-30-00-IknP-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T08-30-00-IknP-10min-memory-summary.md, updated_at=2026-11-27T08:30:00+00:00, earlier idea rejected) [skysight memory]
+
+- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+- extensions/skysight/resources/2026-11-27T19-00-00-zJkx-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T19-00-00-zJkx-10min-memory-summary.md, updated_at=2026-11-27T19:00:00+00:00, phone review and requested disable) [skysight memory]
+- extensions/skysight/resources/2026-11-27T18-40-00-cMkl-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T18-40-00-cMkl-10min-memory-summary.md, updated_at=2026-11-27T18:40:00+00:00, art and integration) [skysight memory]
+
+### keywords
+
+- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+
+## User preferences
+
+- After seeing a glide pose, the user liked it but wanted an action that flows rather than looking like one frame; use screen recordings to evaluate movement. The user later asked all editors to assess harsh transitions and whether testers received changes. [Task 1][Task 2] [skysight memory]
+- When five added in-between drawings made the animation harsher, the user chose segmented animation; after seeing it on the phone, they strongly disliked the tangled limbs and proportions, accepted a return to the earlier package and a consistent six-frame sheet, and found the new result better. Show candidate poses and validate on the phone. [Task 1] [skysight memory]
+- For new game experiences, preserve the core jumping mechanic; the user rejected the ferry-token time/place transition and requested fresh ideas with Ada and Arda and comparison with the game manager's proposal. [Task 3] [skysight memory]
+- After trying Martı Kaptı, the user selected “Fikir sarmadı” and asked whether the idea adds excitement; they proposed picking up an object in the air to switch suddenly to Kapalıçarşı rooftops and requested a drawing and similar creative ideas. Later, after a phone trial of the rooftop section, the user disliked it and chose “Evet, kapat”; completion of the requested disable was not observed. [Task 3] [skysight memory]
+thread_id: 01a190f7-94bd-70b0-bb8d-f31c5741de1f
+updated_at: 2026-11-28T15:51:44+00:00
+rollout_path: /Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl
+cwd: /Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series
+
+# User requested collaborative ideation and evaluation for Byzantion, then two Adel illustration-review tasks in the Adel–Alpi book-series workspace.
+
+Rollout context: The primary working directory was `/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series`. The Byzantion consultation required reading a separate game project under `/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend`; no game files were changed. The book tasks used the primary workspace and wrote review reports.
+
+## Task 1: Check game-manager idea and develop/evaluate alternatives with Arda
+
+Outcome: success
+
+Preference signals:
+- The user asked whether the Claude game manager had requested a new idea, then said they had changed the models and asked, “tekrar fikirler yaratırmısınız arda ile beraber?” -> For similar collaborative requests, check the relevant prior proposal and actively gather the named collaborator’s current response before presenting a joint conclusion.
+- The user rejected the earlier “Kayıp Sefer” direction and asked to “tüm gücünüzü kullanarak başka bir şeyler düşünün hep beraber çalışın.” The project brief recorded the stronger constraint: a genuinely different gameplay/setting experience that preserves the press-and-release jump control, rather than a background/skin swap. -> Treat a prior explicit rejection as a real exclusion; do not offer minor variants of it.
+- The user then asked to assess the game manager’s proposed idea and say which was better. The comparison was explicitly framed around the user’s stated goal of a surprising destination, curiosity, and a moment worth showing a friend.
+
+Key steps:
+- Searched local memory and the separate Carsamba game repository to locate the dated Byzantion idea materials and game-manager report.
+- Read the `MERAK2-2026-11-27` brief/report, whose constraints prohibit repeating jeton/sepia/background-only concepts and emphasize unchanged jump input, genuine destination/landing variation, and a shareable surprise.
+- Sent the user-authorized prompt to the existing local Codex thread “Arda — Kitap Koordinatörü v2,” collected Arda’s completed independent ideas and follow-up assessment, and compared them with Ada’s review.
+- Joint comparison favored “Martı Kaptı!”: the simit-triggered seagull carries the uncle to a container ship, with a genuinely different short landing course. “Çayı Dökmeden” was a closer-to-home secondary idea that adds a second landing objective; “Dev Tavla” was another destination/scale-change candidate.
+- Suggested a small test rather than implementation: short carry, two fixed ship landings, then one wide, slow moving buoy at the return. No game code or assets were changed.
+
+Failures and how to do differently:
+- Searching a nonexistent `ai_review_evidence/MERAK/` glob caused a harmless zsh no-match error. Use the known `MERAK-2026-11-27` and `MERAK2-2026-11-27` directory names or `rg --files` first.
+- Arda’s first response took longer than the initial wait and was truncated in a status summary; reading the completed thread retrieved the full answer. For delegated collaboration, wait for completion and read the final thread response rather than relying on a truncated progress preview.
+
+Reusable knowledge:
+- The game manager’s documented concept in `MERAK2-2026-11-27/RAPOR.md` is “MARTI KAPTI!”: simit → seagull carry → container ship and distinct landing surfaces, preserving jump physics. The report warns that a ship made of static containers alone risks feeling like a mere skin swap; any moving landing target must remain slow, predictable, and fair.
+- Arda independently favored “Çayı Dökmeden” as his idea-generation favorite, but agreed that “Martı Kaptı!” better satisfies the specific “where am I?” destination-change/shareability goal. Keep “best idea for the stated goal” separate from “smallest prototype” when evaluating alternatives.
+
+References:
+- Game-manager brief/report: `/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/MERAK2-2026-11-27/brief.md` and `.../RAPOR.md`.
+- Arda thread ID: `01a190f8-1742-7240-9ca4-6f95c1a87051` (local host); completed comparison explicitly favored Martı Kaptı and named its main risk.
+- Final user-facing recommendation: Martı Kaptı for the stated goal; small prototype with short carry, two fixed landings, and one broad slow moving buoy.
+
+## Task 2: T121f grayscale illustration checkpoint for Adel
+
+Outcome: success
+
+Preference signals:
+- The user specified: “Yalnız ADEL puanlanır (Alpi yarım: gözler/saç/kıyafet eksik; yalnız bariz yön sorunu varsa not)” and prohibited comments about eye-size reduction or face elongation. They also warned not to claim fine detail from a low-resolution image. -> Follow per-character scope precisely, distinguish unfinished art from reviewable art, and calibrate claims to image resolution.
+- The user requested a concise itemized report and a GO/HOLD decision, saved to a specified path -> For these checkpoints, preserve the requested checklist format and write the deliverable at the exact path.
+
+Key steps:
+- Read the T121f section in `handoff/182-t121-tam-boy-kare-eskiz1-inceleme-v1.md` and listed the actual files after the pasted shell command failed because paths were malformed.
+- Opened the comparison board and grayscale preview with absolute paths. Scored Adel 8.5/10 for “same child,” noted readable ponytail and ear shape, still-broad jacket/cuffs, and adequate grayscale value separation.
+- Wrote and reread `outputs/t121f-ada-gri-ton1-v1.md`; decision was HOLD.
+
+Failures and how to do differently:
+- User-supplied image command text included broken/nonexistent path syntax. Do not run pasted `-i` fragments blindly; inspect the task-card paths, list the target directory, and use verified absolute paths with the image viewer.
+
+Reusable knowledge:
+- T121f’s acceptance threshold was 9/10 for whole-character identity; Alpi was explicitly incomplete and not to be scored. The written report correctly kept fine-detail claims qualified due to low-resolution preview.
+
+References:
+- `handoff/182-t121-tam-boy-kare-eskiz1-inceleme-v1.md`, T121f section.
+- Inputs: `outputs/91-cizer-aday-ornekleri-v1/rvshiro/tam-boy-kare-2335725/gri-ton-1-2026-11-28-1659/t121f-ayni-cocuk-panosu-v1.jpg`, `.../adel-gri-ton-alpi-yarim.png`.
+- Deliverable: `outputs/t121f-ada-gri-ton1-v1.md`.
+
+## Task 3: Compare two illustrator-response drafts for T121f
+
+Outcome: success
+
+Preference signals:
+- The user supplied a process warning: “geçen sefer yüzde yaptığımız hata gibi bir hata yapmayalım; rvshiro'dan isteklerimizi olabildiğince dikkatli isteyelim.” The request file explained that the face direction had already been repeated twice and another low-resolution-based correction would be a third push. -> Before proposing illustrator feedback, check prior requests and the cumulative correction history; avoid repeating or escalating a direction without a fresh first-book comparison.
+- The user asked whether draft v2 could misdirect the artist and whether to defer ear/cuff notes until higher resolution -> They value sequencing and clear scope, not merely a polished message. Resolve ambiguity about unfinished work and bundle corrections after adequate evidence.
+
+Key steps:
+- Read the instruction and both drafts. Determined v1 repeated face/cuff/ear corrections prematurely from a low-resolution preview; v2 correctly requested the full-resolution image first and promised one consolidated follow-up.
+- Flagged the phrase “Alpi'ye bu haliyle devam edebilirsiniz” as potentially approving an unfinished Alpi, and recommended explicitly asking the illustrator to finish Alpi’s missing hair, eyes, clothes, and face tone. Deferred face/ear/cuff comments pending the high-resolution comparison.
+- Saved the evaluation to `outputs/t121f-ada-yanit-kontrol-v1.md`.
+
+Failures and how to do differently:
+- A superficially reasonable “continue with Alpi as is” can be read as approval of an incomplete draft. Name the incomplete elements and say they should be completed.
+
+Reusable knowledge:
+- For this specific correction cycle, v2’s staged workflow was preferable: obtain full-resolution image → compare face to Book 1 at equal scale → send any consolidated, justified corrections once. The user’s request file cited the T114 rule to repeat the first-book comparison before issuing a second correction in the same direction.
+
+References:
+- `outputs/t121f-yanit-kontrol-istegi.md`, `outputs/t121f-rvshiro-yanit-taslak-v1.md`, `outputs/t121f-rvshiro-yanit-taslak-v2.md`.
+- Deliverable: `outputs/t121f-ada-yanit-kontrol-v1.md`.
+
+## Task 4: T121g high-resolution Adel grayscale identity gate
+
+Outcome: success
+
+Preference signals:
+- The user explicitly required reading the T114 error record, a same-scale comparison, and a one-time, limited note if score was below 9; they prohibited eye reduction, face elongation, reducing fullness, and neutralizing expression. -> Treat first-book likeness as a gate and constrain corrections to evidence-based changes that restore the reference, not speculative facial redesign.
+- The user asked whether to send the correction now or at color stage and emphasized exactness. -> Give an explicit timing recommendation and do not let a grayscale identity failure pass merely because grayscale values or full-body construction look acceptable.
+
+Key steps:
+- Read the T121g card and T114 postmortem, including its rule that first-book faces are the primary reference, every character round needs a same-scale “same child” score (threshold 9), and repeated correction directions require renewed comparison.
+- Opened the same-scale board, full-body preview, and HD face crop using verified absolute paths. Assessed identity at 8.5/10; ears were visible, body/clothing volume and grayscale separation were acceptable.
+- Wrote a narrowly scoped face note limited to slightly restoring the lower cheek/jaw contour and smile toward Book 1, explicitly preserving face height and eye size/placement and forbidding other changes. Recommended HOLD before color pending revision and a repeated same-scale check.
+- Saved and reread `outputs/t121g-ada-adel-hd-v1.md`.
+
+Failures and how to do differently:
+- The initial image-open attempt used malformed pasted path syntax. Verify file existence via the task card and `rg --files`, then use `view_image` with full absolute paths.
+- The report’s “keep face height and eye size/placement” preserves established features; the user’s stated bans and T114 record should remain the controlling guardrails for any future wording.
+
+Reusable knowledge:
+- T121g compared the HD 6500×8500 Adel grayscale submission with Book 1 using a prepared same-scale board. Score was 8.5/10, below the 9/10 gate; despite acceptable ears, clothing, and grayscale, the workflow required HOLD and a renewed comparison before color.
+- T114’s validated process lesson: the previous face drift resulted from repeated specific changes and reviewing only the preceding draft instead of the original Book 1 face; use Book 1 as primary face reference, compare same-scale, and consolidate any correction after reviewing the full-resolution evidence.
+
+References:
+- `handoff/182-t121-tam-boy-kare-eskiz1-inceleme-v1.md`, T121g; `outputs/t114-hata-kaydi-yuz-sapmasi-v1.md`.
+- Inputs under `outputs/91-cizer-aday-ornekleri-v1/rvshiro/tam-boy-kare-2335725/gri-ton-1-hd-2026-11-28-1758/`: `t121g-adel-yuz-ayni-olcek-v1.jpg`, `adel-tam-boy-onizleme.jpg`, `adel-yuz-kirpim-hd.jpg`.
+- Deliverable: `outputs/t121g-ada-adel-hd-v1.md`.
+
+
+web search: 
+web search: site:gdcvault.com Super Mario Bros level design Miyamoto replayability interview ...
+web search: 
+web search: Super Mario Bros level design first goomba mushroom teaches player Miyamoto interview ...
+web search: 
+web search: Superfrog Amiga review levels bonus coins secret rooms gameplay review ...
+web search: 
+web search: 
+web search: 
+web search: Ketchapp Stack game official description perfect blocks build tower ...
+codex
+# Teşhis: Oyuncuyu “bir daha” dedirten koşullar
+
+Mario, Snow Bros ve Superfrog’un ortak yanı bir kedi ya da ödül sistemi değil: **ekranda anlaşılır bir durum, oyuncunun etkisini hemen görmesi ve bir sonraki denemede daha iyisini yapabileceğini hissetmesi.** Örneğin Mario’nun ilk Goomba’sı ve soru bloğundan çıkan mantar, tehlikeyi ve güçlenmeyi oyuncuya oynarken öğretir; Snow Bros’ta karla kaplanan düşmanı dev bir kartopuna çevirip ekrandaki diğer düşmanları da yuvarlayarak temizlemek, tek hamlenin büyüyen karşılığını gösterir. [Nintendo’nun Mario tasarımcılarıyla söyleşisi](https://iwataasks.nintendo.com/interviews/wii/nsmb/0/3/), [Pocket Gamer’ın Snow Bros incelemesi](https://www.pocketgamer.com/snow-bros/review/)
+
+Aşağıdaki kedi kullanımları araştırmadan çıkan **tasarım hipotezleri**; Byzantion’da denenmiş sonuçlar değiller.
+
+1. **Beceri farkı gözle görülür olmalı.** Stack’te bloklar üst üste düzgün oturdukça kule yükselir; Flappy Bird’de boru aralığını biraz daha geçmek bile yeni rekor hissi verir. Byzantion’da oyuncu kuleye temiz indiğinde, kedi bunu kısa bir kulak dikme ve kuyruğunu kaldırma hareketiyle karşılasın; oyuncu iyi inişin kendi zamanlamasından geldiğini hissedip yeniden denemek istesin. [Stack](https://play.google.com/store/apps/details?id=com.ketchapp.stack), [Flappy Bird yaratıcısıyla söyleşi](https://www.independent.co.uk/tech/flappy-bird-the-horror-and-despair-of-the-internet-s-most-viral-video-game-9110132.html)
+
+2. **Hata, hemen anlaşılır ve yeniden denemeye değecek kadar kısa olmalı.** Flappy Bird’de boruya çarpınca koşu saniyeler içinde biter; oyuncu “biraz daha dikkat etsem geçerdim” diye düşünür, ama bu zorluğun kolayca sinir bozucuya da dönüşebildiği biliniyor. Byzantion’da kedi başarısız sıçrayışta tehlikeyi önceden belli eden, kısa ve komik bir irkilme göstersin; atlayışın sonucunu veya kontrolünü değiştirmesin. [The Independent](https://www.independent.co.uk/tech/flappy-bird-the-horror-and-despair-of-the-internet-s-most-viral-video-game-9110132.html)
+
+3. **Tek hamlenin sonucu ekranda tatmin edici biçimde büyümeli.** Snow Bros’ta oyuncu bir düşmanı kartopuna çevirir, sonra o kartopu diğerlerini de süpürebilir; Jetpack Joyride ise basit tek düğmeli oynayışı kısa oturumlar ve yeni görevlerle canlı tutmayı hedeflemişti. Byzantion’da temiz inişten sonra kedi birkaç adım koşturup amcanın yanına otursun; oyuncu kendi hareketinin ritmini ve küçük komik finalini görsün. [Snow Bros](https://www.pocketgamer.com/snow-bros/review/), [GDC: Jetpack Joyride tasarımı](https://www.gdcvault.com/play/1015527/Depth-in-Simplicity-The-Making)
+
+4. **Kontrol ritmi akmalı; görsel hareket o ritmi güçlendirmeli.** Alto’s Adventure ekibi oyunun akış hissini özellikle geliştirdiklerini anlatıyor; ekranda oyuncu tek dokunuşla zıplarken manzara ve hareket duygusu akmaya devam ediyor. Byzantion’da kedi, atlayış boyunca iniş hattından uzakta koşup kuleye varınca tüylerini düzeltsin; oyuncu akışın içinde küçük, yaşayan bir dünya görsün. [Alto’s Adventure tasarımcısıyla söyleşi](https://github.com/amirrajan/survivingtheappstore/blob/master/manuscript/altos-adventure-interview.md)
+
+5. **Tanıdık düzenin içinde keşfedilecek küçük sürprizler olmalı.** Superfrog’da oyuncuların tekrar karşılaştıklarında yeni bir gizli geçit bulabildiği; Crossy Road’da da farklı karakterlerin dünyaya görsel çeşit kattığı anlatılıyor. Byzantion’da aynı kedi, farklı çatılarda kendine özgü zararsız bir davranış göstersin—birinde yıkanır, diğerinde balıkçı teknesini izler—böylece oyuncu yeni bir numara görür ama kural öğrenmek zorunda kalmaz. [Superfrog incelemesi](https://www.lemonamiga.com/review/superfrog/595), [Crossy Road](https://time.com/3602328/crossy-road-iphone/)
+
+6. **Kedi kişilik kazanmalı; oyuncu onu “tanıdığı” için geri gelmeli.** Neko Atsume’de kedi oyuncakla kendi biçiminde oyalanır ve oyuncu gördüğü anı saklayabilir; geliştiriciler oyunun rahatlatıcı kedi karşılaşmaları üzerine kurulduğunu söylüyor. Byzantion’da tekrar görünen bir kedi, her seferinde aynı kısa selamını versin ama oyuncu yaklaşınca bazen gözlerini kısıp bazen pati kaldırsın; bağ, rastgele ödülden değil tanınan karakterden gelsin. [Neko Atsume araştırması](https://eprints.whiterose.ac.uk/id/eprint/135461/1/BusyDoingNothingWhatDoPlayersDoInIdleGames.pdf), [Hit-Point geliştiricileriyle söyleşi](https://www.meta.com/blog/neko-atsume-interview/)
+
+7. **Paylaşmaya değer, oyuncunun becerisini anlatan bir an oluşmalı.** Crossy Road’un komik karakterleri ve Flappy Bird’ün puan yarışı, oynanan anı başkasına göstermeyi kolaylaştırır; Neko Atsume’de oyuncular kedi karşılaşmalarının fotoğrafını saklayabilir. Byzantion’da yeni kişisel rekor sonrası kediyle amcayı tek karelik komik bir çatı pozu içinde gösterin; oyuncu isterse bunu paylaşabilsin, ama paylaşım oyuna devam etmek için şart olmasın. [Crossy Road](https://time.com/3602328/crossy-road-iphone/), [Flappy Bird söyleşisi](https://www.independent.co.uk/tech/flappy-bird-the-horror-and-despair-of-the-internet-s-most-viral-video-game-9110132.html), [Neko Atsume araştırması](https://eprints.whiterose.ac.uk/id/eprint/135461/1/BusyDoingNothingWhatDoPlayersDoInIdleGames.pdf)
+
+## Öldürenler
+
+- Kediyi düşüşü engelleyen bir kurtarıcı yapmak, başarısızlığın anlamını ve “düşen kaybeder” kuralını siler.
+- Kediyi toplama, hedef, ayrı tur veya kural değiştirme aracına çevirmek; oyuncunun dikkatini kule atlayışından başka bir oyuna taşır.
+- Kedi hareketini iniş yoluna sokmak, beklenmedikçe yön değiştirtmek ya da sonucu belirsiz bir animasyonla kapatmak, kontrolün adil ve okunaklı olmasını bozar.
+- Her atlayışa uzun reaksiyon eklemek, kediyi aynı şakayı tekrarlatan dekor hâline getirir; fazla zorlayıcı tehlike hareketleri de Flappy Bird örneğindeki gibi denemeyi öfkeye çevirebilir.
+
+## Byzantion için en güçlü üç koşul
+
+1. **Beceri farkını görünür kılma:** Kedi, iyi inişe kısa ve anlaşılır bir tepki verirse oyuncu “daha iyi oynadım” hissini anında alır; sıçrayışın kontrolü yine tek dokunuşta kalır.
+
+2. **Kısa, adil yeniden deneme:** Kedi başarısızlığı önceden belli eden küçük bir tepkiyle yorumlarsa oyuncu neyin ters gittiğini okur ve hemen tekrar dener; kedi onu kurtarmaz veya cezalandırmaz.
+
+3. **Akışa eşlik eden kişilik:** Tanınan kedinin farklı çatılardaki küçük, özgün davranışları İstanbul’u canlı ve paylaşılabilir kılar; tekrar oynama arzusu hedef toplamaktan değil, sevilen karakteri yeniden görmekten doğar.
+
+**Öneri:** İlk prototipte bu üç koşulu aynı anda değil, ayrı ayrı ölçün: iniş tepkisi, başarısızlık tepkisi ve çatı davranışı. Oyun testi yapılmadığı için hangisinin gerçekten “bir daha” dedirttiği henüz açık.
+
+
+tokens used
+63.498
+# Teşhis: Oyuncuyu “bir daha” dedirten koşullar
+
+Mario, Snow Bros ve Superfrog’un ortak yanı bir kedi ya da ödül sistemi değil: **ekranda anlaşılır bir durum, oyuncunun etkisini hemen görmesi ve bir sonraki denemede daha iyisini yapabileceğini hissetmesi.** Örneğin Mario’nun ilk Goomba’sı ve soru bloğundan çıkan mantar, tehlikeyi ve güçlenmeyi oyuncuya oynarken öğretir; Snow Bros’ta karla kaplanan düşmanı dev bir kartopuna çevirip ekrandaki diğer düşmanları da yuvarlayarak temizlemek, tek hamlenin büyüyen karşılığını gösterir. [Nintendo’nun Mario tasarımcılarıyla söyleşisi](https://iwataasks.nintendo.com/interviews/wii/nsmb/0/3/), [Pocket Gamer’ın Snow Bros incelemesi](https://www.pocketgamer.com/snow-bros/review/)
+
+Aşağıdaki kedi kullanımları araştırmadan çıkan **tasarım hipotezleri**; Byzantion’da denenmiş sonuçlar değiller.
+
+1. **Beceri farkı gözle görülür olmalı.** Stack’te bloklar üst üste düzgün oturdukça kule yükselir; Flappy Bird’de boru aralığını biraz daha geçmek bile yeni rekor hissi verir. Byzantion’da oyuncu kuleye temiz indiğinde, kedi bunu kısa bir kulak dikme ve kuyruğunu kaldırma hareketiyle karşılasın; oyuncu iyi inişin kendi zamanlamasından geldiğini hissedip yeniden denemek istesin. [Stack](https://play.google.com/store/apps/details?id=com.ketchapp.stack), [Flappy Bird yaratıcısıyla söyleşi](https://www.independent.co.uk/tech/flappy-bird-the-horror-and-despair-of-the-internet-s-most-viral-video-game-9110132.html)
+
+2. **Hata, hemen anlaşılır ve yeniden denemeye değecek kadar kısa olmalı.** Flappy Bird’de boruya çarpınca koşu saniyeler içinde biter; oyuncu “biraz daha dikkat etsem geçerdim” diye düşünür, ama bu zorluğun kolayca sinir bozucuya da dönüşebildiği biliniyor. Byzantion’da kedi başarısız sıçrayışta tehlikeyi önceden belli eden, kısa ve komik bir irkilme göstersin; atlayışın sonucunu veya kontrolünü değiştirmesin. [The Independent](https://www.independent.co.uk/tech/flappy-bird-the-horror-and-despair-of-the-internet-s-most-viral-video-game-9110132.html)
+
+3. **Tek hamlenin sonucu ekranda tatmin edici biçimde büyümeli.** Snow Bros’ta oyuncu bir düşmanı kartopuna çevirir, sonra o kartopu diğerlerini de süpürebilir; Jetpack Joyride ise basit tek düğmeli oynayışı kısa oturumlar ve yeni görevlerle canlı tutmayı hedeflemişti. Byzantion’da temiz inişten sonra kedi birkaç adım koşturup amcanın yanına otursun; oyuncu kendi hareketinin ritmini ve küçük komik finalini görsün. [Snow Bros](https://www.pocketgamer.com/snow-bros/review/), [GDC: Jetpack Joyride tasarımı](https://www.gdcvault.com/play/1015527/Depth-in-Simplicity-The-Making)
+
+4. **Kontrol ritmi akmalı; görsel hareket o ritmi güçlendirmeli.** Alto’s Adventure ekibi oyunun akış hissini özellikle geliştirdiklerini anlatıyor; ekranda oyuncu tek dokunuşla zıplarken manzara ve hareket duygusu akmaya devam ediyor. Byzantion’da kedi, atlayış boyunca iniş hattından uzakta koşup kuleye varınca tüylerini düzeltsin; oyuncu akışın içinde küçük, yaşayan bir dünya görsün. [Alto’s Adventure tasarımcısıyla söyleşi](https://github.com/amirrajan/survivingtheappstore/blob/master/manuscript/altos-adventure-interview.md)
+
+5. **Tanıdık düzenin içinde keşfedilecek küçük sürprizler olmalı.** Superfrog’da oyuncuların tekrar karşılaştıklarında yeni bir gizli geçit bulabildiği; Crossy Road’da da farklı karakterlerin dünyaya görsel çeşit kattığı anlatılıyor. Byzantion’da aynı kedi, farklı çatılarda kendine özgü zararsız bir davranış göstersin—birinde yıkanır, diğerinde balıkçı teknesini izler—böylece oyuncu yeni bir numara görür ama kural öğrenmek zorunda kalmaz. [Superfrog incelemesi](https://www.lemonamiga.com/review/superfrog/595), [Crossy Road](https://time.com/3602328/crossy-road-iphone/)
+
+6. **Kedi kişilik kazanmalı; oyuncu onu “tanıdığı” için geri gelmeli.** Neko Atsume’de kedi oyuncakla kendi biçiminde oyalanır ve oyuncu gördüğü anı saklayabilir; geliştiriciler oyunun rahatlatıcı kedi karşılaşmaları üzerine kurulduğunu söylüyor. Byzantion’da tekrar görünen bir kedi, her seferinde aynı kısa selamını versin ama oyuncu yaklaşınca bazen gözlerini kısıp bazen pati kaldırsın; bağ, rastgele ödülden değil tanınan karakterden gelsin. [Neko Atsume araştırması](https://eprints.whiterose.ac.uk/id/eprint/135461/1/BusyDoingNothingWhatDoPlayersDoInIdleGames.pdf), [Hit-Point geliştiricileriyle söyleşi](https://www.meta.com/blog/neko-atsume-interview/)
+
+7. **Paylaşmaya değer, oyuncunun becerisini anlatan bir an oluşmalı.** Crossy Road’un komik karakterleri ve Flappy Bird’ün puan yarışı, oynanan anı başkasına göstermeyi kolaylaştırır; Neko Atsume’de oyuncular kedi karşılaşmalarının fotoğrafını saklayabilir. Byzantion’da yeni kişisel rekor sonrası kediyle amcayı tek karelik komik bir çatı pozu içinde gösterin; oyuncu isterse bunu paylaşabilsin, ama paylaşım oyuna devam etmek için şart olmasın. [Crossy Road](https://time.com/3602328/crossy-road-iphone/), [Flappy Bird söyleşisi](https://www.independent.co.uk/tech/flappy-bird-the-horror-and-despair-of-the-internet-s-most-viral-video-game-9110132.html), [Neko Atsume araştırması](https://eprints.whiterose.ac.uk/id/eprint/135461/1/BusyDoingNothingWhatDoPlayersDoInIdleGames.pdf)
+
+## Öldürenler
+
+- Kediyi düşüşü engelleyen bir kurtarıcı yapmak, başarısızlığın anlamını ve “düşen kaybeder” kuralını siler.
+- Kediyi toplama, hedef, ayrı tur veya kural değiştirme aracına çevirmek; oyuncunun dikkatini kule atlayışından başka bir oyuna taşır.
+- Kedi hareketini iniş yoluna sokmak, beklenmedikçe yön değiştirtmek ya da sonucu belirsiz bir animasyonla kapatmak, kontrolün adil ve okunaklı olmasını bozar.
+- Her atlayışa uzun reaksiyon eklemek, kediyi aynı şakayı tekrarlatan dekor hâline getirir; fazla zorlayıcı tehlike hareketleri de Flappy Bird örneğindeki gibi denemeyi öfkeye çevirebilir.
+
+## Byzantion için en güçlü üç koşul
+
+1. **Beceri farkını görünür kılma:** Kedi, iyi inişe kısa ve anlaşılır bir tepki verirse oyuncu “daha iyi oynadım” hissini anında alır; sıçrayışın kontrolü yine tek dokunuşta kalır.
+
+2. **Kısa, adil yeniden deneme:** Kedi başarısızlığı önceden belli eden küçük bir tepkiyle yorumlarsa oyuncu neyin ters gittiğini okur ve hemen tekrar dener; kedi onu kurtarmaz veya cezalandırmaz.
+
+3. **Akışa eşlik eden kişilik:** Tanınan kedinin farklı çatılardaki küçük, özgün davranışları İstanbul’u canlı ve paylaşılabilir kılar; tekrar oynama arzusu hedef toplamaktan değil, sevilen karakteri yeniden görmekten doğar.
+
+**Öneri:** İlk prototipte bu üç koşulu aynı anda değil, ayrı ayrı ölçün: iniş tepkisi, başarısızlık tepkisi ve çatı davranışı. Oyun testi yapılmadığı için hangisinin gerçekten “bir daha” dedirttiği henüz açık.
+
+

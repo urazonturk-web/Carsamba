@@ -2126,3 +2126,4 @@ TESLIM_HAZIR: HEDEF-TUR-2026-11-28 — becerilerle 6 editör turu (24 kavram); �
 TESLIM_HAZIR: YARATICI-BRIEF-v2 — 6 editör cevabı ve öneri ai_review_evidence/YARATICI-BRIEF-2026-11-28/RAPOR.md; kullanıcı hangi fikrin denemeye alınacağını seçecek.
 TESLIM_HAZIR: YARATICI-BRIEF-v3 — kedi oyunu değiştirir, 6 editörden 12 fikir ve öneri ai_review_evidence/YARATICI-BRIEF-v3-2026-11-29/RAPOR.md; kullanıcı denemeye alınacak fikri seçecek.
 TESLIM_HAZIR: YARATICI-BRIEF-v4 — yöntem teşhisi ve 150 fikirden 15'lik kısa liste ai_review_evidence/YARATICI-BRIEF-v4-2026-11-29/RAPOR.md; kullanıcı beğendiklerini seçecek.
+TESLIM_HAZIR: TEKRAR-OYNAMA — 6 editörün araştırması: kedi hangi koşulda tekrar oynatır, 8 koşul + öldürenler + deneme paketi ai_review_evidence/TEKRAR-OYNAMA-2026-11-29/RAPOR.md; kullanıcı deneme paketini onaylayacak.

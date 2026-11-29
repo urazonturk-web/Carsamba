@@ -1,0 +1,308 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/TEKRAR-OYNAMA-2026-11-29
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22654-9434-7d62-b3b2-637b988576ac
+--------
+user
+# Byzantion — araştırma turu: "Kedi hangi koşulda 'bir daha' dedirtir?"
+
+Bu tur bir fikir yarışması DEĞİL, bir araştırma. Soru tek:
+**Kediyi hangi koşullarda kullanırsak oyuncu oyunu kapatmak yerine "bir daha" der?**
+
+## Oyun bugün
+- Telefon oyunu. İstanbul'da, deniz kıyısında yaşlı bir amca kuleden kuleye zıplıyor.
+- Ekrana basılı tutup bırakıyorsun. Ne kadar uzun basarsan o kadar uzağa sıçrıyor.
+- Her geçilen kule puan getiriyor. Düşünce oyun bitiyor ve baştan başlıyorsun.
+- Çatılarda kediler var. Bugün çoğunlukla süs olarak duruyorlar.
+- Denenip beğenilmeyenler:
+  - Düşen amcayı kedinin tutup kurtarması.
+  - Mama ya da haraç toplama turu.
+  - Hedefli tur.
+  - Kediye göre kural değiştiren soyut fikirler. Bunların kâğıtta ilginç durup oynarken eğlence vaat etmediği söylendi.
+
+## Kullanıcının zevki (kalibrasyon)
+En sevdiği oyunlar Super Mario Bros, Snow Bros ve Superfrog; "insan bunları oynarken sıkılmıyor" diyor. Bu oyunları KOPYALAMAYACAĞIZ. Ama onları sıkılmadan tekrar oynatan şeyin ne olduğunu çözmek bu turun yarısı.
+
+## Görev
+1. **Teşhis:** Bu üç oyunda ve tekrar oynatan başarılı tek dokunuşlu mobil oyunlarda, oyuncuyu "bir daha" dedirten koşullar neler? Örnek: Crossy Road, Flappy Bird, Alto, Jetpack Joyride, Stack, Neko Atsume. Her koşul için oyunda yaşanan somut bir an yaz. "Ödül sistemi" gibi genel laf yetmez; ekranda ne oluyor?
+2. **Kedi ile eşleme:** Her koşul için kedi Byzantion'da bu koşulu NASIL tetikleyebilir? Tek somut kullanım yaz: oyuncu ne görüyor, ne yapıyor, ne hissediyor.
+3. **Öldürenler:** Kedinin hangi kullanımı tekrar oynama isteğini ÖLDÜRÜR? Sıkıcı, cezalandırıcı ya da kafa karıştırıcı olan neler?
+4. **Seçim:** Byzantion için en güçlü 3 koşulu seç. Her birini en fazla 3 cümleyle gerekçelendir.
+
+## Kurallar
+- Türkçe yaz.
+- Koşul sayısı en fazla 8 olsun.
+- Kısa yaz: her madde en fazla 3 cümle.
+- Kaynak gösterebiliyorsan göster: oyun adı, tasarımcı röportajı, araştırma.
+- Uydurma istatistik yazma.
+- Oyun adları serbest. Film ya da çizgi roman karakter adı, din motifi ve Arapça ünlem yok.
+- Tek dokunuşla oynanan bir telefon oyunu kalmalı.
+- Dosya ya da kod değiştirme.
+
+## Senin bakış açın
+Mobil oyun tasarımcısı gözüyle bak: tekrar oynama döngüleri, kısa oturum, ilerleme, koleksiyon, görevler ve 'neredeyse oluyordu' anı.
+İstersen web araması yap; kaynak adını yaz.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Carsamba-studio becerisini bu Byzantion araştırmasının çalışma sınırları için uygulayacağım; önce proje hafızasındaki Byzantion kararlarını ve beceri yönergelerini hızlıca kontrol edip sonra oyun örneklerini kaynaklardan doğrulayacağım.
+exec
+/bin/zsh -lc 'rg -n -i "Byzantion|Martı Kaptı|Harem|ferry-token|rooftop|Kapalıçarşı" /Users/bekirurazonturk/.codex/memories/MEMORY.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/TEKRAR-OYNAMA-2026-11-29
+ succeeded in 0ms:
+92:- Byzantion, TestFlight, 1.0.0 (5), 1.0.0 (6), 1.0.0 (7), Arkadaşlar, Testing, App Store Connect, new frames
+94:## Task 3: New game experiences and Martı Kaptı gray-box trial
+98:- extensions/skysight/resources/2026-11-27T10-50-00-LBTi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T10-50-00-LBTi-10min-memory-summary.md, updated_at=2026-11-27T10:50:00+00:00, rooftop ideas requested) [skysight memory]
+107:- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+113:- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+119:- For new game experiences, preserve the core jumping mechanic; the user rejected the ferry-token time/place transition and requested fresh ideas with Ada and Arda and comparison with the game manager's proposal. [Task 3] [skysight memory]
+120:- After trying Martı Kaptı, the user selected “Fikir sarmadı” and asked whether the idea adds excitement; they proposed picking up an object in the air to switch suddenly to Kapalıçarşı rooftops and requested a drawing and similar creative ideas. Later, after a phone trial of the rooftop section, the user disliked it and chose “Evet, kapat”; completion of the requested disable was not observed. [Task 3] [skysight memory]
+124:- The user requested a fresh round with Arda after changing models and asked “hangisi daha güzel bir değerlendirme yapın”; compare alternatives against the stated goal and name a winner. For surprise and a different destination, reviewers chose Martı Kaptı; Çayı Dökmeden was the smaller mechanics experiment. This advisory comparison preceded phone testing and the user questioning the experience. Game briefs live in `Carsamba/frontend/ai_review_evidence/MERAK2-2026-11-27/` even when the active chat is the book workspace. [Task 3]
+129:- Ada and Arda favored Çayı Dökmeden, a tea-glass landing choice that preserves jump physics and does not end the run on a spill. A later report said five of seven editors favored Martı Kaptı, with Sarnıç second; the user approved a two-day gray-box test. Proposed test: simple boxes, two slow buoys, reachability proof and phone assessment of unfair falls. Claude later reported the gray-box installed on phone and pushed as `2685c24`; simulator observed pickup, seagull transport, ship/container landings and scoring, and a script found no unreachable surface pairs in 40 ship sections. The user reported simit was hard to collect and the seagull did not pick up the character once collected. Claude subsequently reported v2 (`f0a2153`), three fixes, a larger simit and wider contact area; follow-up phone results were not observed. Moving-boat landing was not visually observed in simulator despite script reachability. Separate TestFlight 1.0.0 (7) is not evidence this prototype was uploaded. Later Kapalıçarşı art was generated and integration and phone installation reported; the user disliked the phone recording and requested disabling the section. The reported reachability test covered 2,000 surface pairs, but the section resembled the existing tower layout, fog obscured scenery, and the transition failed to convey arrival. The disable was in progress, not confirmed; inspect current code and device state. [Task 3] [skysight memory]
+183:- Sandbox, semaver, satın alma, geri yükleme, Harem bulmacası, bulmacasiz-son, OYUNICI-OLAY-2026-11-26, fener, sis, süzülme, kenar inişi, f5646c5
+187:- The user abandoned the Harem luggage puzzle and requested more creative stop events without leaving the main game screen, suggesting touching seagulls. [Task 1] [skysight memory]
+206:- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+784:- game-over freeze, oyun sonu, sıralama, iOS 26, Game Center, ByzantionGameCenterModule.swift, worklet, telefon
+792:- A game-over video showed a stationary 12-point card. An old leaderboard invisibly blocking touches on iOS 26 was a hypothesis, not a confirmed diagnosis; no crash log and no Game Center account in simulator prevented reproduction. A change to `ByzantionGameCenterModule.swift`, typecheck/worklet test and phone installation were reported; opening and closing rankings then replaying on phone remained unverified, and no commit was reported. Verify current checkout and device. [Task 2] [skysight memory]
+1017:scope: Byzantion game-over share card and November 18 GitHub Desktop push.
+1064:# Task Group: Byzantion weather, winter effects and startup feedback
+1082:- Byzantion, WeatherKit, istanbul.ts, WeatherLayer.tsx, b01bf04, bere, atkı, kar, seasonal backgrounds, physical phone
+1093:- BYZANTION, splash, blue screen, character head, temperature separator, battery, 21%
+1112:- The user requested “BYZANTION” and the character’s head on the blue startup screen, battery response below 21% instead of 15%, and flagged an ambiguous temperature minus sign; verify implementation. [Task 2] [skysight memory]
+1157:# Task Group: Byzantion three-bridge route, postcards and multiplayer testing
+1321:# Task Group: Byzantion Game Center and one-step difficulty adjustment
+1341:- Byzantion, Game Center, 362ba26, TestFlight, Arkadaşlar, 1.0.0 (3), src/game/config.ts, difficulty, typecheck
+
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/carsamba-studio/SKILL.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/TEKRAR-OYNAMA-2026-11-29
+ succeeded in 0ms:
+---
+name: carsamba-studio
+description: Carsamba oyununda çalışma düzenini standardize eder — hangi görevin hangi "atölye"ye ait olduğunu, karar/kanıt kayıtlarının nereye yazılacağını ve hangi sınırların değiştirilemeyeceğini belirler. GORSEL-*, DIYALOG-*, GAME_STUDIO.md, AI_REVIEW.md ile ilgili herhangi bir Carsamba görevine başlarken, ya da hangi atölyenin sorumlu olduğu belirsizse kullan.
+---
+
+# Carsamba Studio — çalışma düzeni
+
+Bu beceri **genel bir agent paketi değildir**; yalnızca bu proje (Carsamba) için rol/kayıt/sınır tanımlarını tek yerde toplar. Yeni bir kod, asset veya davranış üretmez — mevcut çalışma biçimini standardize eder.
+
+## Dört atölye
+
+- **Atölye** — kod ve entegrasyon (fizik, oynanış, UI, asset'lerin koda bağlanması). Ana geliştirici rolü budur.
+- **Görsel** — asset üretimi (sprite, arka plan, çevre elemanları). Asset'i üretmez, üretilmiş asset'i teslim alıp **entegre eder**.
+- **Diyalog** — metin/yazı (oyun içi replikler, bildirimler, kopya metni). `src/game/copy.ts` gibi merkezi sabitlere yazılır.
+- **Antigravity** — salt-okunur QA/tanı. Kod değiştirmez; yalnız okur, ölçer, teşhis eder (örn. koordinat/render zinciri incelemesi). Bulgusu bir sonraki adımı belirler, kendisi düzeltme yapmaz.
+
+Bir görev hangi atölyeye aitse yalnız onun sınırları içinde kal; diğer atölyelerin açık görevlerine, dosyalarına veya kararlarına müdahale etme.
+
+## İki kayıt dosyası, iki farklı amaç
+
+- **`GAME_STUDIO.md`** — karar ve kapsam kaydı: hangi görsel/diyalog/tasarım kararı alındı, hangi aşamadayız, sıradaki teslim ne. `TESLIM_HAZIR:` satırları buraya yazılır (bkz. aşağıdaki kural).
+- **`AI_REVIEW.md`** — teknik kanıt kaydı: ölçüm, kod değişikliği, test sonucu, açık risk. Fizik/matematik incelemeleri için ayrıca `physics-evidence` becerisindeki yöntemi kullan (gerçek kodu çalıştır, gözlem/ölçüm/varsayım/simülasyon ayrımını koru).
+
+İkisini karıştırma: bir karar `AI_REVIEW.md`'ye, bir ölçüm/kanıt `GAME_STUDIO.md`'ye yazılmaz.
+
+## TESLIM_HAZIR satırı
+
+Bir iş **gerçekten bittiğinde** (ara ilerleme değil), `GAME_STUDIO.md`'nin SONUNA tek satır ekle:
+
+```
+TESLIM_HAZIR: <görev kimliği> — <teslimin kısa adı ve dosya/rapor konumu>; <bekleyen kullanıcı kararı varsa belirt>.
+```
+
+Bu satır koordinasyon tarafının otomatik bildirim alması içindir.
+
+## Platform sırası
+
+Doğrulama ve kabul her zaman **önce iPhone, sonra Android** sırasıyla ilerler. Android henüz doğrulanmamışsa bunu açıkça "doğrulanmadı" diye belirt; iPhone sonucunu Android için de geçerliymiş gibi sunma.
+
+## Asset entegrasyonu kuralı
+
+Kullanıcı kabulü olmadan hiçbir asset seti **aktif** (gerçek render ağacına bağlı) hale getirilmez. Kullanıcı bir set için "kabul edildi" demeden onu placeholder olarak bile oyuna bağlama; mimariyi/planı hazırlamak serbesttir, asset'i bağlamak değildir.
+
+## Asset teslim raporu zorunlu alanları
+
+Bir asset entegre edildiğinde `AI_REVIEW.md` girdisinde şu dört alan bulunmalı:
+1. **Dosya** — hangi PNG/kaynak, nereden kopyalandı, nereye konuldu.
+2. **Ölçü/pivot** — piksel ölçüleri, pivot/ankor noktası, hangi yöntemle (alpha taraması, JSON) belirlendiği.
+3. **Katman** — z-sırası, hangi bileşenin neyin önünde/arkasında çizildiği, karışım/geçiş yöntemi.
+4. **Risk** — bilinen sınırlama, cihazda doğrulanmamış nokta, olası yan etki.
+
+## Değişmeyen çekirdek (yeni kanıt olmadan)
+
+Şunlar bir görevin doğal kapsamı içinde bile **varsayılan olarak değişmez**; değiştirmek için ayrı, açık kullanıcı onayı ve yeni kanıt/ölçüm gerekir:
+- fizik sabitleri ve formülleri (`src/game/config.ts`, `jump.ts`, `landing.ts`)
+- collision / `footSoles`
+- procedural course üretimi (`procedural-course.ts`, `reference-course.ts`)
+- camera
+- charge → jump → landing matematiği (charge okuma, launch power hesabı, iniş tespiti)
+
+Bir görev bu dosyalardan birine dokunmayı gerektiriyor gibi görünüyorsa, önce durup kullanıcıya sor.
+
+## GORSEL-009 zorunlu kısıtları
+
+GORSEL-009 (veya onu genişleten bir görev) kapsamında:
+- Paralaks katmanları **ayrı PNG dosyaları** olarak gelir/entegre edilir (tek düzleştirilmiş görsel değil).
+- Kolon üstü **düz ve okunaklı** olmalı (karakterin iniş yaptığı yüzey net seçilebilir olmalı).
+- Kediler (veya benzer dekoratif hareketli öğeler) **çarpışma/iniş yolundan uzak** konumlandırılmalı; footSoles/iniş tespiti alanına görsel olarak bile girmemeli.
+
+## Commit/push/deploy
+
+**Commit ve push (GitHub):** kullanıcı talimatı (2026-11-23): "githubda bunun gibi işlemleri yapmak için benden onay bekleme". Doğrulanmış bir iş bitince onay beklemeden commit + push yapılır (push: GitHub Desktop; `git ls-remote origin main` ile doğrula) ve sonuç bildirilir. Yine de önce sorulur: force-push, push edilmiş geçmişi yeniden yazma, dal/etiket silme, gizli bilgi içeren dosyalar, büyük ham/üçüncü taraf içerik.
+
+**Deploy (TestFlight/App Store), para ve hesap işlemleri:** yalnızca kullanıcının o an açıkça istediği durumda; bir önceki onay sonrakine geçmez.
+
+web search: 
+web search: site:gdcvault.com Super Mario Bros replayability Miyamoto interview level design ...
+web search: 
+web search: Super Mario Bros manual game design Miyamoto interview level design discovery replay ...
+web search: 
+web search: Stack game Ketchapp design creator interview tower one tap gameplay replay ...
+codex
+Önceki kararlar aynı iki sınırı netleştiriyor: kuleler arası zıplamanın ana mekaniği korunmalı; kedi fikri kâğıt üzerinde çekici görünse bile telefonda heyecan ve okunaklılık üretmiyorsa elenmeli. Şimdi bulguları bu ölçüyle, mevcut tek dokunuşlu akışa takılacak küçük ve gözle görülen kedi anlarına indiriyorum.
+exec
+/bin/zsh -lc "nl -ba /Users/bekirurazonturk/.codex/memories/MEMORY.md | sed -n '115,130p'; nl -ba /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/carsamba-studio/SKILL.md | sed -n '1,45p'" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/TEKRAR-OYNAMA-2026-11-29
+ succeeded in 0ms:
+   115	## User preferences
+   116	
+   117	- After seeing a glide pose, the user liked it but wanted an action that flows rather than looking like one frame; use screen recordings to evaluate movement. The user later asked all editors to assess harsh transitions and whether testers received changes. [Task 1][Task 2] [skysight memory]
+   118	- When five added in-between drawings made the animation harsher, the user chose segmented animation; after seeing it on the phone, they strongly disliked the tangled limbs and proportions, accepted a return to the earlier package and a consistent six-frame sheet, and found the new result better. Show candidate poses and validate on the phone. [Task 1] [skysight memory]
+   119	- For new game experiences, preserve the core jumping mechanic; the user rejected the ferry-token time/place transition and requested fresh ideas with Ada and Arda and comparison with the game manager's proposal. [Task 3] [skysight memory]
+   120	- After trying Martı Kaptı, the user selected “Fikir sarmadı” and asked whether the idea adds excitement; they proposed picking up an object in the air to switch suddenly to Kapalıçarşı rooftops and requested a drawing and similar creative ideas. Later, after a phone trial of the rooftop section, the user disliked it and chose “Evet, kapat”; completion of the requested disable was not observed. [Task 3] [skysight memory]
+   121	
+   122	## Reusable knowledge
+   123	
+   124	- The user requested a fresh round with Arda after changing models and asked “hangisi daha güzel bir değerlendirme yapın”; compare alternatives against the stated goal and name a winner. For surprise and a different destination, reviewers chose Martı Kaptı; Çayı Dökmeden was the smaller mechanics experiment. This advisory comparison preceded phone testing and the user questioning the experience. Game briefs live in `Carsamba/frontend/ai_review_evidence/MERAK2-2026-11-27/` even when the active chat is the book workspace. [Task 3]
+   125	
+   126	- The reported sequence progressed from glide to launch and dive (`cff367c`), then a no-new-drawing smoothing package (`9e2a900`); the user still saw harsh transitions. Five additional frames were reportedly integrated with clean type checking, but the 30 fps simulator recording ended in a fall, so landing squash was not verified; phone performance was not measured. Dirty/clothed variants still used old poses. [Task 1] [skysight memory]
+   127	- Claude's frame review attributed harshness to inconsistent head scale (reported about 20%), body, jacket and expressions. `oyun-olcegi.jpg` compares poses at game scale. Segmented animation was later tried and rejected on phone; the user approved a six-frame sheet and preferred its phone appearance. The reported landing bug read jump power after it reset on contact; saving the last jump power made crouch visible in simulator (`8e8354d`), and a later stand-up smoothing was simulator checked but initially untested on phone. Verify current code and actual device. [Task 1] [skysight memory]
+   128	- Build 5 excluded the later frames. Build 6 reached Testing; a snapshot showed one of six friends had updated. Claude later reported build 7, including landing smoothing, Testing in Arkadaşlar and notifications sent. Verify current build and individual installs separately. [Task 2] [skysight memory]
+   129	- Ada and Arda favored Çayı Dökmeden, a tea-glass landing choice that preserves jump physics and does not end the run on a spill. A later report said five of seven editors favored Martı Kaptı, with Sarnıç second; the user approved a two-day gray-box test. Proposed test: simple boxes, two slow buoys, reachability proof and phone assessment of unfair falls. Claude later reported the gray-box installed on phone and pushed as `2685c24`; simulator observed pickup, seagull transport, ship/container landings and scoring, and a script found no unreachable surface pairs in 40 ship sections. The user reported simit was hard to collect and the seagull did not pick up the character once collected. Claude subsequently reported v2 (`f0a2153`), three fixes, a larger simit and wider contact area; follow-up phone results were not observed. Moving-boat landing was not visually observed in simulator despite script reachability. Separate TestFlight 1.0.0 (7) is not evidence this prototype was uploaded. Later Kapalıçarşı art was generated and integration and phone installation reported; the user disliked the phone recording and requested disabling the section. The reported reachability test covered 2,000 surface pairs, but the section resembled the existing tower layout, fog obscured scenery, and the transition failed to convey arrival. The disable was in progress, not confirmed; inspect current code and device state. [Task 3] [skysight memory]
+   130	
+     1	---
+     2	name: carsamba-studio
+     3	description: Carsamba oyununda çalışma düzenini standardize eder — hangi görevin hangi "atölye"ye ait olduğunu, karar/kanıt kayıtlarının nereye yazılacağını ve hangi sınırların değiştirilemeyeceğini belirler. GORSEL-*, DIYALOG-*, GAME_STUDIO.md, AI_REVIEW.md ile ilgili herhangi bir Carsamba görevine başlarken, ya da hangi atölyenin sorumlu olduğu belirsizse kullan.
+     4	---
+     5	
+     6	# Carsamba Studio — çalışma düzeni
+     7	
+     8	Bu beceri **genel bir agent paketi değildir**; yalnızca bu proje (Carsamba) için rol/kayıt/sınır tanımlarını tek yerde toplar. Yeni bir kod, asset veya davranış üretmez — mevcut çalışma biçimini standardize eder.
+     9	
+    10	## Dört atölye
+    11	
+    12	- **Atölye** — kod ve entegrasyon (fizik, oynanış, UI, asset'lerin koda bağlanması). Ana geliştirici rolü budur.
+    13	- **Görsel** — asset üretimi (sprite, arka plan, çevre elemanları). Asset'i üretmez, üretilmiş asset'i teslim alıp **entegre eder**.
+    14	- **Diyalog** — metin/yazı (oyun içi replikler, bildirimler, kopya metni). `src/game/copy.ts` gibi merkezi sabitlere yazılır.
+    15	- **Antigravity** — salt-okunur QA/tanı. Kod değiştirmez; yalnız okur, ölçer, teşhis eder (örn. koordinat/render zinciri incelemesi). Bulgusu bir sonraki adımı belirler, kendisi düzeltme yapmaz.
+    16	
+    17	Bir görev hangi atölyeye aitse yalnız onun sınırları içinde kal; diğer atölyelerin açık görevlerine, dosyalarına veya kararlarına müdahale etme.
+    18	
+    19	## İki kayıt dosyası, iki farklı amaç
+    20	
+    21	- **`GAME_STUDIO.md`** — karar ve kapsam kaydı: hangi görsel/diyalog/tasarım kararı alındı, hangi aşamadayız, sıradaki teslim ne. `TESLIM_HAZIR:` satırları buraya yazılır (bkz. aşağıdaki kural).
+    22	- **`AI_REVIEW.md`** — teknik kanıt kaydı: ölçüm, kod değişikliği, test sonucu, açık risk. Fizik/matematik incelemeleri için ayrıca `physics-evidence` becerisindeki yöntemi kullan (gerçek kodu çalıştır, gözlem/ölçüm/varsayım/simülasyon ayrımını koru).
+    23	
+    24	İkisini karıştırma: bir karar `AI_REVIEW.md`'ye, bir ölçüm/kanıt `GAME_STUDIO.md`'ye yazılmaz.
+    25	
+    26	## TESLIM_HAZIR satırı
+    27	
+    28	Bir iş **gerçekten bittiğinde** (ara ilerleme değil), `GAME_STUDIO.md`'nin SONUNA tek satır ekle:
+    29	
+    30	```
+    31	TESLIM_HAZIR: <görev kimliği> — <teslimin kısa adı ve dosya/rapor konumu>; <bekleyen kullanıcı kararı varsa belirt>.
+    32	```
+    33	
+    34	Bu satır koordinasyon tarafının otomatik bildirim alması içindir.
+    35	
+    36	## Platform sırası
+    37	
+    38	Doğrulama ve kabul her zaman **önce iPhone, sonra Android** sırasıyla ilerler. Android henüz doğrulanmamışsa bunu açıkça "doğrulanmadı" diye belirt; iPhone sonucunu Android için de geçerliymiş gibi sunma.
+    39	
+    40	## Asset entegrasyonu kuralı
+    41	
+    42	Kullanıcı kabulü olmadan hiçbir asset seti **aktif** (gerçek render ağacına bağlı) hale getirilmez. Kullanıcı bir set için "kabul edildi" demeden onu placeholder olarak bile oyuna bağlama; mimariyi/planı hazırlamak serbesttir, asset'i bağlamak değildir.
+    43	
+    44	## Asset teslim raporu zorunlu alanları
+    45	
+
+codex
+## Teşhis ve kediyle eşleme
+
+Yedi tekrar oynama koşulu öne çıkıyor: oyuncu kontrolü öğrenip ustalaşır, riskini kendisi ayarlar, iyi yaptığı şeyi görür, akıcı bir ritme girer, kişisel rekorunu zorlar veya yeni bir şeyi merak eder. Kedinin işi bu anları görünür ve keyifli kılmak olmalı; yeni bir hedef ya da ayrı bir oyun kuralı eklemek değil.
+
+1. **Kontrolü öğrenmek ve daha iyi kullanmak.** *Super Mario Bros.*’un ilk bölümünde düşman, soru işaretli blok ve mantar peş peşe görünür; oyuncu ne yapacağını ekrandan çıkarır. Byzantion’da kedi, amca basılı tuttukça kuyruğunu aynı ritimde kaldırır; oyuncu basılı tutuşuyla sıçrama mesafesi arasındaki ilişkiyi daha kolay okur. [World 1-1 tasarımı üzerine](https://www.gamedeveloper.com/design/how-miyamoto-built-i-super-mario-bros-i-legendary-world-1-1)
+
+2. **“Az kaldı” hissi ve hemen yeniden deneme.** *Flappy Bird*’de boruya yaklaşırken yapılan küçük zamanlama hatası turu bitirir; *Stack*’te kayan bloğu kulenin kenarına indirmek, bir sonraki parçayı daha dar bırakır. Byzantion’da tehlikeli bir inişte kedi irkilip sonra amcaya bakar; oyuncu kendi hatasını anlar ve “bu kez merkeze” diye yeniden başlar. [Flappy Bird yaratıcısıyla söyleşi](https://toucharcade.com/2014/07/21/flappy-bird-developer-answers-questions-at-gamelab-2014-warns-against-developers-being-able-to-repeat-his-success/), [Stack](https://www.youtube.com/watch?v=62wMiyt82ng)
+
+3. **Tek hamlede büyük başarı kurmak.** *Snow Bros.*’ta bir kar topunun ekrandaki düşmanları zincirleme biçimde süpürmesi ustalık hissi verir; oyuncu tek atışta temizlemeyi tekrar denemek ister. Byzantion’da art arda isabetli inişlerde kulelerdeki kediler peş peşe çatıdan çatıya sıçrayarak seriyi görsel olarak kutlar; oyuncu kendi temiz serisini sürdürmeye çalışır. [Toaplan’ın Snow Bros. açıklaması](https://www.toaplangames.co.jp/en/license/license-20.html)
+
+4. **Akış ve ritim.** *Alto’s Adventure*’da zıplama ve numaralar, yokuşun akışıyla birleşir; oyuncu düğmeleri değil hareketin ritmini hissetmeye başlar. Byzantion’da temiz inişlerde yakındaki kedinin gerinip kuyruğunu savurması, iniş-zıplama arasına küçük bir ritmik görsel eşlik koyar; kediye dokunmak ya da onu kovalamak gerekmez. [Team Alto söyleşisi](https://www.pocketgamer.com/altos-odyssey/interview-a-closer-look-at-team-altos-stunning-sequel-altos-odyssey/)
+
+5. **Kişisel rekoru bir hamle geçmek.** *Crossy Road*’da her yeni adım rekor ihtimalini uzatır; bir araba ya da tren geldiğinde oyuncu son bir boşluk arar. Byzantion’da düşüşten sonra skorla kişisel rekor aynı anda görünür, yakın bir kedinin bakışı da kısa bir tepki verir; oyuncu yeni turda yalnızca bir kule daha geçmeyi dener. [Crossy Road’un kısa oturum ve skor döngüsü](https://time.com/3602328/crossy-road-iphone/)
+
+6. **İlerleme hissi, ama oyunun önüne geçmeyen türden.** *Superfrog*’da meyve ve madeni paralar bölüm sonu ödülünü etkiler; *Jetpack Joyride* görevleri kısa koşulara somut ara amaçlar verir. Byzantion’da kedi, normal bir koşu sonunda o turda görülen kedi türünü albüme ekleyebilir; oyuncu rastgele beliren kediler için çatıdan sapmaz, yalnızca bir sonrakini merak eder. [Superfrog el kitabı](https://www.lemonamiga.com/doc/superfrog/1589), [Jetpack Joyride tasarımcısının anlatımı](https://www.youtube.com/watch?v=mxHkXADm3gU)
+
+7. **Baskısız merak ve sevimli bir geri dönüş nedeni.** *Neko Atsume*’de oyuncu bahçeye eşya bırakır, sonra gelen kedileri görür; geliştiriciler seriyi “gevşekçe keyifli” bir deneyim olarak tarif ediyor. Byzantion’da kedi, beklenmedik ama güvenli bir çatı köşesinde uyuklar ya da kendini temizler; oyuncu onu fark edip gülümser, fakat kedi yüzünden zıplama kararını değiştirmek zorunda kalmaz. [Neko Atsume geliştiricileriyle söyleşi](https://www.meta.com/blog/neko-atsume-interview/)
+
+## Tekrar oynama isteğini öldürenler
+
+- Kedinin düşen amcayı kurtarması, düşmenin sonucunu anlamsızlaştırır; bu fikir zaten denenip beğenilmedi.
+- Kediyi kovalamak, mama toplamak ya da belirli bir hedefe yönelmek ana zıplama döngüsünü böler; bunlar da önceki denemelerde istenmeyen yönlerdi.
+- Kedinin iniş yüzeyini kapatması, çarpışma yaratması veya oyuncuyu son anda yanıltması başarısızlığı haksız hissettirir.
+- Her turda aynı animasyonu görmek kediyi yeniden süs eşyasına indirger; çok sık veya uzun animasyon görmekse zıplama ritmini keser.
+- Yalnızca koleksiyon için uzun süre oynamaya zorlamak, kediyi sevimli keşiften yapılacaklar listesine çevirir.
+
+## Byzantion için en güçlü üç koşul
+
+1. **Kişisel rekor ve “bir kule daha”:** Bu, mevcut puan ve düşüş döngüsüne doğrudan oturur; yeni kontrol veya hedef tur gerektirmez. Kedi, rekoru takip eden kısa bir görsel tepki olarak kalmalı.
+
+2. **Oyuncunun kendi ustalığını görmesi:** Oyuncu basılı tutuşuyla mesafeyi ayarlıyor; isabetli iniş serisinin kedilerce kutlanması, zaten var olan beceriyi görünür yapar. Karşılığında oyun fiziği ya da iniş kuralı değişmez.
+
+3. **Kedileri baskısız keşfetmek:** Farklı çatılarda farklı kediler görmek karakterin İstanbul’daki dünyasını canlılaştırır ve geri dönüş için küçük bir merak bırakır. Albüm varsa bile kediler kendiliğinden kaydedilmeli; toplamak için rota, mama veya özel görev eklenmemeli.
+
+Bu öneriler araştırma temelli tasarım hipotezleri; henüz Byzantion’da denenmiş sonuç değiller. Önce telefonda, kedilerin zıplama okunaklılığını bozup bozmadığını ve birkaç tur sonra hâlâ hoş bir sürpriz olup olmadığını gözlemlemek gerekir.
+
+
+tokens used
+51.964
+## Teşhis ve kediyle eşleme
+
+Yedi tekrar oynama koşulu öne çıkıyor: oyuncu kontrolü öğrenip ustalaşır, riskini kendisi ayarlar, iyi yaptığı şeyi görür, akıcı bir ritme girer, kişisel rekorunu zorlar veya yeni bir şeyi merak eder. Kedinin işi bu anları görünür ve keyifli kılmak olmalı; yeni bir hedef ya da ayrı bir oyun kuralı eklemek değil.
+
+1. **Kontrolü öğrenmek ve daha iyi kullanmak.** *Super Mario Bros.*’un ilk bölümünde düşman, soru işaretli blok ve mantar peş peşe görünür; oyuncu ne yapacağını ekrandan çıkarır. Byzantion’da kedi, amca basılı tuttukça kuyruğunu aynı ritimde kaldırır; oyuncu basılı tutuşuyla sıçrama mesafesi arasındaki ilişkiyi daha kolay okur. [World 1-1 tasarımı üzerine](https://www.gamedeveloper.com/design/how-miyamoto-built-i-super-mario-bros-i-legendary-world-1-1)
+
+2. **“Az kaldı” hissi ve hemen yeniden deneme.** *Flappy Bird*’de boruya yaklaşırken yapılan küçük zamanlama hatası turu bitirir; *Stack*’te kayan bloğu kulenin kenarına indirmek, bir sonraki parçayı daha dar bırakır. Byzantion’da tehlikeli bir inişte kedi irkilip sonra amcaya bakar; oyuncu kendi hatasını anlar ve “bu kez merkeze” diye yeniden başlar. [Flappy Bird yaratıcısıyla söyleşi](https://toucharcade.com/2014/07/21/flappy-bird-developer-answers-questions-at-gamelab-2014-warns-against-developers-being-able-to-repeat-his-success/), [Stack](https://www.youtube.com/watch?v=62wMiyt82ng)
+
+3. **Tek hamlede büyük başarı kurmak.** *Snow Bros.*’ta bir kar topunun ekrandaki düşmanları zincirleme biçimde süpürmesi ustalık hissi verir; oyuncu tek atışta temizlemeyi tekrar denemek ister. Byzantion’da art arda isabetli inişlerde kulelerdeki kediler peş peşe çatıdan çatıya sıçrayarak seriyi görsel olarak kutlar; oyuncu kendi temiz serisini sürdürmeye çalışır. [Toaplan’ın Snow Bros. açıklaması](https://www.toaplangames.co.jp/en/license/license-20.html)
+
+4. **Akış ve ritim.** *Alto’s Adventure*’da zıplama ve numaralar, yokuşun akışıyla birleşir; oyuncu düğmeleri değil hareketin ritmini hissetmeye başlar. Byzantion’da temiz inişlerde yakındaki kedinin gerinip kuyruğunu savurması, iniş-zıplama arasına küçük bir ritmik görsel eşlik koyar; kediye dokunmak ya da onu kovalamak gerekmez. [Team Alto söyleşisi](https://www.pocketgamer.com/altos-odyssey/interview-a-closer-look-at-team-altos-stunning-sequel-altos-odyssey/)
+
+5. **Kişisel rekoru bir hamle geçmek.** *Crossy Road*’da her yeni adım rekor ihtimalini uzatır; bir araba ya da tren geldiğinde oyuncu son bir boşluk arar. Byzantion’da düşüşten sonra skorla kişisel rekor aynı anda görünür, yakın bir kedinin bakışı da kısa bir tepki verir; oyuncu yeni turda yalnızca bir kule daha geçmeyi dener. [Crossy Road’un kısa oturum ve skor döngüsü](https://time.com/3602328/crossy-road-iphone/)
+
+6. **İlerleme hissi, ama oyunun önüne geçmeyen türden.** *Superfrog*’da meyve ve madeni paralar bölüm sonu ödülünü etkiler; *Jetpack Joyride* görevleri kısa koşulara somut ara amaçlar verir. Byzantion’da kedi, normal bir koşu sonunda o turda görülen kedi türünü albüme ekleyebilir; oyuncu rastgele beliren kediler için çatıdan sapmaz, yalnızca bir sonrakini merak eder. [Superfrog el kitabı](https://www.lemonamiga.com/doc/superfrog/1589), [Jetpack Joyride tasarımcısının anlatımı](https://www.youtube.com/watch?v=mxHkXADm3gU)
+
+7. **Baskısız merak ve sevimli bir geri dönüş nedeni.** *Neko Atsume*’de oyuncu bahçeye eşya bırakır, sonra gelen kedileri görür; geliştiriciler seriyi “gevşekçe keyifli” bir deneyim olarak tarif ediyor. Byzantion’da kedi, beklenmedik ama güvenli bir çatı köşesinde uyuklar ya da kendini temizler; oyuncu onu fark edip gülümser, fakat kedi yüzünden zıplama kararını değiştirmek zorunda kalmaz. [Neko Atsume geliştiricileriyle söyleşi](https://www.meta.com/blog/neko-atsume-interview/)
+
+## Tekrar oynama isteğini öldürenler
+
+- Kedinin düşen amcayı kurtarması, düşmenin sonucunu anlamsızlaştırır; bu fikir zaten denenip beğenilmedi.
+- Kediyi kovalamak, mama toplamak ya da belirli bir hedefe yönelmek ana zıplama döngüsünü böler; bunlar da önceki denemelerde istenmeyen yönlerdi.
+- Kedinin iniş yüzeyini kapatması, çarpışma yaratması veya oyuncuyu son anda yanıltması başarısızlığı haksız hissettirir.
+- Her turda aynı animasyonu görmek kediyi yeniden süs eşyasına indirger; çok sık veya uzun animasyon görmekse zıplama ritmini keser.
+- Yalnızca koleksiyon için uzun süre oynamaya zorlamak, kediyi sevimli keşiften yapılacaklar listesine çevirir.
+
+## Byzantion için en güçlü üç koşul
+
+1. **Kişisel rekor ve “bir kule daha”:** Bu, mevcut puan ve düşüş döngüsüne doğrudan oturur; yeni kontrol veya hedef tur gerektirmez. Kedi, rekoru takip eden kısa bir görsel tepki olarak kalmalı.
+
+2. **Oyuncunun kendi ustalığını görmesi:** Oyuncu basılı tutuşuyla mesafeyi ayarlıyor; isabetli iniş serisinin kedilerce kutlanması, zaten var olan beceriyi görünür yapar. Karşılığında oyun fiziği ya da iniş kuralı değişmez.
+
+3. **Kedileri baskısız keşfetmek:** Farklı çatılarda farklı kediler görmek karakterin İstanbul’daki dünyasını canlılaştırır ve geri dönüş için küçük bir merak bırakır. Albüm varsa bile kediler kendiliğinden kaydedilmeli; toplamak için rota, mama veya özel görev eklenmemeli.
+
+Bu öneriler araştırma temelli tasarım hipotezleri; henüz Byzantion’da denenmiş sonuç değiller. Önce telefonda, kedilerin zıplama okunaklılığını bozup bozmadığını ve birkaç tur sonra hâlâ hoş bir sürpriz olup olmadığını gözlemlemek gerekir.
+
+
