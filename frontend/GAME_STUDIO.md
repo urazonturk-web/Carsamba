@@ -2131,3 +2131,11 @@ TESLIM_HAZIR: AMAC-GELIR — 6 editörün amaç + gelir planı (Jeton, Mahalle B
 TESLIM_HAZIR: EKONOMI-BECERI — jeton/seviye/sıralama için beceri araştırması frontend/ai_review_evidence/EKONOMI-BECERI-2026-11-29/ARASTIRMA.md; kullanıcı kurulacak beceriyi onaylayacak.
 TESLIM_HAZIR: EKONOMI-BECERI-KURULUM — gd-economy-balance + gd-pacing-progression frontend/.claude/skills içine kuruldu (MIT, 806dcf8), sim ve curve test edildi; Jeton fiyat/seviye kilidi konuşması kullanıcıyı bekliyor.
 TESLIM_HAZIR: GERCEK-ZAMANLI-ARASTIRMA — Game Center canlı yarış araştırması ai_review_evidence/GERCEK-ZAMANLI-2026-11-29/ARASTIRMA.md; mevcut byzantion-gamecenter modülüne GKMatch eklenecek; otomatik eşleşme ve 'Kedi kimin?' denemesi kullanıcı kararını bekliyor.
+
+## KARAR — Canlı yarış kuralları (2026-11-29)
+- Altyapı: Game Center gerçek zamanlı maç (GKMatch), kendi `modules/byzantion-gamecenter` modülüne eklenecek; kendi sunucu yok. Araştırma: ai_review_evidence/GERCEK-ZAMANLI-2026-11-29/ARASTIRMA.md.
+- Eşleşme: arkadaşa Game Center daveti VEYA rastgele otomatik eşleşme (kullanıcı onayladı). 20–30 sn'de rakip yoksa hayalet yarışa düşer.
+- Düşme kuralı: "Düşen, ikinizden geride olanın bir kule gerisinden başlar." Öndeki düşerse arkadakinin bir gerisine iner; arkadaki düşerse kendi kulesinin bir gerisine iner.
+- Bitiş: 25. kuleye ilk varan kazanır.
+- Bekleyen: "Kedi kimin?" (kedili kuleye ilk inen kediyi alır, düşenin kedisi rakibe geçer, sonda kedi kimdeyse Jeton bonusu) — tarayıcı denemesi kullanıcı kararını bekliyor; Jeton bonusu puan kuralı onayı ister.
+- Değişmeyen: zıplama fiziği, kamera, çatı silüeti, çarpışma, kule üretimi.
