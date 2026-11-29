@@ -2140,3 +2140,4 @@ TESLIM_HAZIR: GERCEK-ZAMANLI-ARASTIRMA — Game Center canlı yarış araştırm
 - Bekleyen: "Kedi kimin?" (kedili kuleye ilk inen kediyi alır, düşenin kedisi rakibe geçer, sonda kedi kimdeyse Jeton bonusu) — tarayıcı denemesi kullanıcı kararını bekliyor; Jeton bonusu puan kuralı onayı ister.
 - Değişmeyen: zıplama fiziği, kamera, çatı silüeti, çarpışma, kule üretimi.
 TESLIM_HAZIR: KEDI-KIMIN-DENEME — tarayıcı his denemesi ai_review_evidence/KEDI-KIMIN-DENEME-2026-11-29/index.html (canlı yarış kuralları + kedi el değiştirme, bot rakip; gerçek fizik değil); kullanıcı oynayıp karar verecek.
+TESLIM_HAZIR: CANLI-YARIS-1 — canlı yarış kuralları + 'Kedi kimin?' + yalnız geliştirmede test rakibi (src/game/canli.ts, app/index.tsx; kanıt ai_review_evidence/CANLI-YARIS-2026-11-29/, test 26/26); simülatörde doğrulandı, telefonda denenmedi; 2. aşama Game Center eşleşmesi ikinci cihaz bekliyor.

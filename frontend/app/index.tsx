@@ -82,6 +82,7 @@ import { SEMSIYE_ON, SEMSIYE_TEST, umbrellaMode } from "../src/game/semsiye";
 import { OPEN_METEO_FALLBACK, fromApple, seasonFor, SEASON_NAME, type Season } from "../src/game/istanbul";
 import { ISTANBUL_ON, WEATHER_TEST_TAP, WEATHER_CACHE_KEY, WEATHER_TOAST_KEY, WEATHER_STALE_MS, WEATHER_REFRESH_MS, WEATHER_TEST_CYCLE, realSkyStep, moonInfo, fetchWeather, parseWeather, weatherStamp, weatherLine, trDayKey, type IstWeather } from "../src/game/istanbul";
 import { SkyWeather, PrecipLayer } from "../src/game/WeatherLayer";
+import { CANLI_ON, CANLI_OTO, CANLI_TEST_RAKIP, CANLI_BITIS, CANLI_KEDI_KULE, CANLI_BALIK, CANLI_GECIKME_MS, BEN, RAKIP, KIMSE, canliYeni, canliInis, canliDusus, canliDogus, kediSonucMetni, testRakipYeni, testRakipAdim, type CanliDurum, type TestRakip, type Sahip } from "../src/game/canli";
 import { YARIS_ON, RACE_MS, RESPAWN_MS, EV_LAUNCH, EV_LAND, EV_FALL, EV_RESPAWN, pushEvent, encodeRace, decodeRace, compareRace, clockText, type RaceData, type RaceLog, type RaceSummary } from "../src/game/yaris";
 // AÇILIŞ (2026-11-17, kullanıcı videosu 10-52-11: "ilk 2 saniye kötü gözüküyor"): iPhone açılış ekranındaki
 // görsel küçük bir kutuda çıkıyor, ardından eski, farklı ölçekli bulanık bir geçiş görseli geliyordu. Artık açılış
@@ -395,7 +396,7 @@ const AnimatedImage = Animated.createAnimatedComponent(Image);
 const BG_SCROLL_TEST = true as boolean;
 const BG_SCROLL_RATIO = 0.45;
 const BG_SCROLL_TILES = 4;
-const BUILD_TAG = PERF_PROBE ? "" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
+const BUILD_TAG = PERF_PROBE ? "" : CANLI_TEST_RAKIP ? "CANLI YARIS v1 (TEST RAKIBI)" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
 const DIAG_MAX_EXAMPLES = 6;
 const HOUSE_AB_FROZEN = false as boolean;
 // REVIZYON-066 experiment (one variable): expo-linear-gradient's iOS layer
@@ -831,6 +832,8 @@ type RaceState = {
   seed: number; startedAt: number; pausedAt: number; pausedTotal: number; ended: boolean; waiting: boolean;
   far: number; best: number; runs: number; log: RaceLog;
   ghost: RaceData | null; oppName: string; matchID?: string;
+  // CANLI YARIŞ: kurallar durumu + rakip olay akışı (1. aşamada test rakibi doldurur, 2. aşamada GKMatch).
+  canli?: { d: CanliDurum; rivalLog: RaceLog; bot: TestRakip | null; respawnAt: number };
 };
 function raceElapsed(rc: RaceState) {
   return (rc.pausedAt || Date.now()) - rc.startedAt - rc.pausedTotal;
@@ -851,8 +854,9 @@ const RaceHud = memo(function RaceHud(props: {
   tick: () => void;
   onTimeUp: () => void;
   bottom: number;
+  top?: number;
 }) {
-  const { raceRef, ghostRef, towerRef, tick, onTimeUp, bottom } = props;
+  const { raceRef, ghostRef, towerRef, tick, onTimeUp, bottom, top } = props;
   const [, force] = useState(0);
   useEffect(() => {
     let last = "";
@@ -860,16 +864,42 @@ const RaceHud = memo(function RaceHud(props: {
       const rc = raceRef.current;
       if (!rc || rc.ended) return;
       tick();
+      if (rc.ended) return;
       const left = RACE_MS - raceElapsed(rc);
-      if (left <= 0) { onTimeUp(); return; }
+      if (!rc.canli && left <= 0) { onTimeUp(); return; } // canlı yarışta süre yok
       const g = ghostRef.current;
-      const key = `${clockText(left)}|${towerRef.current}|${rc.far}|${g.tower}|${g.far}`;
+      const cd = rc.canli?.d;
+      const key = `${rc.canli ? "" : clockText(left)}|${towerRef.current}|${rc.far}|${g.tower}|${g.far}|${cd ? `${cd.ben}|${cd.rakip}|${cd.kedi}` : ""}`;
       if (key !== last) { last = key; force((n) => n + 1); }
     }, 100);
     return () => clearInterval(id);
   }, [raceRef, ghostRef, towerRef, tick, onTimeUp]);
   const rc = raceRef.current;
   if (!rc) return null;
+  if (rc.canli) {
+    // CANLI YARIŞ: üstte 0..25 şeridi, iki oyuncu + kedi işareti.
+    const d = rc.canli.d;
+    const rk = ghostRef.current.tower;
+    const pos = (k: number) => `${Math.min(100, Math.max(0, (k / CANLI_BITIS) * 100))}%` as const;
+    const kediK = d.kedi === BEN ? d.ben : d.kedi === RAKIP ? rk : CANLI_KEDI_KULE;
+    return (
+      <View pointerEvents="none" style={{ position: "absolute", left: 60, right: 16, top: top ?? 90, alignItems: "center", zIndex: 40 }} testID="canli-hud">
+        <View style={{ width: "100%", maxWidth: 420, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: "rgba(42,27,18,0.78)" }}>
+          <Text style={{ color: "#fff", fontSize: 14, fontWeight: "900", textAlign: "center" }} numberOfLines={1}>
+            Sen {Math.min(d.ben, CANLI_BITIS)}/{CANLI_BITIS} · Rakip {Math.min(rk, CANLI_BITIS)}/{CANLI_BITIS}
+          </Text>
+          <View style={{ height: 8, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.18)", marginTop: 10, marginBottom: 4, marginHorizontal: 7 }}>
+            {CANLI_BALIK.map((b) => <View key={b} style={{ position: "absolute", top: 1, width: 6, height: 6, marginLeft: -3, borderRadius: 3, backgroundColor: "#7fc4e8", left: pos(b) }} />)}
+            <Text style={{ position: "absolute", top: -12, fontSize: 14, marginLeft: -9, left: pos(kediK) }}>🐈</Text>
+            <View style={{ position: "absolute", top: -3, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: "#b9a0ff", left: pos(rk) }} />
+            <View style={{ position: "absolute", top: -3, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: "#ff9a3c", borderWidth: 2, borderColor: "#fff", left: pos(d.ben) }} />
+            <Text style={{ position: "absolute", top: -6, right: -10, fontSize: 12 }}>🏁</Text>
+          </View>
+          {CANLI_TEST_RAKIP && <Text style={{ color: "#ffd66b", fontSize: 11, fontWeight: "900", textAlign: "center", marginTop: 2 }}>TEST RAKİBİ</Text>}
+        </View>
+      </View>
+    );
+  }
   const left = RACE_MS - raceElapsed(rc);
   const g = ghostRef.current;
   const me = towerRef.current;
@@ -1362,10 +1392,13 @@ export default function Game() {
   const raceRef = useRef<RaceState | null>(null);
   const ghostRef = useRef({ idx: 0, tower: 0, far: 0, falling: false });
   const [raceOn, setRaceOn] = useState(false);
-  const [raceResult, setRaceResult] = useState<null | { me: RaceSummary; opp: RaceSummary | null; oppName: string; seed: number; race: string }>(null);
+  const [raceResult, setRaceResult] = useState<null | { me: RaceSummary; opp: RaceSummary | null; oppName: string; seed: number; race: string; canli?: { kazanan: Sahip; ben: number; rakip: number; kedi: Sahip } }>(null);
   const [sheetMode, setSheetMode] = useState<"score" | "race">("score");
   const respawnTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const restartRef = useRef<() => void>(() => {});
+  // CANLI YARIŞ: kural olaylarını tek yerden işler (onLanding/onGameOver/advanceGhost'tan; tanımı aşağıda).
+  const canliOtoRef = useRef<() => void>(() => {});
+  const canliOlayRef = useRef<(kim: 0 | 1, tur: "inis" | "dusus" | "dogus", kule: number, oran: number) => number>(() => 0);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const showToast = useCallback((t: string) => {
     setToast(t);
@@ -1731,6 +1764,8 @@ export default function Game() {
   const gToId = useSharedValue(0);
   const gToR = useSharedValue(0.5);
   const gProg = useSharedValue(0);
+  // CANLI YARIŞ: kedinin sahibi (-2 kapalı, -1 4. kulede bekliyor, 0 ben, 1 rakip) + balık tabelaları görünür mü.
+  const cKedi = useSharedValue(-2);
   // KURUKAFA (2026-11-16)
   const skullX = useSharedValue(0);
   const skullY = useSharedValue(0);
@@ -1886,7 +1921,7 @@ export default function Game() {
   // (deterministic-seed hook for future shared-map modes). Snaps the camera
   // into place so restart is instant with no slide.
   // ------------------------------------------------------------------------
-  const initWorld = useCallback((seed?: number) => {
+  const initWorld = useCallback((seed?: number, startAt = 0) => {
     const seedVal =
       (seed !== undefined
         ? seed
@@ -1894,7 +1929,7 @@ export default function Game() {
     seedRef.current = seedVal;
     // Native SharedValue writes from JS are asynchronous. Build and publish
     // the entire round on the UI thread before rendering or advancing it.
-    runOnUI((seedVal: number) => {
+    runOnUI((seedVal: number, startAt: number) => {
       "worklet";
       running.value = 0;
       const s = CONFIG.cameraZoom;
@@ -1913,7 +1948,7 @@ export default function Game() {
           // so the very first tower's cap sits at a moderate height instead of
           // the long asset's much taller one.
           ?? { id: TEST_START_TOWER, x: 0, topY: 0, width: CONFIG.startTowerWidth, cat: 0, visualType: "normal" as PlatformVisualType };
-      const list: any[] = [first];
+      let list: any[] = [first];
 
       // Reference video: character's rest stance sits ~0.53-0.58 of the way
       // across the first tower's width (measured from two frame features,
@@ -1942,6 +1977,21 @@ export default function Game() {
         // GORSEL-017: the entire course for this delivery IS this fixed
         // list -- no procedural spawn-ahead, no infinite generation.
         for (let i = 1; i < FIXED_PANEL_PLATFORMS.length; i++) list.push(FIXED_PANEL_PLATFORMS[i]);
+      } else if (startAt > 0) {
+        // CANLI YARIŞ yeniden doğuş: aynı tohumla kuleleri 0'dan aynen üret (RNG akışı aynı), startAt kulesine
+        // + normal ileri tamponuna kadar; sonra startAt-1'den öncekileri at. Amca + kamera startAt kulesinde.
+        while (list.length <= startAt) list.push(makeNextPlatform(list[list.length - 1], TEST_START_TOWER + list.length));
+        const sp = list[startAt];
+        const sx = sp.x + sp.width * 0.5;
+        while (list[list.length - 1].x + list[list.length - 1].width < sx + viewW + CONFIG.spawnAhead || list.length < startAt + 3) {
+          list.push(makeNextPlatform(list[list.length - 1], TEST_START_TOWER + list.length));
+        }
+        idCounter.value = TEST_START_TOWER + list.length;
+        list = list.slice(startAt - 1);
+        px.value = sx;
+        py.value = sp.topY - PH / 2;
+        baseY.value = sp.topY;
+        kAmcaX.value = sp.x + sp.width * 0.55;
       } else {
         // Pre-generate the whole visible route + buffer so the next towers already
         // exist and are on-screen before the first jump.
@@ -1957,10 +2007,17 @@ export default function Game() {
           list.push(makeNextPlatform(list[list.length - 1], TEST_START_TOWER + list.length));
         }
       }
-      idCounter.value = TEST_START_TOWER + list.length;
-      lastLandedId.value = TEST_START_TOWER;
-      standingPlatformId.value = first.id;
-      standingPlatformIsChimney.value = first.visualType === "chimney";
+      if (startAt > 0 && !USE_FIXED_PANEL_COURSE) {
+        const sp = list[1];
+        lastLandedId.value = sp.id;
+        standingPlatformId.value = sp.id;
+        standingPlatformIsChimney.value = sp.visualType === "chimney";
+      } else {
+        idCounter.value = TEST_START_TOWER + list.length;
+        lastLandedId.value = TEST_START_TOWER;
+        standingPlatformId.value = first.id;
+        standingPlatformIsChimney.value = first.visualType === "chimney";
+      }
       platforms.value = list;
       housePlatformsFrozen.value = list;
 
@@ -1978,7 +2035,7 @@ export default function Game() {
       camXR.value = camX.value;
       running.value = 1;
       runOnJS(setGameReady)(true);
-    })(seedVal);
+    })(seedVal, startAt);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [W, H]);
 
@@ -2000,6 +2057,7 @@ export default function Game() {
     let durakKonustu = false; // HAREKET "tek sözcü": durak bandı/komşu konuşuyorsa amca poz yapmaz
     const rcL = raceRef.current;
     if (YARIS_ON && rcL && !rcL.ended) pushEvent(rcL.log, raceElapsed(rcL), EV_LAND, landedId, ratio);
+    if (YARIS_ON && rcL && !rcL.ended && rcL.canli) canliOlayRef.current(BEN, "inis", landedId, ratio);
     if (DURAK_SEFER) {
       lastTowerRef.current = landedId;
       const before = stopsPassed(landedId - towersCrossed);
@@ -2254,6 +2312,9 @@ export default function Game() {
       rc.best = Math.max(rc.best, scoreRef.current);
       rc.runs += 1;
       rc.waiting = true;
+      // CANLI YARIŞ: düşen, ikinizden geride olanın bir kule gerisinden başlar (baştan değil).
+      const dogus = rc.canli ? canliOlayRef.current(BEN, "dusus", lastTowerRef.current, 0) : TEST_START_TOWER;
+      if (rc.canli) rc.canli.respawnAt = dogus;
       setStopBanner(null);
       setBridgeStrip(null);
       setArrivalCard(null);
@@ -2266,7 +2327,8 @@ export default function Game() {
         const r = raceRef.current;
         if (!r || r.ended) return;
         r.waiting = false;
-        pushEvent(r.log, raceElapsed(r), EV_RESPAWN, TEST_START_TOWER);
+        pushEvent(r.log, raceElapsed(r), EV_RESPAWN, dogus);
+        if (r.canli) canliOlayRef.current(BEN, "dogus", dogus, 0.5);
         restartRef.current();
       }, RESPAWN_MS);
       return;
@@ -2459,7 +2521,9 @@ export default function Game() {
     setPerfectVisible(false);
     if (MARTI_ON) martiIzin.value = (YARIS_ON && raceRef.current && !raceRef.current.ended) || (MEYDAN_ON && challengeRef.current) ? 0 : 1;
     if (YARIS_ON && raceRef.current && !raceRef.current.ended) {
-      initWorld(raceRef.current.seed);
+      const ca = raceRef.current.canli;
+      if (ca && ca.respawnAt > 0) lastTowerRef.current = ca.respawnAt;
+      initWorld(raceRef.current.seed, ca ? ca.respawnAt : 0);
     } else if (MEYDAN_ON && challengeRef.current) {
       initWorld(challengeRef.current.seed);
     } else if (DAILY_MAP && modeRef.current === "daily") {
@@ -2481,7 +2545,7 @@ export default function Game() {
   restartRef.current = restart;
 
   // HAYALET YARIŞ: başlat / hayaleti ilerlet / bitir.
-  const startRace = useCallback((opts: { seed?: number; ghost?: RaceData | null; oppName?: string; matchID?: string }) => {
+  const startRace = useCallback((opts: { seed?: number; ghost?: RaceData | null; oppName?: string; matchID?: string; canli?: boolean }) => {
     challengeRef.current = null;
     setChallenge(null);
     if (respawnTimer.current) clearTimeout(respawnTimer.current);
@@ -2489,14 +2553,17 @@ export default function Game() {
     raceRef.current = {
       seed, startedAt: Date.now(), pausedAt: 0, pausedTotal: 0, ended: false, waiting: false,
       far: 0, best: 0, runs: 0, log: [], ghost: opts.ghost ?? null, oppName: opts.oppName ?? "", matchID: opts.matchID,
+      canli: opts.canli ? { d: canliYeni(), rivalLog: [], bot: CANLI_TEST_RAKIP ? testRakipYeni(seed ^ 0x5bd1e995) : null, respawnAt: 0 } : undefined,
     };
+    cKedi.value = opts.canli ? KIMSE : -2;
+    if (CANLI_OTO && opts.canli) setTimeout(() => canliOtoRef.current(), 1800);
     ghostRef.current = { idx: 0, tower: TEST_START_TOWER, far: 0, falling: false };
     cancelAnimation(gProg);
     gMode.value = 0;
     gFromId.value = TEST_START_TOWER;
     gFromR.value = 0.5;
     gProg.value = 0;
-    gOn.value = opts.ghost ? 1 : 0;
+    gOn.value = opts.canli ? 2 : opts.ghost ? 1 : 0;
     raceLive.value = 1;
     setRaceResult(null);
     setRaceOn(true);
@@ -2506,10 +2573,13 @@ export default function Game() {
 
   const advanceGhost = useCallback(() => {
     const rc = raceRef.current;
-    if (!rc || rc.ended || !rc.ghost) return;
-    const log = rc.ghost.log;
+    if (!rc || rc.ended || (!rc.ghost && !rc.canli)) return;
+    const ca = rc.canli;
+    // CANLI YARIŞ: test rakibi olay üretir; rakip olayları sabit gecikmeyle oynatılır.
+    if (ca && ca.bot) testRakipAdim(ca.bot, raceElapsed(rc), ca.rivalLog, ca.d.ben, ca.d.kedi === BEN);
+    const log = ca ? ca.rivalLog : rc.ghost!.log;
     const g = ghostRef.current;
-    const now = raceElapsed(rc);
+    const now = raceElapsed(rc) - (ca ? CANLI_GECIKME_MS : 0);
     const fall = () => {
       g.falling = true;
       gMode.value = 2;
@@ -2519,6 +2589,7 @@ export default function Game() {
     while (g.idx + 3 < log.length && log[g.idx] <= now) {
       const t = log[g.idx], k = log[g.idx + 1], tw = log[g.idx + 2], r = log[g.idx + 3] / 1000;
       const n = g.idx + 4 + 3 < log.length ? g.idx + 4 : -1;
+      if (ca && k === EV_LAUNCH && n < 0) break; // canlı akış: sıçramanın sonu (iniş/düşüş) gelmeden oynatma
       if (k === EV_LAUNCH) {
         const nk = n >= 0 ? log[n + 1] : -1;
         const nt = n >= 0 ? log[n] : t + 600;
@@ -2540,18 +2611,23 @@ export default function Game() {
         g.falling = false;
         g.tower = tw;
         g.far = Math.max(g.far, tw);
+        if (ca) canliOlayRef.current(RAKIP, "inis", tw, r);
       } else if (k === EV_FALL) {
         if (!g.falling) fall();
+        if (ca) canliOlayRef.current(RAKIP, "dusus", tw, 0);
       } else if (k === EV_RESPAWN) {
+        // Eski hayalet kayıtlarında kule = TEST_START_TOWER; canlı yarışta doğuş kulesi olayda gelir.
         cancelAnimation(gProg);
-        gFromId.value = TEST_START_TOWER;
+        gFromId.value = tw;
         gFromR.value = 0.5;
         gMode.value = 0;
         gProg.value = 0;
         g.falling = false;
-        g.tower = TEST_START_TOWER;
+        g.tower = tw;
+        if (ca) canliOlayRef.current(RAKIP, "dogus", tw, 0.5);
       }
       g.idx += 4;
+      if (rc.ended) break;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -2592,6 +2668,56 @@ export default function Game() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // CANLI YARIŞ: 25. kuleye ilk inen kazanır; sonuç kartı kedinin kimde kaldığını söyler (puan/Jeton yok).
+  const endCanli = useCallback(() => {
+    const rc = raceRef.current;
+    if (!rc || rc.ended || !rc.canli) return;
+    rc.ended = true;
+    if (respawnTimer.current) clearTimeout(respawnTimer.current);
+    runOnUI(() => {
+      "worklet";
+      running.value = 0;
+      raceLive.value = 0;
+    })();
+    cancelAnimation(gProg);
+    gOn.value = 0;
+    cKedi.value = -2;
+    const d = rc.canli.d;
+    setStopBanner(null);
+    setBridgeStrip(null);
+    setArrivalCard(null);
+    if (KURUKAFA_ON) setSkullHud(null);
+    if (SFX_ON && FART_TRIAL) stopFart();
+    if (SFX_ON) playSfx("record");
+    if (Platform.OS !== "web") Haptics.notificationAsync(d.kazanan === BEN ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
+    setRaceOn(false);
+    setRaceResult({
+      me: { far: d.ben, best: scoreRef.current, runs: rc.runs }, opp: null, oppName: CANLI_TEST_RAKIP ? "TEST RAKİBİ" : rc.oppName, seed: rc.seed, race: "",
+      canli: { kazanan: d.kazanan, ben: d.ben, rakip: ghostRef.current.tower, kedi: d.kedi },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const canliOlay = useCallback((kim: 0 | 1, tur: "inis" | "dusus" | "dogus", kule: number, oran: number) => {
+    const rc = raceRef.current;
+    const ca = rc?.canli;
+    if (!rc || rc.ended || !ca) return 0;
+    let sonuc = 0;
+    let olay: string | null = null;
+    if (tur === "inis") olay = canliInis(ca.d, kim, kule, oran);
+    else if (tur === "dusus") { const r = canliDusus(ca.d, kim); sonuc = r.kule; olay = r.olay; }
+    else canliDogus(ca.d, kim, kule);
+    cKedi.value = ca.d.kedi;
+    if (CANLI_OTO && kim === BEN && tur !== "dusus") setTimeout(() => canliOtoRef.current(), tur === "dogus" ? 1500 : 900);
+    if (olay === "aldi") showToast(kim === BEN ? "🐈 Kedi seninle geliyor!" : "🐈 Kediyi rakip kaptı");
+    else if (olay === "caldi") showToast(kim === BEN ? "🐟 Kıl payı! Kediyi geri aldın" : "🐟 Rakip kıl payı indi, kedi ona geçti");
+    else if (olay === "gecti") showToast(kim === BEN ? "🐈 Düştün, kedi rakibe geçti" : "🐈 Rakip düştü, kedi sana geçti");
+    if (ca.d.bitti) setTimeout(() => endCanli(), kim === BEN ? 500 : 0);
+    return sonuc;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showToast, endCanli]);
+  canliOlayRef.current = canliOlay;
+
   const closeRace = useCallback(() => {
     raceRef.current = null;
     setRaceResult(null);
@@ -2609,6 +2735,7 @@ export default function Game() {
     })();
     cancelAnimation(gProg);
     gOn.value = 0;
+    cKedi.value = -2;
     setStopBanner(null);
     setBridgeStrip(null);
     setArrivalCard(null);
@@ -2934,6 +3061,26 @@ export default function Game() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [W]);
   otoZiplaRef.current = otoZipla;
+  // CANLI YARIŞ kanıt pilotu (CANLI_OTO false iken hiç çalışmaz): sıradaki kuleye zıplar, 8. ve 16. adımda ıskalar.
+  const canliOtoSay = useRef(0);
+  canliOtoRef.current = () => {
+    if (!CANLI_OTO) return;
+    const rc = raceRef.current;
+    if (!rc || !rc.canli || rc.ended) return;
+    const list = platforms.value;
+    const from = lastLandedId.value;
+    const n = canliOtoSay.current++;
+    const c = n === 7 || n === 15 ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : ortaSarj(list, from, px.value, from + 1, W, CHARACTER_WIDTH * 0.8);
+    if (c < 0) { setTimeout(() => canliOtoRef.current(), 500); return; }
+    runOnUI((cc: number) => {
+      "worklet";
+      if (running.value !== 1 || phase.value !== PHASE.IDLE) return;
+      touchStartedAt.value = 0;
+      charge.value = 0;
+      phase.value = PHASE.CHARGING;
+      doLaunch(cc * CONFIG.maxChargeDuration * 1000, 0);
+    })(c);
+  };
   rehberYerlesRef.current = () => {
     if (!REHBER_ON || raceRef.current || rehberId.value >= 0) return;
     const list = platforms.value;
@@ -3762,7 +3909,7 @@ export default function Game() {
     return { x: ax - (same ? GHOST_SIDE : 0), y: ay, vis: 1 };
   });
   const ghostBodyStyle = useAnimatedStyle(() => ({
-    opacity: ghostPos.value.vis * 0.5,
+    opacity: ghostPos.value.vis * (gOn.value === 2 ? 0.9 : 0.5), // canlı rakip daha belirgin
     transform: [
       { translateX: ghostPos.value.x + GHOST_FEET_DX - GHOST_POSE.pivotX * GHOST_SCALE },
       { translateY: ghostPos.value.y + PH / 2 - GHOST_POSE.pivotY * GHOST_SCALE },
@@ -3775,6 +3922,33 @@ export default function Game() {
       { translateY: ghostPos.value.y + PH / 2 - GHOST_POSE.h * GHOST_SCALE - 70 },
     ],
   }));
+  // CANLI YARIŞ "Kedi kimin?": tek kedi (rehber tekirinin oturan pozu). Sahipsizken 4. kulede bekler,
+  // sonra sahibinin yanında (arkasında) durur. Kule ekranda yoksa gizli; şerit yine gösterir.
+  const CK_Q = TEKIR_POZ[0];
+  const canliKediStyle = useAnimatedStyle(() => {
+    const o = cKedi.value;
+    let x = 0, y = 0, vis = 0;
+    if (o === -1) {
+      const p = platformById(platforms.value, CANLI_KEDI_KULE);
+      if (p) { x = p.x + p.width * 0.72; y = p.topY; vis = 1; }
+    } else if (o === 0) {
+      x = px.value - 62; y = py.value + PH / 2; vis = dusus.value !== 0 ? 0 : 1;
+    } else if (o === 1) {
+      const g = ghostPos.value;
+      x = g.x + GHOST_FEET_DX - 62; y = g.y + PH / 2; vis = g.vis;
+    }
+    if (vis === 0) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+    return { opacity: vis, transform: [{ translateX: x - CK_Q.ax * TEKIR_S }, { translateY: y - CK_Q.ay * TEKIR_S }] };
+  });
+  // Balık tabelası: 9/13/17/21. kulelerin cephesinde (iniş yüzeyinde değil), çatının biraz altında.
+  const balikStil = (id: number) =>
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    useAnimatedStyle(() => {
+      const p = cKedi.value === -2 ? undefined : platformById(platforms.value, id);
+      if (!p) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+      return { opacity: 1, transform: [{ translateX: p.x + p.width * 0.5 - BALIK_W / 2 }, { translateY: p.topY + BALIK_DY }] };
+    });
+  const balikStiller = [balikStil(CANLI_BALIK[0]), balikStil(CANLI_BALIK[1]), balikStil(CANLI_BALIK[2]), balikStil(CANLI_BALIK[3])];
 
   // GORSEL-018 sartname 5: one glow for the whole course, parked on the next
   // tower's cap only while charging; opacity follows the charge (non-layout).
@@ -4600,17 +4774,27 @@ export default function Game() {
             )}
           </Animated.View>
         )}
-        {YARIS_ON && raceOn && raceRef.current?.ghost && (
+        {CANLI_ON && raceOn && raceRef.current?.canli && CANLI_BALIK.map((id, i) => (
+          <Animated.View key={`balik-${id}`} pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: BALIK_W, height: BALIK_H, borderRadius: 8, borderWidth: 3, borderColor: "#5a3a22", backgroundColor: "#f3e4c4", alignItems: "center", justifyContent: "center" }, balikStiller[i]]}>
+            <Text style={{ fontSize: 46 }}>🐟</Text>
+          </Animated.View>
+        ))}
+        {YARIS_ON && raceOn && (raceRef.current?.ghost || raceRef.current?.canli) && (
           <>
             <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: GHOST_POSE.w * GHOST_SCALE, height: GHOST_POSE.h * GHOST_SCALE }, ghostBodyStyle]}>
               <CachedImage source={GHOST_POSE.source} cachePolicy="memory-disk" transition={0} contentFit="fill" style={{ width: "100%", height: "100%" }} />
             </Animated.View>
             <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: 220, alignItems: "center" }, ghostLabelStyle]}>
               <View style={{ paddingHorizontal: 14, paddingVertical: 4, borderRadius: 18, backgroundColor: "rgba(60,40,120,0.75)" }}>
-                <Text style={{ color: "#fff", fontSize: 28, fontWeight: "800" }} numberOfLines={1}>👻 {raceRef.current.oppName || "Rakip"}</Text>
+                <Text style={{ color: "#fff", fontSize: 28, fontWeight: "800" }} numberOfLines={1}>{raceRef.current?.canli ? (CANLI_TEST_RAKIP ? "TEST RAKİBİ" : raceRef.current.oppName || "Rakip") : `👻 ${raceRef.current?.oppName || "Rakip"}`}</Text>
               </View>
             </Animated.View>
           </>
+        )}
+        {CANLI_ON && raceOn && raceRef.current?.canli && (
+          <Animated.View pointerEvents="none" testID="canli-kedi" style={[{ position: "absolute", left: 0, top: 0, width: CK_Q.w * TEKIR_S, height: CK_Q.h * TEKIR_S }, canliKediStyle]}>
+            <Image source={CK_Q.src} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
+          </Animated.View>
         )}
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0 }, charOpStyle]}>
         <ChargePoses
@@ -5115,6 +5299,12 @@ export default function Game() {
                       <Text style={[styles.modeBtnText, { color: "#c0472b" }]}>Meydan oku · 2 dakika</Text>
                     </Pressable>
                   )}
+                  {CANLI_ON && YARIS_ON && (
+                    <Pressable testID="menu-canli" style={({ pressed }) => [styles.modeBtn, styles.iconBtn, pressed && styles.playBtnPressed]} onPress={() => startRace({ canli: true, oppName: "TEST RAKİBİ" })}>
+                      <Ico name="person.2.fill" size={18} color="#1f4e79" />
+                      <Text style={[styles.modeBtnText, { color: "#1f4e79" }]}>Canlı yarış (test)</Text>
+                    </Pressable>
+                  )}
                   <View style={[styles.pcIconRow, { marginTop: 10 }]}>
                     {MEYDAN_ON && (
                       <Pressable testID="menu-code" style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={() => { setCodeError(""); setCodeOpen(true); }}>
@@ -5160,7 +5350,7 @@ export default function Game() {
         </View>
       )}
       {YARIS_ON && raceOn && (
-        <RaceHud raceRef={raceRef} ghostRef={ghostRef} towerRef={lastTowerRef} tick={advanceGhost} onTimeUp={endRace} bottom={insets.bottom + 14} />
+        <RaceHud raceRef={raceRef} ghostRef={ghostRef} towerRef={lastTowerRef} tick={advanceGhost} onTimeUp={endRace} bottom={insets.bottom + 14} top={insets.top + 200} />
       )}
       {YARIS_ON && raceResult && (
         <View style={styles.overlay} testID="race-result">
@@ -5172,6 +5362,35 @@ export default function Game() {
                   {Array.from({ length: 18 }).map((_, k) => <View key={k} style={[styles.pcStripe, { backgroundColor: k % 2 ? "#1f4e79" : "#c0472b" }]} />)}
                 </View>
                 <View style={styles.pcInner}>
+                  {raceResult.canli && (() => {
+                    const c = raceResult.canli;
+                    const win = c.kazanan === BEN;
+                    return (
+                      <View testID="canli-sonuc" style={{ alignItems: "center" }}>
+                        <Text style={styles.pcGreetingC} numberOfLines={1} adjustsFontSizeToFit>Canlı yarış · 25. kule</Text>
+                        <Text style={[styles.pcVerdict, { color: win ? "#2f7d32" : "#c0472b" }]} numberOfLines={1} adjustsFontSizeToFit>{win ? "Kazandın!" : `${raceResult.oppName || "Rakip"} kazandı`}</Text>
+                        <View style={styles.pcMiniRow}>
+                          <View style={[styles.pcMini, { transform: [{ rotate: "-3deg" }] }]}>
+                            <Text style={styles.pcMiniWho} numberOfLines={1}>Sen</Text>
+                            <Text style={styles.pcMiniBig} numberOfLines={1} adjustsFontSizeToFit>{Math.min(c.ben, CANLI_BITIS)}. kule</Text>
+                            {win && <Postmark delay={250} styles={styles} label="KAZANDI" small />}
+                          </View>
+                          <View style={[styles.pcMini, { transform: [{ rotate: "3deg" }] }]}>
+                            <Text style={styles.pcMiniWho} numberOfLines={1} adjustsFontSizeToFit>{raceResult.oppName || "Rakip"}</Text>
+                            <Text style={styles.pcMiniBig} numberOfLines={1} adjustsFontSizeToFit>{Math.min(c.rakip, CANLI_BITIS)}. kule</Text>
+                            {!win && <Postmark delay={250} styles={styles} label="KAZANDI" small />}
+                          </View>
+                        </View>
+                        <Text style={[styles.pcHand, { fontSize: 20, marginTop: 6 }]}>🐈 {kediSonucMetni(c.kedi)}</Text>
+                        <Pressable style={({ pressed }) => [styles.trPlayBtn, styles.iconBtn, styles.pcTicket, { marginTop: 12 }, pressed && styles.playBtnPressed]} onPress={() => startRace({ canli: true, oppName: "TEST RAKİBİ" })} testID="canli-tekrar">
+                          <View pointerEvents="none" style={[styles.pcNotch, { left: -9 }]} /><View pointerEvents="none" style={[styles.pcNotch, { right: -9 }]} />
+                          <Ico name="arrow.counterclockwise" size={18} color="#fff8ec" />
+                          <Text style={styles.playBtnText}>Tekrar yarış</Text>
+                        </Pressable>
+                      </View>
+                    );
+                  })()}
+                  {!raceResult.canli && (<>
                   {(() => {
                     const { me, opp, oppName } = raceResult;
                     const out = opp ? compareRace(me, opp) : 0;
@@ -5216,6 +5435,7 @@ export default function Game() {
                       <Text style={styles.pcIconLabel}>Yeni meydan okuma</Text>
                     </Pressable>
                   </View>
+                  </>)}
                   <Pressable onPress={() => { closeRace(); setMenuOpen(true); }} hitSlop={8} testID="race-close" style={styles.linkRow}>
                     <Ico name="house.fill" size={14} color="#c0472b" />
                     <Text style={[styles.goLink, { marginTop: 0 }]}>Ana menü</Text>
@@ -5987,6 +6207,8 @@ const TEKIR_POZ = [
 ] as const;
 /** Video 15-43: kedi amcanın boyunun ~2/3'üydü → oturan kedi ≈ amcanın %40'ı (≈ 81 birim). */
 const TEKIR_S = 81 / 345;
+/** CANLI YARIŞ balık tabelası (dünya birimi). */
+const BALIK_W = 104, BALIK_H = 70, BALIK_DY = 110;
 /** Kedi kulenin arka ucunda oturur (amcanın üstüne binmesin). */
 const KEDI_ARKA = 0.16;
 const KEDI_ON_UC = 0.86;
