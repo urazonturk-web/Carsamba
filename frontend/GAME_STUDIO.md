@@ -2139,3 +2139,4 @@ TESLIM_HAZIR: GERCEK-ZAMANLI-ARASTIRMA — Game Center canlı yarış araştırm
 - Bitiş: 25. kuleye ilk varan kazanır.
 - Bekleyen: "Kedi kimin?" (kedili kuleye ilk inen kediyi alır, düşenin kedisi rakibe geçer, sonda kedi kimdeyse Jeton bonusu) — tarayıcı denemesi kullanıcı kararını bekliyor; Jeton bonusu puan kuralı onayı ister.
 - Değişmeyen: zıplama fiziği, kamera, çatı silüeti, çarpışma, kule üretimi.
+TESLIM_HAZIR: KEDI-KIMIN-DENEME — tarayıcı his denemesi ai_review_evidence/KEDI-KIMIN-DENEME-2026-11-29/index.html (canlı yarış kuralları + kedi el değiştirme, bot rakip; gerçek fizik değil); kullanıcı oynayıp karar verecek.

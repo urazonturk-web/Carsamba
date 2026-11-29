@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kedi kimin? deneme</title>
+<meta name="description" content="Byzantion canlı yarış ve Kedi kimin? his denemesi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oyunbaz, sıcak bir akşamüstü yarışı
+   IDEA: İstanbul çatılarında iki amcanın kule kule yarışı, bir kedi el değiştiriyor
+   PICTURE: oyunun kendisi, alacakaranlık gökyüzü, Boğaz şeridi, kiremit çatılı kuleler
+   COLOUR and TYPE: gece moru zemin, kiremit turuncusu, kedi sarısı vurgu; Rubik
+   LAYOUT: küçük başlık, altında oyun kutusu, altında kısa kurallar */
+:root{color-scheme:light dark;--bg:light-dark(#241d3f,#17122b);--ink:#f6eee3;--soft:#c9bfd8;--acc:#ffb347;--you:#2f6fd6;--riv:#d2453b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(16px,3vw,40px) max(4vw,12px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0 0 4px;font-weight:800;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 14px;font-size:15px}
+.game{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #0008;background:#2b2350;height:min(68vh,560px);min-height:340px;user-select:none;-webkit-user-select:none;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.hud{position:absolute;left:12px;right:12px;top:10px;pointer-events:none}
+.track{position:relative;height:30px;border-radius:15px;background:#0006;backdrop-filter:blur(4px)}
+.line{position:absolute;left:18px;right:30px;top:14px;height:2px;background:#fff4}
+.dot{position:absolute;top:5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:2px solid #fff;transition:left .25s}
+.dot b{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;font-weight:600;text-shadow:0 1px 2px #000}
+.flag{position:absolute;right:6px;top:5px;font-weight:800;font-size:13px}
+.catmark{position:absolute;top:-8px;margin-left:-9px;width:18px;height:14px;transition:left .25s}
+.score i{font-style:normal}.score{margin-top:24px;font-size:14px;font-weight:600;text-shadow:0 1px 3px #000}
+.toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-weight:800;font-size:clamp(20px,3.4vw,30px);text-align:center;pointer-events:none;text-shadow:0 2px 6px #000c;transition:opacity .3s}
+.ov{position:absolute;inset:0;display:grid;place-items:center;background:#120d22cc;padding:16px}
+.ov[hidden]{display:none}
+.card{max-width:440px;text-align:center}
+.card h2{font-size:30px;line-height:1.05;margin:0 0 10px}
+.card p{margin:6px 0;color:var(--soft)}
+button{font:600 18px Rubik,sans-serif;background:var(--acc);color:#2a1a08;border:0;border-radius:999px;padding:12px 30px;min-height:48px;margin-top:14px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 24px;margin-top:18px;padding:0;list-style:none}
+.rules li{border-top:2px solid #ffffff22;padding-top:8px;font-size:15px;color:var(--soft)}
+.rules strong{color:var(--ink);display:block}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Kedi kimin? Çatı yarışı denemesi</h1>
+  <p class="sub">Basılı tut, bırak, zıpla. Rakibinle aynı kulelerde 25. kuleye ilk varan kazanır.</p>
+  <div class="game" id="game">
+    <canvas id="cv" aria-label="Oyun alanı: basılı tutup bırakarak zıpla"></canvas>
+    <div class="hud">
+      <div class="track" id="track"><div class="line"></div><span class="flag">25</span>
+        <div class="dot" id="dR" style="background:var(--riv)"></div>
+        <div class="dot" id="dP" style="background:var(--you)"></div>
+        <svg class="catmark" id="cm" viewBox="0 0 18 14"><path d="M2 13 Q2 5 6 5 L5 1 L8 4 L11 4 L13 1 L13 6 Q16 8 15 13 Z" fill="#ffb347" stroke="#5a3210" stroke-width="1"/></svg>
+      </div>
+      <div class="score" id="score"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="ov" id="ovStart"><div class="card">
+      <h2>Kedi kimin?</h2>
+      <p>Ekrana ya da boşluk tuşuna basılı tut, bırakınca Amca zıplar.</p>
+      <p>4. kuledeki kediyi ilk alan, onu peşinde taşır. Düşersen kedi rakibe geçer.</p>
+      <p>Balık tabelalı kulelere kıl payı inersen kediyi geri kaparsın.</p>
+      <button id="bStart">Başla</button>
+    </div></div>
+    <div class="ov" id="ovEnd" hidden><div class="card">
+      <h2 id="eT"></h2><p id="eC"></p><p id="eS"></p>
+      <button id="bAgain">Tekrar yarış</button>
+    </div></div>
+  </div>
+  <ul class="rules">
+    <li><strong>Düşen geri gelir</strong>İkinizden geride olanın bir kule gerisinden başlarsın. Öndeyken düşmek öndeliği kaptırır.</li>
+    <li><strong>Bitiş</strong>25. kuleye ilk inen kazanır.</li>
+    <li><strong>Kedi</strong>4. kulede bekler, ilk inen alır. Sahibi düşerse rakibe geçer; balık tabelalı kuleye kıl payı inen de kapar.</li>
+    <li><strong>Jeton</strong>Yarış bittiğinde kedi kimdeyse +10 Jeton alır (deneme değeri, puan kuralı onayı bekliyor).</li>
+  </ul>
+  <p class="note">Bu bir his denemesi: zıplama fiziği, kule ölçüleri ve rakip gerçek oyundan alınmadı. Rakip, ara sıra hata yapan basit bir bilgisayar oyuncusu.</p>
+</div>
+<script>
+{
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const VH=420,CH_T=1.1,MAXD=330,GOAL=25,CAT_T=4,CRATES=[9,13,17,21];
+const $=id=>document.getElementById(id);
+let W=1,H=1,sc=1,dpr=1,VW=600;
+function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);sc=H/VH;VW=W/sc}
+const ro=new ResizeObserver(resize);ro.observe(cv);resize();
+function rng(seed){let s=seed|0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const PAL=['#c9785a','#d9a066','#b5654a','#e0b07a','#c98f6b','#a9604f'];
+let T=[],P,B,cat,state='intro',camX=0,cd=0,winner=null,toastT=0,clock=0;
+function mk(name,col,off){return{name,col,off,idx:0,x:0,y:0,mode:'stand',ch:0,j:null,vy:0,fallT:0,wait:0,plan:1}}
+function build(){
+  const r=rng((Math.random()*1e9)|0);T=[];let x=30;
+  for(let i=0;i<=GOAL;i++){const w=i===0?90:(i===GOAL?110:46+r()*34);const top=i===0?300:250+r()*80;T.push({x,w,top,c:PAL[(r()*PAL.length)|0],win:(r()*3)|0});x+=w+70+r()*110}
+  P=mk('Sen','#2f6fd6',-7);B=mk('Rakip','#d2453b',7);place(P,0);place(B,0);B.wait=0.7;
+  cat={owner:null,x:T[CAT_T].x+T[CAT_T].w*0.7,y:T[CAT_T].top};winner=null;camX=0;
+}
+function place(a,i){a.idx=i;a.x=T[i].x+T[i].w/2;a.y=T[i].top;a.mode='stand';a.ch=0;a.j=null}
+function findTower(x){for(let i=0;i<T.length;i++){const t=T[i];if(x>=t.x&&x<=t.x+t.w)return i}return -1}
+function launch(a){
+  const c=a.ch;a.ch=0;if(c<0.04){a.mode='stand';return}
+  const tx=a.x+c*MAXD,j=findTower(tx),ey=j>=0?T[j].top:a.y;
+  a.j={sx:a.x,sy:a.y,tx,ey,dur:0.5+0.3*c,t:0,h:50+90*c,land:j};a.mode='air';
+}
+function toast(msg,col){const el=$('toast');el.textContent=msg;el.style.color=col||'#fff';el.style.opacity=1;toastT=1.6}
+function land(a,o,j,tx){
+  const t=T[j];a.idx=j;a.x=tx;a.y=t.top;a.mode='stand';
+  const r=(tx-t.x)/t.w,edge=j>0&&(r<=0.15||r>=0.85);
+  if(cat.owner===null&&j===CAT_T){cat.owner=a;toast(a===P?'Kedi senin!':'Kediyi rakip aldı','#ffb347')}
+  else if(cat.owner===o&&edge&&CRATES.includes(j)){cat.owner=a;toast(a===P?'Kıl payı! Kediyi kaptın':'Rakip kıl payı indi, kediyi kaptı','#ffb347')}
+  else if(a===P&&edge)toast('Kıl payı!','#ffd34d');
+  if(j>=GOAL&&!winner){winner=a;state='end';setTimeout(showEnd,500)}
+}
+function respawn(a,o){
+  const led=a.idx>o.idx,i=Math.max(0,Math.min(a.idx,o.idx)-1);place(a,i);a.wait=0.6;
+  let m=a===P?(led?'Öndeyken düştün: rakibin bir kule gerisindesin':(i>0?'Düştün: bir kule geriden':'Düştün')):(led?'Rakip öndeyken düştü, senin gerine geçti':'Rakip düştü');
+  if(cat.owner===a){cat.owner=o;m+=a===P?' · Kedi rakibe geçti':' · Kedi sana geçti!'}
+  toast(m,a===P?'#ff8a7a':'#9fe08a');
+}
+function step(a,o,dt){
+  if(a.mode==='charge')a.ch=Math.min(1,a.ch+dt/CH_T);
+  else if(a.mode==='air'){const J=a.j;J.t+=dt/J.dur;const u=Math.min(1,J.t);a.x=J.sx+(J.tx-J.sx)*u;a.y=(1-u)*J.sy+u*J.ey-4*J.h*u*(1-u);
+    if(u>=1){if(J.land>=0)land(a,o,J.land,J.tx);else{a.mode='fall';a.vy=80;a.fallT=0}}}
+  else if(a.mode==='fall'){a.vy+=1100*dt;a.y+=a.vy*dt;a.fallT+=dt;if(a.fallT>0.85)respawn(a,o)}
+}
+function bot(dt){
+  const a=B;
+  if(a.mode==='stand'){a.wait-=dt;if(a.wait>0)return;
+    const n=Math.min(GOAL,a.idx+1),t=T[n];let off=(Math.random()-0.5)*t.w*0.8,miss=0.15;
+    if(cat.owner===P&&CRATES.includes(n)&&Math.random()<0.6){off=(Math.random()<0.5?-1:1)*t.w*0.42;miss=0.3}
+    if(Math.random()<miss)off=(Math.random()<0.5?-1:1)*(t.w/2+8+Math.random()*30);
+    a.plan=Math.max(0.05,Math.min(1,(t.x+t.w/2+off-a.x)/MAXD));a.mode='charge';a.ch=0;
+  }else if(a.mode==='charge'&&a.ch>=a.plan){a.ch=a.plan;launch(a);a.wait=0.45+Math.random()*0.8}
+}
+function press(){if(state==='play'&&P.mode==='stand'){P.mode='charge';P.ch=0}}
+function release(){if(P&&P.mode==='charge')launch(P)}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();press()});
+window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
+window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)press()}});
+window.addEventListener('keyup',e=>{if(e.code==='Space'){e.preventDefault();release()}});
+function start(){build();$('ovStart').hidden=true;$('ovEnd').hidden=true;state='count';cd=3}
+$('bStart').addEventListener('click',start);$('bAgain').addEventListener('click',start);
+function showEnd(){
+  const won=winner===P;$('eT').textContent=won?'Kazandın!':'Rakip kazandı';
+  $('eC').textContent=cat.owner?(cat.owner===P?'Kedi sende bitirdi: +10 Jeton':'Kedi rakipte kaldı: Jeton bonusu onun'):'Kediyi kimse almadı';
+  $('eS').textContent='Sen '+P.idx+'/25 · Rakip '+B.idx+'/25';$('ovEnd').hidden=false;
+}
+function hud(){
+  const tr=$('track').clientWidth-48,px=i=>18+tr*Math.min(1,i/GOAL);
+  $('dP').style.left=px(P.idx)+'px';$('dR').style.left=px(B.idx)+'px';
+  $('cm').style.left=(cat.owner?px(cat.owner.idx):px(CAT_T))+'px';
+  const d=P.idx-B.idx;$('score').innerHTML='<i style="color:#6fa0ff">●</i> Sen '+P.idx+'/25 · <i style="color:#ff7b70">●</i> Rakip '+B.idx+'/25'+(d>0?' · '+d+' kule öndesin':d<0?' · '+(-d)+' kule geridesin':' · başa baş');
+}
+/* çizim */
+function bg(){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2b2350');g.addColorStop(0.55,'#d9775a');g.addColorStop(0.8,'#ffcf94');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.scale(sc,sc);
+  ctx.fillStyle='#ffe2a8';ctx.beginPath();ctx.arc(VW*0.72,250,34,0,7);ctx.fill();
+  const p1=camX*0.15;ctx.fillStyle='#6b4a6e';ctx.beginPath();ctx.moveTo(0,VH);
+  for(let x=0;x<=VW+20;x+=20){ctx.lineTo(x,282+Math.sin((x+p1)*0.008)*14+Math.sin((x+p1)*0.021)*6)}ctx.lineTo(VW,VH);ctx.fill();
+  const gx=((900-(camX*0.15)%900)%900)-60;ctx.fillStyle='#5a3d60';
+  for(let k=-1;k<3;k++){const x=gx+k*900;ctx.fillRect(x,214,22,70);ctx.beginPath();ctx.moveTo(x-4,216);ctx.lineTo(x+11,184);ctx.lineTo(x+26,216);ctx.fill()}
+  ctx.fillStyle='#3d5f93';ctx.fillRect(0,318,VW,VH);ctx.strokeStyle='#ffffff30';ctx.lineWidth=1.5;
+  const p2=camX*0.4;for(let k=0;k<14;k++){const x=((k*97-p2)%(VW+80)+VW+80)%(VW+80)-40,y=330+(k*37)%80;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+26,y);ctx.stroke()}
+  ctx.restore();
+}
+function tower(t,i){
+  ctx.fillStyle=t.c;ctx.fillRect(t.x,t.top,t.w,VH-t.top+5);
+  ctx.fillStyle='#0000001f';ctx.fillRect(t.x+t.w-8,t.top,8,VH-t.top);
+  ctx.fillStyle='#8c3b2e';ctx.fillRect(t.x-3,t.top,t.w+6,7);ctx.fillStyle='#ffd9b0';ctx.fillRect(t.x-3,t.top,t.w+6,2);
+  ctx.fillStyle=t.win===1?'#ffe9a8':'#3b2b3f';const cols=Math.max(1,Math.floor((t.w-10)/16));
+  for(let y=t.top+20;y<VH-10;y+=26)for(let c=0;c<cols;c++){const lit=((i*7+c*3+y)%5)===0;ctx.fillStyle=lit?'#ffe39a':'#3b2b3fcc';ctx.fillRect(t.x+8+c*16,y,9,13)}
+  ctx.fillStyle='#ffffffaa';ctx.font='600 11px Rubik,sans-serif';ctx.textAlign='center';if(i>0)ctx.fillText(i,t.x+t.w/2,t.top+16);
+  if(CRATES.includes(i)){ctx.fillStyle='#2f7fb0';ctx.fillRect(t.x+t.w/2-15,t.top+24,30,14);ctx.fillStyle='#e8f4ff';ctx.beginPath();ctx.ellipse(t.x+t.w/2-2,t.top+31,7,3.5,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(t.x+t.w/2+5,t.top+31);ctx.lineTo(t.x+t.w/2+11,t.top+27);ctx.lineTo(t.x+t.w/2+11,t.top+35);ctx.fill()}
+  if(i===GOAL){ctx.fillStyle='#eee';ctx.fillRect(t.x+t.w/2,t.top-60,3,60);for(let r=0;r<3;r++)for(let c=0;c<5;c++){ctx.fillStyle=(r+c)%2?'#111':'#fff';ctx.fillRect(t.x+t.w/2+3+c*7,t.top-60+r*7,7,7)}}
+}
+function amca(a){
+  const x=a.x+a.off,y=a.y,sq=a.mode==='charge'?1-0.28*a.ch:1;
+  ctx.save();ctx.translate(x,y);if(a.mode==='fall')ctx.rotate(Math.min(1.2,a.fallT*2));
+  ctx.fillStyle='#00000033';if(a.mode!=='fall'&&a.mode!=='air'){ctx.beginPath();ctx.ellipse(0,0,10,2.5,0,0,7);ctx.fill()}
+  ctx.scale(1,sq);ctx.fillStyle='#3a2f2a';ctx.fillRect(-6,-10,4,10);ctx.fillRect(2,-10,4,10);
+  ctx.fillStyle=a.col;ctx.beginPath();ctx.roundRect(-9,-30,18,22,5);ctx.fill();
+  ctx.fillStyle='#f1c9a0';ctx.beginPath();ctx.arc(0,-37,8,0,7);ctx.fill();
+  ctx.fillStyle='#ddd';ctx.fillRect(-5,-34,10,3);ctx.fillStyle='#2d2a33';ctx.fillRect(-9,-46,18,5);ctx.fillRect(-9,-43,22,3);
+  ctx.restore();
+  if(a.mode==='charge'){ctx.fillStyle='#0008';ctx.fillRect(x-16,y-62,32,6);ctx.fillStyle=a.ch>0.85?'#ff6b5a':'#ffd34d';ctx.fillRect(x-16,y-62,32*a.ch,6)}
+}
+function drawCat(){
+  const x=cat.x,y=cat.y,b=cat.owner&&cat.owner.mode==='air'?Math.sin(clock*20)*2:0;
+  ctx.save();ctx.translate(x,y+b);ctx.fillStyle='#f0a24a';ctx.strokeStyle='#5a3210';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.ellipse(0,-6,8,6,0,0,7);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(7,-13,5,0,7);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(4,-17);ctx.lineTo(5,-22);ctx.lineTo(8,-18);ctx.moveTo(8,-18);ctx.lineTo(11,-22);ctx.lineTo(11,-16);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-8,-6);ctx.quadraticCurveTo(-16,-10+Math.sin(clock*4)*3,-12,-18);ctx.stroke();
+  ctx.restore();
+  if(!cat.owner){ctx.fillStyle='#ffb347';ctx.font='800 12px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText('kedi burada',x,y-28)}
+}
+function edgeArrow(){
+  const sx=(B.x-camX)*sc;if(sx>-10&&sx<W+10)return;
+  const right=sx>W,ax=right?W-16:16,ay=H*0.45;ctx.fillStyle='#d2453b';ctx.beginPath();
+  if(right){ctx.moveTo(ax+10,ay);ctx.lineTo(ax-6,ay-10);ctx.lineTo(ax-6,ay+10)}else{ctx.moveTo(ax-10,ay);ctx.lineTo(ax+6,ay-10);ctx.lineTo(ax+6,ay+10)}ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='600 13px Rubik,sans-serif';ctx.textAlign=right?'right':'left';ctx.fillText('Rakip',right?ax-10:ax+10,ay-14);
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);bg();
+  if(!T.length)return;
+  ctx.setTransform(dpr*sc,0,0,dpr*sc,-camX*dpr*sc,0);
+  for(let i=0;i<T.length;i++){const t=T[i];if(t.x+t.w>camX-20&&t.x<camX+VW+20)tower(t,i)}
+  drawCat();amca(B);amca(P);
+  ctx.setTransform(dpr,0,0,dpr,0,0);edgeArrow();
+  if(state==='count'){ctx.fillStyle='#fff';ctx.font='800 72px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText(Math.ceil(cd),W/2,H*0.42)}
+}
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;clock+=dt;
+  if(state==='count'){cd-=dt;if(cd<=0){state='play';toast('Başla!','#fff')}}
+  if(state==='play'||state==='end'){step(P,B,dt);step(B,P,dt);if(state==='play')bot(dt)}
+  if(T.length){
+    if(cat.owner){const o=cat.owner;if(o.mode!=='fall'){const k=1-Math.exp(-dt*7);cat.x+=(o.x+o.off-18-cat.x)*k;cat.y+=(o.y-cat.y)*k}}
+    camX+=(Math.max(0,P.x-VW*0.33)-camX)*(1-Math.exp(-dt*4));hud();
+  }
+  if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0}
+  draw();requestAnimationFrame(loop);
+}
+build();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
