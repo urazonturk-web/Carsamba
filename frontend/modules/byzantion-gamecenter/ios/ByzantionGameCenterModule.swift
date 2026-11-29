@@ -76,9 +76,11 @@ final class RealMatchHandler: NSObject, GKMatchmakerViewControllerDelegate, GKMa
     let msg = error?.localizedDescription ?? "match"
     DispatchQueue.main.async { self.module?.matchFailed(match, msg) }
   }
-  // 2 kişilik maçta kopan oyuncuyu Apple yeniden bağlamayı dener.
+  // CANLI-COKME (29.11, build 9): yeniden davet açıkken GKMatch kapatılınca Apple'ın
+  // conditionallyReinvitePlayer bloğu serbest kalmış maça dokunup çöküyordu (EXC_BAD_ACCESS).
+  // Kopma zaten "Rakip ayrıldı" ile bitiyor; yeniden davet kapalı.
   func match(_ match: GKMatch, shouldReinviteDisconnectedPlayer player: GKPlayer) -> Bool {
-    return true
+    return false
   }
 }
 
@@ -194,10 +196,17 @@ public class ByzantionGameCenterModule: Module {
     }
   }
 
+  // Kapatılan maçlar 60 sn daha tutulur: Game Center arka plan geri çağrıları serbest kalmış nesneye dokunmasın.
+  private var droppedMatches: [GKMatch] = []
   private func dropMatch(_ m: GKMatch?) {
     guard let m = m else { return }
     m.delegate = nil
     m.disconnect()
+    droppedMatches.append(m)
+    DispatchQueue.main.asyncAfter(deadline: .now() + 60) { [weak self] in
+      guard let self = self else { return }
+      if let i = self.droppedMatches.firstIndex(where: { $0 === m }) { self.droppedMatches.remove(at: i) }
+    }
   }
 
   func matchReady(_ m: GKMatch) {
