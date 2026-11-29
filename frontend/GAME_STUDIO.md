@@ -2156,3 +2156,4 @@ TESLIM_HAZIR: TESTFLIGHT-11-2026-11-29 — TestFlight 1.0.0 (11) yüklendi (Ekip
 - 2026-11-29 Kullanıcı: "Evet, ekle" — 1.0.0 (11) "Arkadaşlar" grubuna eklendi, Türkçe test notu (kedi kaldırıldı, rakip zıplama kareleri, düşüşte donma yok), otomatik bildirim açık; durum Testing.
 - 2026-11-29 Kullanıcı: "hedefi değiştirmeyelim oyun kolay olmasın" — KARAR: canlı yarışta hedef 25 kule ve düşünce geri dönme kuralı aynen kalır; yarış uzunluğu sorunu kapandı, kural değişikliği yok.
 - 2026-11-29 Kullanıcı: "kurukafa ve karanlık canlı yarışta kalsın" — KARAR: canlı yarışta kurukafa (DAR kuleler) ve karanlık açık kalır; kod değişikliği yok. Durak yazısı ve +4 yazısı için karar bekleniyor.
+- 2026-11-29 Kullanıcı: "Kalsın" — KARAR: canlı yarışta Harem durak yazısı ve +4 yazısı açık kalır; kod değişikliği yok. Canlı yarış kural soruları kapandı; sıradaki adım build 11'in iki telefonda denenmesi.
