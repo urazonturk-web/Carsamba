@@ -1,0 +1,2123 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/YARATICI-BRIEF-v3-2026-11-29
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a225d2-78db-77e1-8c45-bd98bec1a44f
+--------
+user
+Sen Arda'sın (Byzantion oyun tasarımı editörü). Merceğin brifin 7. bölümünde.
+ÖNCE OYNA: agent-device ile YALNIZ UDID 8F74D770-61AA-479D-9842-0EFF67EB4518 simülatörü (BA7ED582 ile başlayana DOKUNMA). Uygulama com.urazonturk.carsamba; aç, 10-15 sn bekle, 'Oyna'ya bas, en az 12 kez farklı sürelerle uzun basış yap; kedinin nerede durduğunu ve zıplamanı nasıl etkileyebileceğini izle. Dosya ya da kod değiştirme. Cevabın başına 4-5 cümlelik 'OYNADIM:' notu koy.
+Oyun kodu: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend (app/index.tsx, src/game/rehber.ts) — gerekirse oku.
+
+# Byzantion — Yaratıcı fikir brifi v3: "Kedi oyunu değiştirir"
+Tarih: 29 Kasım 2026.
+
+## 1. Kullanıcı ne istiyor (kendi sözleri)
+- v2 turunun altı fikrinin hepsi reddedildi: kedi göz açıyor, sırt dönüyor, esniyor, puan kartı kaldırıyor. Hepsi **süs**; oyunun kuralını değiştirmiyor.
+- Kullanıcının beğendiği tek örnek:
+  > **"Aynı çatıya ikiniz sığmazsınız."** Tekir de aynı kulelerde zıplıyor, seninle yarışıyor. Onun indiği kuleye inersen ya kenara kayıp sana yer açıyor ya da tıslayıp seni itiyor. Hangisini yapacağını kestiremiyorsun; kediyi çözememek oyunun kuralı oluyor.
+- Kullanıcının isteği: **"Kedinin oyuna etkisi olsun. Bu tarz fikirler yaratın."**
+- Kedi hakkında kullanıcının sözü: "Kediler İstanbul'un simgeleri. Agresif olabilir ama kendini istediği zaman sevdirebilir. İnsanoğlu kedileri hâlâ çözememiştir."
+
+## 2. Bu turda serbest olan (v2'den farkı)
+Fikir aşamasında şunlara DOKUNABİLİRSİN; uygulama ayrıca kullanıcı onayı alacak:
+- iniş kuralı (nereye inersen ne olur: kayma, itilme, yer açma),
+- kayıp/kazanç kuralı (düşüş, can, yarım zafer, koşunun sonu),
+- puan kuralı, kule üzerindeki durum (kedi kuleyi işgal eder, kule paylaşılır),
+- kedinin kendi zıplaması, hızı, kararları.
+Zıplama girdisi aynı kalsın: tek dokunuş, bas-tut-bırak, ne kadar basarsan o kadar uzağa.
+
+## 3. Ölçüt: "kedi etkisi testi"
+Bir fikir ancak şu üç soruya EVET diyorsa geçer:
+1. Kediyi oyundan silersen oyuncunun **zıplama kararları** değişir mi? (Değişmiyorsa süstür, ele.)
+2. Kedinin etkisi **bazen iyi, bazen kötü** ve oyuncu bunu tam kestiremiyor mu? Kesin kuralla değil, okunabilir eğilimle mi?
+3. Etki **her koşuda birçok kez** oluyor mu? Bir kez gelen olay yetmez.
+
+## 4. Yasak bölge
+- Süs kedi: yalnız tepki veren, bakan, esneyen, puan kaldıran.
+- Kedi kurtarıcı ya da can simidi (düşerken yakalama). Kullanıcı bunu "oyuna aykırı" buldu.
+- Rehber kedi (yolu gösterir), mama/haraç toplama, "X topla puan al".
+- Işınlanma, ayrı ekran, ayrı mod, harita.
+- Önceki turların adları: kuyruğuna basma, kuyruk dili, simidimi kaptı, mahallenin patronu, nankör pazarlık, vapura yetiş, Kim yaptı?, kartpostalı damgalat, tabelayı kedi taşıyor, kedi jürisi, oyuncu tekir olur, kedinin misafiri, toplu esneme.
+- "Aynı çatıya ikiniz sığmazsınız" fikrini AYNEN tekrar etme. Ondan çıkan akraba ya da daha iyi fikirler serbest; farkını yaz.
+- Din motifi, Arapça ünlem, film ya da çizgi roman karakter adı, gerçek para.
+
+## 5. Oyunun bugünkü hali (yakıt)
+Amca İstanbul sahil çatılarında kuleden kuleye zıplıyor. Düşen kaybediyor. Sayaç "Harem'e 3 kule kaldı" diye azalıyor (kullanıcının en sevdiği an). Duraklar var: Harem, Üsküdar, Kuzguncuk, Kız Kulesi. Turuncu tekirin 8 pozu hazır: hazır, hazırlanma, kalkış, havada, iniş, uzanma, tutma, uyuma. Kedi kulelerde zaten zıplayabiliyor (rehber kodu ve sıçrama yayı var).
+
+## 6. Yöntem
+Becerileri kullan: brainstorm, game-feel, puzzle, balance-check, prototype-fast.
+1. **10 fikir**, her biri tek cümle. Her biri kedinin değiştirdiği BİR kuralı adıyla söylesin (ör. "iniş kuralı: …").
+2. Her fikri 3. bölümdeki üç soruyla değerlendir (E/H), ayrıca "ucuz denenir mi" (1-3).
+3. **En iyi 2 fikri** aç. Her biri için:
+   - tek cümle;
+   - kural tam olarak ne (sayılarla, ör. "%60 yer açar, %40 iter");
+   - oyuncu kedinin ne yapacağını neyden okur (kulak, kuyruk, pozlar);
+   - iyi an ve kötü an;
+   - koşunun hedefi ve sonu nasıl değişir;
+   - adalet riski (oyuncu "haksızlık" der mi) ve çözümü;
+   - 1 saatlik deneme ve KEEP/KILL ölçütü.
+4. **Öz eleştiri:** 4. bölümdeki yasak listeyle karşılaştır.
+
+## 7. Mercekler
+| Editör | Mercek |
+|---|---|
+| Arda | Önce oyna (Codex simülatörü), sonra "her zıplama bir karar": kedi kararı nasıl zorlaştırır |
+| Ada | Kediyle zamanla değişen ilişki kuralı etkiler (dün itti, bugün yer açtı) |
+| Kıvılcım | Kedinin etkisinin ekranda görünen, paylaşılası anı |
+| Oyun | Kedi rakip, ortak ya da engel: oyunun kuralını en çok değiştiren |
+| Oyuncu | 9 yaşında çocuk ve 60 yaşında teyze ilk koşuda kuralı anlasın |
+| Teknik | En cesur kuralın bugünkü kodla en ucuz hali |
+
+## 8. Teslim
+Türkçe, en fazla 700 kelime. Sonda kullandığın becerilerin adları.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Önce belirtilen tek simülatörde oynayıp davranışı gözlemleyeceğim; ardından mevcut zıplama ve kedi kodunu okuyup fikirleri gerçek oynanışa dayandıracağım. Yalnızca UDID `8F74D770-61AA-479D-9842-0EFF67EB4518` kullanılacak; BA7ED582 ile başlayan simülatöre dokunmayacağım ve dosyalara yazmayacağım.
+mcp: agent-device/open started
+mcp: agent-device/open (completed)
+codex
+Uygulama açıldı; başlangıç ekranında “Byzantion”, 0 sayaç, “REKOR 14” ve oyun sahnesindeki Tekir görünüyor. Şimdi istenen bekleme süresini tamamlayıp “Oyna”yı bulacağım; zıplama denemelerini farklı basılı tutma süreleriyle aynı simülatörde yapacağım.
+mcp: agent-device/wait started
+mcp: agent-device/wait (completed)
+mcp: agent-device/snapshot started
+mcp: agent-device/snapshot (completed)
+mcp: agent-device/screenshot started
+mcp: agent-device/screenshot (completed)
+mcp: agent-device/find started
+mcp: agent-device/find (failed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/snapshot started
+mcp: agent-device/snapshot (completed)
+codex
+Ekranda ayrı bir “Oyna” düğmesi yok; oyun sahnesi doğrudan açık ve alt kısım “charge-surface” olarak tanımlanıyor. İlk basılı tutma Tekir’in pozunu `uyuma` durumuna geçirdi; sahne animasyonu yerleşmediği için her hamlenin ardından kısa gözlem alarak devam ediyorum.
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/snapshot started
+mcp: agent-device/snapshot (completed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/snapshot started
+mcp: agent-device/snapshot (completed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/snapshot started
+mcp: agent-device/snapshot (completed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+mcp: agent-device/longpress started
+mcp: agent-device/longpress (completed)
+codex
+12 farklı süreli basılı tutmayı tamamladım. İlk birkaç denemeden sonra koşu sonu ekranı geldi; aynı sahnede sürdürünce yeniden koşu kendiliğinden başladı ve uzun tutuşlardan birinde skor 8’e, “Harem’e 15 kule kaldı” göstergesi de görünür oldu. Şimdi kodun şarj/iniş akışını ve ilgili atölye kurallarını okuyup önerileri gözlediğim gerçek hamlelerle eşleştiriyorum.
+codex
+Carsamba atölye akışına uymak için `carsamba-studio` ve fiziğe dair iddiaları oyun koduyla kontrol etmek için `physics-evidence` becerilerini kullanıyorum; ayrıca brifte istenen fikir üretimi ve ucuz prototip ölçütleri için brainstorm, balance-check ve prototype-fast yönergelerini okuyacağım.
+exec
+/bin/zsh -lc 'rg -n "Carsamba|Byzantion|brif|kedi|tekir" /Users/bekirurazonturk/.codex/memories/MEMORY.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/YARATICI-BRIEF-v3-2026-11-29
+ succeeded in 0ms:
+1:# Task Group: Carsamba Peşimdeki Kedi and Tuttum rescue
+4:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed reported game state on 2026-11-28; verify current checkout, device and decisions before continuing.
+10:- extensions/skysight/resources/2026-11-28T06-00-00-IAAN-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T06-00-00-IAAN-6h-memory-summary.md, updated_at=2026-11-28T06:00:00+00:00, consolidated activity; reported simulator and installation) [skysight memory]
+11:- extensions/skysight/resources/2026-11-28T11-50-00-fMcg-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T11-50-00-fMcg-10min-memory-summary.md, updated_at=2026-11-28T11:50:00+00:00, reported commit and simulator; manual phone test pending) [skysight memory]
+21:- extensions/skysight/resources/2026-11-28T12-00-00-lDWp-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T12-00-00-lDWp-6h-memory-summary.md, updated_at=2026-11-28T12:00:00+00:00, broader arc and later direction) [skysight memory]
+22:- extensions/skysight/resources/2026-11-28T14-00-00-Vkiw-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T14-00-00-Vkiw-10min-memory-summary.md, updated_at=2026-11-28T14:00:00+00:00, long-miss diagnosis and approved fix) [skysight memory]
+23:- extensions/skysight/resources/2026-11-28T13-40-00-slrn-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T13-40-00-slrn-10min-memory-summary.md, updated_at=2026-11-28T13:40:00+00:00, reported implementation) [skysight memory]
+24:- extensions/skysight/resources/2026-11-28T13-10-00-ntsn-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T13-10-00-ntsn-10min-memory-summary.md, updated_at=2026-11-28T13:10:00+00:00, integration approved; completion unobserved) [skysight memory]
+25:- extensions/skysight/resources/2026-11-28T13-00-00-mAJP-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T13-00-00-mAJP-10min-memory-summary.md, updated_at=2026-11-28T13:00:00+00:00, rescue proposal and pose approvals) [skysight memory]
+29:- Tuttum!, Şıp, kedi kurtarış, 9414e60, uzun ıska, 94233de, ölçek, eight poses
+35:- extensions/skysight/resources/2026-11-28T18-10-00-IyIf-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T18-10-00-IyIf-10min-memory-summary.md, updated_at=2026-11-28T18:10:00+00:00, Codex outputs being read; report pending) [skysight memory]
+36:- extensions/skysight/resources/2026-11-28T16-00-00-TKPI-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T16-00-00-TKPI-10min-memory-summary.md, updated_at=2026-11-28T16:00:00+00:00, rejected earlier ideas and new brief) [skysight memory]
+37:- extensions/skysight/resources/2026-11-28T15-50-00-RheI-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T15-50-00-RheI-10min-memory-summary.md, updated_at=2026-11-28T15:50:00+00:00, previous idea round and blocked playtest) [skysight memory]
+38:- extensions/skysight/resources/2026-11-28T14-50-00-UoyY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T14-50-00-UoyY-10min-memory-summary.md, updated_at=2026-11-28T14:50:00+00:00, Mama Payı proposal) [skysight memory]
+42:- Peşimdeki Kedi, düşen kaybeder, Mama Payı, hedefli oyun, İstanbul kedisi, bab3d7b, altı editör, RAPOR.md, agent-device
+61:# Task Group: Carsamba jump animation and TestFlight builds 5–7
+64:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed November 26–27 activity and assistant reports; verify current code, device and App Store Connect state.
+70:- extensions/skysight/resources/2026-11-27T06-50-00-mXkT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T06-50-00-mXkT-10min-memory-summary.md, updated_at=2026-11-27T06:50:00+00:00, phone feedback and landing fix) [skysight memory]
+71:- extensions/skysight/resources/2026-11-27T06-30-00-pwZb-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T06-30-00-pwZb-10min-memory-summary.md, updated_at=2026-11-27T06:30:00+00:00, segmented animation rejected after phone test) [skysight memory]
+72:- extensions/skysight/resources/2026-11-27T08-00-00-slxV-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T08-00-00-slxV-10min-memory-summary.md, updated_at=2026-11-27T08:00:00+00:00, later landing smoothing reported) [skysight memory]
+73:- extensions/skysight/resources/2026-11-26T18-30-00-flsh-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T18-30-00-flsh-10min-memory-summary.md, updated_at=2026-11-26T18:30:00+00:00, drawing approved, completion not observed) [skysight memory]
+74:- extensions/skysight/resources/2026-11-26T18-10-00-ocvN-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T18-10-00-ocvN-10min-memory-summary.md, updated_at=2026-11-26T18:10:00+00:00, simulator and limitations reported) [skysight memory]
+75:- extensions/skysight/resources/2026-11-26T12-00-00-qhtP-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T12-00-00-qhtP-6h-memory-summary.md, updated_at=2026-11-26T12:00:00+00:00, broader animation arc) [skysight memory]
+85:- extensions/skysight/resources/2026-11-27T08-20-00-ZDVL-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T08-20-00-ZDVL-10min-memory-summary.md, updated_at=2026-11-27T08:20:00+00:00, build 7 Testing reported) [skysight memory]
+86:- extensions/skysight/resources/2026-11-27T07-30-00-EYAV-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T07-30-00-EYAV-10min-memory-summary.md, updated_at=2026-11-27T07:30:00+00:00, build 6 adoption snapshot) [skysight memory]
+87:- extensions/skysight/resources/2026-11-26T18-10-00-ocvN-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T18-10-00-ocvN-10min-memory-summary.md, updated_at=2026-11-26T18:10:00+00:00, new frames excluded from build 5) [skysight memory]
+88:- extensions/skysight/resources/2026-11-26T17-50-00-RYBK-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T17-50-00-RYBK-10min-memory-summary.md, updated_at=2026-11-26T17:50:00+00:00, Testing displayed) [skysight memory]
+92:- Byzantion, TestFlight, 1.0.0 (5), 1.0.0 (6), 1.0.0 (7), Arkadaşlar, Testing, App Store Connect, new frames
+98:- extensions/skysight/resources/2026-11-27T10-50-00-LBTi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T10-50-00-LBTi-10min-memory-summary.md, updated_at=2026-11-27T10:50:00+00:00, rooftop ideas requested) [skysight memory]
+99:- extensions/skysight/resources/2026-11-27T10-30-00-AuCf-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T10-30-00-AuCf-10min-memory-summary.md, updated_at=2026-11-27T10:30:00+00:00, v2 and concept feedback) [skysight memory]
+100:- extensions/skysight/resources/2026-11-27T10-10-00-wGrF-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T10-10-00-wGrF-10min-memory-summary.md, updated_at=2026-11-27T10:10:00+00:00, phone feedback) [skysight memory]
+101:- extensions/skysight/resources/2026-11-27T09-50-00-PsKb-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-50-00-PsKb-10min-memory-summary.md, updated_at=2026-11-27T09:50:00+00:00, phone installation report) [skysight memory]
+102:- extensions/skysight/resources/2026-11-27T09-30-00-wJDi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-30-00-wJDi-10min-memory-summary.md, updated_at=2026-11-27T09:30:00+00:00, simulator report) [skysight memory]
+103:- extensions/skysight/resources/2026-11-27T09-10-00-XCqE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-10-00-XCqE-10min-memory-summary.md, updated_at=2026-11-27T09:10:00+00:00, trial approved; result not observed) [skysight memory]
+104:- extensions/skysight/resources/2026-11-27T09-00-00-dAcY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-00-00-dAcY-10min-memory-summary.md, updated_at=2026-11-27T09:00:00+00:00, Ada and Arda idea round) [skysight memory]
+105:- extensions/skysight/resources/2026-11-27T08-30-00-IknP-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T08-30-00-IknP-10min-memory-summary.md, updated_at=2026-11-27T08:30:00+00:00, earlier idea rejected) [skysight memory]
+108:- extensions/skysight/resources/2026-11-27T19-00-00-zJkx-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T19-00-00-zJkx-10min-memory-summary.md, updated_at=2026-11-27T19:00:00+00:00, phone review and requested disable) [skysight memory]
+109:- extensions/skysight/resources/2026-11-27T18-40-00-cMkl-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T18-40-00-cMkl-10min-memory-summary.md, updated_at=2026-11-27T18:40:00+00:00, art and integration) [skysight memory]
+113:- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+124:- The user requested a fresh round with Arda after changing models and asked “hangisi daha güzel bir değerlendirme yapın”; compare alternatives against the stated goal and name a winner. For surprise and a different destination, reviewers chose Martı Kaptı; Çayı Dökmeden was the smaller mechanics experiment. This advisory comparison preceded phone testing and the user questioning the experience. Game briefs live in `Carsamba/frontend/ai_review_evidence/MERAK2-2026-11-27/` even when the active chat is the book workspace. [Task 3]
+166:# Task Group: Carsamba game purchase and gameplay feedback November 26
+169:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed activity and reported status; verify current checkout and device.
+175:- extensions/skysight/resources/2026-11-26T12-00-00-qhtP-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T12-00-00-qhtP-6h-memory-summary.md, updated_at=2026-11-26T12:00:00+00:00, later glide integration reported) [skysight memory]
+176:- extensions/skysight/resources/2026-11-26T06-00-00-TMjL-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T06-00-00-TMjL-6h-memory-summary.md, updated_at=2026-11-26T06:00:00+00:00, reported purchase) [skysight memory]
+177:- extensions/skysight/resources/2026-11-26T12-40-00-UBKX-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T12-40-00-UBKX-10min-memory-summary.md, updated_at=2026-11-26T12:40:00+00:00, integration unobserved) [skysight memory]
+178:- extensions/skysight/resources/2026-11-26T12-30-00-ZjpT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T12-30-00-ZjpT-10min-memory-summary.md, updated_at=2026-11-26T12:30:00+00:00, edge landing unverified) [skysight memory]
+179:- extensions/skysight/resources/2026-11-26T12-10-00-hscR-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-26T12-10-00-hscR-10min-memory-summary.md, updated_at=2026-11-26T12:10:00+00:00, fog prototype unverified on phone) [skysight memory]
+305:# Task Group: Carsamba tea support App Store Connect setup
+308:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed November 25 status; verify current App Store Connect and test state before acting.
+314:- extensions/skysight/resources/2026-11-25T17-50-00-mDMW-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T17-50-00-mDMW-10min-memory-summary.md, updated_at=2026-11-25T17:50:00+00:00, application received) [skysight memory]
+315:- extensions/skysight/resources/2026-11-25T17-40-00-uaQF-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T17-40-00-uaQF-10min-memory-summary.md, updated_at=2026-11-25T17:40:00+00:00, bank processing) [skysight memory]
+316:- extensions/skysight/resources/2026-11-25T16-50-00-IGez-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T16-50-00-IGez-10min-memory-summary.md, updated_at=2026-11-25T16:50:00+00:00, product setup reported) [skysight memory]
+317:- extensions/skysight/resources/2026-11-25T17-10-00-Lnzo-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T17-10-00-Lnzo-10min-memory-summary.md, updated_at=2026-11-25T17:10:00+00:00, sensitive form fields) [skysight memory]
+318:- extensions/skysight/resources/2026-11-25T22-10-00-nemC-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T22-10-00-nemC-10min-memory-summary.md, updated_at=2026-11-25T22:10:00+00:00, sandbox creation result not observed) [skysight memory]
+333:# Task Group: Carsamba seasonal Istanbul skyline and tea support
+336:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=reported November 25 state; verify branch, store configuration and current device build.
+342:- extensions/skysight/resources/2026-11-25T06-00-00-gHaT-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T06-00-00-gHaT-6h-memory-summary.md, updated_at=2026-11-25T06:00:00+00:00, simulator checks and skyline push reported) [skysight memory]
+343:- extensions/skysight/resources/2026-11-25T12-30-00-SxTT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-25T12-30-00-SxTT-10min-memory-summary.md, updated_at=2026-11-25T12:30:00+00:00, phone install reported; gameplay unverified) [skysight memory]
+353:- extensions/skysight/resources/2026-11-25T13-00-00-Uvey-10min-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-11-25T13-00-00-Uvey-10min-memory-summary.md, updated_at=2026-11-25T13:00:00+00:00, launch approach chosen) [skysight memory]
+354:- extensions/skysight/resources/2026-11-25T13-10-00-nJVm-10min-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-11-25T13-10-00-nJVm-10min-memory-summary.md, updated_at=2026-11-25T13:10:00+00:00, simulator reported; push and phone build pending) [skysight memory]
+388:# Task Group: Carsamba seasonal facades and neighborhood art
+391:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed November 24 status and reported tests; verify current assets, branch and device state before work.
+397:- extensions/skysight/resources/2026-11-24T10-00-00-eRNv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T10-00-00-eRNv-10min-memory-summary.md, updated_at=2026-11-24T10:00:00+00:00) [skysight memory]
+398:- extensions/skysight/resources/2026-11-24T09-10-00-NobN-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T09-10-00-NobN-10min-memory-summary.md, updated_at=2026-11-24T09:10:00+00:00) [skysight memory]
+399:- extensions/skysight/resources/2026-11-24T08-40-00-aOex-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T08-40-00-aOex-10min-memory-summary.md, updated_at=2026-11-24T08:40:00+00:00) [skysight memory]
+400:- extensions/skysight/resources/2026-11-24T08-20-00-zrtr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T08-20-00-zrtr-10min-memory-summary.md, updated_at=2026-11-24T08:20:00+00:00) [skysight memory]
+410:- extensions/skysight/resources/2026-11-24T12-30-00-zzIf-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T12-30-00-zzIf-10min-memory-summary.md, updated_at=2026-11-24T12:30:00+00:00, follow-up tests and phone build pending) [skysight memory]
+411:- extensions/skysight/resources/2026-11-24T11-40-00-OSfr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T11-40-00-OSfr-10min-memory-summary.md, updated_at=2026-11-24T11:40:00+00:00, phone video prompted further fixes) [skysight memory]
+412:- extensions/skysight/resources/2026-11-24T11-10-00-ycZO-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T11-10-00-ycZO-10min-memory-summary.md, updated_at=2026-11-24T11:10:00+00:00, integration reported) [skysight memory]
+413:- extensions/skysight/resources/2026-11-24T10-20-00-wzpK-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T10-20-00-wzpK-10min-memory-summary.md, updated_at=2026-11-24T10:20:00+00:00) [skysight memory]
+414:- extensions/skysight/resources/2026-11-24T10-00-00-eRNv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-24T10-00-00-eRNv-10min-memory-summary.md, updated_at=2026-11-24T10:00:00+00:00) [skysight memory]
+548:# Task Group: Carsamba landing reactions, crow behavior and restart smoke
+551:applies_to: cwd=Carsamba game project; reuse_rule=observed November 23 status; verify current branch, device build and actual tests.
+557:- extensions/skysight/resources/2026-11-23T11-40-00-roYC-10min-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-11-23T11-40-00-roYC-10min-memory-summary.md, updated_at=2026-11-23T11:40:00+00:00, restart smoke fix simulated; deployment pending) [skysight memory]
+558:- extensions/skysight/resources/2026-11-23T11-00-00-ZHDp-10min-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-11-23T11-00-00-ZHDp-10min-memory-summary.md, updated_at=2026-11-23T11:00:00+00:00, phone feedback) [skysight memory]
+559:- extensions/skysight/resources/2026-11-23T06-00-00-EkFn-6h-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-11-23T06-00-00-EkFn-6h-memory-summary.md, updated_at=2026-11-23T06:00:00+00:00, broader activity arc) [skysight memory]
+563:- Carsamba, amca, landing, düşüş, karga, takılma, restart smoke, 195be17, mahalle sesleri, iPhone
+569:- extensions/skysight/resources/2026-11-23T18-30-00-ATGG-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T18-30-00-ATGG-10min-memory-summary.md, updated_at=2026-11-23T18:30:00+00:00, phone installation reported; push unverified) [skysight memory]
+570:- extensions/skysight/resources/2026-11-23T18-20-00-QHzv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T18-20-00-QHzv-10min-memory-summary.md, updated_at=2026-11-23T18:20:00+00:00, combined raincoat and holiday-hat bug) [skysight memory]
+571:- extensions/skysight/resources/2026-11-23T18-10-00-Kkoh-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T18-10-00-Kkoh-10min-memory-summary.md, updated_at=2026-11-23T18:10:00+00:00, accessory alignment) [skysight memory]
+572:- extensions/skysight/resources/2026-11-23T18-00-00-FAsM-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T18-00-00-FAsM-10min-memory-summary.md, updated_at=2026-11-23T18:00:00+00:00, rain and winter simulation) [skysight memory]
+573:- extensions/skysight/resources/2026-11-23T12-00-00-TxTm-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T12-00-00-TxTm-6h-memory-summary.md, updated_at=2026-11-23T12:00:00+00:00, rain poses approved for integration) [skysight memory]
+590:# Task Group: Carsamba game-over screen and Claudex Loop trial
+593:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed 2026-11-23; inspect checkout, tool installation and phone.
+599:- extensions/skysight/resources/2026-11-23T08-10-00-GLud-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T08-10-00-GLud-10min-memory-summary.md, updated_at=2026-11-23T08:10:00+00:00, simulator and phone install reported; phone visual check pending) [skysight memory]
+600:- extensions/skysight/resources/2026-11-23T08-00-00-XtSi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T08-00-00-XtSi-10min-memory-summary.md, updated_at=2026-11-23T08:00:00+00:00, review and coordination) [skysight memory]
+601:- extensions/skysight/resources/2026-11-23T07-50-00-ZYBX-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T07-50-00-ZYBX-10min-memory-summary.md, updated_at=2026-11-23T07:50:00+00:00, project-local trial reported) [skysight memory]
+644:# Task Group: Carsamba crow placement and skull timing
+647:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed November 22–23 status; inspect current checkout and phone before claiming completion.
+653:- extensions/skysight/resources/2026-11-23T07-50-00-ZYBX-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T07-50-00-ZYBX-10min-memory-summary.md, updated_at=2026-11-23T07:50:00+00:00, simulator flight reported; phone test pending) [skysight memory]
+654:- extensions/skysight/resources/2026-11-23T07-30-00-OaWV-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-23T07-30-00-OaWV-10min-memory-summary.md, updated_at=2026-11-23T07:30:00+00:00, user feedback) [skysight memory]
+655:- extensions/skysight/resources/2026-11-22T18-40-00-UhJY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-22T18-40-00-UhJY-10min-memory-summary.md, updated_at=2026-11-22T18:40:00+00:00, video review and accepted crow placement proposal; implementation not shown) [skysight memory]
+656:- extensions/skysight/resources/2026-11-22T18-20-00-SJZE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-22T18-20-00-SJZE-10min-memory-summary.md, updated_at=2026-11-22T18:20:00+00:00, reported phone install; device test and commit pending) [skysight memory]
+657:- extensions/skysight/resources/2026-11-22T18-00-00-ttSE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-22T18-00-00-ttSE-10min-memory-summary.md, updated_at=2026-11-22T18:00:00+00:00, user timing request) [skysight memory]
+658:- extensions/skysight/resources/2026-11-22T12-00-00-zHhS-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-22T12-00-00-zHhS-6h-memory-summary.md, updated_at=2026-11-22T12:00:00+00:00, crow poses and phone installation) [skysight memory]
+758:# Task Group: Carsamba window neighbors and dialogue feedback
+761:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed project discussion on 2026-11-21; verify actual checkout, assets and phone test.
+767:- extensions/skysight/resources/2026-11-21T06-00-00-OGpC-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-21T06-00-00-OGpC-6h-memory-summary.md, updated_at=2026-11-21T06:00:00+00:00, user feedback and editor reports) [skysight memory]
+768:- extensions/skysight/resources/2026-11-21T12-40-00-ByYE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-21T12-40-00-ByYE-10min-memory-summary.md, updated_at=2026-11-21T12:40:00+00:00, visual request in progress) [skysight memory]
+769:- extensions/skysight/resources/2026-11-21T13-50-00-yLOr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-21T13-50-00-yLOr-10min-memory-summary.md, updated_at=2026-11-21T13:50:00+00:00, reported scale fix; phone test pending) [skysight memory]
+770:- extensions/skysight/resources/2026-11-21T13-40-00-CCMR-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-21T13-40-00-CCMR-10min-memory-summary.md, updated_at=2026-11-21T13:40:00+00:00, phone recording feedback) [skysight memory]
+780:- extensions/skysight/resources/2026-11-21T20-10-00-NDfx-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-21T20-10-00-NDfx-10min-memory-summary.md, updated_at=2026-11-21T20:10:00+00:00, reported fix; device test pending) [skysight memory]
+784:- game-over freeze, oyun sonu, sıralama, iOS 26, Game Center, ByzantionGameCenterModule.swift, worklet, telefon
+792:- A game-over video showed a stationary 12-point card. An old leaderboard invisibly blocking touches on iOS 26 was a hypothesis, not a confirmed diagnosis; no crash log and no Game Center account in simulator prevented reproduction. A change to `ByzantionGameCenterModule.swift`, typecheck/worklet test and phone installation were reported; opening and closing rankings then replaying on phone remained unverified, and no commit was reported. Verify current checkout and device. [Task 2] [skysight memory]
+855:# Task Group: Carsamba simulator audit and special-day game visuals
+858:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed 2026-11-20 via project status; verify checkout, remote and physical device before claiming current completion.
+864:- extensions/skysight/resources/2026-11-20T12-00-00-xuot-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T12-00-00-xuot-6h-memory-summary.md, updated_at=2026-11-20T12:00:00+00:00, device audit and visual work) [skysight memory]
+865:- extensions/skysight/resources/2026-11-20T14-40-00-pITJ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T14-40-00-pITJ-10min-memory-summary.md, updated_at=2026-11-20T14:40:00+00:00, fix and commit report) [skysight memory]
+875:- extensions/skysight/resources/2026-11-20T17-50-00-vias-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T17-50-00-vias-10min-memory-summary.md, updated_at=2026-11-20T17:50:00+00:00, video and phone test) [skysight memory]
+876:- extensions/skysight/resources/2026-11-20T17-30-00-JkkJ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T17-30-00-JkkJ-10min-memory-summary.md, updated_at=2026-11-20T17:30:00+00:00, assets and preview) [skysight memory]
+877:- extensions/skysight/resources/2026-11-20T15-20-00-zBDa-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T15-20-00-zBDa-10min-memory-summary.md, updated_at=2026-11-20T15:20:00+00:00, second visual batch) [skysight memory]
+881:- özel gün, balkon seyircileri, çatı kedileri, OZEL-GUN-2-preview, sekiz-gorsel.jpg, RAPOR.md, diyalog, video
+981:# Task Group: Carsamba fog, rain, wind and two-minute game flow
+984:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed 2026-11-18 through project status; inspect checkout and test the current physical device before asserting completion.
+990:- extensions/skysight/resources/2026-11-20T05-30-00-SLBL-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-20T05-30-00-SLBL-10min-memory-summary.md, updated_at=2026-11-20T05:30:00+00:00, later session reported commit, clean workspace and no push) [skysight memory]
+992:- extensions/skysight/resources/2026-11-18T20-00-00-NEiv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T20-00-00-NEiv-10min-memory-summary.md, updated_at=2026-11-18T20:00:00+00:00, rain and wind installed; final wind visibility unverified) [skysight memory]
+993:- extensions/skysight/resources/2026-11-18T19-20-00-ZHjH-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T19-20-00-ZHjH-10min-memory-summary.md, updated_at=2026-11-18T19:20:00+00:00, fog simulator check and phone install) [skysight memory]
+994:- extensions/skysight/resources/2026-11-18T19-10-00-dQpt-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T19-10-00-dQpt-10min-memory-summary.md, updated_at=2026-11-18T19:10:00+00:00, short game and visual ratings requested) [skysight memory]
+1015:# Task Group: Carsamba shareable score postcard and push status
+1017:scope: Byzantion game-over share card and November 18 GitHub Desktop push.
+1018:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed status is time-specific; verify checkout, current device and remote before relying on it.
+1024:- extensions/skysight/resources/2026-11-18T18-50-00-aOGq-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T18-50-00-aOGq-10min-memory-summary.md, updated_at=2026-11-18T18:50:00+00:00, simulator and phone install; real share pending) [skysight memory]
+1025:- extensions/skysight/resources/2026-11-18T18-40-00-oDPb-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T18-40-00-oDPb-10min-memory-summary.md, updated_at=2026-11-18T18:40:00+00:00, sharing implementation) [skysight memory]
+1026:- extensions/skysight/resources/2026-11-18T18-00-00-UVtQ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-18T18-00-00-UVtQ-10min-memory-summary.md, updated_at=2026-11-18T18:00:00+00:00, push reported complete) [skysight memory]
+1041:# Task Group: Carsamba rain outfit preview and integration status
+1044:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=check current checkout and device testing; source generation and later reported integration are separate stages.
+1050:- extensions/skysight/resources/2026-11-17T12-00-00-TDcE-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T12-00-00-TDcE-6h-memory-summary.md, updated_at=2026-11-17T18:00:00+00:00, later reported integration and commit) [skysight memory]
+1064:# Task Group: Byzantion weather, winter effects and startup feedback
+1067:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed through 2026-11-17; verify current checkout, device and commit state.
+1073:- extensions/skysight/resources/2026-11-17T09-40-00-XAlL-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T09-40-00-XAlL-10min-memory-summary.md, updated_at=2026-11-17T09:40:00+00:00, background inconsistency) [skysight memory]
+1074:- extensions/skysight/resources/2026-11-17T09-30-00-oTbJ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T09-30-00-oTbJ-10min-memory-summary.md, updated_at=2026-11-17T09:30:00+00:00, physical test pending) [skysight memory]
+1075:- extensions/skysight/resources/2026-11-17T09-10-00-jnCN-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T09-10-00-jnCN-10min-memory-summary.md, updated_at=2026-11-17T09:10:00+00:00, snow effects approved) [skysight memory]
+1076:- extensions/skysight/resources/2026-11-17T09-00-00-IXTh-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T09-00-00-IXTh-10min-memory-summary.md, updated_at=2026-11-17T09:00:00+00:00, clothing integration reported) [skysight memory]
+1077:- extensions/skysight/resources/2026-11-17T08-30-00-BPtJ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T08-30-00-BPtJ-10min-memory-summary.md, updated_at=2026-11-17T08:30:00+00:00, WeatherKit verification ongoing) [skysight memory]
+1078:- extensions/skysight/resources/2026-11-17T07-30-00-rfJv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T07-30-00-rfJv-10min-memory-summary.md, updated_at=2026-11-17T07:30:00+00:00, implementation status) [skysight memory]
+1082:- Byzantion, WeatherKit, istanbul.ts, WeatherLayer.tsx, b01bf04, bere, atkı, kar, seasonal backgrounds, physical phone
+1088:- extensions/skysight/resources/2026-11-17T08-20-00-bgVY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T08-20-00-bgVY-10min-memory-summary.md, updated_at=2026-11-17T08:20:00+00:00, splash feedback) [skysight memory]
+1089:- extensions/skysight/resources/2026-11-17T07-50-00-oCBP-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T07-50-00-oCBP-10min-memory-summary.md, updated_at=2026-11-17T07:50:00+00:00, threshold requested) [skysight memory]
+1099:- extensions/skysight/resources/2026-11-17T14-40-00-Ymsy-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T14-40-00-Ymsy-10min-memory-summary.md, updated_at=2026-11-17T14:40:00+00:00) [skysight memory]
+1100:- extensions/skysight/resources/2026-11-17T14-00-00-lJOT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T14-00-00-lJOT-10min-memory-summary.md, updated_at=2026-11-17T14:00:00+00:00) [skysight memory]
+1101:- extensions/skysight/resources/2026-11-17T13-30-00-PnSq-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T13-30-00-PnSq-10min-memory-summary.md, updated_at=2026-11-17T13:30:00+00:00) [skysight memory]
+1102:- extensions/skysight/resources/2026-11-17T13-00-00-RbrY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-17T13-00-00-RbrY-10min-memory-summary.md, updated_at=2026-11-17T13:00:00+00:00) [skysight memory]
+1157:# Task Group: Byzantion three-bridge route, postcards and multiplayer testing
+1160:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed activity through 2026-11-16; verify the current checkout, builds and device results before claiming implementation or release.
+1166:- extensions/skysight/resources/2026-11-16T06-00-00-wHbS-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T06-00-00-wHbS-6h-memory-summary.md, updated_at=2026-11-16T12:00:00+00:00, activity overview) [skysight memory]
+1176:- extensions/skysight/resources/2026-11-16T13-10-00-irCg-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T13-10-00-irCg-10min-memory-summary.md, updated_at=2026-11-16T13:10:00+00:00, race duration decision) [skysight memory]
+1177:- extensions/skysight/resources/2026-11-16T12-50-00-JCoi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T12-50-00-JCoi-10min-memory-summary.md, updated_at=2026-11-16T12:50:00+00:00, ghost-race direction) [skysight memory]
+1178:- extensions/skysight/resources/2026-11-16T12-10-00-RHwr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T12-10-00-RHwr-10min-memory-summary.md, updated_at=2026-11-16T12:10:00+00:00, send side observed; receive untested) [skysight memory]
+1179:- extensions/skysight/resources/2026-11-16T12-00-00-BBBX-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T12-00-00-BBBX-10min-memory-summary.md, updated_at=2026-11-16T12:00:00+00:00, TestFlight group selection) [skysight memory]
+1189:- extensions/skysight/resources/2026-11-16T12-00-00-ufcu-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T12-00-00-ufcu-6h-memory-summary.md, updated_at=2026-11-16T18:00:00+00:00, activity overview) [skysight memory]
+1190:- extensions/skysight/resources/2026-11-16T17-00-00-GzEr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T17-00-00-GzEr-10min-memory-summary.md, updated_at=2026-11-16T17:00:00+00:00, simulator status reported) [skysight memory]
+1191:- extensions/skysight/resources/2026-11-16T20-10-00-avRv-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T20-10-00-avRv-10min-memory-summary.md, updated_at=2026-11-16T20:10:00+00:00, earlier simulator status viewed; phone test and commit not observed) [skysight memory]
+1321:# Task Group: Byzantion Game Center and one-step difficulty adjustment
+1323:scope: Game Center delivery and difficulty follow-up in the Carsamba game.
+1324:applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=build and device state are time-sensitive; verify current checkout and TestFlight.
+1330:- extensions/skysight/resources/2026-11-15T13-00-00-QKzx-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-15T13-00-00-QKzx-10min-memory-summary.md, updated_at=2026-11-15T13:00:00+00:00, new difficulty and feature evaluation requested) [skysight memory]
+1331:- extensions/skysight/resources/2026-11-15T13-50-00-jdCy-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-15T13-50-00-jdCy-10min-memory-summary.md, updated_at=2026-11-15T13:50:00+00:00, phone installation reported; real-device play and commit pending) [skysight memory]
+1333:- extensions/skysight/resources/2026-11-15T11-50-00-AHsu-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-15T11-50-00-AHsu-10min-memory-summary.md, updated_at=2026-11-15T11:50:00+00:00, reported phone installation and simulation) [skysight memory]
+1336:- extensions/skysight/resources/2026-11-16T06-50-00-KGPV-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T06-50-00-KGPV-10min-memory-summary.md, updated_at=2026-11-16T06:50:00+00:00, phone test reported; analysis requested) [skysight memory]
+1337:- extensions/skysight/resources/2026-11-16T00-00-00-GyXE-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-16T00-00-00-GyXE-6h-memory-summary.md, updated_at=2026-11-16T00:00:00+00:00, easier first 14 towers; release installation reported) [skysight memory]
+1341:- Byzantion, Game Center, 362ba26, TestFlight, Arkadaşlar, 1.0.0 (3), src/game/config.ts, difficulty, typecheck
+
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/balance-check/SKILL.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/physics-evidence/SKILL.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/carsamba-studio/SKILL.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/prototype-fast/SKILL.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/brainstorm/SKILL.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+ succeeded in 0ms:
+---
+name: physics-evidence
+description: Carsamba oyun fiziği/kule üretimi/iniş incelemelerinde kanıt betiği yazma ve AI_REVIEW.md'ye teslim etme yöntemi. Zıplama, şarj, kule/kolon üretimi, iniş, çarpışma, skor veya bunlarla ilgili bir video/kayıt incelemesi istendiğinde kullan.
+---
+
+# Fizik kanıtı (Carsamba)
+
+Bu beceri yalnızca **matematik/fizik incelemesi** kapsamındadır. Görsel atölye (GORSEL-*) ve diyalog atölyesi (DIYALOG-*) görevlerine, `GAME_STUDIO.md`'ye veya bu iki atölyenin `AI_REVIEW.md` dışındaki teslimlerine müdahale etme.
+
+## Zorunlu kural: gerçek kodu çalıştır, formülü kopyalama
+
+Her sayısal iddia, `src/game/config.ts` / `jump.ts` / `landing.ts` / `procedural-course.ts` / `reference-course.ts`'in **gerçek export edilen fonksiyonlarını** çağırarak üretilmeli. Fizik formülünü elle yeniden yazma — Codex bunu geçmişte defalarca (haklı olarak) reddetti.
+
+**Yükleme yöntemi (mevcut kodla doğrulanmış, varsayılan)**: `ts.transpileModule` + `vm.runInNewContext`, sahte `./config`/`./jump` `require`'ları ile. Yeni bir betik yazmak yerine mevcut bir örneği kopyala ve uyarla:
+- Kule/iniş/sıralı oynanış testleri → `ai_review_evidence/sim_course_variety_v2.cjs` veya `ai_review_evidence/sim_measured_jump.cjs`'i şablon al.
+- Bu yöntem `config.ts`/`jump.ts`/`landing.ts`/`procedural-course.ts` için doğrulanmıştır (bu dosyalarda `react-native-reanimated` importu yok, yalnız `"worklet";` etiketi var — düz Node içinde çalıştırılabilirler). Yeni bir dosya bu setin dışına (örn. `app/index.tsx` içine taşınan bir fonksiyon, ya da React Native/Reanimated importu olan bir dosya) taşınırsa, önce `grep -n "^import" <dosya>` ile importları kontrol et; bu yöntem uygun değilse (gerçek React Native modülü gerekiyorsa) kullanıcıya bildirip ilerleme — şablonu körü körüne uygulama.
+
+**Önemli sınır — worklet sıra hatası bu yöntemle YAKALANMAZ**: `ts.transpileModule` düz fonksiyon/const bildirimi üretir, gerçek `react-native-worklets` eklentisinin yaptığı const-IIFE sarmalamasını YAPMAZ. Yani bu yöntemle geçen bir test, worklet bildirim SIRASININ (bkz. `AI_REVIEW.md`'deki `classifyGap`/`classifyHeight` çökme geçmişi) güvenli olduğunu KANITLAMAZ. Bildirim sırası/closure güvenliği sorusu varsa `ai_review_evidence/test_worklet_order_regression.cjs`'deki ayrı, gerçek `babel-preset-expo` + açık iOS/Metro/Hermes `caller` yöntemini kullan (daha ağır, yalnız bu soruya cevap verir). İkisini birbirinin yerine geçmiş gibi sunma.
+
+## Zorunlu ayrım: gözlem / ölçüm / varsayım / simülasyon sonucu
+
+Rapor yazarken bu dördünü asla birbirine karıştırma, her birini etiketle:
+- **Gözlem**: videoda/ekranda doğrudan görülen (zaman damgası ile).
+- **Ölçüm**: piksel tarama veya gerçek koddan hesaplanan sayı — yöntemi ve hata payını belirt.
+- **Varsayım**: doğrulanmamış çıkarım — açıkça "doğrulanmadı" de.
+- **Simülasyon sonucu**: gerçek kodun çalıştırılmasından çıkan sayı — hangi girdilerle (charge, konum, sabitler) üretildiğini yaz.
+
+## Zorunlu ayrım: ulaşılabilirlik araması ≠ sabit basış tekrarı
+
+- **Ulaşılabilirlik/başarılı-pencere araması** (bir aralıktaki basışlardan en az biri hedefe ulaşıyor mu) ile **sabit girdi tekrarı** (aynı basış süresiyle art arda kaç kule aşılıyor) FARKLI testlerdir. İkisini tek bir "geçti/kaldı" sonucunda birleştirme; ayrı başlıklar altında, hangisi olduğunu adıyla belirterek raporla (bkz. `sim_course_variety_v2.cjs` bölüm 5 vs 6).
+
+## Teslimden önce doğrula
+
+`AI_REVIEW.md`'ye yazmadan önce:
+1. Raporda adı geçen her kanıt dosyasının gerçekten diskte olduğunu kontrol et (`ls ai_review_evidence/...`).
+2. O dosyayı BU round'da gerçekten çalıştır (`node ai_review_evidence/<dosya>.cjs`) ve rapora yazdığın sayıların çıktıyla birebir eştiğini doğrula — çalıştırmadığın bir betiğin sonucunu aktarma.
+3. Masaüstü simülasyonu veya Babel/Metro dönüşüm testi sonucu **gerçek iPhone/cihaz doğrulaması olarak sunma**. HTTP 200 ile bir bundle'ın sunulmuş olması, Babel/closure testinin geçmesi ve masaüstü Node'da çalıştırma — üçü de yalnızca kendi kapsamlarını kanıtlar; hiçbiri gerçek cihazda Hermes/JSI üzerinde çalıştığını GÖSTERMEZ. Raporda "cihazda test edilmedi" / "video/masaüstü inceleme, cihaz onayı değil" ifadesini bırak; bunlardan birinin diğerinin yerine kanıt sayılabileceğini ima etme.
+4. **"Bu görevde kod değiştirilmedi" iddiası, dosya yolu + içerik özeti (SHA-256) karşılaştırmasıyla kurulur.** `git status --porcelain` iki çıktının BİRBİRİYLE AYNI olması dosya İÇERİĞİNİN değişmediğini kanıtlamaz (ör. bir dosya değiştirilip görev sonunda tam olarak eski hâline geri getirilebilir, veya git tarafından hiç izlenmeyen bir dosya git status'ta hiç görünmez). Bunun yerine:
+   - Göreve başlarken kapsamdaki oyun kodu ağacının (`app/`, `src/game/`) TÜM dosyalarının (yalnız git'in izlediği değil, İZLENMEYEN/yeni dosyalar dahil) yol + SHA-256 özetini kaydet, örn.: `find app src/game -type f | sort | xargs shasum -a 256 > /tmp/scope_start.txt`.
+   - Görev biterken AYNI komutu tekrar çalıştır (`/tmp/scope_end.txt`) ve `diff /tmp/scope_start.txt /tmp/scope_end.txt` ile karşılaştır. Bu, içerik değişikliğini (özet farklı), yeni eklenen dosyayı (yalnız sonda var) ve silinen dosyayı (yalnız başta var) tek bir karşılaştırmada yakalar.
+   - `git status`/`git diff` yalnızca YARDIMCI bilgi olarak kullanılabilir (örn. hangi dosyaların git tarafından izlendiğini görmek için) — tek başına "içerik değişmedi" kanıtı sayılmaz.
+   - Göreve başlarken bu kaydı almadıysan, göreve sonradan geriye dönük olarak "bu turda kod değişmedi" gibi kesin bir iddia YAZMA; bunun yerine "görev başlangıcında dosya özeti alınmadı, bu nedenle bu turda değişip değişmediği bağımsız doğrulanamadı" gibi dürüst bir sınırlama yaz.
+   - Karşılaştırmada fark bulunursa, HANGİ dosyanın (yol) değiştiğini/eklendiğini/silindiğini adıyla bildir. Bu farkın kimin tarafından yapıldığını YALNIZCA bu karşılaştırmadan çıkarma — aynı depo üzerinde eşzamanlı çalışabilecek başka bir oturum (Codex, başka bir Claude sohbeti) yapmış olabilir; emin değilsen öyle yaz, kendi turunun sonucu gibi sunma.
+
+## Teslim biçimi (iki ayrı kural)
+
+**A) Yeni bölüm — dosyanın SONUNA eklenir.** Yeni bir rapor yazarken dosyanın başına veya STATUS satırının hemen altına EKLEME; tarihli yeni bir `## <başlık> — <tarih>` bölümünü dosyanın EN SONUNA ekle (mevcut TASK/CHANGED/EVIDENCE/OPEN_ISSUES/NEXT/CLAUDE_UPDATE alt-başlık sırasını kendi bölümün içinde koru, `CODEX_REVIEW` alanına yazma). Var olan bölümlerin yerini DEĞİŞTİRME/taşıma — yalnız yeni bölüm ekle.
+**B) `STATUS:` alanı — YERİNDE güncellenir, bu (A)'dan tamamen ayrı bir kuraldır.** Dosyanın en başındaki tek `STATUS:` satırı bir bölüm değildir; her raporun sonunda mevcut değeri (`READY_FOR_CODEX` / `READY_FOR_CLAUDE` / `WAITING_FOR_USER`) gerektiği gibi doğrudan o satırı düzenleyerek güncelle — yeni bir STATUS bölümü eklemeye çalışma.
+
+Kullanıcı açıkça istemedikçe commit/push yapma, kule/fizik sabitlerini değiştirme.
+
+ succeeded in 0ms:
+---
+name: balance-check
+description: "Find balance outliers, broken progressions, degenerate strategies, economy imbalances in formulas and data. 'Check game balance'."
+argument-hint: "[system-name|path-to-data-file]"
+user-invocable: true
+allowed-tools: Read, Glob, Grep, Write, AskUserQuestion, Bash(bash "*/.claude/skills/balance-check/../../hooks/yaml-helper.sh" resolve_config *)
+model: sonnet
+---
+
+!`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys automation`
+
+# Balance Check
+
+
+
+Every `AskUserQuestion` call follows `.claude/docs/automation-modes.md`
+(collaborative asks always · guided major-only · autonomous logs and proceeds;
+`automation_always_ask` categories always prompt).
+
+## Insufficient input — check this before producing any report
+
+**If the inputs this skill needs do not exist, the answer is "could not run" —
+not a filled-in report.** Check first, and stop if the check fails.
+
+1. List the inputs this skill reads (data files, prior reports, profiler output,
+   test results, registries, source code).
+2. For each, record `FOUND` or `ABSENT` — not "assumed present".
+3. If any input required for a section is ABSENT, that section is
+   **`NOT ASSESSED — NO DATA`**. Do not estimate it, do not infer it from an
+   adjacent artifact, and do not leave a mandated cell to be filled by whoever
+   reads the template next.
+4. If **every** required input is ABSENT, stop and report
+   **`NOT ASSESSED — NO DATA`** as the whole verdict, naming what was missing and
+   which skill produces it.
+
+**A verdict of `NOT ASSESSED` is a success.** It is the correct, useful answer to
+"what does the data say?" when there is no data. The failure mode this prevents is
+specific: a report whose verdict enum has no "could not run" state produces
+**false clean passes** — an asset audit returning COMPLIANT on a project with no
+assets and no standards, or a performance profile reporting ">99% headroom against
+a 16.67ms budget" with zero profiler data and no budget ever set.
+
+**Absence of evidence is never evidence of absence.** A scan that finds no
+matches because there are no files to scan has not verified anything. Say which of
+the two happened — a reader cannot tell from a green result.
+
+---
+
+## Phase 1: Identify Balance Domain
+
+Determine the balance domain from `$ARGUMENTS` — the whole string, since a data-file path may contain spaces:
+
+- **Combat** → weapon/ability DPS, time-to-kill, damage type interactions
+- **Economy** → resource faucets/sinks, acquisition rates, item pricing
+- **Progression** → XP/power curves, dead zones, power spikes
+- **Loot** → rarity distribution, pity timers, inventory pressure
+- **File path given** → load that file directly and infer domain from content
+
+If no argument, ask the user which system to check.
+
+---
+
+## Phase 2: Read Data Files
+
+Read relevant files from `assets/data/` (`data/` in a web game) and `design/balance/` for the identified domain.
+Note every file read — they will appear in the Data Sources section of the report.
+
+---
+
+## Phase 3: Read Design Document
+
+**Registry first.** If `design/registry/entities.yaml` exists, read it before the
+GDD. Its `constants` and `formulas` sections hold the cross-GDD named values and
+output ranges — the balance targets — already distilled, each with a `source:`
+GDD and any `revised:` date:
+```
+Grep pattern="^  - name:" path="design/registry/entities.yaml" output_mode="content" -A 6
+```
+Take the intended values from the registry for any constant or formula it lists
+(the `constants:` and `formulas:` blocks); these are the authoritative cross-doc
+figures a GDD must not contradict. **If `design/registry/entities.yaml` does not
+exist or has no entries** (it ships as an empty stub until `/design-system`
+populates it), skip this and use the GDD alone.
+
+Then read the GDD for the system from `design/gdd/` to understand intended design
+targets, tuning knobs, and expected value ranges — for anything the registry did
+not already supply. This is the baseline for "correct" behaviour. Read it by section:
+find the headings you need with the Grep tool (pattern `^#`, content mode) and
+Read those ranges with offset and limit.
+
+If the data files are FOUND but neither source gives targets for this domain,
+the sections that judge against targets (Outliers Detected, and Progression
+Analysis where the domain has a curve) are `NOT ASSESSED — NO DATA`. Each one names what was missing — the
+GDD it looked for in `design/gdd/`, and whether the registry was absent or empty
+— and names `/design-system`, which writes both.
+
+---
+
+## Phase 4: Perform Analysis
+
+**Every domain: compare each value with its target.** For each named value in the
+data files, take its target from Phase 3 — a registry constant's `value`, a
+registry formula's `output_range`, or the range the GDD states — and compare. A
+value outside its target is a row in Outliers Detected (`player_damage_base` 140
+against 90–110). A value with no target anywhere is neither in range nor an
+outlier: list it under Values That Need Attention as `no stated range — not judged`.
+
+Then run domain-specific checks:
+
+**Combat balance:**
+- Calculate DPS for all weapons/abilities at each power tier
+- Check time-to-kill at each tier
+- Identify any options that dominate all others (strictly better)
+- Check if defensive options can create unkillable states
+- Verify damage type/resistance interactions are balanced
+
+**Economy balance:**
+- Map all resource faucets and sinks with flow rates
+- Project resource accumulation over time
+- Check for infinite resource loops
+- Verify gold sinks scale with gold generation
+- Check if any items are never worth purchasing
+
+**Progression balance:**
+- Plot the XP curve and power curve
+- Check for dead zones (no meaningful progression for too long)
+- Check for power spikes (sudden jumps in capability)
+- Verify content gates align with expected player power
+- Check if skip/grind strategies break intended pacing
+
+**Loot balance:**
+- Calculate expected time to acquire each rarity tier
+- Check pity timer math
+- Verify no loot is strictly useless at any stage
+- Check inventory pressure vs acquisition rate
+
+---
+
+## Phase 5: Output the Analysis
+
+```
+## Balance Check: [System Name]
+
+### Data Sources Analyzed
+- [List of files read]
+
+### Health Summary: [NOT ASSESSED / HEALTHY / CONCERNS / CRITICAL ISSUES]
+
+### Outliers Detected
+| Item/Value | Expected Range | Actual | Issue |
+|-----------|---------------|--------|-------|
+
+### Degenerate Strategies Found
+- [Strategy description and why it is problematic]
+
+### Progression Analysis
+[Graph description or table showing progression curve health]
+
+### Recommendations
+| Priority | Issue | Suggested Fix | Impact |
+|----------|-------|--------------|--------|
+
+### Values That Need Attention
+[Specific values with suggested adjustments and rationale]
+```
+
+Choose the Health Summary by the worst finding, first match wins:
+- **CRITICAL ISSUES** — a degenerate strategy (one choice dominates every
+  alternative), a progression that stalls or cannot be completed, or an economy
+  loop with no sink
+- **CONCERNS** — outliers or curve problems a tuning pass can fix, with no
+  finding of the critical kind
+- **NOT ASSESSED** — nothing to analyze (the no-data path above), a section that
+  needs targets is `NOT ASSESSED — NO DATA`, or a value had no stated range to
+  judge it against; name which. It ranks below the two finding verdicts, because
+  a measured problem is more actionable than a gap, and above HEALTHY
+- **HEALTHY** — every value judged against a stated target, no outliers, no
+  degenerate strategies, progression within the stated targets
+
+---
+
+## Phase 6: Fix & Verify Cycle
+
+After presenting the report, use `AskUserQuestion`:
+- Prompt: "Balance check complete. What would you like to do next?"
+- Options:
+  - `[A] Fix highest-priority issue now — walk me through it`
+  - `[B] Save report to design/balance/balance-check-[system]-[date].md`
+  - `[C] Stop here — I'll review the findings manually`
+
+**Run as a subagent?** `game-designer` preloads this skill, and a subagent has
+no `AskUserQuestion`. End your reply with the question and these three options
+as a short list, and stop: whoever called you asks the user and passes the
+answer back.
+
+If [A]:
+- Ask which issue to address first (refer to the Recommendations table by priority row)
+- Guide the user to update the relevant data file in `assets/data/` (`data/config.json` in a web game) or formula in `design/balance/`
+- After each fix, offer to re-run the relevant balance checks to verify no new outliers were introduced
+- If the fix changes a tuning knob defined in a GDD or referenced by an ADR, remind the user:
+  > "This value is defined in a design document. Run `/propagate-design-change [path]` on the affected GDD to find downstream impacts before committing."
+
+If [B]:
+- Write the report to `design/balance/balance-check-[system]-[date].md` (create the directory if needed). Use the current date for [date] in YYYY-MM-DD format.
+- Confirm the file was written, then end with: "Re-run `/balance-check` after fixes to verify."
+
+If [C]:
+- Summarize open issues and end with: "Re-run `/balance-check` after fixes to verify."
+
+ succeeded in 0ms:
+---
+name: carsamba-studio
+description: Carsamba oyununda çalışma düzenini standardize eder — hangi görevin hangi "atölye"ye ait olduğunu, karar/kanıt kayıtlarının nereye yazılacağını ve hangi sınırların değiştirilemeyeceğini belirler. GORSEL-*, DIYALOG-*, GAME_STUDIO.md, AI_REVIEW.md ile ilgili herhangi bir Carsamba görevine başlarken, ya da hangi atölyenin sorumlu olduğu belirsizse kullan.
+---
+
+# Carsamba Studio — çalışma düzeni
+
+Bu beceri **genel bir agent paketi değildir**; yalnızca bu proje (Carsamba) için rol/kayıt/sınır tanımlarını tek yerde toplar. Yeni bir kod, asset veya davranış üretmez — mevcut çalışma biçimini standardize eder.
+
+## Dört atölye
+
+- **Atölye** — kod ve entegrasyon (fizik, oynanış, UI, asset'lerin koda bağlanması). Ana geliştirici rolü budur.
+- **Görsel** — asset üretimi (sprite, arka plan, çevre elemanları). Asset'i üretmez, üretilmiş asset'i teslim alıp **entegre eder**.
+- **Diyalog** — metin/yazı (oyun içi replikler, bildirimler, kopya metni). `src/game/copy.ts` gibi merkezi sabitlere yazılır.
+- **Antigravity** — salt-okunur QA/tanı. Kod değiştirmez; yalnız okur, ölçer, teşhis eder (örn. koordinat/render zinciri incelemesi). Bulgusu bir sonraki adımı belirler, kendisi düzeltme yapmaz.
+
+Bir görev hangi atölyeye aitse yalnız onun sınırları içinde kal; diğer atölyelerin açık görevlerine, dosyalarına veya kararlarına müdahale etme.
+
+## İki kayıt dosyası, iki farklı amaç
+
+- **`GAME_STUDIO.md`** — karar ve kapsam kaydı: hangi görsel/diyalog/tasarım kararı alındı, hangi aşamadayız, sıradaki teslim ne. `TESLIM_HAZIR:` satırları buraya yazılır (bkz. aşağıdaki kural).
+- **`AI_REVIEW.md`** — teknik kanıt kaydı: ölçüm, kod değişikliği, test sonucu, açık risk. Fizik/matematik incelemeleri için ayrıca `physics-evidence` becerisindeki yöntemi kullan (gerçek kodu çalıştır, gözlem/ölçüm/varsayım/simülasyon ayrımını koru).
+
+İkisini karıştırma: bir karar `AI_REVIEW.md`'ye, bir ölçüm/kanıt `GAME_STUDIO.md`'ye yazılmaz.
+
+## TESLIM_HAZIR satırı
+
+Bir iş **gerçekten bittiğinde** (ara ilerleme değil), `GAME_STUDIO.md`'nin SONUNA tek satır ekle:
+
+```
+TESLIM_HAZIR: <görev kimliği> — <teslimin kısa adı ve dosya/rapor konumu>; <bekleyen kullanıcı kararı varsa belirt>.
+```
+
+Bu satır koordinasyon tarafının otomatik bildirim alması içindir.
+
+## Platform sırası
+
+Doğrulama ve kabul her zaman **önce iPhone, sonra Android** sırasıyla ilerler. Android henüz doğrulanmamışsa bunu açıkça "doğrulanmadı" diye belirt; iPhone sonucunu Android için de geçerliymiş gibi sunma.
+
+## Asset entegrasyonu kuralı
+
+Kullanıcı kabulü olmadan hiçbir asset seti **aktif** (gerçek render ağacına bağlı) hale getirilmez. Kullanıcı bir set için "kabul edildi" demeden onu placeholder olarak bile oyuna bağlama; mimariyi/planı hazırlamak serbesttir, asset'i bağlamak değildir.
+
+## Asset teslim raporu zorunlu alanları
+
+Bir asset entegre edildiğinde `AI_REVIEW.md` girdisinde şu dört alan bulunmalı:
+1. **Dosya** — hangi PNG/kaynak, nereden kopyalandı, nereye konuldu.
+2. **Ölçü/pivot** — piksel ölçüleri, pivot/ankor noktası, hangi yöntemle (alpha taraması, JSON) belirlendiği.
+3. **Katman** — z-sırası, hangi bileşenin neyin önünde/arkasında çizildiği, karışım/geçiş yöntemi.
+4. **Risk** — bilinen sınırlama, cihazda doğrulanmamış nokta, olası yan etki.
+
+## Değişmeyen çekirdek (yeni kanıt olmadan)
+
+Şunlar bir görevin doğal kapsamı içinde bile **varsayılan olarak değişmez**; değiştirmek için ayrı, açık kullanıcı onayı ve yeni kanıt/ölçüm gerekir:
+- fizik sabitleri ve formülleri (`src/game/config.ts`, `jump.ts`, `landing.ts`)
+- collision / `footSoles`
+- procedural course üretimi (`procedural-course.ts`, `reference-course.ts`)
+- camera
+- charge → jump → landing matematiği (charge okuma, launch power hesabı, iniş tespiti)
+
+Bir görev bu dosyalardan birine dokunmayı gerektiriyor gibi görünüyorsa, önce durup kullanıcıya sor.
+
+## GORSEL-009 zorunlu kısıtları
+
+GORSEL-009 (veya onu genişleten bir görev) kapsamında:
+- Paralaks katmanları **ayrı PNG dosyaları** olarak gelir/entegre edilir (tek düzleştirilmiş görsel değil).
+- Kolon üstü **düz ve okunaklı** olmalı (karakterin iniş yaptığı yüzey net seçilebilir olmalı).
+- Kediler (veya benzer dekoratif hareketli öğeler) **çarpışma/iniş yolundan uzak** konumlandırılmalı; footSoles/iniş tespiti alanına görsel olarak bile girmemeli.
+
+## Commit/push/deploy
+
+**Commit ve push (GitHub):** kullanıcı talimatı (2026-11-23): "githubda bunun gibi işlemleri yapmak için benden onay bekleme". Doğrulanmış bir iş bitince onay beklemeden commit + push yapılır (push: GitHub Desktop; `git ls-remote origin main` ile doğrula) ve sonuç bildirilir. Yine de önce sorulur: force-push, push edilmiş geçmişi yeniden yazma, dal/etiket silme, gizli bilgi içeren dosyalar, büyük ham/üçüncü taraf içerik.
+
+**Deploy (TestFlight/App Store), para ve hesap işlemleri:** yalnızca kullanıcının o an açıkça istediği durumda; bir önceki onay sonrakine geçmez.
+
+ succeeded in 0ms:
+---
+name: prototype-fast
+description: >
+  Builds a throwaway playable prototype in about an hour to answer one question, usually "is this
+  mechanic fun?": a one-question brief, a greybox, a debug HUD, a playtest and a keep, kill or
+  retune call. Use for "prototype this", "just get something playable" or whether to keep
+  prototype code. Not for a timed jam (`game-jam`) or level blockouts (`level-design`).
+---
+
+# Prototype Fast
+
+Get a mechanic playable fast to learn whether it is worth building. The output is a
+**decision** (keep, kill or retune) written down in the repo, not a product. The agent writes
+the brief, builds the smallest thing that answers it, instruments it, and asks the user to play;
+the user's report decides.
+
+## When to use
+
+- Validating one mechanic or "what if", a quick slice of one interaction, or de-risking an idea
+  before committing real time.
+
+**Not for:** a jam with a deadline and submission (`game-jam`); level layout and blockout
+(`level-design`); shipping (`steam-publish`, `itch-publish`); the production build of a
+validated feature (engine or genre skill).
+
+## Workflow
+
+1. **Write the brief first** to `prototypes/<idea>/BRIEF.md` (Pattern 1) and confirm it with the
+   user: one question, the core verb, keep and kill signals, a timebox. Two questions means two
+   prototypes; one that tests everything decides nothing.
+2. **Default to throwaway.** Hard-code values, one file is fine, no architecture. Choose "keep"
+   structure only when the user says the code will grow, because prototypes that pretend to be
+   production code rot into the shipping codebase.
+3. **Contain it.** Build in `prototypes/<idea>/` (a separate project or folder the main game
+   never imports) or on a throwaway branch.
+4. **Greybox everything but the verb.** Boxes, circles, capsules, the engine's default font,
+   no audio or one debug beep. Spend nothing on what the question does not depend on.
+5. **Instrument the question.** Draw a debug HUD with the values being judged (speed, jump
+   height, timing window, time to first success) and expose the tuning values as named
+   constants at the top of the file, so a retune is a one-line change.
+6. **Run it yourself first** (Verify), then **ask the user to play** without explanation and
+   report: did they do the core verb unprompted, how long it took, did they replay, what felt
+   off. If someone else can play, ask the user to watch them and report the same.
+7. **Make the call against the brief** and append it to `BRIEF.md`: keep (schedule a rewrite in
+   the real project), kill (one line on what was learned), or retune (change one constant and
+   play again).
+
+## Patterns
+
+### 1. `BRIEF.md`
+
+```text
+QUESTION:   The one thing this must prove, ideally yes/no.
+CORE VERB:  The single action the player repeats.
+THROWAWAY:  yes (default) | no, because ...
+TIMEBOX:    e.g. 60 min; stop when it ends, even if unfinished.
+KEEP IF:    observable signal (see Pattern 3).
+KILL IF:    observable signal.
+RESULT:     <date> keep | kill | retune - evidence from the playtest
+```
+
+### 2. Only the verb is real (engine-neutral pseudocode)
+
+```text
+const RUN_SPEED = 8.0, JUMP_VELOCITY = 12.0, GRAB_WINDOW = 0.15   # tune here
+
+on update(dt):
+    read_input()
+    apply_core_mechanic(dt)                  # the only thing being tested
+    draw_box(player)                         # a box, not a sprite
+    draw_debug_hud(speed, airtime, window_hits, time_to_first_success)
+    # enemies, menus, saves, audio, art: stubbed or absent
+```
+
+### 3. Keep, kill or retune
+
+```text
+KEEP when, with placeholder art:
+  - a fresh player does the core verb on purpose within about 30 s, unprompted, and
+  - they replay the loop without being asked.
+KILL when:
+  - the verb only feels good after it is explained, or
+  - making it fun needs systems far beyond the prototype, or
+  - art or levels are being added to avoid admitting the verb is flat.
+RETUNE when one value is clearly off (too slow, window too tight): change it, play again.
+```
+
+## Verify
+
+Run these yourself before handing the prototype to the user:
+
+1. It launches from the command line (the engine's run or headless command, or a local web
+   server on `127.0.0.1`) with no errors in the log or console.
+2. The loop completes: start, perform the verb, succeed or fail, restart. Drive it with a
+   scripted input or a short automated run where the engine allows; otherwise play it once.
+3. The debug HUD shows the values named in the brief and they change as expected.
+4. `git status` (or a search for imports) shows nothing outside `prototypes/<idea>/` changed
+   and the main game does not import it.
+5. `BRIEF.md` has a RESULT line after the user's playtest.
+
+## Gotchas
+
+- **Polishing too early.** Art, menus and audio make a flat verb look finished and delay the
+  verdict.
+- **No kill criteria.** Without a written "kill if", every prototype "has potential" and nothing
+  is cut. Decide the signal before anyone is attached to the code.
+- **Building systems instead of the mechanic.** Inventory, saves and settings are not the
+  question. Stub them.
+- **The spike becomes the product.** A keep authorizes a rewrite in the real project, not a
+  copy-paste of prototype code and its assumptions.
+- **Prototyping inside the real codebase.** It tangles experiments with shipping systems and
+  makes the spike expensive to delete.
+- **Only the author playtests.** The author knows the controls and the intent. One uncoached
+  player reveals more in two minutes than an hour of self-play, so always ask the user for a
+  report rather than judging it yourself.
+
+## Related skills
+
+- `game-jam`: the same scope discipline under a deadline with a submission.
+- `level-design`: when the question is about a level's layout rather than a mechanic.
+- `game-feel`: juice, only after the verb is proven.
+- Engine cores (`godot-gdscript`, `phaser-core`, `love2d-core`, `unity-csharp-scripting`, ...)
+  for the greybox itself and for the rewrite after a keep.
+
+ succeeded in 0ms:
+---
+name: brainstorm
+description: "Guides the user through finding and choosing a game concept. Use when the user wants game ideas, a new concept, a game jam idea, or to explore other directions, including dropping the current idea and starting over."
+argument-hint: "[genre or theme hint, or 'open'] [--review full|lean|solo]"
+user-invocable: true
+allowed-tools: Read, Glob, Grep, Write, WebSearch, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/brainstorm/../../hooks/yaml-helper.sh" resolve_config *)
+model: sonnet
+---
+
+!`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,docs.density,workflow`
+
+Resolved above; use as-is. No block → the defaults in `.claude/docs/config-resolution.md`
+(`workflow: minimal`, `review_mode: solo`, `automation: collaborative`, `docs.density: terse`), and
+say that the settings were not read.
+
+# Brainstorm
+
+Turns no idea, or a rough one, into a written design the next step builds from. How much it writes
+depends on `workflow`:
+
+- **`minimal`:** the Lean Brief flow below: a one-page `design/game-brief.md`, then stop. No
+  discovery questions, pillars, director gates or `game-concept.md`, and do not load
+  `references/full-concept.md`.
+- **`standard` or `full`:** read `references/full-concept.md` and follow it. It writes
+  `design/gdd/game-concept.md` from `.claude/docs/templates/game-concept.md`. Its gates follow
+  `.claude/docs/director-gates.md`; each director agent is given its own gate file,
+  `.claude/docs/director-gates/<gate-id in lower case>.md` (`cd-pillars.md`,
+  `ad-concept-visual.md`, `td-feasibility.md`, `pr-scope.md`), and you do not read those files
+  yourself.
+
+`--review` in the text typed after the skill name overrides `review_mode` for this run.
+`docs.density` sets each section's depth: `terse` = bullets; `balanced` = with brief rationale;
+`thorough` = rationale and alternatives. Questions follow `.claude/docs/automation-modes.md`
+(collaborative asks, guided asks only for major decisions, autonomous logs and proceeds; the
+always-ask categories always ask).
+
+Ask with the question tool. Without one, list the options numbered and end your turn to wait. The
+question is the last thing in the reply: no advice or lean after it. A skipped or dismissed
+question is not an answer: ask again in plain text.
+
+## Lean Brief flow (`workflow: minimal`)
+
+A few exchanges, not fifteen: capture the thinking that carries the game on one page, then get to
+a playable game. Write from the template `.claude/docs/templates/game-brief.md` (six required
+fields, the rest one line each). If `design/game-brief.md` exists, read it and refine it instead
+of starting over; its In your words section is never rewritten, only added to.
+
+1. **Concept.** From the hint typed after the skill name (or one quick open question if there is
+   none), propose **2 or 3 one-line concepts** (verb-first or a mashup of genre and theme), not
+   full concept cards. Ask the user to pick or combine them. This is the one creative question
+   every run asks.
+
+   **No engine set, at this tier:** the pick is the only question. (`engine.name` in
+   `project.yaml` absent, empty or `web`.) On the pick, write nothing and say, with the picked
+   concept and their hint in the brackets:
+   "Type `/prototype <the picked concept, in their words>` to build it: it asks one round of
+   questions, writes the one-page brief from the genre's sheet and builds a playable browser
+   game." End with `Verdict: COMPLETE — concept picked; /prototype writes
+   the brief.` Go on to step 2 only when they ask to write the brief here first ("write it
+   down", "formalize it", or `/start`'s `Formalize it first`).
+2. **Fill the brief** in conversation, several fields per exchange:
+   - **In your words:** everything the user writes about the game, word for word: the hint, their
+     descriptions, their changes. Never your concept lines; when they only picked one, it holds
+     their hint and which concept they picked.
+   - **Working title:** the brief's title line. Offer one from the chosen concept and let the user
+     change it; `/create-stories` names the epic folder after it.
+   - **Pitch:** the excited one-liner.
+   - **Genre**, **Controls** (how you play) and **Look** (how it looks and sounds, in their
+     words, under Look and references): one line each.
+   - **Question** (what a first playable build must answer) and **Hooks** (what makes it this
+     game and not its genre): propose them from the concept; the user changes them.
+   - **Core loop:** the 2 to 4 steps the player repeats.
+   - **Goal & fail state**: what the player tries to do, and how they lose. `/create-stories` turns
+     it into acceptance criteria.
+   - **Features:** the short list that makes it the game, each `[ ]` (not built yet); each becomes
+     a story. **More than 7 items: push back.** Say it is too long for an MVP, propose which items
+     to cut (the ones the core loop works without), and keep the brief to 7 or fewer.
+   - **Out of scope:** what they are deliberately not building (the cut items go here).
+   - **Avoid:** every removal in their words ("no combat", "no waiting"), and anything they reject.
+   - **Build order:** the riskiest or least proven part first.
+   - **Intent:** only from their words or a game they name ("no game over", "a toy, no goal");
+     usually empty.
+   - **Kill condition** (when to drop it), **Who it's for / what they feel**, **Games you love /
+     don't** (any number, a word on why each): one line each; offer, don't force.
+
+   Mark each field the user did not give *(guessed)*, or *(provisional)* when they said "you
+   pick". **Keep** stays empty: it fills after they play.
+3. **Show the filled brief in full.** Then ask, as its own question: "Brief is ready. May I write it
+   to `design/game-brief.md`?" `Yes — write it` / `Revise a field first`. Write only on an explicit
+   yes to this question; agreeing to a cut or saying "go on" is not a yes to the write. On a
+   revision, change the named field, show it before and after, and ask again. Then write
+   `design/game-brief.md`, creating folders as needed. Never write `design/gdd/game-concept.md`
+   at this tier.
+4. **Next steps.** Read `engine.name` in `project.yaml`:
+   - **Absent, empty or `web`:** one step, `/prototype`: it builds the brief as a playable
+     browser game, after a card of what it will build. Say "Type `/prototype` to build
+     it." and do not start it yourself: a typed `/brainstorm` runs its turn on this skill's model,
+     and the build must run on the session's.
+   - **An engine set:**
+     1. `/create-stories`: turn the Features list into stories. At `minimal` there is no separate
+        `/create-epics` or `/sprint-plan`; the build order is the plan.
+     2. `/dev-story`: the first line of game code.
+
+     Then one line: "`/prototype --path html` makes a browser sketch first; not recommended, since
+     the game is rebuilt in [engine]."
+
+   Then one summary line: the pitch, the number of Features, and `design/game-brief.md`. End with
+   the line `Verdict: COMPLETE — game brief written; next stop is code.`
+
+If the user stops before the write, say the brief was not written, so it lives only in this
+conversation.
+
+exec
+/bin/zsh -lc 'rg -n "charge|hold|press|release|jump|Tekir|tekir|cat|kedi|landing|land|Harem" app/index.tsx src/game/rehber.ts' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+ succeeded in 0ms:
+src/game/rehber.ts:1:// PEŞİMDEKİ KEDİ — gri kutu (2026-11-28, kullanıcı: "peşimdeki kedi ile devam edelim"; anket 7 editör, kedi 17 puan).
+src/game/rehber.ts:2:// Bir tekir kedi amcanın önünde, iki kule ileride bekler. Oraya bir zıplayışta (aradaki kuleyi atlayarak) inmek
+src/game/rehber.ts:3:// "kediyi izlemek"tir; kolay yol bir sonraki kule. REHBER_N kez izleyince kedi ışıklı bir pencereye götürür.
+src/game/rehber.ts:4:// Zıplama fiziği, kamera, kule üretimi ve puan kuralı DEĞİŞMEZ: kedi yalnız VAR OLAN kuleleri seçer ve yalnız
+src/game/rehber.ts:5:// gerçek fizikle (jump.ts + landing.ts) en az REHBER_PENCERE_MIN genişlikte bir basış aralığı onu oraya indiriyorsa
+src/game/rehber.ts:8:import { advanceFlight, jumpVelocity } from "./jump";
+src/game/rehber.ts:9:import { findFootLanding } from "./landing";
+src/game/rehber.ts:43:    const v = jumpVelocity(k / ADIM, screenW);
+src/game/rehber.ts:60:export function rehberHedef(list: readonly P[], landedId: number, startX: number, screenW: number, footW: number) {
+src/game/rehber.ts:61:  if (bul(list, landedId + 2) && inisPenceresi(list, landedId, startX, landedId + 2, screenW, footW) >= REHBER_PENCERE_MIN) return landedId + 2;
+src/game/rehber.ts:62:  return bul(list, landedId + 1) ? landedId + 1 : -1;
+src/game/rehber.ts:75:    const v = jumpVelocity(k / ADIM, screenW);
+src/game/rehber.ts:105:    const v = jumpVelocity(k / ADIM, screenW);
+app/index.tsx:60:import { MAHALLE_ON, MAHALLE_SPEECH_ON, CUMBA_SOURCE, CUMBA_KEDI_SOURCE, CUMBA_ASPECT, CUMBA_TEYZE_SOURCE, CUMBA_TEYZE_BAKIS_SOURCE, CUMBA_TEYZE_ASPECT, cumbaBox, MAHALLE_BOX, TEYZE_ASPECT, KEDI_ASPECT, KEDI_UYUYAN_FOOT, KEDI_DIK_FOOT, AMCA_ASPECT, COCUK_ASPECT, KEDI_GERINEN_ASPECT, KEDI_GRI_ASPECT, TEYZE_SOURCE, KEDI_SOURCE, AMCA_SOURCE, COCUK_SOURCE, KEDI_GERINEN_SOURCE, KEDI_GRI_SOURCE, KEDI_ADLARI, sakin, teyzeBox, kediBox, kediAdi, kediGri, kediGriNo, pencereAspect, pencereLafi, kediLafi, KEDI_DEFTER_KEY, mahalleKaynak, kediGorunum, kediGorunumNo, kadinNo, KADIN_KAYNAK, KEDI_YENI, KEDI_YENI_ASPECT, SAKIN_TOHUM } from "../src/game/mahalle";
+app/index.tsx:71:import { jumpVelocity, advanceFlight } from "../src/game/jump";
+app/index.tsx:72:import { findFootLanding } from "../src/game/landing";
+app/index.tsx:94:SplashScreen.preventAutoHideAsync().catch(() => {});
+app/index.tsx:95:try { SplashScreen.setOptions({ fade: true, duration: 250 }); } catch {}
+app/index.tsx:100:  SplashScreen.hideAsync().catch(() => {});
+app/index.tsx:133:// per platform from `p.cat` (0=wide,1=medium,2=narrow -- an EXISTING,
+app/index.tsx:137:// not duplicated, so the visual cap and the physical landing surface can
+app/index.tsx:144:// below every possible landing cap (rootedTopY max ~80.6) so no landing
+app/index.tsx:185:// -- see AI_REVIEW.md REVIZYON-054). The landing ridge is the existing cap at
+app/index.tsx:195:// değerlendirmesinin yeni maddeleri): ön planı arka plandan ayırmak için
+app/index.tsx:237:// jumps; removed (a charge-predicted glow would be an aim assist). Kept off.
+app/index.tsx:256:// tiles never restart at the landing edges.
+app/index.tsx:315:// and the "held one frame, then a big jump" pattern is caught from the render
+app/index.tsx:324:// FAZ2 (2026-11-11): landing feel + character size trial. All visual-only:
+app/index.tsx:325:// physics, collision, camera and the landing point are untouched.
+app/index.tsx:326:const FAZ2_SQUASH = true as boolean; // re-enable GORSEL-017 landing squash (pivot = feet)
+app/index.tsx:327:const FAZ2_DUST = true as boolean; // roof-dust puff on every new-tower landing
+app/index.tsx:331:// the charge + a short-lived cream puff trail behind the hips; both cut on
+app/index.tsx:332:// landing ("pof"). Visual/audio only. 6 pooled puffs, transform+opacity only.
+app/index.tsx:398:const BUILD_TAG = PERF_PROBE ? "" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
+app/index.tsx:421:// tiled -> no repeated landmarks/clone seams); its embedded clouds/birds were
+app/index.tsx:465:// (terracotta roofs, chimneys, a cat, laundry line) at the bottom, measured
+app/index.tsx:472:// yapıyoruz; tutarlılığa aykırı"). Onaylı arka plandan renk işlemiyle türetildi (scripts/mevsim-arkaplan.py, yeni çizim
+app/index.tsx:478:  // TUTARLILIK (2026-11-24): yağmurda çatıdaki kilim, üstündeki kedi ve çamaşırlar yok (Kıvılcım temiz arka plan).
+app/index.tsx:513:  } catch {}
+app/index.tsx:523:// EXACTLY world Y = ROOFTOP_GROUND_Y (150), regardless of cat/width -- see
+app/index.tsx:557:const NEAR_IMG_TILE_COUNT = 8; // covers the "first screen + first 10 jumps" scope of this task
+app/index.tsx:560:// GORSEL-011/011B column/roof-island overlays are retired (see PlatformView
+app/index.tsx:571:// Fizik değişmez: fırlatma hızı yine jumpVelocity(1); değişen yalnız zamanlama.
+app/index.tsx:601:const BEST_SCORE_KEY = REFERENCE_TRIAL ? "jumpcharge.bestScore.reference.v1" : "jumpcharge.bestScore";
+app/index.tsx:641:// as wide as the sole span landing detection already uses (CONFIG.footSoles
+app/index.tsx:642:// over CHARACTER_WIDTH*0.8), so the visible feet match what can land.
+app/index.tsx:677:// MAHALLE (2026-11-20): teyzenin/kedinin konuşma balonu; dünya noktası (wx, wy) ekrana çevrilir.
+app/index.tsx:775:  rec: require("@/assets/characters/charge-100-r12-ifade.png"),
+app/index.tsx:776:  mid: require("@/assets/characters/charge-050-r12-ifade.png"),
+app/index.tsx:777:  low: require("@/assets/characters/charge-000-r12.png"),
+app/index.tsx:953:  const [lastJump, setLastJump] = useState<{ ms: number; percent: number; visualPercent: number; pressToFirstFrameMs: number } | null>(null);
+app/index.tsx:954:  const reportJump = useCallback((ms: number, power: number, launchVX: number, launchVY: number, width: number, fromId: number, lastVisualCharge: number, pressToFirstFrameMs: number) => {
+app/index.tsx:955:    setLastJump({ ms: Math.round(ms), percent: Math.round(power * 100), visualPercent: Math.round(lastVisualCharge * 100), pressToFirstFrameMs: Math.round(pressToFirstFrameMs) });
+app/index.tsx:956:    // TEMPORARY diagnostic fields (visualCharge, pressToFirstFrameMs) added
+app/index.tsx:958:    // against the launch-determining native-timestamp charge on a real
+app/index.tsx:960:    console.info("[jump-measurement]", JSON.stringify({ heldMs: ms, charge: power, visualCharge: lastVisualCharge, pressToFirstFrameMs, vx: launchVX, vy: launchVY, screenWidth: width, fromPlatformId: fromId }));
+app/index.tsx:995:  // DURAK OYUNU (Harem Bagaj İstifi): açıkken ana oyun durur (running = 0).
+app/index.tsx:1023:  // on top of the charge area on every single launch, blocking the first
+app/index.tsx:1024:  // tap until "Kapat" was pressed -- that, not the asset loading itself,
+app/index.tsx:1047:  // pops in late; an asset error releases the gate instead of soft-locking.
+app/index.tsx:1048:  // REVIZYON-038A: R038 deliberately reduced the three category-specific
+app/index.tsx:1070:  const [landingLabel, setLandingLabel] = useState("Tam isabet!");
+app/index.tsx:1071:  const [landingSub, setLandingSub] = useState("");
+app/index.tsx:1082:  const rekorKutlandiRef = useRef(false);
+app/index.tsx:1100:  const catsRef = useRef<string[]>([]);
+app/index.tsx:1101:  const catWoken = useSharedValue(-1); // amcanın indiği kedili kule: turuncu kedi gerinir
+app/index.tsx:1103:  // PEŞİMDEKİ KEDİ (gri kutu): kedinin beklediği kule, bir önceki kulesi (sıçrama yayı), sıçrama 0→1, pencere finali.
+app/index.tsx:1108:  const rehberBak = useSharedValue(0); // izlenmeyince kedi amcaya döner bakar
+app/index.tsx:1111:  const kediHak = useSharedValue(1);
+app/index.tsx:1112:  const kediUyku = useSharedValue(0);
+app/index.tsx:1113:  const kediTut = useSharedValue(1);
+app/index.tsx:1114:  const kediBorcRef = useRef(false);
+app/index.tsx:1115:  const kediUykuSayRef = useRef(0);
+app/index.tsx:1139:  // KARGALAR: amca landedId kulesine inince (ratio = kule içindeki yer) yakın kargalar havalanır.
+app/index.tsx:1140:  const kargaKacirRef = useRef<(landedId: number, ratio: number) => void>(() => {});
+app/index.tsx:1141:  kargaKacirRef.current = (landedId: number, ratio: number) => {
+app/index.tsx:1149:      const lpk = platformById(list, landedId);
+app/index.tsx:1154:      for (let id = landedId - 1; id <= landedId + 1; id++) {
+app/index.tsx:1163:          if (id !== landedId && r < 0.15) continue; // cesur: komşu kuleye inişte yerinde kalır
+app/index.tsx:1169:        if (!e.on || e.id === -999 || now < (e.until ?? 0) || Math.abs(e.id - landedId) > 1) continue;
+app/index.tsx:1171:        if (e.id !== landedId && r < 0.15) continue;
+app/index.tsx:1199:        const ids = list.map((q: any) => q.id).filter((id: number) => id - landedId >= lo && id - landedId <= hi);
+app/index.tsx:1293:  const [cats, setCats] = useState<string[]>([]);
+app/index.tsx:1294:  const [catBook, setCatBook] = useState(false);
+app/index.tsx:1297:    storage.getItem<string>(KEDI_DEFTER_KEY, "").then((raw) => { catsRef.current = raw ? raw.split(",").filter(Boolean) : []; setCats(catsRef.current); });
+app/index.tsx:1332:    charge: 0, vx: 0, vy: 0, dist: 0, width: 0, offset: 0, fps: 0, p50: 0, p95: 0, dropped: 0,
+app/index.tsx:1353:  const [tekirKart, setTekirKart] = useState(false); // PEŞİMDEKİ KEDİ finali: "Tekir'in penceresi" kartpostalı
+app/index.tsx:1375:  // TUTTUM!: kedi amcayı tuttu (UI iş parçacığından çağrılır).
+app/index.tsx:1376:  const kediKurtardi = useCallback(() => {
+app/index.tsx:1377:    kediUykuSayRef.current = 0;
+app/index.tsx:1378:    showToast("🐈 Tuttum! Tekir seni yakandan yakaladı.");
+app/index.tsx:1385:    if (!menuOpen) { const t = setTimeout(() => showToast("🐈 Tekir ile tanıştın! Kedi defteri: 3"), 700); return () => clearTimeout(t); }
+app/index.tsx:1428:  const charge = useSharedValue(0);
+app/index.tsx:1430:  // touches `charge` itself. Declared here (not next to poseCharge below)
+app/index.tsx:1432:  // of every real charge -- see the 2026-09-22 device-rejection fix note at
+app/index.tsx:1434:  // play area and have no visual "armed" indicator, so an accidental tap
+app/index.tsx:1437:  // cannot survive past the very next legitimate press.
+app/index.tsx:1440:  // Diagnostic only (not read by the charge formula below): records the
+app/index.tsx:1442:  // onPressOut can report how long press-processing took to reach the frame
+app/index.tsx:1446:  const releasedCharge = useSharedValue(0); // visual compression held during flight
+app/index.tsx:1472:  // UCUS-SAYFA: inişte releasedCharge sıfırlandığı için son atışın gücü burada tutulur (çömelme karesi için).
+app/index.tsx:1490:  const landPulse = useSharedValue(0);
+app/index.tsx:1552:  // read directly from platform data at landing time -- this, not a bare id
+app/index.tsx:1578:  // Perfect-landing particle burst
+app/index.tsx:1795:    GameCenter.authenticate().then((p) => {
+app/index.tsx:1798:      if (MEYDAN_ON && p.authenticated) {
+app/index.tsx:1823:    if (!p?.authenticated) {
+app/index.tsx:1824:      p = await GameCenter.authenticate();
+app/index.tsx:1827:    if (p.authenticated) GameCenter.showLeaderboard(LEADERBOARD_ID);
+app/index.tsx:1849:        } catch {}
+app/index.tsx:1871:  // hand-duplicated copy that could silently drift from the live game).
+app/index.tsx:1911:          // GORSEL-015 iPhone-reddi fix (2026-09-22): was cat:0 (long/wide) --
+app/index.tsx:1912:          // "uzun varyantı başlangıçta kullanma". Switched to cat:1 (medium)
+app/index.tsx:1915:          ?? { id: TEST_START_TOWER, x: 0, topY: 0, width: CONFIG.startTowerWidth, cat: 0, visualType: "normal" as PlatformVisualType };
+app/index.tsx:1926:      charge.value = 0;
+app/index.tsx:1927:      releasedCharge.value = 0;
+app/index.tsx:1934:      landPulse.value = 0;
+app/index.tsx:1947:        // exist and are on-screen before the first jump.
+app/index.tsx:1998:  const onLanding = useCallback((perfect: number, towersCrossed: number, landedId: number, ratio = 0.5) => {
+app/index.tsx:2002:    if (YARIS_ON && rcL && !rcL.ended) pushEvent(rcL.log, raceElapsed(rcL), EV_LAND, landedId, ratio);
+app/index.tsx:2004:      lastTowerRef.current = landedId;
+app/index.tsx:2005:      const before = stopsPassed(landedId - towersCrossed);
+app/index.tsx:2006:      const after = stopsPassed(landedId);
+app/index.tsx:2008:      const onBridge = bridgeAt(landedId);
+app/index.tsx:2036:        setStopBanner({ key: landedId, title: stopName(after), sub, pier });
+app/index.tsx:2042:          if (pier) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+app/index.tsx:2043:          else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+app/index.tsx:2047:        if (finale && !raceRef.current) setPierFx(landedId); // yarışta konfeti yok
+app/index.tsx:2052:      const durak = DURAK_SEFER ? stopsPassed(landedId) : 0;
+app/index.tsx:2053:      const varis = DURAK_SEFER && stopsPassed(landedId - towersCrossed) < BAGAJ_DURAK && durak >= BAGAJ_DURAK;
+app/index.tsx:2059:          if (phase.value === PHASE.CHARGING) { phase.value = PHASE.IDLE; charge.value = 0; }
+app/index.tsx:2075:      // Komşu ya da kedi konuşacaksa iç ses susar (video: iki balon üst üste biniyordu).
+app/index.tsx:2076:      if (ICSES_ON && !raceRef.current && !(MAHALLE_ON && sakin(landedId) !== 0)) {
+app/index.tsx:2081:    if (KARGA_ON) kargaKacirRef.current(landedId, ratio);
+app/index.tsx:2083:      // TUTTUM!: kedi peşinden gelir; uyuyorsa sayar, uyanınca öne geçer, onun kulesine inersen hak geri gelir.
+app/index.tsx:2085:      const lp = platformById(list, landedId);
+app/index.tsx:2087:        rehberEski.value = rehberId.value >= 0 ? rehberId.value : landedId;
+app/index.tsx:2093:      if (kediUyku.value === 1) {
+app/index.tsx:2094:        kediUykuSayRef.current += 1;
+app/index.tsx:2095:        if (kediUykuSayRef.current >= KEDI_UYKU_N && lp) {
+app/index.tsx:2096:          const hedef = rehberHedef(list, landedId, lp.x + lp.width * ratio, W, CHARACTER_WIDTH * 0.8);
+app/index.tsx:2098:            kediUyku.value = 0;
+app/index.tsx:2099:            kediBorcRef.current = true;
+app/index.tsx:2101:            setTimeout(() => showToast("🐈 Tekir uyandı! Onun çatısına in, kurtarış hakkın geri gelsin."), 300);
+app/index.tsx:2104:      } else if (kediBorcRef.current) {
+app/index.tsx:2105:        if (landedId === rehberId.value) {
+app/index.tsx:2106:          kediBorcRef.current = false;
+app/index.tsx:2107:          kediHak.value = 1;
+app/index.tsx:2108:          setTimeout(() => showToast("🐈 Tekir yine arkanda: bir kez tutar."), 300);
+app/index.tsx:2110:          const hedef = rehberHedef(list, landedId, lp.x + lp.width * ratio, W, CHARACTER_WIDTH * 0.8);
+app/index.tsx:2113:      } else if (rehberId.value !== landedId) {
+app/index.tsx:2114:        sicra(landedId, 150);
+app/index.tsx:2119:      const kind = sakin(landedId);
+app/index.tsx:2121:      const lp = kind ? platformById(list, landedId) : null;
+app/index.tsx:2123:        const r = houseRun(lp, platformById(list, landedId - 1), platformById(list, landedId + 1));
+app/index.tsx:2127:          if (cumbaBox(g, HOUSE_GUTTER_H, FART_CHAR_H).w > 0) neighborLook.value = landedId;
+app/index.tsx:2132:          const b = kediBox(g, kediGri(landedId) ? KEDI_GRI_ASPECT : KEDI_ASPECT, FART_CHAR_H, HOUSE_GUTTER_H);
+app/index.tsx:2134:            if (!kediGri(landedId)) catWoken.value = landedId;
+app/index.tsx:2135:            // Balon oluğun altında, cephenin üstünde: amcanın ayaklarını ve kediyi örtmesin (video 63. sn).
+app/index.tsx:2136:            if (MAHALLE_SPEECH_ON) setTimeout(() => showSpeech(kediLafi(), lp.x - r + b.left + b.w * 0.2, lp.topY + g.rise + HOUSE_GUTTER_H + 150), 250);
+app/index.tsx:2137:            const name = kediAdi(landedId);
+app/index.tsx:2138:            if (!catsRef.current.includes(name)) {
+app/index.tsx:2139:              catsRef.current = [...catsRef.current, name];
+app/index.tsx:2140:              storage.setItem(KEDI_DEFTER_KEY, catsRef.current.join(","));
+app/index.tsx:2141:              setCats(catsRef.current);
+app/index.tsx:2142:              setTimeout(() => showToast(`🐈 ${name} ile tanıştın! Kedi defteri: ${catsRef.current.length}`), 900);
+app/index.tsx:2150:    if (FENER_ON && !raceRef.current && (FENER_TEST ? landedId === 1 : landedId - towersCrossed < FENER_BAS && landedId >= FENER_BAS)) {
+app/index.tsx:2161:        const rekor = !rekorKutlandiRef.current && best > 0 && prevScore <= best && scoreRef.current > best;
+app/index.tsx:2162:        if (rekor) rekorKutlandiRef.current = true;
+app/index.tsx:2164:        const komsu = MAHALLE_ON && !raceRef.current && sakin(landedId) !== 0;
+app/index.tsx:2195:      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+app/index.tsx:2213:      if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
+app/index.tsx:2219:      if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+app/index.tsx:2236:    if (Platform.OS !== "web") Haptics.notificationAsync(k > 1 ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
+app/index.tsx:2342:            if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+app/index.tsx:2402:    catWoken.value = -1;
+app/index.tsx:2406:      kediHak.value = 1; kediUyku.value = 0; cancelAnimation(kediTut); kediTut.value = 1; kediBorcRef.current = false; kediUykuSayRef.current = 0;
+app/index.tsx:2407:      // Koşu başında kedi ilk hedefinde beklesin (yeni kuleler üretildikten sonra).
+app/index.tsx:2420:      kusursuzSeriRef.current = 0; ohbeSayRef.current = 0; rekorKutlandiRef.current = false;
+app/index.tsx:2589:    if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+app/index.tsx:2643:  // Uygulama arka plandayken yarış saati durur.
+app/index.tsx:2661:    Share.share({ message: shareText(code, scoreRef.current, gcPlayer?.displayName ?? "") }).catch(() => {});
+app/index.tsx:2693:    if (!p?.authenticated) { p = await GameCenter.authenticate(); setGcPlayer(p); }
+app/index.tsx:2694:    if (!p.authenticated) { setFriendsMsg("Arkadaşlarını görmek için Game Center'a gir."); return; }
+app/index.tsx:2745:  // Raw responder events avoid Pressability's 130ms minimum press duration.
+app/index.tsx:2746:  // Use native event timestamps so JS/UI queue delays do not add jump power.
+app/index.tsx:2761:      charge.value = 0;
+app/index.tsx:2767:      if (SFX_ON) runOnJS(playSfx)("charge");
+app/index.tsx:2799:  // KEDİ ÜŞÜYOR (2026-11-24, kullanıcı: "kediler ile ilgili işler yapılmamış ... tutarsızlıklar olmasın"): kış
+app/index.tsx:2801:  const kediUsur = MAHALLE_ON && (roofWx === "kar" || (roofWx !== "yagmur" && cepheHal === "kis"));
+app/index.tsx:2802:  const kediTitre = useSharedValue(0);
+app/index.tsx:2803:  const kediNefes = useSharedValue(0);
+app/index.tsx:2805:    cancelAnimation(kediTitre); cancelAnimation(kediNefes);
+app/index.tsx:2806:    kediTitre.value = 0; kediNefes.value = 0;
+app/index.tsx:2807:    if (!kediUsur) return;
+app/index.tsx:2809:    kediTitre.value = withRepeat(withSequence(t(1), t(-1), t(1), t(-1), t(1), t(-1), t(0), withTiming(0, { duration: 1700 })), -1, false);
+app/index.tsx:2810:    kediNefes.value = withRepeat(withSequence(withTiming(1, { duration: 1100, easing: Easing.out(Easing.quad) }), withTiming(0, { duration: 0 }), withTiming(0, { duration: 1500 })), -1, false);
+app/index.tsx:2811:  }, [kediUsur]);
+app/index.tsx:2856:      const launch = jumpVelocity(c, W);
+app/index.tsx:2857:      // Diagnostic snapshot (see CLAUDE_CHARGE_TIMING_RESULT.md): charge.value
+app/index.tsx:2859:      // this instant; pressToFirstFrameMs is how long press-processing took
+app/index.tsx:2861:      const lastVisualCharge = charge.value;
+app/index.tsx:2862:      const pressToFirstFrameMs = firstChargeFrameSeen.value === 1 ? firstChargeFrameTs.value - touchStartedAt.value : -1;
+app/index.tsx:2863:      if (__DEV__) runOnJS(reportJump)(heldSeconds * 1000, c, launch.vx, launch.vy, W, lastLandedId.value, lastVisualCharge, pressToFirstFrameMs);
+app/index.tsx:2868:      releasedCharge.value = c;
+app/index.tsx:2879:      charge.value = 0;
+app/index.tsx:2880:      if (SFX_ON) runOnJS(stopSfx)("charge");
+app/index.tsx:2902:      // launch, so the pose is guaranteed to track real charge/idle for the
+app/index.tsx:2903:      // jump that is about to play out, regardless of anything set earlier.
+app/index.tsx:2917:    // Kanıt sırası: 2 güvenli zıplayış, 3. bilerek kısa (kurtarış), sonra güvenli; borçta kedinin kulesine.
+app/index.tsx:2920:    const hedef = kediBorcRef.current && rehberId.value > from ? rehberId.value : from + 1;
+app/index.tsx:2922:    const uzun = adim > 2 && kediHak.value === 1 && !otoUzunRef.current;
+app/index.tsx:2930:      charge.value = 0;
+app/index.tsx:2943:    // TUTTUM!: kedi koşu başında amcanın kulesinin arka ucunda oturur.
+app/index.tsx:2968:      if (SFX_ON) runOnJS(stopSfx)("charge");
+app/index.tsx:2969:      charge.value = 0;
+app/index.tsx:2970:      releasedCharge.value = 0;
+app/index.tsx:3040:      const hedef = phase.value === PHASE.AIRBORNE && dusus.value === 0 ? ucusEgim(vy.value, ucusV0.value, releasedCharge.value) : 0;
+app/index.tsx:3051:      let kd = kolDurumu(havada, phase.value === PHASE.IDLE && inisCok.value < 0.01, dusus.value !== 0, vy.value, ucusV0.value, releasedCharge.value, kenar.value);
+app/index.tsx:3053:      if (ARA_KARE_ON && phase.value === PHASE.IDLE && dusus.value === 0 && inisCok.value > 0.12 && releasedCharge.value >= 0.2) kd = 9;
+app/index.tsx:3055:      // VIDEO-1038: devir inisCok 0,25'te → şarj dizisi charge-025'ten (yarım çömelme) doğrulur; eskiden 0,12'de charge-012'ye (neredeyse dik) sıçrıyordu.
+app/index.tsx:3060:        const rig = kiyafet <= 0.01 && dusus.value === 0 && releasedCharge.value >= 0.2
+app/index.tsx:3093:      const c = phase.value === PHASE.CHARGING ? charge.value : phase.value === PHASE.AIRBORNE ? releasedCharge.value : 0;
+app/index.tsx:3148:          landPulse.value = withSequence(withTiming(0.6, { duration: 45 }), withTiming(-0.12, { duration: 85 }), withTiming(0, { duration: 100 }));
+app/index.tsx:3154:    // --- charge ---
+app/index.tsx:3156:    // per-frame delta. This removes drift AND the charge-start boundary
+app/index.tsx:3157:    // question entirely: there is no "which side of press-down does this
+app/index.tsx:3176:      charge.value = Math.min(1, Math.max(0, heldMs / 1000 / CONFIG.maxChargeDuration));
+app/index.tsx:3185:    if (phase.value === PHASE.CHARGING && charge.value >= 1 && jacketPopped.value === 0) {
+app/index.tsx:3219:      // ŞEMSİYE: düşüşe geçince "pat" diye açılır (hafif yağmurda düşüşün ikinci yarısında); hızlandıkça kumaş ters döner.
+app/index.tsx:3255:          effectLeft.value = fx.jumps;
+app/index.tsx:3256:          runOnJS(onSkull)(fx.k, fx.jumps);
+app/index.tsx:3277:          platforms.value = list.concat(ek, seg);
+app/index.tsx:3332:        const landList = KURUKAFA_ON && effectLeft.value > 0 ? scaledPlatforms(effList, effectK.value) : effList;
+app/index.tsx:3333:        const contact = findFootLanding(landList, prevX, px.value, prevBottom, newBottom, CHARACTER_WIDTH * 0.8);
+app/index.tsx:3340:            const lp = landList[contact.index];
+app/index.tsx:3345:          // fair landing
+app/index.tsx:3352:          // Visual-only, unconditional on every successful landing (unlike
+app/index.tsx:3354:          // the actual resolved landing x (cx), not the platform's center,
+app/index.tsx:3355:          // so the cloud tracks an off-center landing and wraps the
+app/index.tsx:3360:          sonAtis.value = releasedCharge.value;
+app/index.tsx:3361:          releasedCharge.value = 0;
+app/index.tsx:3363:          // GORSEL-017 (2026-09-23): visual-only landing squash. landPulse
+app/index.tsx:3365:          // (see ChargePoses.tsx) -- py.value/vx/vy, the resolved landing
+app/index.tsx:3366:          // point (cx/p.topY above) and the next jump's distance are all
+app/index.tsx:3368:          // cannot feed back into physics. 1 = max compression, negative =
+app/index.tsx:3372:          // FAZ2 sound: every landing contact says "tak" (also short hops on
+app/index.tsx:3374:          if (SFX_ON) runOnJS(playSfx)("land");
+app/index.tsx:3389:            const cok = sonAtis.value < 0.25 ? 0.25 : sert > 1 ? 0.5 : 0.375; // releasedCharge bu noktada zaten 0 (eskiden hep 0,25 seçiliyordu)
+app/index.tsx:3395:          landPulse.value = withSequence(
+app/index.tsx:3477:      // DÜŞÜŞ (yalnız görüntü): ayak, inişin kullandığı listedeki tüm yüzeylerin altına indiyse düşüş kesin → çırpınma.
+app/index.tsx:3484:            // TUTTUM!: hakkı olan uyanık kedi amcayı, düştüğü yerin hemen GERİSİNDEKİ ekranda görünen kuleye çeker
+app/index.tsx:3488:            if (REHBER_ON && !denizde && kediHak.value === 1 && kediUyku.value === 0 && rehberId.value >= 0) {
+app/index.tsx:3497:                px.value = kp.x + kp.width * 0.25; // kedi ön kenarda tutuyor; amca arkasına çekilir
+app/index.tsx:3507:                kediHak.value = 0;
+app/index.tsx:3508:                kediUyku.value = 1;
+app/index.tsx:3510:                rehberId.value = kp.id; // kedi kurtarış kulesine geçer (ön kenarda tutar)
+app/index.tsx:3512:                kediTut.value = 0;
+app/index.tsx:3513:                kediTut.value = withTiming(1, { duration: 1500, easing: Easing.linear });
+app/index.tsx:3514:                runOnJS(kediKurtardi)();
+app/index.tsx:3525:      // End a missed jump after the player has left the VISIBLE fixed-Y
+app/index.tsx:3539:            platforms.value = list.concat([kurtar]);
+app/index.tsx:3554:          runOnJS(showThought)("Şıp! Islandık ama devam.");
+app/index.tsx:3563:    // Charge remains immediate; only recovery after landing is softened.
+app/index.tsx:3564:    if (phase.value === PHASE.CHARGING) visualCharge.value = charge.value;
+app/index.tsx:3565:    else if (phase.value === PHASE.AIRBORNE || phase.value === PHASE.DEAD) visualCharge.value = releasedCharge.value;
+app/index.tsx:3587:      working = working.concat(add);
+app/index.tsx:3613:    // that threshold does the target move forward, by exactly enough to
+app/index.tsx:3614:    // hold the player AT the threshold; camX then eases toward that target
+app/index.tsx:3615:    // every frame (never an instant jump, never platform-pool-dependent --
+app/index.tsx:3623:    // landing and later catching up to it.
+app/index.tsx:3647:              dExamples.value = dExamples.value.concat([{
+app/index.tsx:3668:    // 0.2 s during jumps. Render Y is set by initWorld at spawn/restart and
+app/index.tsx:3690:          charge: Math.round(charge.value * 100),
+app/index.tsx:3708:  // landing detection use (py = topY - PH/2 at rest, so feet == topY) -- and
+app/index.tsx:3712:  // Pose driver: the RAW charge.value (decision 2026-09-21, no platform
+app/index.tsx:3713:  // compensation). poseOverride (declared above, near `charge`) >= 0 is a
+app/index.tsx:3714:  // __DEV__-only visual freeze; it never touches `charge`.
+app/index.tsx:3719:    if (HAREKET_ON && phase.value === PHASE.IDLE) return Math.max(charge.value, inisCok.value);
+app/index.tsx:3720:    return charge.value;
+app/index.tsx:3780:  // tower's cap only while charging; opacity follows the charge (non-layout).
+app/index.tsx:3802:  // PEŞİMDEKİ KEDİ: tekir, beklediği kulenin çatısında (uzak yarısında) oturur; yeni kuleye yay çizerek sıçrar.
+app/index.tsx:3804:  // doğrudan okunur, kediDurum() yalnız değer alır.
+app/index.tsx:3805:  const kediStil = (k: number) =>
+app/index.tsx:3808:      const d = kediDurum(platforms.value, rehberId.value, rehberEski.value, rehberHop.value, kediTut.value, kediUyku.value);
+app/index.tsx:3826:  const tekirStil = [kediStil(0), kediStil(1), kediStil(2), kediStil(3), kediStil(4), kediStil(5), kediStil(6), kediStil(7)];
+app/index.tsx:3827:  // Final: kedinin oturduğu kulenin cephesinde ışıklı cumba (Kıvılcım 2026-11-28); belirerek gelir.
+app/index.tsx:4026:  // is enough to cover the "first screen + first 10 jumps" scope this task
+app/index.tsx:4166:        locations={[0, 0.5, 1]} style={styles.fill} />}
+app/index.tsx:4248:            verification was interrupted by the GORSEL-017 request) -- so
+app/index.tsx:4254:            time pressure; bgFarStyle below is now the ONLY background
+app/index.tsx:4412:              locations={[0, 0.4, 1]} style={{ width: "100%", height: "100%" }} />
+app/index.tsx:4419:              locations={[0, 0.55, 1]} style={{ width: "100%", height: "100%" }} />
+app/index.tsx:4461:          : <PlatformHouseView key={`house-${i}`} index={i} platforms={HOUSE_AB_FROZEN ? housePlatformsFrozen : platforms} styles={styles} probe={houseProbe} roofWx={roofWx} cepheHal={cepheHal} kediTitre={kediUsur ? kediTitre : undefined} kediNefes={kediUsur ? kediNefes : undefined} woken={MAHALLE_ON ? catWoken : undefined} look={MAHALLE_ON ? neighborLook : undefined} kTick={kTick} kGone={kGone} kAmcaX={kAmcaX} />
+app/index.tsx:4488:              <Animated.View key={`tekir-${k}`} pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: q.w * TEKIR_S, height: q.h * TEKIR_S }, tekirStil[k]]}>
+app/index.tsx:4497:            <LinearGradient pointerEvents="none" colors={["rgba(255,236,170,0)", "rgba(255,226,140,0.55)", "rgba(255,248,214,0.95)"]} locations={[0, 0.75, 1]} style={styles.houseGradFill} />
+app/index.tsx:4525:        {/* Perfect-landing particle burst */}
+app/index.tsx:4542:            charge/jump/fall/landing until the 5-pose set exists). Drawn after
+app/index.tsx:4636:          // GORSEL-017 ROLLBACK-01 (2026-09-23): landing squash disabled --
+app/index.tsx:4637:          // "önce temel oyun güvenilir olsun". Not passing landPulse makes
+app/index.tsx:4640:          // the withSequence trigger in the landing-contact block still
+app/index.tsx:4641:          // sets landPulse.value, it's just never read by anything now.
+app/index.tsx:4642:          landPulse={FAZ2_SQUASH ? landPulse : undefined}
+app/index.tsx:4663:          <Animated.View key={`tekir-on-${k}`} pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: TEKIR_POZ[k].w * TEKIR_S, height: TEKIR_POZ[k].h * TEKIR_S }, tekirStil[k]]}>
+app/index.tsx:4684:          input, see charge-surface) until background/district/character loaded. */}
+app/index.tsx:4693:        testID="charge-surface"
+app/index.tsx:4719:          style={({ pressed }) => [styles.sfxBtn, sfxMuted && styles.sfxBtnMuted, { top: insets.top + 30 }, pressed && styles.playBtnPressed]}
+app/index.tsx:4732:          style={({ pressed }) => [styles.sfxBtn, { right: undefined, left: 14, top: insets.top + 30 }, pressed && styles.playBtnPressed]}
+app/index.tsx:4764:          <Text style={{ color: "#26383b", fontSize: 12 }}>Son basış: {lastJump.ms} ms · Güç: %{lastJump.percent} · Görsel: %{lastJump.visualPercent} · İlk kare: {lastJump.pressToFirstFrameMs}ms</Text>
+app/index.tsx:4789:      {/* Hint (only before first jump) */}
+app/index.tsx:4797:            <Text style={[styles.hintText, POPUP && styles.puHintText]}>Hold to charge · Release to jump</Text>
+app/index.tsx:4811:      {REHBER_ON && tekirKart && (
+app/index.tsx:4816:            <Text style={{ marginTop: 6, textAlign: "center", fontSize: 17, fontWeight: "800", color: "#7a3b1d" }}>🐈 Tekir'in penceresi</Text>
+app/index.tsx:4857:          <PerfectPop key={`${score}-${landingLabel}`} styles={styles} label={landingLabel} sub={landingSub} big={FAZ1_UI} />
+app/index.tsx:4868:          <Text style={styles.debugText}>charge {debug.charge}%</Text>
+app/index.tsx:4873:          <Text style={styles.debugText}>land offset {debug.offset}</Text>
+app/index.tsx:4891:              <ScrollView style={styles.goScroll} bounces={false} showsVerticalScrollIndicator={false}>
+app/index.tsx:4940:              <Pressable style={({ pressed }) => [styles.friendPill, pressed && styles.playBtnPressed]} onPress={() => playIncoming(incoming[0])} testID="incoming-challenge">
+app/index.tsx:4947:                style={({ pressed }) => [styles.goInfoPill, raceOutcome(friendResults[0]) < 0 ? styles.challengeLose : styles.challengeWin, pressed && styles.playBtnPressed]}
+app/index.tsx:4965:                    style={({ pressed }) => [styles.linkRow, { alignSelf: "center", marginTop: 6 }, pressed && styles.playBtnPressed]}>
+app/index.tsx:4976:                  style={({ pressed }) => [styles.trPlayBtn, styles.pcTicket, styles.goPlayBtn, pressed && styles.playBtnPressed]}
+app/index.tsx:4989:                    <Pressable testID="share-card" style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={() => setShareOpen(true)}>
+app/index.tsx:4995:                    <Pressable testID="challenge-share" style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={YARIS_ON ? startMeydan : () => { setSheetMode("score"); askChallenge(); }}>
+app/index.tsx:5001:                    <Pressable testID="leaderboard-button" style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={openLeaderboard}>
+app/index.tsx:5060:          <Text style={styles.menuTitle} onPress={OZEL_GUN_TEST_TAP ? () => { setEventTest((v) => (v + 1 >= OZEL_GUN_TEST_ORDER.length ? -1 : v + 1)); setEventDay(todaysEvent()); } : undefined} suppressHighlighting>BYZANTION</Text>
+app/index.tsx:5096:                    <Pressable hitSlop={6} onPress={() => Linking.openURL(shownWeather.legalUrl || "https://weatherkit.apple.com/legal-attribution.html").catch(() => {})} testID="weather-attribution">
+app/index.tsx:5102:                    <Pressable style={({ pressed }) => [styles.friendPill, pressed && styles.playBtnPressed]} onPress={() => playIncoming(incoming[0])} testID="menu-incoming">
+app/index.tsx:5107:                  <Pressable testID="menu-play" style={({ pressed }) => [styles.trPlayBtn, styles.iconBtn, styles.pcTicket, { marginTop: 8 }, pressed && styles.playBtnPressed]} onPress={() => { setMenuOpen(false); announceDay(); setTimeout(() => rehberYerlesRef.current(), 300); }}>
+app/index.tsx:5113:                    <Pressable testID="menu-race" style={({ pressed }) => [styles.modeBtn, styles.iconBtn, pressed && styles.playBtnPressed]} onPress={startMeydan}>
+app/index.tsx:5120:                      <Pressable testID="menu-code" style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={() => { setCodeError(""); setCodeOpen(true); }}>
+app/index.tsx:5126:                      <Pressable testID="menu-leaderboard" style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={openLeaderboard}>
+app/index.tsx:5132:                      <Pressable testID="menu-album" style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={() => setAlbumOpen(true)}>
+app/index.tsx:5138:                      <Pressable testID="menu-cats" style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={() => setCatBook(true)}>
+app/index.tsx:5140:                        <Text style={styles.pcIconLabel}>Kediler {cats.length}/{KEDI_ADLARI.length}</Text>
+app/index.tsx:5146:                      style={({ pressed }) => [styles.linkRow, { alignSelf: "center", marginTop: 8 }, pressed && styles.playBtnPressed]}>
+app/index.tsx:5203:                    <Pressable style={({ pressed }) => [styles.trPlayBtn, styles.iconBtn, styles.pcTicket, { marginTop: 12 }, pressed && styles.playBtnPressed]} onPress={() => { setSheetMode("race"); askChallenge(); }} testID="race-send">
+app/index.tsx:5210:                    <Pressable style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={() => startRace({ seed: raceResult.seed, ghost: decodeRace(raceResult.race), oppName: "Önceki sen" })} testID="race-self-ghost">
+app/index.tsx:5214:                    <Pressable style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={() => startRace({})} testID="race-new">
+app/index.tsx:5240:                <Pressable key={f.id} disabled={sendingTo !== null} style={({ pressed }) => [styles.friendRow, pressed && styles.playBtnPressed]} onPress={() => sendToFriend(f)}>
+app/index.tsx:5257:                  style={({ pressed }) => [styles.goCopyBtn, pressed && styles.playBtnPressed]}
+app/index.tsx:5269:            <Pressable style={({ pressed }) => [styles.modeBtn, styles.iconBtn, pressed && styles.playBtnPressed]} onPress={() => { setFriendSheet(false); shareChallenge(); }}>
+app/index.tsx:5273:            <Pressable style={({ pressed }) => [styles.modeBtn, pressed && styles.playBtnPressed]} onPress={() => setFriendSheet(false)}>
+app/index.tsx:5289:              placeholder="KOD-PUAN"
+app/index.tsx:5290:              placeholderTextColor="#b8a17e"
+app/index.tsx:5297:            <Pressable style={({ pressed }) => [styles.trPlayBtn, pressed && styles.playBtnPressed]} onPress={startChallenge}>
+app/index.tsx:5300:            <Pressable style={({ pressed }) => [styles.modeBtn, pressed && styles.playBtnPressed]} onPress={() => setCodeOpen(false)}>
+app/index.tsx:5307:      {MAHALLE_ON && catBook && (
+app/index.tsx:5308:        <View style={styles.albumOverlay} testID="cat-book">
+app/index.tsx:5311:            <Text style={styles.albumSub}>{cats.length}/{KEDI_ADLARI.length} · çatılardaki kedilerin yanına in, tanış</Text>
+app/index.tsx:5314:                const met = cats.includes(name);
+app/index.tsx:5315:                const gor = kediGorunumNo(n);
+app/index.tsx:5330:            <Pressable style={({ pressed }) => [styles.trPlayBtn, pressed && styles.playBtnPressed]} onPress={() => setCatBook(false)}>
+app/index.tsx:5358:            <Pressable style={({ pressed }) => [styles.trPlayBtn, pressed && styles.playBtnPressed]} onPress={() => { setBigCard(null); setAlbumOpen(false); }}>
+app/index.tsx:5398:              style={({ pressed }) => [
+app/index.tsx:5400:                pressed && styles.playBtnPressed,
+app/index.tsx:5433:          these charge-percent boxes rendering in the top-right corner on
+app/index.tsx:5511:// (setScore on each landing, setLastJump on each release in dev builds) used
+app/index.tsx:5514:// ~13 mappers per house on the UI thread at takeoff and landing. Props here
+app/index.tsx:5547:const PlatformHouseView = memo(function PlatformHouseView({ index, platforms, styles, probe, roofWx, cepheHal, kediTitre, kediNefes, woken, look, kTick, kGone, kAmcaX }: any) {
+app/index.tsx:5671:  // MAHALLE (2026-11-20): teyze cephede, kedi saçak köşesinde; yalnız seçilen kulelerde görünür.
+app/index.tsx:5673:  // Pencereler (1 teyze, 3 komşu amca, 4 çocuk) ve kediler (turuncu uyuyan / gerinen, gri uyuyan).
+app/index.tsx:5682:  // MEVSIM-MAHALLE: kış/yağmur turuncu kedisinde kuyruk sarkmıyor -> gövde alt çizgisi tuvalin altında (%99).
+app/index.tsx:5685:  // CESIT-SAKIN: mode 12..15 = yeni görünümler (smokin, beyaz, üç renk, oturan tekir); yalnız turuncu (0) uyanıp gerinir.
+app/index.tsx:5686:  const catStyle = (mode: number, aspect: number, footK = KEDI_DIK_FOOT) => useAnimatedStyle(() => {
+app/index.tsx:5689:    const gor = kediGorunum(g.p.id, soguk);
+app/index.tsx:5693:    const b = kediBox(g, aspect, FART_CHAR_H, HOUSE_GUTTER_H, mode === 0 ? uyuyanFoot : footK);
+app/index.tsx:5695:    const titre = kediTitre ? kediTitre.value * 0.9 : 0;
+app/index.tsx:5719:  const kediCumbaStyle = cumbaLayer(3, CUMBA_ASPECT); // kedili kulede aynı cumba (kedi pervazında)
+app/index.tsx:5723:    const n = kediNefes ? kediNefes.value : 0;
+app/index.tsx:5726:  const kediStyle = catStyle(0, KEDI_ASPECT);
+app/index.tsx:5727:  const kediGerStyle = catStyle(1, KEDI_GERINEN_ASPECT);
+app/index.tsx:5728:  const kediGriStyle = catStyle(2, KEDI_GRI_ASPECT);
+app/index.tsx:5729:  const kediY0 = catStyle(12, KEDI_YENI_ASPECT, KEDI_YENI[0].foot), kediY1 = catStyle(13, KEDI_YENI_ASPECT, KEDI_YENI[1].foot);
+app/index.tsx:5730:  const kediY2 = catStyle(14, KEDI_YENI_ASPECT, KEDI_YENI[2].foot), kediY3 = catStyle(15, KEDI_YENI_ASPECT, KEDI_YENI[3].foot);
+app/index.tsx:5731:  const kediYeniStyles = [kediY0, kediY1, kediY2, kediY3];
+app/index.tsx:5754:  // Mahalle: kar/yağmur kendi hâlleri; kar yağmayan kışta da üşüyen kediler ve şallı teyze (kış hâli).
+app/index.tsx:5792:          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: MAHALLE_BOX, height: MAHALLE_BOX * CUMBA_ASPECT }, kediCumbaStyle]}>
+app/index.tsx:5823:                    <LinearGradient colors={["rgba(250,252,255,0.97)", "rgba(244,248,255,0.9)", "rgba(240,246,255,0.35)"]} locations={[0, 0.45, 1]} style={styles.houseGradFill} />
+app/index.tsx:5828:                    <LinearGradient colors={["rgba(255,255,255,0)", "rgba(230,240,255,0.32)", "rgba(255,255,255,0)"]} locations={[0.25, 0.42, 0.6]} style={styles.houseGradFill} />
+app/index.tsx:5849:          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: MAHALLE_BOX, height: MAHALLE_BOX * KEDI_ASPECT }, kediStyle]}>
+app/index.tsx:5850:            <Image source={mk.kedi} style={styles.houseFill} resizeMode="stretch" fadeDuration={0} />
+app/index.tsx:5851:            {kediNefes ? <Animated.View pointerEvents="none" style={[{ position: "absolute", left: MAHALLE_BOX * 0.39 - 7, top: MAHALLE_BOX * KEDI_ASPECT * 0.74 - 4, width: 9, height: 6, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.95)" }, nefesStyle]} /> : null}
+app/index.tsx:5853:          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: MAHALLE_BOX, height: MAHALLE_BOX * KEDI_GERINEN_ASPECT }, kediGerStyle]}>
+app/index.tsx:5854:            <Image source={mk.kediGerinen} style={styles.houseFill} resizeMode="stretch" fadeDuration={0} />
+app/index.tsx:5855:            {kediNefes ? <Animated.View pointerEvents="none" style={[{ position: "absolute", left: MAHALLE_BOX * 0.26 - 7, top: MAHALLE_BOX * KEDI_GERINEN_ASPECT * 0.7 - 4, width: 9, height: 6, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.95)" }, nefesStyle]} /> : null}
+app/index.tsx:5857:          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: MAHALLE_BOX, height: MAHALLE_BOX * KEDI_GRI_ASPECT }, kediGriStyle]}>
+app/index.tsx:5858:            <Image source={mk.kediGri} style={styles.houseFill} resizeMode="stretch" fadeDuration={0} />
+app/index.tsx:5859:            {kediNefes ? <Animated.View pointerEvents="none" style={[{ position: "absolute", left: MAHALLE_BOX * 0.44 - 7, top: MAHALLE_BOX * KEDI_GRI_ASPECT * 0.7 - 4, width: 9, height: 6, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.95)" }, nefesStyle]} /> : null}
+app/index.tsx:5861:          {kediYeniStyles.map((sty, i) => (
+app/index.tsx:5862:            <Animated.View key={`kedi-yeni-${i}`} style={[{ position: "absolute", left: 0, top: 0, width: MAHALLE_BOX, height: MAHALLE_BOX * KEDI_YENI_ASPECT }, sty]}>
+app/index.tsx:5863:              <Image source={mk.kediYeni[i]} style={styles.houseFill} resizeMode="stretch" fadeDuration={0} />
+app/index.tsx:5864:              {kediNefes ? <Animated.View pointerEvents="none" style={[{ position: "absolute", left: MAHALLE_BOX * KEDI_YENI[i].burun[0] - 7, top: MAHALLE_BOX * KEDI_YENI_ASPECT * KEDI_YENI[i].burun[1] - 4, width: 9, height: 6, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.95)" }, nefesStyle]} /> : null}
+app/index.tsx:5884:// (PlatformView, exactly p.x/p.topY/p.width) stays the landing edge; the roof
+app/index.tsx:5967:// Worklet sıra kuralı: kediDurum() bu sabitleri tanımlandığı anda yakalar, bu yüzden ÖNCE tanımlanmalı.
+app/index.tsx:5968:/** Final cumbası (kedi-pencere.png 1024×1536 → 512×768): dünya ölçüsü; pervaz üstü görselin %63,5'inde,
+app/index.tsx:5969: *  kedinin oturduğu yer genişliğin %24,5'inde; görselin üstü kule tepesinin PENCERE_UST altında. Kedi finalde FIN_SC ölçekte. */
+app/index.tsx:5970:const PENCERE_SRC = require("@/assets/environment/mahalle/kedi-pencere.png");
+app/index.tsx:5971:const TEKIR_KART = require("@/assets/postcards/kart-tekir.jpg");
+app/index.tsx:5978:  // Video 15-43 sonrası "Tuttum!" (Kıvılcım kedi-pozlar3.png, sabit gövde ölçeği). Sıra kod içi poz numarası.
+app/index.tsx:5979:  { src: require("@/assets/environment/mahalle/tekir3-hazir.png"), w: 297, h: 345, ax: 151, ay: 341 },
+app/index.tsx:5980:  { src: require("@/assets/environment/mahalle/tekir3-hazirlanma.png"), w: 418, h: 247, ax: 235, ay: 243 },
+app/index.tsx:5981:  { src: require("@/assets/environment/mahalle/tekir3-kalkis.png"), w: 345, h: 347, ax: 79, ay: 343 },
+app/index.tsx:5982:  { src: require("@/assets/environment/mahalle/tekir3-havada.png"), w: 381, h: 276, ax: 190, ay: 137 },
+app/index.tsx:5983:  { src: require("@/assets/environment/mahalle/tekir3-inis.png"), w: 355, h: 356, ax: 243, ay: 351 },
+app/index.tsx:5984:  { src: require("@/assets/environment/mahalle/tekir3-uzanma.png"), w: 365, h: 303, ax: 332, ay: 298 },
+app/index.tsx:5985:  { src: require("@/assets/environment/mahalle/tekir3-tutma.png"), w: 338, h: 297, ax: 290, ay: 292 },
+app/index.tsx:5986:  { src: require("@/assets/environment/mahalle/tekir3-uyuma.png"), w: 284, h: 232, ax: 138, ay: 228 },
+app/index.tsx:5988:/** Video 15-43: kedi amcanın boyunun ~2/3'üydü → oturan kedi ≈ amcanın %40'ı (≈ 81 birim). */
+app/index.tsx:5997:function kediDurum(list: any[], id: number, eski: number, h: number, tut: number, uyku: number) {
+app/index.tsx:6123:  // roof-island overlays) is retired here -- see AI_REVIEW.md for the
+app/index.tsx:6127:  // Historical rooftop-island sprites were retired in REVIZYON-041. The
+app/index.tsx:6134:  // the R036 connector's own ghosts. Pure render: reads p.x/p.width/p.topY/p.cat.
+app/index.tsx:6136:  // mutually-hidden animated trees (cat 0/1/2); when a recycled slot changed
+app/index.tsx:6137:  // category, iOS occasionally retained the old clipped surface as a brown
+app/index.tsx:6138:  // rectangular ghost. A single shared medium roof-island silhouette removes
+app/index.tsx:6139:  // category switching and cuts the native image surfaces from 42 to 14.
+app/index.tsx:6140:  // REVIZYON-031: landing-cap rim (light top edge over a dark under-edge) on
+app/index.tsx:6186:          {/* REVIZYON-041: the separate roof-island sprite is deliberately
+app/index.tsx:6187:              gone. The landing surface is now one masonry shaft emerging
+app/index.tsx:6287:  // tap while trying to charge a jump could silently freeze the pose -- see
+app/index.tsx:6290:  // where a real charge press lands.
+app/index.tsx:6315:  // any more: the player's landing surface is invisible, and the real
+app/index.tsx:6316:  // chimneys/rooftops the player appears to be jumping between are the
+app/index.tsx:6317:  // ones already painted into the background. towerCenter (perfect-landing
+app/index.tsx:6342:  // what's on screen is a short clean cap at the real landing surface and
+
+exec
+/bin/zsh -lc "sed -n '5967,6055p' app/index.tsx" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+exec
+/bin/zsh -lc "sed -n '1,65p' src/game/rehber.ts" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+ succeeded in 0ms:
+// Worklet sıra kuralı: kediDurum() bu sabitleri tanımlandığı anda yakalar, bu yüzden ÖNCE tanımlanmalı.
+/** Final cumbası (kedi-pencere.png 1024×1536 → 512×768): dünya ölçüsü; pervaz üstü görselin %63,5'inde,
+ *  kedinin oturduğu yer genişliğin %24,5'inde; görselin üstü kule tepesinin PENCERE_UST altında. Kedi finalde FIN_SC ölçekte. */
+const PENCERE_SRC = require("@/assets/environment/mahalle/kedi-pencere.png");
+const TEKIR_KART = require("@/assets/postcards/kart-tekir.jpg");
+const PENCERE_W = 180, PENCERE_H = 270, PENCERE_UST = 20;
+const PERVAZ_Y = PENCERE_UST + PENCERE_H * (975 / 1536), PERVAZ_X = PENCERE_W * 0.245;
+const FIN_SC = 0.5;
+/** PEŞİMDEKİ KEDİ: Kıvılcım poz sayfasından kesilen 5 poz (aynı ölçek). ax/ay = takip noktası (piksel):
+ *  yerdeki pozlarda basan patiler, havada gövde ortası. TEKIR_S: piksel → dünya (bekleme ≈ 110 birim boy). */
+const TEKIR_POZ = [
+  // Video 15-43 sonrası "Tuttum!" (Kıvılcım kedi-pozlar3.png, sabit gövde ölçeği). Sıra kod içi poz numarası.
+  { src: require("@/assets/environment/mahalle/tekir3-hazir.png"), w: 297, h: 345, ax: 151, ay: 341 },
+  { src: require("@/assets/environment/mahalle/tekir3-hazirlanma.png"), w: 418, h: 247, ax: 235, ay: 243 },
+  { src: require("@/assets/environment/mahalle/tekir3-kalkis.png"), w: 345, h: 347, ax: 79, ay: 343 },
+  { src: require("@/assets/environment/mahalle/tekir3-havada.png"), w: 381, h: 276, ax: 190, ay: 137 },
+  { src: require("@/assets/environment/mahalle/tekir3-inis.png"), w: 355, h: 356, ax: 243, ay: 351 },
+  { src: require("@/assets/environment/mahalle/tekir3-uzanma.png"), w: 365, h: 303, ax: 332, ay: 298 },
+  { src: require("@/assets/environment/mahalle/tekir3-tutma.png"), w: 338, h: 297, ax: 290, ay: 292 },
+  { src: require("@/assets/environment/mahalle/tekir3-uyuma.png"), w: 284, h: 232, ax: 138, ay: 228 },
+] as const;
+/** Video 15-43: kedi amcanın boyunun ~2/3'üydü → oturan kedi ≈ amcanın %40'ı (≈ 81 birim). */
+const TEKIR_S = 81 / 345;
+/** Kedi kulenin arka ucunda oturur (amcanın üstüne binmesin). */
+const KEDI_ARKA = 0.16;
+const KEDI_ON_UC = 0.86;
+/** Sıçrama zaman çizelgesi (rehberHop 0→1): hazırlanma → kalkış → havada → iniş → oturma. */
+const T_HAZIR = 0.18, T_KALK = 0.3, T_INIS = 0.78, T_OTUR = 0.9;
+/** Kedinin konumu ve pozu (yalnız değer alır). poz: 0 hazır, 1 hazırlanma, 2 kalkış, 3 havada, 4 iniş,
+ *  5 uzanma ve 6 tutma (kurtarış, tut 0→1), 7 uyuma. */
+function kediDurum(list: any[], id: number, eski: number, h: number, tut: number, uyku: number) {
+  "worklet";
+  if (id < 0) return null;
+  let a: any = null, b: any = null;
+  for (let i = 0; i < list.length; i++) { if (list[i].id === id) b = list[i]; if (list[i].id === eski) a = list[i]; }
+  if (!b) return null;
+  const by = b.topY;
+  // Kurtarış: kulenin ön kenarına uzanır, sonra dişleriyle tutup çeker.
+  if (tut < 1) return { x: b.x + b.width + 4, y: by, poz: tut < 0.3 ? 5 : 6, ters: false };
+  // Uyurken kurtardığı ön kenarda kıvrılır (amca arkada durur).
+  const bx = b.x + b.width * (uyku > 0 && h >= T_OTUR ? KEDI_ON_UC : KEDI_ARKA);
+  const ax = a ? a.x + a.width * KEDI_ARKA : bx, ay = a ? a.topY : by;
+  const u = Math.max(0, Math.min(1, (h - T_HAZIR) / (T_OTUR - T_HAZIR)));
+  const x = ax + (bx - ax) * u;
+  let y = ay + (by - ay) * u - Math.sin(Math.PI * u) * 110;
+  let poz = h <= 0 || h >= T_OTUR ? 0 : h < T_HAZIR ? 1 : h < T_KALK ? 2 : h < T_INIS ? 3 : 4;
+  if (poz === 3) y -= 20; // havada takip noktası gövde ortası
+  if (poz === 0 && uyku > 0) poz = 7;
+  const ters = bx < ax && poz >= 1 && poz <= 4;
+  return { x, y, poz, ters };
+}
+const DenizSlot = memo(function DenizSlot({ index, platforms, denizT, govdeY, denizIlk }: any) {
+  const st = useAnimatedStyle(() => {
+    const list = platforms.value;
+    let p: any = null;
+    for (let i = 0; i < list.length; i++) if (list[i].deniz && list[i].id - denizIlk.value === index) { p = list[i]; break; }
+    if (!p || !p.deniz || p.deniz >= 10) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+    const x = denizX(p, denizT.value);
+    const h = p.deniz === 1 ? Math.max(40, govdeY.value - p.topY + 12) : p.deniz === 2 ? 46 : 520;
+    const bg = p.deniz === 1 ? KONTEYNER_RENK[p.renk % 4] : p.deniz === 2 ? "#8a5a2b" : "#6d5a46";
+    const rot = p.deniz === 2 ? Math.sin(p.w * denizT.value * 1.3 + p.ph) * 3 : 0;
+    return { opacity: 1, width: p.width, height: h, backgroundColor: bg, transform: [{ translateX: x }, { translateY: p.topY }, { rotate: `${rot}deg` }] };
+  });
+  return (
+    <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, borderTopWidth: 6, borderTopColor: "rgba(255,255,255,0.55)", borderLeftWidth: 2, borderRightWidth: 2, borderColor: "rgba(0,0,0,0.35)" }, st]}>
+      <View style={{ position: "absolute", left: "30%", top: 6, bottom: 0, width: 2, backgroundColor: "rgba(0,0,0,0.18)" }} />
+      <View style={{ position: "absolute", left: "65%", top: 6, bottom: 0, width: 2, backgroundColor: "rgba(0,0,0,0.18)" }} />
+    </Animated.View>
+  );
+});
+
+// KAPALIÇARŞI yüzeyi: parça görseli, yürünen satırı (ust) p.topY'ye, yürünen aralığı (x0..x1) p.width'e oturur;
+// altında taş duvar (güzergâh şeridinin önünde çatı kütlesi). Yalnız çizim; çarpışma p.x/p.topY/p.width.
+/** Parça görselinin yürünen aralığa oranı ve duvar bantları (taş sıra + tuğla derz). */
+const CARSI_GORSEL = 1.35;
+const DUVAR_BANT = Array.from({ length: 20 }, (_, k) => k);
+const CarsiSlot = memo(function CarsiSlot({ index, platforms, denizIlk }: any) {
+  // R062: platforms/denizIlk güncelleyicinin kendi kapanışında okunur, bul() yalnız değer alır.
+  const bul = (list: any[], ilk: number) => {
+    "worklet";
+    for (let i = 0; i < list.length; i++) if (list[i].deniz >= 10 && list[i].id - ilk === index) return list[i];
+    return null;
+  };
+  const duvar = useAnimatedStyle(() => {
+    const p = bul(platforms.value, denizIlk.value);
+    if (!p) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+    const q = CARSI_PARCA[p.deniz - 10];
+    const sc = (p.width * CARSI_GORSEL) / (q.x1 - q.x0);
+    const alt = p.topY + (q.h - q.ust) * sc * 0.7;
+
+ succeeded in 0ms:
+// PEŞİMDEKİ KEDİ — gri kutu (2026-11-28, kullanıcı: "peşimdeki kedi ile devam edelim"; anket 7 editör, kedi 17 puan).
+// Bir tekir kedi amcanın önünde, iki kule ileride bekler. Oraya bir zıplayışta (aradaki kuleyi atlayarak) inmek
+// "kediyi izlemek"tir; kolay yol bir sonraki kule. REHBER_N kez izleyince kedi ışıklı bir pencereye götürür.
+// Zıplama fiziği, kamera, kule üretimi ve puan kuralı DEĞİŞMEZ: kedi yalnız VAR OLAN kuleleri seçer ve yalnız
+// gerçek fizikle (jump.ts + landing.ts) en az REHBER_PENCERE_MIN genişlikte bir basış aralığı onu oraya indiriyorsa
+// iki ileri gider; yoksa bir sonraki kulede bekler (haksız zorluk yok). Kaçırmanın cezası yok.
+import { CONFIG } from "./config";
+import { advanceFlight, jumpVelocity } from "./jump";
+import { findFootLanding } from "./landing";
+
+export const REHBER_ON = true as boolean;
+/** Kaç kez izleyince pencere finali. */
+export const REHBER_N = 4;
+/** Kedinin iki kule ileri gitmesi için hedefe indiren şarj aralığının en az genişliği (0..1; 1 = 0,45 sn tam basış). */
+export const REHBER_PENCERE_MIN = 0.05;
+/** Şarj taraması adım sayısı. */
+const ADIM = 200;
+
+type P = { id: number; x: number; topY: number; width: number };
+
+function bul(list: readonly P[], id: number): P | null {
+  for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+
+/**
+ * fromId kulesinde, ayak merkezi startX'te duran amca için: hangi şarj oranları (0..1) gerçek uçuşla targetId'ye indirir?
+ * Dönüş: indiren şarjların oranı (ADIM taramasında) — "basış penceresi" genişliği.
+ */
+export function inisPenceresi(list: readonly P[], fromId: number, startX: number, targetId: number, screenW: number, footW: number) {
+  const a = bul(list, fromId);
+  const b = bul(list, targetId);
+  if (!a || !b) return 0;
+  const aday: P[] = [];
+  for (let id = fromId; id <= targetId; id++) {
+    const q = bul(list, id);
+    if (q) aday.push(q);
+  }
+  const PH = CONFIG.playerHeight;
+  const dt = 1 / 120;
+  let hit = 0;
+  for (let k = 1; k <= ADIM; k++) {
+    const v = jumpVelocity(k / ADIM, screenW);
+    let x = startX, y = a.topY - PH / 2, vy = v.vy;
+    for (let s = 0; s < 120 * 4; s++) {
+      const prevX = x, prevBottom = y + PH / 2;
+      const f = advanceFlight(x, y, v.vx, vy, dt, screenW);
+      x = f.x; y = f.y; vy = f.vy;
+      if (vy > 0) {
+        const c = findFootLanding(aday, prevX, x, prevBottom, y + PH / 2, footW);
+        if (c) { if (aday[c.index].id === targetId) hit++; break; }
+      }
+      if (y > 3000) break;
+    }
+  }
+  return hit / ADIM;
+}
+
+/** Kedinin bekleyeceği kule: iki ileri adil ise oraya, değilse bir sonraki kuleye. */
+export function rehberHedef(list: readonly P[], landedId: number, startX: number, screenW: number, footW: number) {
+  if (bul(list, landedId + 2) && inisPenceresi(list, landedId, startX, landedId + 2, screenW, footW) >= REHBER_PENCERE_MIN) return landedId + 2;
+  return bul(list, landedId + 1) ? landedId + 1 : -1;
+}
+
+/** YALNIZ KANIT VİDEOSU: otomatik pilot (telefona giden sürümde false). Hedef kuleye inen şarj aralığının ortasıyla zıplar. */
+
+exec
+/bin/zsh -lc 'rg -n "onTouch|onPress|charge|chargeRef|chargeStart|jumpVelocity|rehberHedef|kediDurum|cat" app/index.tsx | head -100' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+exec
+/bin/zsh -lc "sed -n '1,60p' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+exec
+/bin/zsh -lc 'rg -n "handle.*(Press|Touch)|onTouch(Start|End)|onResponder|setCharge|chargeRef|chargeStart|startCharge|releaseCharge" app/index.tsx' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+ succeeded in 0ms:
+# Task Group: Carsamba Peşimdeki Kedi and Tuttum rescue
+
+scope: Cat follow animation, rescue phone feedback and subsequent cat-centered game ideas.
+applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed reported game state on 2026-11-28; verify current checkout, device and decisions before continuing.
+
+## Task 1: Peşimdeki Kedi prototype, animation and final
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-11-28T06-00-00-IAAN-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T06-00-00-IAAN-6h-memory-summary.md, updated_at=2026-11-28T06:00:00+00:00, consolidated activity; reported simulator and installation) [skysight memory]
+- extensions/skysight/resources/2026-11-28T11-50-00-fMcg-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T11-50-00-fMcg-10min-memory-summary.md, updated_at=2026-11-28T11:50:00+00:00, reported commit and simulator; manual phone test pending) [skysight memory]
+
+### keywords
+
+- Peşimdeki Kedi, Tekir’in penceresi, 60f732f, cat scale, simulator, phone recording
+
+## Task 2: Tuttum rescue and consistent cat poses
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-11-28T12-00-00-lDWp-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T12-00-00-lDWp-6h-memory-summary.md, updated_at=2026-11-28T12:00:00+00:00, broader arc and later direction) [skysight memory]
+- extensions/skysight/resources/2026-11-28T14-00-00-Vkiw-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T14-00-00-Vkiw-10min-memory-summary.md, updated_at=2026-11-28T14:00:00+00:00, long-miss diagnosis and approved fix) [skysight memory]
+- extensions/skysight/resources/2026-11-28T13-40-00-slrn-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T13-40-00-slrn-10min-memory-summary.md, updated_at=2026-11-28T13:40:00+00:00, reported implementation) [skysight memory]
+- extensions/skysight/resources/2026-11-28T13-10-00-ntsn-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T13-10-00-ntsn-10min-memory-summary.md, updated_at=2026-11-28T13:10:00+00:00, integration approved; completion unobserved) [skysight memory]
+- extensions/skysight/resources/2026-11-28T13-00-00-mAJP-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T13-00-00-mAJP-10min-memory-summary.md, updated_at=2026-11-28T13:00:00+00:00, rescue proposal and pose approvals) [skysight memory]
+
+### keywords
+
+- Tuttum!, Şıp, kedi kurtarış, 9414e60, uzun ıska, 94233de, ölçek, eight poses
+
+## Task 3: Cat-centered goal ideas and independent review
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-11-28T18-10-00-IyIf-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T18-10-00-IyIf-10min-memory-summary.md, updated_at=2026-11-28T18:10:00+00:00, Codex outputs being read; report pending) [skysight memory]
+- extensions/skysight/resources/2026-11-28T16-00-00-TKPI-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T16-00-00-TKPI-10min-memory-summary.md, updated_at=2026-11-28T16:00:00+00:00, rejected earlier ideas and new brief) [skysight memory]
+- extensions/skysight/resources/2026-11-28T15-50-00-RheI-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T15-50-00-RheI-10min-memory-summary.md, updated_at=2026-11-28T15:50:00+00:00, previous idea round and blocked playtest) [skysight memory]
+- extensions/skysight/resources/2026-11-28T14-50-00-UoyY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T14-50-00-UoyY-10min-memory-summary.md, updated_at=2026-11-28T14:50:00+00:00, Mama Payı proposal) [skysight memory]
+
+### keywords
+
+- Peşimdeki Kedi, düşen kaybeder, Mama Payı, hedefli oyun, İstanbul kedisi, bab3d7b, altı editör, RAPOR.md, agent-device
+
+## User preferences
+
+- After viewing game recordings the user flagged a cat whose body stayed still while jumping, then inconsistent scale and overlap with the man; inspect animation at actual gameplay scale and keep body proportions consistent between poses. [Task 1][Task 2] [skysight memory]
+- The user later rejected saving a falling character as contrary to “düşen kaybeder”; requested alternatives where the cat can be supportive and mischievous, then more creative goal-based ideas alongside endless play centered on the İstanbul cat. Earlier Tuttum approval is superseded as design direction. [Task 2][Task 3] [skysight memory]
+- The user rejected all ideas in the first goal-based round and requested a new brief and six editor opinions; when an editor had only read the brief because of an access block, the user asked to enable access and repeat the playtest. [Task 3] [skysight memory]
+
+## Reusable knowledge
+
+- Claude reported cat art and behavior integrated, simulator end-to-end run, phone installation and push `60f732f`; manual phone play was not observed. The cat jumps immediately when the man lands on its tower, and the fourth encounter shows the “Tekir’in penceresi” postcard. Verify current state. [Task 1] [skysight memory]
+- Eight new poses were reported in `94233de`; Claude reported Tuttum integrated and `9414e60` on GitHub, simulator-tested and installed. Narrow towers still had overlap and no upward pull animation. The later design decision rejects rescue; verify whether it remains enabled in the current build. [Task 2] [skysight memory]
+- Mama Payı proposed collecting food and giving it to cats; whether a landing without food loses only the bonus or all tower points was undecided. After 24 ideas failed to satisfy the user, a new cat-centered brief `bab3d7b` was approved for six editors; at 18:10 Codex output review and `RAPOR.md` were still in progress, and remote push was not confirmed. [Task 3] [skysight memory]
+
+## Failures and how to do differently
+
+- A blank postcard was reportedly fixed using the same image component as other postcards; a large simulator recording copy caused push rejection and was removed from unpushed commits. Verify the current tree before changing history. [Task 1] [skysight memory]
+- A phone video showed “Tuttum!” followed by game over despite a simulator pass. The reported code-based hypothesis was respawn on a distant, offscreen or removed starting tower after a long miss; the automated pilot had only exercised short misses. Claude later reported a simulator fix, not a verified phone retest. Test long and short misses on device and distinguish diagnosis from proof. [Task 2] [skysight memory]
+
+
+ succeeded in 0ms:
+71:import { jumpVelocity, advanceFlight } from "../src/game/jump";
+94:SplashScreen.preventAutoHideAsync().catch(() => {});
+95:try { SplashScreen.setOptions({ fade: true, duration: 250 }); } catch {}
+100:  SplashScreen.hideAsync().catch(() => {});
+104:import { REHBER_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU_N, iskaSarj } from "../src/game/rehber";
+133:// per platform from `p.cat` (0=wide,1=medium,2=narrow -- an EXISTING,
+137:// not duplicated, so the visual cap and the physical landing surface can
+237:// jumps; removed (a charge-predicted glow would be an aim assist). Kept off.
+331:// the charge + a short-lived cream puff trail behind the hips; both cut on
+398:const BUILD_TAG = PERF_PROBE ? "" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
+465:// (terracotta roofs, chimneys, a cat, laundry line) at the bottom, measured
+513:  } catch {}
+523:// EXACTLY world Y = ROOFTOP_GROUND_Y (150), regardless of cat/width -- see
+571:// Fizik değişmez: fırlatma hızı yine jumpVelocity(1); değişen yalnız zamanlama.
+601:const BEST_SCORE_KEY = REFERENCE_TRIAL ? "jumpcharge.bestScore.reference.v1" : "jumpcharge.bestScore";
+700:      <Pressable onPress={onClose} testID="hanim-banner" style={{ width: "100%", maxWidth: 420, backgroundColor: "rgba(246,244,240,0.97)", borderRadius: 22, paddingHorizontal: 14, paddingVertical: 11, flexDirection: "row", alignItems: "center", shadowColor: "#000", shadowOpacity: 0.22, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } }}>
+775:  rec: require("@/assets/characters/charge-100-r12-ifade.png"),
+776:  mid: require("@/assets/characters/charge-050-r12-ifade.png"),
+777:  low: require("@/assets/characters/charge-000-r12.png"),
+958:    // against the launch-determining native-timestamp charge on a real
+960:    console.info("[jump-measurement]", JSON.stringify({ heldMs: ms, charge: power, visualCharge: lastVisualCharge, pressToFirstFrameMs, vx: launchVX, vy: launchVY, screenWidth: width, fromPlatformId: fromId }));
+1023:  // on top of the charge area on every single launch, blocking the first
+1048:  // REVIZYON-038A: R038 deliberately reduced the three category-specific
+1100:  const catsRef = useRef<string[]>([]);
+1101:  const catWoken = useSharedValue(-1); // amcanın indiği kedili kule: turuncu kedi gerinir
+1293:  const [cats, setCats] = useState<string[]>([]);
+1294:  const [catBook, setCatBook] = useState(false);
+1297:    storage.getItem<string>(KEDI_DEFTER_KEY, "").then((raw) => { catsRef.current = raw ? raw.split(",").filter(Boolean) : []; setCats(catsRef.current); });
+1332:    charge: 0, vx: 0, vy: 0, dist: 0, width: 0, offset: 0, fps: 0, p50: 0, p95: 0, dropped: 0,
+1428:  const charge = useSharedValue(0);
+1430:  // touches `charge` itself. Declared here (not next to poseCharge below)
+1431:  // so onPressIn/cancelCharge can force it back to "off" (-1) at the start
+1432:  // of every real charge -- see the 2026-09-22 device-rejection fix note at
+1434:  // play area and have no visual "armed" indicator, so an accidental tap
+1440:  // Diagnostic only (not read by the charge formula below): records the
+1442:  // onPressOut can report how long press-processing took to reach the frame
+1795:    GameCenter.authenticate().then((p) => {
+1798:      if (MEYDAN_ON && p.authenticated) {
+1823:    if (!p?.authenticated) {
+1824:      p = await GameCenter.authenticate();
+1827:    if (p.authenticated) GameCenter.showLeaderboard(LEADERBOARD_ID);
+1849:        } catch {}
+1871:  // hand-duplicated copy that could silently drift from the live game).
+1911:          // GORSEL-015 iPhone-reddi fix (2026-09-22): was cat:0 (long/wide) --
+1912:          // "uzun varyantı başlangıçta kullanma". Switched to cat:1 (medium)
+1915:          ?? { id: TEST_START_TOWER, x: 0, topY: 0, width: CONFIG.startTowerWidth, cat: 0, visualType: "normal" as PlatformVisualType };
+1926:      charge.value = 0;
+2042:          if (pier) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+2043:          else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+2059:          if (phase.value === PHASE.CHARGING) { phase.value = PHASE.IDLE; charge.value = 0; }
+2096:          const hedef = rehberHedef(list, landedId, lp.x + lp.width * ratio, W, CHARACTER_WIDTH * 0.8);
+2110:          const hedef = rehberHedef(list, landedId, lp.x + lp.width * ratio, W, CHARACTER_WIDTH * 0.8);
+2134:            if (!kediGri(landedId)) catWoken.value = landedId;
+2138:            if (!catsRef.current.includes(name)) {
+2139:              catsRef.current = [...catsRef.current, name];
+2140:              storage.setItem(KEDI_DEFTER_KEY, catsRef.current.join(","));
+2141:              setCats(catsRef.current);
+2142:              setTimeout(() => showToast(`🐈 ${name} ile tanıştın! Kedi defteri: ${catsRef.current.length}`), 900);
+2195:      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+2213:      if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
+2219:      if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+2236:    if (Platform.OS !== "web") Haptics.notificationAsync(k > 1 ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
+2342:            if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+2402:    catWoken.value = -1;
+2589:    if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+2636:        { text: "Devam et", style: "cancel", onPress: resume },
+2637:        { text: "Çık", style: "destructive", onPress: quitRace },
+2661:    Share.share({ message: shareText(code, scoreRef.current, gcPlayer?.displayName ?? "") }).catch(() => {});
+2693:    if (!p?.authenticated) { p = await GameCenter.authenticate(); setGcPlayer(p); }
+2694:    if (!p.authenticated) { setFriendsMsg("Arkadaşlarını görmek için Game Center'a gir."); return; }
+2748:  const onPressIn = useCallback((event: GestureResponderEvent) => {
+2761:      charge.value = 0;
+2767:      if (SFX_ON) runOnJS(playSfx)("charge");
+2856:      const launch = jumpVelocity(c, W);
+2857:      // Diagnostic snapshot (see CLAUDE_CHARGE_TIMING_RESULT.md): charge.value
+2861:      const lastVisualCharge = charge.value;
+2879:      charge.value = 0;
+2880:      if (SFX_ON) runOnJS(stopSfx)("charge");
+2901:      // Defense in depth alongside onPressIn above: also clear right at
+2902:      // launch, so the pose is guaranteed to track real charge/idle for the
+2930:      charge.value = 0;
+2947:  const onPressOut = useCallback((event: GestureResponderEvent) => {
+2968:      if (SFX_ON) runOnJS(stopSfx)("charge");
+2969:      charge.value = 0;
+3055:      // VIDEO-1038: devir inisCok 0,25'te → şarj dizisi charge-025'ten (yarım çömelme) doğrulur; eskiden 0,12'de charge-012'ye (neredeyse dik) sıçrıyordu.
+3093:      const c = phase.value === PHASE.CHARGING ? charge.value : phase.value === PHASE.AIRBORNE ? releasedCharge.value : 0;
+3154:    // --- charge ---
+3156:    // per-frame delta. This removes drift AND the charge-start boundary
+3173:        firstChargeFrameTs.value = frame.timestamp; // diagnostic only, see onPressOut
+3176:      charge.value = Math.min(1, Math.max(0, heldMs / 1000 / CONFIG.maxChargeDuration));
+3185:    if (phase.value === PHASE.CHARGING && charge.value >= 1 && jacketPopped.value === 0) {
+3277:          platforms.value = list.concat(ek, seg);
+3539:            platforms.value = list.concat([kurtar]);
+3564:    if (phase.value === PHASE.CHARGING) visualCharge.value = charge.value;
+3587:      working = working.concat(add);
+3623:    // landing and later catching up to it.
+3647:              dExamples.value = dExamples.value.concat([{
+3690:          charge: Math.round(charge.value * 100),
+3712:  // Pose driver: the RAW charge.value (decision 2026-09-21, no platform
+3713:  // compensation). poseOverride (declared above, near `charge`) >= 0 is a
+
+ succeeded in 0ms:
+4696:        onResponderGrant={onPressIn}
+4697:        onResponderRelease={onPressOut}
+4698:        onResponderTerminate={cancelCharge}
+
+exec
+/bin/zsh -lc "sed -n '2735,2978p' app/index.tsx; sed -n '2040,2155p' app/index.tsx; sed -n '4690,4702p' app/index.tsx" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+ succeeded in 0ms:
+      bestRef.current = freeBestRef.current;
+      setBest(freeBestRef.current);
+      farthestRef.current = freeFarthestRef.current;
+      recordFlagId.value = freeFarthestRef.current;
+    }
+    restart();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restart]);
+
+  // ------------------------------------------------------------------------
+  // Raw responder events avoid Pressability's 130ms minimum press duration.
+  // Use native event timestamps so JS/UI queue delays do not add jump power.
+  // ------------------------------------------------------------------------
+  const onPressIn = useCallback((event: GestureResponderEvent) => {
+    const timestamp = event.nativeEvent.timestamp;
+    runOnUI((startedAt: number) => {
+      "worklet";
+      // 2026-09-22 device-rejection fix (item C): unconditional, before the
+      // early-return below -- guarantees ANY touch-down clears a stuck DEV
+      // pose freeze (see the poseOverride declaration above), even one from
+      // a no-op tap while not IDLE.
+      poseOverride.value = -1;
+      if (running.value !== 1 || phase.value !== PHASE.IDLE) return;
+      if (doorLock.value === 1) return; // PİJAMA ANI: kapı animasyonu sürerken şarj başlamaz
+      touchStartedAt.value = startedAt;
+      if (HAREKET_ON) { cancelAnimation(sallan); sallan.value = 0; cancelAnimation(kabar); kabar.value = 0; }
+      charge.value = 0;
+      firstChargeFrameSeen.value = 0;
+      jacketOpen.value = withSpring(0, { damping: 19, stiffness: 220, mass: 0.7 });
+      jacketPopped.value = 0;
+      puffAge.value = 1;
+      phase.value = PHASE.CHARGING;
+      if (SFX_ON) runOnJS(playSfx)("charge");
+    })(timestamp);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // mode: 0 normal, 1 tam kıvam, 2 dayanamadı (zorla). Hem parmak kalkınca hem
+  // pencere dolunca kare döngüsünden çağrılır.
+  // KARLI AMCA: kar yağarken beklerken birikir, yağmıyorsa erir; soğukta burun kızarır, arada nefes buharı.
+  const umbModeNow = ISTANBUL_ON ? umbrellaMode(shownWeather) : 0;
+  useEffect(() => {
+    umbMode.value = umbModeNow;
+    umbVis.value = umbModeNow > 0 ? 1 : 0;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [umbModeNow]);
+  // GEÇİCİ (SEMSIYE_TEST): beklerken kapalı -> açık -> yarı ters -> tam ters döngüsü, ekran görüntüsü için.
+  useEffect(() => {
+    if (!SEMSIYE_TEST) return;
+    let k = 0;
+    const id = setInterval(() => {
+      k = (k + 1) % 4;
+      runOnUI((step: number) => {
+        "worklet";
+        if (phase.value !== PHASE.IDLE) return;
+        umbOpen.value = step === 0 ? 0 : 1;
+        umbFlip.value = step === 3 ? 1 : step === 2 ? 0.45 : 0;
+      })(k);
+    }, 2500);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const snowingNow = KIS_ON && ISTANBUL_ON && shownWeather?.kind === "kar";
+  const coldNow = KIS_ON && (season === "kis" || snowingNow);
+  // KEDİ ÜŞÜYOR (2026-11-24, kullanıcı: "kediler ile ilgili işler yapılmamış ... tutarsızlıklar olmasın"): kış
+  // görselinde fark az kaldı -> kar/karsız kışta kısa titreme nöbetleri ve burnundan nefes buharı (yalnız görsel).
+  const kediUsur = MAHALLE_ON && (roofWx === "kar" || (roofWx !== "yagmur" && cepheHal === "kis"));
+  const kediTitre = useSharedValue(0);
+  const kediNefes = useSharedValue(0);
+  useEffect(() => {
+    cancelAnimation(kediTitre); cancelAnimation(kediNefes);
+    kediTitre.value = 0; kediNefes.value = 0;
+    if (!kediUsur) return;
+    const t = (v: number) => withTiming(v, { duration: 60 });
+    kediTitre.value = withRepeat(withSequence(t(1), t(-1), t(1), t(-1), t(1), t(-1), t(0), withTiming(0, { duration: 1700 })), -1, false);
+    kediNefes.value = withRepeat(withSequence(withTiming(1, { duration: 1100, easing: Easing.out(Easing.quad) }), withTiming(0, { duration: 0 }), withTiming(0, { duration: 1500 })), -1, false);
+  }, [kediUsur]);
+  useEffect(() => {
+    if (!KIS_ON) return;
+    snowingSV.value = snowingNow ? 1 : 0;
+    coldSV.value = coldNow ? 1 : 0;
+    let n = 0;
+    const snowingF = snowingNow ? 1 : 0;
+    const coldF = coldNow ? 1 : 0;
+    // Okuma-yazma UI thread'inde (kalkış/iniş de orada değiştiriyor; JS tarafı okuması bayat kalabiliyor).
+    const tickUI = (puff: number) => {
+      "worklet";
+      const air = phase.value === PHASE.AIRBORNE;
+      const s1 = Math.max(0, Math.min(1, snowAmt.value + (snowingF ? (air ? 0 : 0.02) : -0.03)));
+      snowAmt.value = s1;
+      noseRed.value = Math.max(0, Math.min(1, noseRed.value + (coldF ? 0.02 : -0.04)));
+      if (puff && coldF && !air && phase.value !== PHASE.CHARGING) {
+        breath.value = 0;
+        breath.value = withTiming(1, { duration: 900 });
+      }
+    };
+    const id = setInterval(() => {
+      n += 1;
+      runOnUI(tickUI)(n % 6 === 0 ? 1 : 0);
+    }, 500);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [snowingNow, coldNow]);
+
+  const doLaunch = (endedAt: number, mode: number) => {
+    "worklet";
+    if (KIS_ON) {
+      // Silkelenme: biriken karın çoğu kalkışta dökülür, taneler arkada savrulur; soğuksa "hıh!" buharı.
+      if (snowAmt.value > 0.08) {
+        shedAmt.value = snowAmt.value;
+        shedX.value = px.value + SOLE_CENTER_OFFSET;
+        shedY.value = py.value + PH / 2 - FART_CHAR_H * 0.92;
+        shed.value = 0;
+        shed.value = withTiming(1, { duration: 800 });
+      }
+      snowAmt.value = snowAmt.value * 0.35;
+      if (coldSV.value > 0) { breath.value = 0; breath.value = withTiming(1, { duration: 700 }); }
+    }
+    {
+      const heldSeconds = Math.max(0, endedAt - touchStartedAt.value) / 1000;
+      const c = mode === 2 ? 1 : Math.min(1, heldSeconds / CONFIG.maxChargeDuration);
+      const launch = jumpVelocity(c, W);
+      // Diagnostic snapshot (see CLAUDE_CHARGE_TIMING_RESULT.md): charge.value
+      // BEFORE it is reset below is what the player was actually looking at
+      // this instant; pressToFirstFrameMs is how long press-processing took
+      // to reach the frame loop's first CHARGING tick.
+      const lastVisualCharge = charge.value;
+      const pressToFirstFrameMs = firstChargeFrameSeen.value === 1 ? firstChargeFrameTs.value - touchStartedAt.value : -1;
+      if (__DEV__) runOnJS(reportJump)(heldSeconds * 1000, c, launch.vx, launch.vy, W, lastLandedId.value, lastVisualCharge, pressToFirstFrameMs);
+      vx.value = launch.vx;
+      vy.value = launch.vy;
+      if (SEMSIYE_ON) { cancelAnimation(umbOpen); umbOpen.value = 0; umbFlip.value = 0; umbArmed.value = 0; umbV0.value = Math.max(1, Math.abs(launch.vy)); }
+      headVelocity.value = -65 - c * 55;
+      releasedCharge.value = c;
+      if (HAREKET_ON) {
+        ucusV0.value = Math.max(1, Math.abs(launch.vy));
+        cancelAnimation(sallan); sallan.value = 0;
+        cancelAnimation(kabar); kabar.value = 0;
+        const g = c > 0.75 ? 1.3 : c < 0.35 ? 0.5 : 1;
+        cancelAnimation(ucusEsne);
+        ucusEsne.value = withSequence(withTiming(g, { duration: 45, easing: Easing.out(Easing.quad) }), withTiming(0, { duration: 95, easing: Easing.inOut(Easing.quad) }));
+      }
+      dusus.value = 0;
+      phase.value = PHASE.AIRBORNE;
+      charge.value = 0;
+      if (SFX_ON) runOnJS(stopSfx)("charge");
+      if (FART_TRIAL) {
+        fartOn.value = 1;
+        fartLaunchAt.value = -1;
+        fartSize.value = mode === 2 ? 2.2 : 0.6 + 0.8 * c;
+        if (SFX_ON) runOnJS(playFart)(c);
+      }
+      overT.value = -1;
+      if (SPLAT_ON && mode === 2) {
+        splatX.value = px.value + FART_FEET_DX;
+        splatY.value = py.value + PH / 2 - FART_CHAR_H * 0.35;
+        splat.value = 0;
+        splat.value = withTiming(1, { duration: 750, easing: Easing.out(Easing.quad) });
+        if (dirty.value === 0) {
+          dirty.value = 1;
+          flyT.value = 0;
+          flyT.value = withRepeat(withTiming(1, { duration: 1400, easing: Easing.linear }), -1, false);
+        }
+      }
+      if (mode > 0) runOnJS(onSpecialLaunch)(mode);
+      if (raceLive.value === 1) runOnJS(onRaceLaunch)();
+      // Defense in depth alongside onPressIn above: also clear right at
+      // launch, so the pose is guaranteed to track real charge/idle for the
+      // jump that is about to play out, regardless of anything set earlier.
+      poseOverride.value = -1;
+    }
+  };
+
+  // PEŞİMDEKİ KEDİ kanıt videosu otomatik pilotu (REHBER_OTO false iken hiç çalışmaz).
+  const otoAdimRef = useRef(0);
+  const otoUzunRef = useRef(false);
+  const otoZipla = useCallback(() => {
+    if (!REHBER_OTO) return;
+    const list = platforms.value;
+    const from = lastLandedId.value;
+    const fp = platformById(list, from);
+    if (!fp) return;
+    // Kanıt sırası: 2 güvenli zıplayış, 3. bilerek kısa (kurtarış), sonra güvenli; borçta kedinin kulesine.
+    const adim = otoAdimRef.current;
+    otoAdimRef.current += 1;
+    const hedef = kediBorcRef.current && rehberId.value > from ? rehberId.value : from + 1;
+    // Hak geri geldikten sonraki ilk zıplayış bilerek UZUN ıska (video 16-53 durumu).
+    const uzun = adim > 2 && kediHak.value === 1 && !otoUzunRef.current;
+    if (uzun) otoUzunRef.current = true;
+    const c = adim === 2 ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : uzun ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8, true) : ortaSarj(list, from, px.value, hedef, W, CHARACTER_WIDTH * 0.8);
+    if (c < 0) return;
+    runOnUI((cc: number) => {
+      "worklet";
+      if (running.value !== 1 || phase.value !== PHASE.IDLE) return;
+      touchStartedAt.value = 0;
+      charge.value = 0;
+      phase.value = PHASE.CHARGING;
+      doLaunch(cc * CONFIG.maxChargeDuration * 1000, 0);
+    })(c);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [W]);
+  otoZiplaRef.current = otoZipla;
+  rehberYerlesRef.current = () => {
+    if (!REHBER_ON || raceRef.current || rehberId.value >= 0) return;
+    const list = platforms.value;
+    const sid = lastLandedId.value;
+    const sp = platformById(list, sid);
+    if (!sp) return;
+    // TUTTUM!: kedi koşu başında amcanın kulesinin arka ucunda oturur.
+    rehberEski.value = sid; rehberId.value = sid; rehberHop.value = 1;
+    if (REHBER_OTO) { otoAdimRef.current = 0; setTimeout(() => otoZiplaRef.current(), 1500); }
+  };
+  const onPressOut = useCallback((event: GestureResponderEvent) => {
+    const timestamp = event.nativeEvent.timestamp;
+    runOnUI((endedAt: number) => {
+      "worklet";
+      if (running.value !== 1 || phase.value !== PHASE.CHARGING) return;
+      let mode = 0;
+      if (OVERCHARGE) {
+        const k = (endedAt - touchStartedAt.value - CONFIG.maxChargeDuration * 1000) / OVER_WINDOW_MS;
+        if (k >= SWEET_FROM && k < 1) mode = 1;
+      }
+      doLaunch(endedAt, mode);
+    })(timestamp);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [W, reportJump, onSpecialLaunch]);
+
+  const cancelCharge = useCallback(() => {
+    runOnUI(() => {
+      "worklet";
+      if (phase.value !== PHASE.CHARGING) return;
+      phase.value = PHASE.IDLE;
+      overT.value = -1;
+      if (SFX_ON) runOnJS(stopSfx)("charge");
+      charge.value = 0;
+      releasedCharge.value = 0;
+      visualCharge.value = 0;
+      poseOverride.value = -1;
+      jacketOpen.value = withSpring(0, { damping: 19, stiffness: 220, mass: 0.7 });
+      jacketPopped.value = 0;
+      puffAge.value = 1;
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+        if (SFX_ON) playSfx("record");
+        if (Platform.OS !== "web") {
+          if (pier) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+          else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+        }
+        if (pier && SFX_ON) setTimeout(() => playSfx("record"), 650);
+        // İSKELE ANI konfetisi artık yalnız finalde (kilim renkleri).
+        if (finale && !raceRef.current) setPierFx(landedId); // yarışta konfeti yok
+        skyStep.value = withTiming(Math.max(skyStepForStops(after), realSkyRef.current), { duration: 900 });
+      }
+    }
+    if (BAGAJ_ON && !bagajRef.current && !raceRef.current && !challengeRef.current) {
+      const durak = DURAK_SEFER ? stopsPassed(landedId) : 0;
+      const varis = DURAK_SEFER && stopsPassed(landedId - towersCrossed) < BAGAJ_DURAK && durak >= BAGAJ_DURAK;
+      if (BAGAJ_TEST || varis) {
+        bagajRef.current = true;
+        runOnUI(() => {
+          "worklet";
+          running.value = 0;
+          if (phase.value === PHASE.CHARGING) { phase.value = PHASE.IDLE; charge.value = 0; }
+          // Mola uzun sürünce gaz izinin saati durur, bulutlar havada asılı kalıyordu (14:12 videosu): temizle.
+          if (FART_TRIAL) { fartPuffs.value = []; fartOn.value = 0; }
+        })();
+        setTimeout(() => setBagaj(true), 450);
+      }
+    }
+    const gained =
+      towersCrossed * CONFIG.scorePerLanding +
+      (towersCrossed > 1 ? towersCrossed * CONFIG.scoreMultiTowerBonus : 0) +
+      (perfect ? CONFIG.scorePerfectBonus : 0);
+    scoreRef.current += gained;
+    setScore(scoreRef.current);
+    if (ICSES_ON || LAKAP_ON) {
+      const rs = runStatsRef.current;
+      noteLanding(rs, ratio, towersCrossed, perfect > 0);
+      // Komşu ya da kedi konuşacaksa iç ses susar (video: iki balon üst üste biniyordu).
+      if (ICSES_ON && !raceRef.current && !(MAHALLE_ON && sakin(landedId) !== 0)) {
+        const line = icSesAfterLanding(rs, ratio, towersCrossed, scoreRef.current, bestRef.current);
+        if (line) setTimeout(() => showThought(line), 350);
+      }
+    }
+    if (KARGA_ON) kargaKacirRef.current(landedId, ratio);
+    if (REHBER_ON && !raceRef.current && rehberId.value >= 0) {
+      // TUTTUM!: kedi peşinden gelir; uyuyorsa sayar, uyanınca öne geçer, onun kulesine inersen hak geri gelir.
+      const list = platforms.value;
+      const lp = platformById(list, landedId);
+      const sicra = (hedef: number, gecikme: number) => {
+        rehberEski.value = rehberId.value >= 0 ? rehberId.value : landedId;
+        rehberId.value = hedef;
+        cancelAnimation(rehberHop);
+        rehberHop.value = 0;
+        rehberHop.value = withDelay(gecikme, withTiming(1, { duration: 800, easing: Easing.linear }));
+      };
+      if (kediUyku.value === 1) {
+        kediUykuSayRef.current += 1;
+        if (kediUykuSayRef.current >= KEDI_UYKU_N && lp) {
+          const hedef = rehberHedef(list, landedId, lp.x + lp.width * ratio, W, CHARACTER_WIDTH * 0.8);
+          if (hedef >= 0) {
+            kediUyku.value = 0;
+            kediBorcRef.current = true;
+            sicra(hedef, 300);
+            setTimeout(() => showToast("🐈 Tekir uyandı! Onun çatısına in, kurtarış hakkın geri gelsin."), 300);
+          }
+        }
+      } else if (kediBorcRef.current) {
+        if (landedId === rehberId.value) {
+          kediBorcRef.current = false;
+          kediHak.value = 1;
+          setTimeout(() => showToast("🐈 Tekir yine arkanda: bir kez tutar."), 300);
+        } else if (lp) {
+          const hedef = rehberHedef(list, landedId, lp.x + lp.width * ratio, W, CHARACTER_WIDTH * 0.8);
+          if (hedef >= 0 && hedef !== rehberId.value) sicra(hedef, 200);
+        }
+      } else if (rehberId.value !== landedId) {
+        sicra(landedId, 150);
+      }
+      if (REHBER_OTO) setTimeout(() => otoZiplaRef.current(), 1700);
+    }
+    if (MAHALLE_ON && !raceRef.current) {
+      const kind = sakin(landedId);
+      const list = platforms.value;
+      const lp = kind ? platformById(list, landedId) : null;
+      if (lp) {
+        const r = houseRun(lp, platformById(list, landedId - 1), platformById(list, landedId + 1));
+        const g = { p: lp, r, rise: r * HOUSE_HIP_SLOPE, fw: lp.width + 2 * r };
+        if (kind === 1) {
+          // CUMBA (2026-11-21): yazı yok; teyze başını kaldırıp amcaya bakar ("vay sen misin" pozu).
+          if (cumbaBox(g, HOUSE_GUTTER_H, FART_CHAR_H).w > 0) neighborLook.value = landedId;
+        } else if (kind !== 2) {
+          const b = teyzeBox(g, HOUSE_GUTTER_H, pencereAspect(kind));
+          if (MAHALLE_SPEECH_ON) setTimeout(() => showSpeech(pencereLafi(kind, ratio), lp.x - r + b.left + b.w * 0.62, lp.topY + b.top + b.h * 0.3), 250);
+        } else {
+          const b = kediBox(g, kediGri(landedId) ? KEDI_GRI_ASPECT : KEDI_ASPECT, FART_CHAR_H, HOUSE_GUTTER_H);
+          if (b.w > 0) {
+            if (!kediGri(landedId)) catWoken.value = landedId;
+            // Balon oluğun altında, cephenin üstünde: amcanın ayaklarını ve kediyi örtmesin (video 63. sn).
+            if (MAHALLE_SPEECH_ON) setTimeout(() => showSpeech(kediLafi(), lp.x - r + b.left + b.w * 0.2, lp.topY + g.rise + HOUSE_GUTTER_H + 150), 250);
+            const name = kediAdi(landedId);
+            if (!catsRef.current.includes(name)) {
+              catsRef.current = [...catsRef.current, name];
+              storage.setItem(KEDI_DEFTER_KEY, catsRef.current.join(","));
+              setCats(catsRef.current);
+              setTimeout(() => showToast(`🐈 ${name} ile tanıştın! Kedi defteri: ${catsRef.current.length}`), 900);
+            }
+          }
+        }
+      }
+    }
+    if (SFX_ON && towersCrossed > 1) playSfx("multi");
+    if (SFX_ON) mahalleSes({ tur: "inis", perfect, ratio, towersCrossed });
+    if (FENER_ON && !raceRef.current && (FENER_TEST ? landedId === 1 : landedId - towersCrossed < FENER_BAS && landedId >= FENER_BAS)) {
+      showToast(FENER_MESAJ);
+    }
+    if (BEDEN_ON) {
+      // İniş başına tek karar (öncelik: 3+ kule > kıl payı > kusursuz); çoğu inişte tepki yok.
+      let k = towersCrossed >= 3 ? 3 : ratio <= 0.12 || ratio >= 0.88 ? 2 : perfect > 0 ? 1 : 0;
+
+      {/* Full-screen touch layer */}
+      <View
+        testID="charge-surface"
+        style={styles.touch}
+        onStartShouldSetResponder={() => !gameOver && assetsReady && !menuOpen}
+        onResponderGrant={onPressIn}
+        onResponderRelease={onPressOut}
+        onResponderTerminate={cancelCharge}
+      />
+
+      {BUILD_TAG !== "" && !FAZ1_UI && (
+        <View pointerEvents="none" style={{ position: "absolute", left: 6, top: insets.top + 4, paddingHorizontal: 4, backgroundColor: "rgba(0,0,0,0.45)", borderRadius: 4, zIndex: 50 }}>
+
+exec
+/bin/zsh -lc "nl -ba /Users/bekirurazonturk/.codex/memories/MEMORY.md | sed -n '42,62p'; rg -n \"Workflow|budget|data|three\" .claude/skills/balance-check/SKILL.md .claude/skills/brainstorm/SKILL.md .claude/skills/prototype-fast/SKILL.md" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+ succeeded in 0ms:
+    42	- Peşimdeki Kedi, düşen kaybeder, Mama Payı, hedefli oyun, İstanbul kedisi, bab3d7b, altı editör, RAPOR.md, agent-device
+    43	
+    44	## User preferences
+    45	
+    46	- After viewing game recordings the user flagged a cat whose body stayed still while jumping, then inconsistent scale and overlap with the man; inspect animation at actual gameplay scale and keep body proportions consistent between poses. [Task 1][Task 2] [skysight memory]
+    47	- The user later rejected saving a falling character as contrary to “düşen kaybeder”; requested alternatives where the cat can be supportive and mischievous, then more creative goal-based ideas alongside endless play centered on the İstanbul cat. Earlier Tuttum approval is superseded as design direction. [Task 2][Task 3] [skysight memory]
+    48	- The user rejected all ideas in the first goal-based round and requested a new brief and six editor opinions; when an editor had only read the brief because of an access block, the user asked to enable access and repeat the playtest. [Task 3] [skysight memory]
+    49	
+    50	## Reusable knowledge
+    51	
+    52	- Claude reported cat art and behavior integrated, simulator end-to-end run, phone installation and push `60f732f`; manual phone play was not observed. The cat jumps immediately when the man lands on its tower, and the fourth encounter shows the “Tekir’in penceresi” postcard. Verify current state. [Task 1] [skysight memory]
+    53	- Eight new poses were reported in `94233de`; Claude reported Tuttum integrated and `9414e60` on GitHub, simulator-tested and installed. Narrow towers still had overlap and no upward pull animation. The later design decision rejects rescue; verify whether it remains enabled in the current build. [Task 2] [skysight memory]
+    54	- Mama Payı proposed collecting food and giving it to cats; whether a landing without food loses only the bonus or all tower points was undecided. After 24 ideas failed to satisfy the user, a new cat-centered brief `bab3d7b` was approved for six editors; at 18:10 Codex output review and `RAPOR.md` were still in progress, and remote push was not confirmed. [Task 3] [skysight memory]
+    55	
+    56	## Failures and how to do differently
+    57	
+    58	- A blank postcard was reportedly fixed using the same image component as other postcards; a large simulator recording copy caused push rejection and was removed from unpushed commits. Verify the current tree before changing history. [Task 1] [skysight memory]
+    59	- A phone video showed “Tuttum!” followed by game over despite a simulator pass. The reported code-based hypothesis was respawn on a distant, offscreen or removed starting tower after a long miss; the automated pilot had only exercised short misses. Claude later reported a simulator fix, not a verified phone retest. Test long and short misses on device and distinguish diagnosis from proof. [Task 2] [skysight memory]
+    60	
+    61	# Task Group: Carsamba jump animation and TestFlight builds 5–7
+    62	
+.claude/skills/balance-check/SKILL.md:3:description: "Find balance outliers, broken progressions, degenerate strategies, economy imbalances in formulas and data. 'Check game balance'."
+.claude/skills/balance-check/SKILL.md:4:argument-hint: "[system-name|path-to-data-file]"
+.claude/skills/balance-check/SKILL.md:25:1. List the inputs this skill reads (data files, prior reports, profiler output,
+.claude/skills/balance-check/SKILL.md:37:"what does the data say?" when there is no data. The failure mode this prevents is
+.claude/skills/balance-check/SKILL.md:41:a 16.67ms budget" with zero profiler data and no budget ever set.
+.claude/skills/balance-check/SKILL.md:51:Determine the balance domain from `$ARGUMENTS` — the whole string, since a data-file path may contain spaces:
+.claude/skills/balance-check/SKILL.md:65:Read relevant files from `assets/data/` (`data/` in a web game) and `design/balance/` for the identified domain.
+.claude/skills/balance-check/SKILL.md:91:If the data files are FOUND but neither source gives targets for this domain,
+.claude/skills/balance-check/SKILL.md:102:data files, take its target from Phase 3 — a registry constant's `value`, a
+.claude/skills/balance-check/SKILL.md:173:- **NOT ASSESSED** — nothing to analyze (the no-data path above), a section that
+.claude/skills/balance-check/SKILL.md:192:no `AskUserQuestion`. End your reply with the question and these three options
+.claude/skills/balance-check/SKILL.md:198:- Guide the user to update the relevant data file in `assets/data/` (`data/config.json` in a web game) or formula in `design/balance/`
+.claude/skills/prototype-fast/SKILL.md:26:## Workflow
+
+codex
+## OYNADIM:
+
+Belirtilen UDID’de `com.urazonturk.carsamba` uygulamasını açtım ve 12 saniye bekledim. Sahne doğrudan açıldı; ayrı bir “Oyna” düğmesi görmediğim için oyun alanında, farklı sürelerle 12 basılı tutma denemesi yaptım. İlk kısa denemelerden sonra oyun sonu ekranı belirdi; sonraki denemelerde koşu yeniden başladı ve bir uzun basışta sayaç 8’e ulaştı. Kediyi görsel olarak çatılarda izledim; denemeler sırasında zıplama kararını değiştiren açık, tutarlı bir kedi kuralı seçemedim.
+
+Koddaki dokunma-bırakma akışı basılı süreyi zıplama gücüne çeviriyor. `rehber.ts` ise kediyi güvenli hedefe götüren mevcut bir davranış içeriyor; aşağıdaki fikirler bunu tekrarlamıyor. Bir hatırlatma: önceki kurtarma yönü, düşüşte kaybı koruma isteğiyle çelişiyor; onu adaylara almadım.
+
+**Fikirler** — sıra: zıplama kararı değişir mi / iyi-kötü ve kestirilemez mi / her koşuda sık mı? Ucuz deneme: 1–3.
+
+1. **Kalkış kuralı:** Tekir’in sıradaki sıçrayışı bazen amcanın kalkışını hafif kısaltır, bazen uzatır; **E/E/E · 2**.
+2. **Çatı kenarı kuralı:** Kedi iniş çatısında kuyruğuyla dar bir bölümü kaplar; amca iniş noktasını diğer açık bölüme göre seçer; **E/E/E · 2**.
+3. **Komşu çatı kuralı:** Tekir’in atladığı çatının saçağı bir sonraki inişte bazen sekme, bazen kayma alanı olur; **E/E/E · 3**.
+4. **Bekleme kuralı:** Kedi amca bekledikçe çatıda yer değiştirir; kalkış noktası daralır ya da genişler; **E/E/E · 2**.
+5. **Rüzgâr kuralı:** Kedi tüyünü kabartınca kısa süreli rüzgâr çıkar; aynı basış başka mesafeye götürebilir; **E/E/E · 2**.
+6. **Çatı ritmi kuralı:** Tekir’in inişinden sonra çatı kısa süre sallanır; erken basış yakın, geç basış uzak inişe elverir; **E/E/E · 3**.
+7. **Sıçrama izi kuralı:** Kedi bazen patisini bıraktığı çatıda sekme izi, bazen kaygan iz bırakır; oyuncu sonraki atlayışı ona göre ayarlar; **E/E/E · 2**.
+8. **Kule genişliği kuralı:** Tekir bazı çatılarda alanı daraltır, bazılarında geriye çekilip geniş iniş payı bırakır; **E/E/E · 2**.
+9. **Kedi temposu kuralı:** Kedi hızlı atladığında oyuncunun sonraki basış penceresi daralır, ağırdan aldığında genişler; **E/E/E · 2**.
+10. **Çatı yankısı kuralı:** Tekir’in inişi çatıyı bazen ileri, bazen geri titreştirir; oyuncu bırakma anını bu görsel işarete göre seçer; **E/E/E · 3**.
+
+**En iyi iki aday**
+
+- **Kalkış kuralı:** Kedinin görünür sıçrayışı bir sonraki zıplamanın mesafesini bazen artırır, bazen azaltır. İlk prototip oranı: **%50 kısa / %50 uzun**, etki en çok bir sonraki atlayışta ve yaklaşık **±%8 mesafe**. Oyuncu Tekir’in kuyruğunun kalkış yönünden yaklaşan etkiyi okur. İyi an: kısa basışla normalde erişilmeyen çatıya varmak. Kötü an: alışılmış basışın kısa kalması. Hedef hâlâ Harem’e kule kule ulaşmak; düşüş koşuyu bitirir. Adalet riski: görünür işaret ile sonuç uyuşmazsa haksız hissedilir; etki kalkıştan önce gösterilmeli, karşı yönlerde dengelenmeli. **1 saatlik deneme:** gri alanda işaret ve iki mesafe varyantı; KEEP, oyuncu işareti görüp basışını değiştiriyor ve başarısızlığı anlayabiliyorsa; aksi hâlde KILL.
+
+- **Çatı kenarı kuralı:** Tekir’in kuyruğu iniş çatısının bir kenarını bazen kapatır, bazen geri çekilir; iniş hedefi oyuncunun kararını değiştirir. Prototipte **%60 açık alan / %40 daralan alan**; her 2–3 inişte yeniden seçim. Kuyruğun kıvrımı açık tarafı gösterir. İyi an: dar taraftan kusursuz iniş. Kötü an: seçenek azaldığı için kuleyi ıskalama. Hedef ve kayıp kuralı değişmez. Adalet riski: küçük ekranda alan okunmazsa; iniş yüzeyi en az ayak genişliğinde kontrastla çizilmeli. **1 saatlik deneme:** tek çatı üstünde iki iniş penceresi; KEEP, çocuk ve yetişkin oyuncu basışını işarete göre ayarlıyor ve etkiyi açıklayabiliyorsa.
+
+**Öz eleştiri:** İki finalist de “aynı çatıya sığma” fikrini yinelemiyor. Kedi kurtarmıyor, yol göstermiyor, ödül toplatmıyor; etkisi yalnız poz veya tepki değil, zıplama/iniş kararını değiştiriyor. Oranlar prototip başlangıç varsayımıdır, dengelenmiş sonuç değil.
+
+**Beceriler:** brainstorm, balance-check, prototype-fast, carsamba-studio, physics-evidence. 
+tokens used
+62.002
+## OYNADIM:
+
+Belirtilen UDID’de `com.urazonturk.carsamba` uygulamasını açtım ve 12 saniye bekledim. Sahne doğrudan açıldı; ayrı bir “Oyna” düğmesi görmediğim için oyun alanında, farklı sürelerle 12 basılı tutma denemesi yaptım. İlk kısa denemelerden sonra oyun sonu ekranı belirdi; sonraki denemelerde koşu yeniden başladı ve bir uzun basışta sayaç 8’e ulaştı. Kediyi görsel olarak çatılarda izledim; denemeler sırasında zıplama kararını değiştiren açık, tutarlı bir kedi kuralı seçemedim.
+
+Koddaki dokunma-bırakma akışı basılı süreyi zıplama gücüne çeviriyor. `rehber.ts` ise kediyi güvenli hedefe götüren mevcut bir davranış içeriyor; aşağıdaki fikirler bunu tekrarlamıyor. Bir hatırlatma: önceki kurtarma yönü, düşüşte kaybı koruma isteğiyle çelişiyor; onu adaylara almadım.
+
+**Fikirler** — sıra: zıplama kararı değişir mi / iyi-kötü ve kestirilemez mi / her koşuda sık mı? Ucuz deneme: 1–3.
+
+1. **Kalkış kuralı:** Tekir’in sıradaki sıçrayışı bazen amcanın kalkışını hafif kısaltır, bazen uzatır; **E/E/E · 2**.
+2. **Çatı kenarı kuralı:** Kedi iniş çatısında kuyruğuyla dar bir bölümü kaplar; amca iniş noktasını diğer açık bölüme göre seçer; **E/E/E · 2**.
+3. **Komşu çatı kuralı:** Tekir’in atladığı çatının saçağı bir sonraki inişte bazen sekme, bazen kayma alanı olur; **E/E/E · 3**.
+4. **Bekleme kuralı:** Kedi amca bekledikçe çatıda yer değiştirir; kalkış noktası daralır ya da genişler; **E/E/E · 2**.
+5. **Rüzgâr kuralı:** Kedi tüyünü kabartınca kısa süreli rüzgâr çıkar; aynı basış başka mesafeye götürebilir; **E/E/E · 2**.
+6. **Çatı ritmi kuralı:** Tekir’in inişinden sonra çatı kısa süre sallanır; erken basış yakın, geç basış uzak inişe elverir; **E/E/E · 3**.
+7. **Sıçrama izi kuralı:** Kedi bazen patisini bıraktığı çatıda sekme izi, bazen kaygan iz bırakır; oyuncu sonraki atlayışı ona göre ayarlar; **E/E/E · 2**.
+8. **Kule genişliği kuralı:** Tekir bazı çatılarda alanı daraltır, bazılarında geriye çekilip geniş iniş payı bırakır; **E/E/E · 2**.
+9. **Kedi temposu kuralı:** Kedi hızlı atladığında oyuncunun sonraki basış penceresi daralır, ağırdan aldığında genişler; **E/E/E · 2**.
+10. **Çatı yankısı kuralı:** Tekir’in inişi çatıyı bazen ileri, bazen geri titreştirir; oyuncu bırakma anını bu görsel işarete göre seçer; **E/E/E · 3**.
+
+**En iyi iki aday**
+
+- **Kalkış kuralı:** Kedinin görünür sıçrayışı bir sonraki zıplamanın mesafesini bazen artırır, bazen azaltır. İlk prototip oranı: **%50 kısa / %50 uzun**, etki en çok bir sonraki atlayışta ve yaklaşık **±%8 mesafe**. Oyuncu Tekir’in kuyruğunun kalkış yönünden yaklaşan etkiyi okur. İyi an: kısa basışla normalde erişilmeyen çatıya varmak. Kötü an: alışılmış basışın kısa kalması. Hedef hâlâ Harem’e kule kule ulaşmak; düşüş koşuyu bitirir. Adalet riski: görünür işaret ile sonuç uyuşmazsa haksız hissedilir; etki kalkıştan önce gösterilmeli, karşı yönlerde dengelenmeli. **1 saatlik deneme:** gri alanda işaret ve iki mesafe varyantı; KEEP, oyuncu işareti görüp basışını değiştiriyor ve başarısızlığı anlayabiliyorsa; aksi hâlde KILL.
+
+- **Çatı kenarı kuralı:** Tekir’in kuyruğu iniş çatısının bir kenarını bazen kapatır, bazen geri çekilir; iniş hedefi oyuncunun kararını değiştirir. Prototipte **%60 açık alan / %40 daralan alan**; her 2–3 inişte yeniden seçim. Kuyruğun kıvrımı açık tarafı gösterir. İyi an: dar taraftan kusursuz iniş. Kötü an: seçenek azaldığı için kuleyi ıskalama. Hedef ve kayıp kuralı değişmez. Adalet riski: küçük ekranda alan okunmazsa; iniş yüzeyi en az ayak genişliğinde kontrastla çizilmeli. **1 saatlik deneme:** tek çatı üstünde iki iniş penceresi; KEEP, çocuk ve yetişkin oyuncu basışını işarete göre ayarlıyor ve etkiyi açıklayabiliyorsa.
+
+**Öz eleştiri:** İki finalist de “aynı çatıya sığma” fikrini yinelemiyor. Kedi kurtarmıyor, yol göstermiyor, ödül toplatmıyor; etkisi yalnız poz veya tepki değil, zıplama/iniş kararını değiştiriyor. Oranlar prototip başlangıç varsayımıdır, dengelenmiş sonuç değil.
+
+**Beceriler:** brainstorm, balance-check, prototype-fast, carsamba-studio, physics-evidence. 

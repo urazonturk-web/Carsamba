@@ -1,0 +1,1572 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/YARATICI-BRIEF-v3-2026-11-29
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a225d2-78db-7ea3-91fe-fb826725da69
+--------
+user
+Sen Ada'sın (Byzantion anlatı ve ilişki editörü). Merceğin brifin 7. bölümünde. Dosya ya da kod değiştirme; yalnız oku ve cevabını yaz.
+Oyun kodu: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend (app/index.tsx, src/game/rehber.ts) — gerekirse oku.
+
+# Byzantion — Yaratıcı fikir brifi v3: "Kedi oyunu değiştirir"
+Tarih: 29 Kasım 2026.
+
+## 1. Kullanıcı ne istiyor (kendi sözleri)
+- v2 turunun altı fikrinin hepsi reddedildi: kedi göz açıyor, sırt dönüyor, esniyor, puan kartı kaldırıyor. Hepsi **süs**; oyunun kuralını değiştirmiyor.
+- Kullanıcının beğendiği tek örnek:
+  > **"Aynı çatıya ikiniz sığmazsınız."** Tekir de aynı kulelerde zıplıyor, seninle yarışıyor. Onun indiği kuleye inersen ya kenara kayıp sana yer açıyor ya da tıslayıp seni itiyor. Hangisini yapacağını kestiremiyorsun; kediyi çözememek oyunun kuralı oluyor.
+- Kullanıcının isteği: **"Kedinin oyuna etkisi olsun. Bu tarz fikirler yaratın."**
+- Kedi hakkında kullanıcının sözü: "Kediler İstanbul'un simgeleri. Agresif olabilir ama kendini istediği zaman sevdirebilir. İnsanoğlu kedileri hâlâ çözememiştir."
+
+## 2. Bu turda serbest olan (v2'den farkı)
+Fikir aşamasında şunlara DOKUNABİLİRSİN; uygulama ayrıca kullanıcı onayı alacak:
+- iniş kuralı (nereye inersen ne olur: kayma, itilme, yer açma),
+- kayıp/kazanç kuralı (düşüş, can, yarım zafer, koşunun sonu),
+- puan kuralı, kule üzerindeki durum (kedi kuleyi işgal eder, kule paylaşılır),
+- kedinin kendi zıplaması, hızı, kararları.
+Zıplama girdisi aynı kalsın: tek dokunuş, bas-tut-bırak, ne kadar basarsan o kadar uzağa.
+
+## 3. Ölçüt: "kedi etkisi testi"
+Bir fikir ancak şu üç soruya EVET diyorsa geçer:
+1. Kediyi oyundan silersen oyuncunun **zıplama kararları** değişir mi? (Değişmiyorsa süstür, ele.)
+2. Kedinin etkisi **bazen iyi, bazen kötü** ve oyuncu bunu tam kestiremiyor mu? Kesin kuralla değil, okunabilir eğilimle mi?
+3. Etki **her koşuda birçok kez** oluyor mu? Bir kez gelen olay yetmez.
+
+## 4. Yasak bölge
+- Süs kedi: yalnız tepki veren, bakan, esneyen, puan kaldıran.
+- Kedi kurtarıcı ya da can simidi (düşerken yakalama). Kullanıcı bunu "oyuna aykırı" buldu.
+- Rehber kedi (yolu gösterir), mama/haraç toplama, "X topla puan al".
+- Işınlanma, ayrı ekran, ayrı mod, harita.
+- Önceki turların adları: kuyruğuna basma, kuyruk dili, simidimi kaptı, mahallenin patronu, nankör pazarlık, vapura yetiş, Kim yaptı?, kartpostalı damgalat, tabelayı kedi taşıyor, kedi jürisi, oyuncu tekir olur, kedinin misafiri, toplu esneme.
+- "Aynı çatıya ikiniz sığmazsınız" fikrini AYNEN tekrar etme. Ondan çıkan akraba ya da daha iyi fikirler serbest; farkını yaz.
+- Din motifi, Arapça ünlem, film ya da çizgi roman karakter adı, gerçek para.
+
+## 5. Oyunun bugünkü hali (yakıt)
+Amca İstanbul sahil çatılarında kuleden kuleye zıplıyor. Düşen kaybediyor. Sayaç "Harem'e 3 kule kaldı" diye azalıyor (kullanıcının en sevdiği an). Duraklar var: Harem, Üsküdar, Kuzguncuk, Kız Kulesi. Turuncu tekirin 8 pozu hazır: hazır, hazırlanma, kalkış, havada, iniş, uzanma, tutma, uyuma. Kedi kulelerde zaten zıplayabiliyor (rehber kodu ve sıçrama yayı var).
+
+## 6. Yöntem
+Becerileri kullan: brainstorm, game-feel, puzzle, balance-check, prototype-fast.
+1. **10 fikir**, her biri tek cümle. Her biri kedinin değiştirdiği BİR kuralı adıyla söylesin (ör. "iniş kuralı: …").
+2. Her fikri 3. bölümdeki üç soruyla değerlendir (E/H), ayrıca "ucuz denenir mi" (1-3).
+3. **En iyi 2 fikri** aç. Her biri için:
+   - tek cümle;
+   - kural tam olarak ne (sayılarla, ör. "%60 yer açar, %40 iter");
+   - oyuncu kedinin ne yapacağını neyden okur (kulak, kuyruk, pozlar);
+   - iyi an ve kötü an;
+   - koşunun hedefi ve sonu nasıl değişir;
+   - adalet riski (oyuncu "haksızlık" der mi) ve çözümü;
+   - 1 saatlik deneme ve KEEP/KILL ölçütü.
+4. **Öz eleştiri:** 4. bölümdeki yasak listeyle karşılaştır.
+
+## 7. Mercekler
+| Editör | Mercek |
+|---|---|
+| Arda | Önce oyna (Codex simülatörü), sonra "her zıplama bir karar": kedi kararı nasıl zorlaştırır |
+| Ada | Kediyle zamanla değişen ilişki kuralı etkiler (dün itti, bugün yer açtı) |
+| Kıvılcım | Kedinin etkisinin ekranda görünen, paylaşılası anı |
+| Oyun | Kedi rakip, ortak ya da engel: oyunun kuralını en çok değiştiren |
+| Oyuncu | 9 yaşında çocuk ve 60 yaşında teyze ilk koşuda kuralı anlasın |
+| Teknik | En cesur kuralın bugünkü kodla en ucuz hali |
+
+## 8. Teslim
+Türkçe, en fazla 700 kelime. Sonda kullandığın becerilerin adları.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Ada merceğiyle ilerliyorum: önce Carsamba atölye düzenini ve önceki kararları hızlıca kontrol edeceğim, ardından yalnızca mevcut kodu okuyup brife 7. bölümün açısından yanıt yazacağım. Dosya veya kod değiştirmeyeceğim.
+exec
+/bin/zsh -lc 'rg -n "Byzantion|kedi|YARATICI-BRIEF|Harem" /Users/bekirurazonturk/.codex/memories/MEMORY.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/YARATICI-BRIEF-v3-2026-11-29
+ succeeded in 0ms:
+29:- Tuttum!, Şıp, kedi kurtarış, 9414e60, uzun ıska, 94233de, ölçek, eight poses
+42:- Peşimdeki Kedi, düşen kaybeder, Mama Payı, hedefli oyun, İstanbul kedisi, bab3d7b, altı editör, RAPOR.md, agent-device
+92:- Byzantion, TestFlight, 1.0.0 (5), 1.0.0 (6), 1.0.0 (7), Arkadaşlar, Testing, App Store Connect, new frames
+113:- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+183:- Sandbox, semaver, satın alma, geri yükleme, Harem bulmacası, bulmacasiz-son, OYUNICI-OLAY-2026-11-26, fener, sis, süzülme, kenar inişi, f5646c5
+187:- The user abandoned the Harem luggage puzzle and requested more creative stop events without leaving the main game screen, suggesting touching seagulls. [Task 1] [skysight memory]
+784:- game-over freeze, oyun sonu, sıralama, iOS 26, Game Center, ByzantionGameCenterModule.swift, worklet, telefon
+792:- A game-over video showed a stationary 12-point card. An old leaderboard invisibly blocking touches on iOS 26 was a hypothesis, not a confirmed diagnosis; no crash log and no Game Center account in simulator prevented reproduction. A change to `ByzantionGameCenterModule.swift`, typecheck/worklet test and phone installation were reported; opening and closing rankings then replaying on phone remained unverified, and no commit was reported. Verify current checkout and device. [Task 2] [skysight memory]
+881:- özel gün, balkon seyircileri, çatı kedileri, OZEL-GUN-2-preview, sekiz-gorsel.jpg, RAPOR.md, diyalog, video
+1017:scope: Byzantion game-over share card and November 18 GitHub Desktop push.
+1064:# Task Group: Byzantion weather, winter effects and startup feedback
+1082:- Byzantion, WeatherKit, istanbul.ts, WeatherLayer.tsx, b01bf04, bere, atkı, kar, seasonal backgrounds, physical phone
+1157:# Task Group: Byzantion three-bridge route, postcards and multiplayer testing
+1321:# Task Group: Byzantion Game Center and one-step difficulty adjustment
+1341:- Byzantion, Game Center, 362ba26, TestFlight, Arkadaşlar, 1.0.0 (3), src/game/config.ts, difficulty, typecheck
+
+exec
+/bin/zsh -lc "cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/carsamba-studio/SKILL.md && rg --files /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend | rg '("'^|/)AGENTS.md$|app/index.tsx$|src/game/rehber.ts$'"'" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/YARATICI-BRIEF-v3-2026-11-29
+ succeeded in 0ms:
+---
+name: carsamba-studio
+description: Carsamba oyununda çalışma düzenini standardize eder — hangi görevin hangi "atölye"ye ait olduğunu, karar/kanıt kayıtlarının nereye yazılacağını ve hangi sınırların değiştirilemeyeceğini belirler. GORSEL-*, DIYALOG-*, GAME_STUDIO.md, AI_REVIEW.md ile ilgili herhangi bir Carsamba görevine başlarken, ya da hangi atölyenin sorumlu olduğu belirsizse kullan.
+---
+
+# Carsamba Studio — çalışma düzeni
+
+Bu beceri **genel bir agent paketi değildir**; yalnızca bu proje (Carsamba) için rol/kayıt/sınır tanımlarını tek yerde toplar. Yeni bir kod, asset veya davranış üretmez — mevcut çalışma biçimini standardize eder.
+
+## Dört atölye
+
+- **Atölye** — kod ve entegrasyon (fizik, oynanış, UI, asset'lerin koda bağlanması). Ana geliştirici rolü budur.
+- **Görsel** — asset üretimi (sprite, arka plan, çevre elemanları). Asset'i üretmez, üretilmiş asset'i teslim alıp **entegre eder**.
+- **Diyalog** — metin/yazı (oyun içi replikler, bildirimler, kopya metni). `src/game/copy.ts` gibi merkezi sabitlere yazılır.
+- **Antigravity** — salt-okunur QA/tanı. Kod değiştirmez; yalnız okur, ölçer, teşhis eder (örn. koordinat/render zinciri incelemesi). Bulgusu bir sonraki adımı belirler, kendisi düzeltme yapmaz.
+
+Bir görev hangi atölyeye aitse yalnız onun sınırları içinde kal; diğer atölyelerin açık görevlerine, dosyalarına veya kararlarına müdahale etme.
+
+## İki kayıt dosyası, iki farklı amaç
+
+- **`GAME_STUDIO.md`** — karar ve kapsam kaydı: hangi görsel/diyalog/tasarım kararı alındı, hangi aşamadayız, sıradaki teslim ne. `TESLIM_HAZIR:` satırları buraya yazılır (bkz. aşağıdaki kural).
+- **`AI_REVIEW.md`** — teknik kanıt kaydı: ölçüm, kod değişikliği, test sonucu, açık risk. Fizik/matematik incelemeleri için ayrıca `physics-evidence` becerisindeki yöntemi kullan (gerçek kodu çalıştır, gözlem/ölçüm/varsayım/simülasyon ayrımını koru).
+
+İkisini karıştırma: bir karar `AI_REVIEW.md`'ye, bir ölçüm/kanıt `GAME_STUDIO.md`'ye yazılmaz.
+
+## TESLIM_HAZIR satırı
+
+Bir iş **gerçekten bittiğinde** (ara ilerleme değil), `GAME_STUDIO.md`'nin SONUNA tek satır ekle:
+
+```
+TESLIM_HAZIR: <görev kimliği> — <teslimin kısa adı ve dosya/rapor konumu>; <bekleyen kullanıcı kararı varsa belirt>.
+```
+
+Bu satır koordinasyon tarafının otomatik bildirim alması içindir.
+
+## Platform sırası
+
+Doğrulama ve kabul her zaman **önce iPhone, sonra Android** sırasıyla ilerler. Android henüz doğrulanmamışsa bunu açıkça "doğrulanmadı" diye belirt; iPhone sonucunu Android için de geçerliymiş gibi sunma.
+
+## Asset entegrasyonu kuralı
+
+Kullanıcı kabulü olmadan hiçbir asset seti **aktif** (gerçek render ağacına bağlı) hale getirilmez. Kullanıcı bir set için "kabul edildi" demeden onu placeholder olarak bile oyuna bağlama; mimariyi/planı hazırlamak serbesttir, asset'i bağlamak değildir.
+
+## Asset teslim raporu zorunlu alanları
+
+Bir asset entegre edildiğinde `AI_REVIEW.md` girdisinde şu dört alan bulunmalı:
+1. **Dosya** — hangi PNG/kaynak, nereden kopyalandı, nereye konuldu.
+2. **Ölçü/pivot** — piksel ölçüleri, pivot/ankor noktası, hangi yöntemle (alpha taraması, JSON) belirlendiği.
+3. **Katman** — z-sırası, hangi bileşenin neyin önünde/arkasında çizildiği, karışım/geçiş yöntemi.
+4. **Risk** — bilinen sınırlama, cihazda doğrulanmamış nokta, olası yan etki.
+
+## Değişmeyen çekirdek (yeni kanıt olmadan)
+
+Şunlar bir görevin doğal kapsamı içinde bile **varsayılan olarak değişmez**; değiştirmek için ayrı, açık kullanıcı onayı ve yeni kanıt/ölçüm gerekir:
+- fizik sabitleri ve formülleri (`src/game/config.ts`, `jump.ts`, `landing.ts`)
+- collision / `footSoles`
+- procedural course üretimi (`procedural-course.ts`, `reference-course.ts`)
+- camera
+- charge → jump → landing matematiği (charge okuma, launch power hesabı, iniş tespiti)
+
+Bir görev bu dosyalardan birine dokunmayı gerektiriyor gibi görünüyorsa, önce durup kullanıcıya sor.
+
+## GORSEL-009 zorunlu kısıtları
+
+GORSEL-009 (veya onu genişleten bir görev) kapsamında:
+- Paralaks katmanları **ayrı PNG dosyaları** olarak gelir/entegre edilir (tek düzleştirilmiş görsel değil).
+- Kolon üstü **düz ve okunaklı** olmalı (karakterin iniş yaptığı yüzey net seçilebilir olmalı).
+- Kediler (veya benzer dekoratif hareketli öğeler) **çarpışma/iniş yolundan uzak** konumlandırılmalı; footSoles/iniş tespiti alanına görsel olarak bile girmemeli.
+
+## Commit/push/deploy
+
+**Commit ve push (GitHub):** kullanıcı talimatı (2026-11-23): "githubda bunun gibi işlemleri yapmak için benden onay bekleme". Doğrulanmış bir iş bitince onay beklemeden commit + push yapılır (push: GitHub Desktop; `git ls-remote origin main` ile doğrula) ve sonuç bildirilir. Yine de önce sorulur: force-push, push edilmiş geçmişi yeniden yazma, dal/etiket silme, gizli bilgi içeren dosyalar, büyük ham/üçüncü taraf içerik.
+
+**Deploy (TestFlight/App Store), para ve hesap işlemleri:** yalnızca kullanıcının o an açıkça istediği durumda; bir önceki onay sonrakine geçmez.
+/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/src/game/rehber.ts
+/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/app/index.tsx
+
+codex
+Atölye becerisi, görevin salt-okunur QA sınırını ve çekirdek oynanış kurallarına dair hassasiyeti netleştirdi. Şimdi ilgili beceri tariflerini ve kedinin güncel hareket/iniş bağlantılarını okuyup Ada’nın ilişki merceğine göre değerlendireceğim.
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/brainstorm/SKILL.md /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/game-feel/SKILL.md /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/puzzle/SKILL.md /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/balance-check/SKILL.md /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/prototype-fast/SKILL.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/YARATICI-BRIEF-v3-2026-11-29
+ succeeded in 0ms:
+---
+name: brainstorm
+description: "Guides the user through finding and choosing a game concept. Use when the user wants game ideas, a new concept, a game jam idea, or to explore other directions, including dropping the current idea and starting over."
+argument-hint: "[genre or theme hint, or 'open'] [--review full|lean|solo]"
+user-invocable: true
+allowed-tools: Read, Glob, Grep, Write, WebSearch, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/brainstorm/../../hooks/yaml-helper.sh" resolve_config *)
+model: sonnet
+---
+
+!`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,docs.density,workflow`
+
+Resolved above; use as-is. No block → the defaults in `.claude/docs/config-resolution.md`
+(`workflow: minimal`, `review_mode: solo`, `automation: collaborative`, `docs.density: terse`), and
+say that the settings were not read.
+
+# Brainstorm
+
+Turns no idea, or a rough one, into a written design the next step builds from. How much it writes
+depends on `workflow`:
+
+- **`minimal`:** the Lean Brief flow below: a one-page `design/game-brief.md`, then stop. No
+  discovery questions, pillars, director gates or `game-concept.md`, and do not load
+  `references/full-concept.md`.
+- **`standard` or `full`:** read `references/full-concept.md` and follow it. It writes
+  `design/gdd/game-concept.md` from `.claude/docs/templates/game-concept.md`. Its gates follow
+  `.claude/docs/director-gates.md`; each director agent is given its own gate file,
+  `.claude/docs/director-gates/<gate-id in lower case>.md` (`cd-pillars.md`,
+  `ad-concept-visual.md`, `td-feasibility.md`, `pr-scope.md`), and you do not read those files
+  yourself.
+
+`--review` in the text typed after the skill name overrides `review_mode` for this run.
+`docs.density` sets each section's depth: `terse` = bullets; `balanced` = with brief rationale;
+`thorough` = rationale and alternatives. Questions follow `.claude/docs/automation-modes.md`
+(collaborative asks, guided asks only for major decisions, autonomous logs and proceeds; the
+always-ask categories always ask).
+
+Ask with the question tool. Without one, list the options numbered and end your turn to wait. The
+question is the last thing in the reply: no advice or lean after it. A skipped or dismissed
+question is not an answer: ask again in plain text.
+
+## Lean Brief flow (`workflow: minimal`)
+
+A few exchanges, not fifteen: capture the thinking that carries the game on one page, then get to
+a playable game. Write from the template `.claude/docs/templates/game-brief.md` (six required
+fields, the rest one line each). If `design/game-brief.md` exists, read it and refine it instead
+of starting over; its In your words section is never rewritten, only added to.
+
+1. **Concept.** From the hint typed after the skill name (or one quick open question if there is
+   none), propose **2 or 3 one-line concepts** (verb-first or a mashup of genre and theme), not
+   full concept cards. Ask the user to pick or combine them. This is the one creative question
+   every run asks.
+
+   **No engine set, at this tier:** the pick is the only question. (`engine.name` in
+   `project.yaml` absent, empty or `web`.) On the pick, write nothing and say, with the picked
+   concept and their hint in the brackets:
+   "Type `/prototype <the picked concept, in their words>` to build it: it asks one round of
+   questions, writes the one-page brief from the genre's sheet and builds a playable browser
+   game." End with `Verdict: COMPLETE — concept picked; /prototype writes
+   the brief.` Go on to step 2 only when they ask to write the brief here first ("write it
+   down", "formalize it", or `/start`'s `Formalize it first`).
+2. **Fill the brief** in conversation, several fields per exchange:
+   - **In your words:** everything the user writes about the game, word for word: the hint, their
+     descriptions, their changes. Never your concept lines; when they only picked one, it holds
+     their hint and which concept they picked.
+   - **Working title:** the brief's title line. Offer one from the chosen concept and let the user
+     change it; `/create-stories` names the epic folder after it.
+   - **Pitch:** the excited one-liner.
+   - **Genre**, **Controls** (how you play) and **Look** (how it looks and sounds, in their
+     words, under Look and references): one line each.
+   - **Question** (what a first playable build must answer) and **Hooks** (what makes it this
+     game and not its genre): propose them from the concept; the user changes them.
+   - **Core loop:** the 2 to 4 steps the player repeats.
+   - **Goal & fail state**: what the player tries to do, and how they lose. `/create-stories` turns
+     it into acceptance criteria.
+   - **Features:** the short list that makes it the game, each `[ ]` (not built yet); each becomes
+     a story. **More than 7 items: push back.** Say it is too long for an MVP, propose which items
+     to cut (the ones the core loop works without), and keep the brief to 7 or fewer.
+   - **Out of scope:** what they are deliberately not building (the cut items go here).
+   - **Avoid:** every removal in their words ("no combat", "no waiting"), and anything they reject.
+   - **Build order:** the riskiest or least proven part first.
+   - **Intent:** only from their words or a game they name ("no game over", "a toy, no goal");
+     usually empty.
+   - **Kill condition** (when to drop it), **Who it's for / what they feel**, **Games you love /
+     don't** (any number, a word on why each): one line each; offer, don't force.
+
+   Mark each field the user did not give *(guessed)*, or *(provisional)* when they said "you
+   pick". **Keep** stays empty: it fills after they play.
+3. **Show the filled brief in full.** Then ask, as its own question: "Brief is ready. May I write it
+   to `design/game-brief.md`?" `Yes — write it` / `Revise a field first`. Write only on an explicit
+   yes to this question; agreeing to a cut or saying "go on" is not a yes to the write. On a
+   revision, change the named field, show it before and after, and ask again. Then write
+   `design/game-brief.md`, creating folders as needed. Never write `design/gdd/game-concept.md`
+   at this tier.
+4. **Next steps.** Read `engine.name` in `project.yaml`:
+   - **Absent, empty or `web`:** one step, `/prototype`: it builds the brief as a playable
+     browser game, after a card of what it will build. Say "Type `/prototype` to build
+     it." and do not start it yourself: a typed `/brainstorm` runs its turn on this skill's model,
+     and the build must run on the session's.
+   - **An engine set:**
+     1. `/create-stories`: turn the Features list into stories. At `minimal` there is no separate
+        `/create-epics` or `/sprint-plan`; the build order is the plan.
+     2. `/dev-story`: the first line of game code.
+
+     Then one line: "`/prototype --path html` makes a browser sketch first; not recommended, since
+     the game is rebuilt in [engine]."
+
+   Then one summary line: the pitch, the number of Features, and `design/game-brief.md`. End with
+   the line `Verdict: COMPLETE — game brief written; next stop is code.`
+
+If the user stops before the write, say the brief was not written, so it lives only in this
+conversation.
+---
+name: game-feel
+description: >
+  Adds engine-neutral juice to a working mechanic: trauma-based screen shake, hit-stop, eased
+  tweens, squash and stretch, and knockback. Use when the game feels flat, weightless or not
+  punchy, or hits and jumps should feel satisfying. Not for coyote time (`platformer`), input
+  buffering (`input-systems`), camera follow (`camera-systems`) or HUD layout (`game-ui-ux`).
+---
+
+# Game feel (juice)
+
+Feedback sells an action: several small, brief, exaggerated responses fired together on one
+event. This skill adds that layer on top of a working mechanic. It never changes the
+simulation, so shake moves the camera and hit-stop scales time; neither moves bodies or stalls
+gameplay logic.
+
+## When to use
+
+- A hit, jump, landing, dash, pickup, death or button press works but feels weak.
+- Adding or tuning shake, hit-stop, easing, squash and stretch, flash, knockback, number pops.
+- Deciding how much juice is enough, and adding reduce-shake and reduce-flash options.
+
+**Not this skill:** jump controller math (`platformer`), generic input buffering and rebinding
+(`input-systems`), camera follow, deadzones and look-ahead (`camera-systems`, which exposes the
+offset this skill writes), mixing and ducking (`audio-design`), shader dissolves
+(`shader-programming`), tween and particle node APIs (`godot-animation`, `unity-animation`).
+
+## Workflow
+
+1. **Find the event hooks.** Juice attaches to discrete events (`hit`, `landed`, `picked_up`,
+   `died`). If the mechanic emits none, add signals or C# events first; never poll for them.
+2. **Assign each event a tier** (table below), then fire that tier's bundle from one
+   `feedback(tier, pos)` call so the whole game stays proportional.
+3. **Start with 2-3 channels per event** (sound, particles, shake), play, and add channels
+   until the event reads. Hit-stop and shake are the strongest and most abused; keep them for
+   impacts.
+4. **Ease everything that moves.** Overshoot (`back`) for pops, ease-out for settling,
+   ease-in only for anticipation.
+5. **Decide what runs during hit-stop.** Time scale slows timers, tweens and `_process`/`Update`
+   delta. Shake decay and UI tweens should usually use real time; the frozen pose should not.
+6. **Ship accessibility toggles**: shake strength 0-100 %, reduce flashing, reduce camera motion.
+7. **Verify with a headless check, then by eye.** Fire the event twice 30 ms apart and assert
+   time scale is back to 1.0 after the longer stop, trauma reaches 0 within `1 / decay`
+   seconds, and every scale tween ends at exactly its rest value. Then ask the user to play it
+   and report whether the hit reads, whether anything feels nauseating and whether input still
+   registers during the freeze.
+
+## Tiers
+
+| Tier | Trauma | Hit-stop | Particles | Extra | Example events |
+|------|:------:|:--------:|:---------:|-------|----------------|
+| small | 0.10-0.20 | none | 0-4 | tick SFX | footstep, coin, UI hover |
+| medium | 0.30-0.50 | 0.04-0.06 s | 6-12 | flash | normal hit, landing, pickup |
+| large | 0.70-1.00 | 0.10-0.15 s | 20-40 | flash, zoom, number | crit, boss hit, death, explosion |
+
+## Patterns
+
+### 1. Screen shake from decaying trauma
+
+```gdscript
+# Godot 4.7 Camera2D script. Shake = trauma^2, so light hits barely move and heavy hits punch.
+# Writes the camera OFFSET (visual only). Uses real time so the shake keeps decaying during
+# hit-stop instead of freezing the camera off-centre.
+# Camera2D.ignore_rotation defaults to true; set it false or the roll does nothing.
+extends Camera2D
+@export var decay := 1.2          # trauma lost per real second
+@export var max_offset := Vector2(12, 8)
+@export var max_roll := 0.1       # radians
+@export var strength := 1.0       # player setting, 0..1
+var trauma := 0.0
+var _t := 0.0
+
+func add_trauma(amount: float) -> void:
+    trauma = clampf(trauma + amount, 0.0, 1.0)   # hits add; they don't reset
+
+func _process(dt: float) -> void:
+    if trauma <= 0.0:
+        return
+    var real_dt := dt / maxf(Engine.time_scale, 0.0001)
+    trauma = maxf(trauma - decay * real_dt, 0.0)
+    var shake := trauma * trauma * strength
+    _t += real_dt * 30.0
+    # Summed sines at unrelated rates: smooth, never a per-frame random buzz.
+    offset = Vector2(max_offset.x * shake * sin(_t * 1.7), max_offset.y * shake * sin(_t * 2.3))
+    rotation = max_roll * shake * sin(_t * 1.1)
+    if trauma == 0.0:
+        offset = Vector2.ZERO
+        rotation = 0.0
+```
+
+Unity: drive `CinemachineBasicMultiChannelPerlin` `AmplitudeGain`/`FrequencyGain` from
+`trauma * trauma`, decaying with `Time.unscaledDeltaTime`; for one-off hits use a
+`CinemachineImpulseSource` on the hitter and a `CinemachineImpulseListener` on the camera.
+
+### 2. Hit-stop that survives overlapping hits
+
+```gdscript
+# Godot 4.7. Slow time, restore after a REAL-TIME delay; only the newest call restores.
+var _hit_stop_id := 0
+
+func hit_stop(duration := 0.08, slow := 0.05) -> void:
+    _hit_stop_id += 1
+    var my_id := _hit_stop_id
+    Engine.time_scale = slow
+    # 4th arg ignore_time_scale=true: the timer still fires while the game is slowed.
+    await get_tree().create_timer(duration, true, false, true).timeout
+    if my_id == _hit_stop_id:       # a newer hit-stop owns the restore
+        Engine.time_scale = 1.0
+```
+
+```csharp
+// Unity. WaitForSecondsRealtime ignores Time.timeScale; WaitForSeconds never finishes at 0.
+int _hitStopId;
+IEnumerator HitStop(float duration = 0.08f, float slow = 0.05f) {
+    int myId = ++_hitStopId;
+    Time.timeScale = slow;
+    yield return new WaitForSecondsRealtime(duration);
+    if (myId == _hitStopId) Time.timeScale = 1f;
+}
+```
+
+### 3. Squash, stretch and overshoot
+
+```gdscript
+# Godot 4.7. Keep area roughly constant: stretch one axis, squash the other, spring back.
+func pop(node: Node2D) -> void:
+    node.scale = Vector2(1.3, 0.7)
+    var tw := node.create_tween()
+    tw.tween_property(node, "scale", Vector2.ONE, 0.18) \
+      .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)   # overshoots past 1, settles
+```
+
+Kill or reuse the previous tween on the same property (`if _tw: _tw.kill()`) when the event can
+retrigger, or two tweens fight and the node ends at the wrong scale.
+
+## Gotchas
+
+- **Shaking the body instead of the camera** desyncs collision and aim. Shake the camera offset
+  or a visual-only pivot.
+- **Random offset every frame** buzzes like static. Use noise or summed sines under a decaying
+  trauma value.
+- **Hit-stop never ends**: Unity `WaitForSeconds` or a Godot timer without `ignore_time_scale`
+  does not advance at time scale 0, and barely at 0.05. Wait in real time.
+- **Overlapping hit-stops** (two hits 30 ms apart) let the first timer restore time during the
+  second freeze. Only the newest call restores.
+- **Shake freezes off-centre during hit-stop** when it decays with scaled delta. Decay with real
+  time (Godot `dt / Engine.time_scale`, Unity `Time.unscaledDeltaTime`).
+- **UI and menu tweens crawl during hit-stop.** Godot `Tween.set_ignore_time_scale(true)`; Unity
+  coroutines with `Time.unscaledDeltaTime`.
+- **Time scale does not slow audio** in Godot or Unity, so a long freeze plays the impact sound
+  over a frozen picture. Keep stops short or lower `AudioServer.playback_speed_scale` too.
+- **Hit-stop on every frame of a held or multi-hit attack** locks the game. One per impact, and
+  skip it on hits that land during an active stop.
+- **Juice that never returns to rest** (scale drift, shake that does not decay) stops reading as
+  feedback. Snap to the rest value at the end of every effect.
+- **Over-juicing routine actions** causes nausea and hides real impacts. Footsteps get the small
+  tier or nothing.
+- **Feedback that blocks input.** Long freezes and uncancellable animations feel like lag; keep
+  freezes under about 0.15 s and buffer input through them.
+- **Flashing past the photosensitivity limit.** Large bright flashes must stay at or under three
+  per second (WCAG 2.3.1), and a reduce-flashing option should replace them with a tint.
+
+## References
+
+- `references/feedback-recipes.md`: read when you need the easing cheat sheet, an eased pop for
+  Unity without a tween package, flash, knockback, number-pop and particle recipes, or the
+  per-engine binding summary (Godot, Unity, Phaser).
+
+## Related skills
+
+- `camera-systems`: owns follow and framing; this skill only writes the shake offset.
+- `godot-animation`, `unity-animation`: the tween, AnimationPlayer and particle APIs.
+- `audio-design`: the sound layer of each feedback bundle.
+- `physics-tuning`: knockback forces and a stable timestep.
+- `platformer`: jump feel controls that juice sits on top of.
+
+## Version notes
+
+Last verified: 2026-11-11.
+
+- Godot 4.7: `SceneTree.create_timer(time_sec, process_always, process_in_physics,
+  ignore_time_scale)`, `Tween.set_ignore_time_scale()`, `Camera2D.ignore_rotation` (default
+  `true`); `Engine.time_scale` scales `_process`/`_physics_process` delta, `Timer` and
+  `SceneTreeTimer` but not audio (https://docs.godotengine.org/en/4.7/classes/class_engine.html).
+- Unity 6.3 LTS with Cinemachine 3.1 (3.1.7 is the latest release, June 2026):
+  `CinemachineBasicMultiChannelPerlin`, `CinemachineImpulseSource`,
+  `CinemachineImpulseListener` (https://packages.unity.com/com.unity.cinemachine).
+- WCAG 2.2 success criterion 2.3.1, three flashes or below threshold
+  (https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html).
+- Trauma-based shake follows Squirrel Eiserloh's GDC 2016 talk "Math for Game Programmers:
+  Juicing Your Cameras With Math".
+---
+name: puzzle
+description: >
+  Designs grid and logic puzzle games in any engine: match-3 cascades, Sokoban pushing,
+  unique-solution grids (nonogram, Sudoku), exact undo and solver-checked levels. Use for a Candy
+  Crush-like, Sokoban or Picross, or broken cascades, drifting undo or unsolvable levels. Not for
+  physics puzzlers (`platformer`, `physics-tuning`) or card games (`card-game`).
+---
+
+# Puzzle
+
+Owns discrete board puzzles: the rules engine, resolution order, undo, solvability and level
+difficulty. The board model is the only truth; the view replays the list of changes each move
+produced.
+
+## When to use
+
+- The player changes a discrete board with moves and the board resolves by rules: matching,
+  pushing, sliding, merging, or pure logic deduction.
+- Writing a solver or generator, ordering levels by difficulty, fixing undo or soft-locks.
+
+**When not to use:** physics-driven puzzles and puzzle platformers (`platformer`,
+`physics-tuning`); turn-based dungeon runs (`roguelike`); card zones (`card-game`).
+
+## Workflow
+
+1. **Model the board as plain data** (grid of cell values plus counters and RNG state) with a
+   pure `apply(state, move) -> (state, events)` function. The view animates `events`.
+2. **Write the rule resolver** for the family (below) and loop until stable where rules cascade.
+3. **Undo from day one:** push a snapshot (or invertible command) before every move, including
+   score, move counters and RNG state. Add restart, which thinky puzzles need as much as undo.
+4. **Write a solver early** (BFS or A* over states for push and slide puzzles, a line or
+   constraint solver for logic grids, move-existence for match-3). It validates every level,
+   measures difficulty and powers hints.
+5. **Order levels by measured difficulty,** introducing one mechanic at a time: a level that
+   teaches it alone, a level that tests it, then one that combines it with a known mechanic.
+6. **Check it.** Run these in the project's test runner and report the numbers:
+   - the solver solves every shipped level; print minimum moves and states explored per level
+     and flag levels whose order disagrees with difficulty;
+   - logic grids: the solver finds exactly one solution without guessing;
+   - undo: hash the full state, make a random move, undo, and compare hashes (1,000 times);
+   - match-3: 10,000 random boards after generation have no ready-made match and at least one
+     valid move;
+   - input during a resolving cascade is ignored or queued, never applied mid-resolution.
+
+## Rule families and numbers
+
+| Family | Rules that matter | Starting numbers |
+|--------|------------------|------------------|
+| Match-3 | 4 in a line makes a line-clear piece, an L or T of 5 makes an area bomb, 5 in a line makes a colour bomb (Candy Crush naming) | 8x8 or 9x9 board, 5-6 colours (fewer colours, more cascades), hint after about 5 s idle |
+| Push (Sokoban) | push one box, never pull; dead squares (non-goal corners, wall edges with no goal) | difficulty from minimum pushes and states explored, not board size |
+| Slide (15-puzzle) | half of random arrangements are unsolvable | check inversion parity (refs §7) |
+| Merge (2048) | slide, merge equal neighbours once per move, then spawn | the original spawns a 2 with 90% chance and a 4 with 10% |
+| Logic grids | exactly one solution, reachable by deduction alone | grade difficulty by the hardest deduction rule the solver needed |
+| Rule-changing (Baba Is You style) | rules are board objects; re-derive the rule set after every move, before win checks | test every rule word against every object type |
+
+No-guess generation is standard for logic puzzles: Simon Tatham's Mines, for example,
+ensures by default that the whole grid can be deduced from the first opening.
+
+## Pattern 1: resolve to stability (match-3)
+
+```python
+def resolve(board, rng):
+    events, chain = [], 0
+    while True:
+        matches = find_matches(board)              # runs of 3+, rows and columns
+        if not matches:
+            break
+        chain += 1
+        specials = specials_from(matches)          # decide BEFORE clearing (shape and swap cell)
+        events.append(("clear", matches, chain))
+        clear(board, matches); place(board, specials)
+        events.append(("fall", apply_gravity(board)))
+        events.append(("spawn", refill(board, rng)))   # seeded RNG, saved in undo snapshots
+    if not has_valid_move(board):
+        events.append(("shuffle", reshuffle_until_playable(board, rng)))
+    return events
+```
+
+## Gotchas
+
+- **Cascades miss matches** → resolution ran once. Loop until no matches (Pattern 1).
+- **Special piece appears in the wrong cell** → specials decided after clearing. Decide from
+  the match shape and the swapped cell first.
+- **Undo rerolls the refill** → RNG state not in the snapshot; players learn to undo for better
+  pieces. Snapshot board, score, counters and RNG state together.
+- **Visuals desync from the board** → animation code reads a half-updated board. Animate the
+  event list; lock or queue input until it finishes.
+- **Soft-lock with no moves** → no deadlock check. Detect and reshuffle (keep piece counts, no
+  free matches) or end the level.
+- **Unsolvable generated level** → random scramble with no check. Generate backwards from the
+  solved state with inverse moves (pull for Sokoban), or generate and solve, with the seed kept.
+- **Two valid answers in a logic grid** → generator never checked uniqueness. Run the solver
+  for a second solution and reject or add a clue.
+- **Difficulty jumps** → levels ordered by designer guess. Order by solver effort and teach one
+  mechanic at a time.
+- **Box pushed into a dead corner with no hint** → no dead-square detection. Precompute dead
+  squares and offer restart or flag them.
+
+## References
+
+- `references/board-and-resolution.md`: read when writing match-3 gravity, refill and
+  deadlock code, cascade scoring, Sokoban pushing, logic-grid validity checks, undo strategies,
+  solvable generation and sliding-tile parity, or input locking during animation.
+
+Related: `level-design` (teaching order), `procedural-gen` (seeded generators), `save-systems`
+(progress, daily seeds), `game-feel` (match pops, chain feedback), `godot-tilemap` or
+`unity-tilemap-2d` (board rendering).
+
+## Version notes
+
+Last verified: 2026-11-11.
+
+- 2048 spawn odds: `Math.random() < 0.9 ? 2 : 4` in
+  https://github.com/gabrielecirulli/2048/blob/master/js/game_manager.js.
+- Simon Tatham's Mines "Ensure solubility" option, on by default:
+  https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/mines.html.
+- Match-3 board size, colour count and hint delay are common practice, not measured.
+---
+name: balance-check
+description: "Find balance outliers, broken progressions, degenerate strategies, economy imbalances in formulas and data. 'Check game balance'."
+argument-hint: "[system-name|path-to-data-file]"
+user-invocable: true
+allowed-tools: Read, Glob, Grep, Write, AskUserQuestion, Bash(bash "*/.claude/skills/balance-check/../../hooks/yaml-helper.sh" resolve_config *)
+model: sonnet
+---
+
+!`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys automation`
+
+# Balance Check
+
+
+
+Every `AskUserQuestion` call follows `.claude/docs/automation-modes.md`
+(collaborative asks always · guided major-only · autonomous logs and proceeds;
+`automation_always_ask` categories always prompt).
+
+## Insufficient input — check this before producing any report
+
+**If the inputs this skill needs do not exist, the answer is "could not run" —
+not a filled-in report.** Check first, and stop if the check fails.
+
+1. List the inputs this skill reads (data files, prior reports, profiler output,
+   test results, registries, source code).
+2. For each, record `FOUND` or `ABSENT` — not "assumed present".
+3. If any input required for a section is ABSENT, that section is
+   **`NOT ASSESSED — NO DATA`**. Do not estimate it, do not infer it from an
+   adjacent artifact, and do not leave a mandated cell to be filled by whoever
+   reads the template next.
+4. If **every** required input is ABSENT, stop and report
+   **`NOT ASSESSED — NO DATA`** as the whole verdict, naming what was missing and
+   which skill produces it.
+
+**A verdict of `NOT ASSESSED` is a success.** It is the correct, useful answer to
+"what does the data say?" when there is no data. The failure mode this prevents is
+specific: a report whose verdict enum has no "could not run" state produces
+**false clean passes** — an asset audit returning COMPLIANT on a project with no
+assets and no standards, or a performance profile reporting ">99% headroom against
+a 16.67ms budget" with zero profiler data and no budget ever set.
+
+**Absence of evidence is never evidence of absence.** A scan that finds no
+matches because there are no files to scan has not verified anything. Say which of
+the two happened — a reader cannot tell from a green result.
+
+---
+
+## Phase 1: Identify Balance Domain
+
+Determine the balance domain from `$ARGUMENTS` — the whole string, since a data-file path may contain spaces:
+
+- **Combat** → weapon/ability DPS, time-to-kill, damage type interactions
+- **Economy** → resource faucets/sinks, acquisition rates, item pricing
+- **Progression** → XP/power curves, dead zones, power spikes
+- **Loot** → rarity distribution, pity timers, inventory pressure
+- **File path given** → load that file directly and infer domain from content
+
+If no argument, ask the user which system to check.
+
+---
+
+## Phase 2: Read Data Files
+
+Read relevant files from `assets/data/` (`data/` in a web game) and `design/balance/` for the identified domain.
+Note every file read — they will appear in the Data Sources section of the report.
+
+---
+
+## Phase 3: Read Design Document
+
+**Registry first.** If `design/registry/entities.yaml` exists, read it before the
+GDD. Its `constants` and `formulas` sections hold the cross-GDD named values and
+output ranges — the balance targets — already distilled, each with a `source:`
+GDD and any `revised:` date:
+```
+Grep pattern="^  - name:" path="design/registry/entities.yaml" output_mode="content" -A 6
+```
+Take the intended values from the registry for any constant or formula it lists
+(the `constants:` and `formulas:` blocks); these are the authoritative cross-doc
+figures a GDD must not contradict. **If `design/registry/entities.yaml` does not
+exist or has no entries** (it ships as an empty stub until `/design-system`
+populates it), skip this and use the GDD alone.
+
+Then read the GDD for the system from `design/gdd/` to understand intended design
+targets, tuning knobs, and expected value ranges — for anything the registry did
+not already supply. This is the baseline for "correct" behaviour. Read it by section:
+find the headings you need with the Grep tool (pattern `^#`, content mode) and
+Read those ranges with offset and limit.
+
+If the data files are FOUND but neither source gives targets for this domain,
+the sections that judge against targets (Outliers Detected, and Progression
+Analysis where the domain has a curve) are `NOT ASSESSED — NO DATA`. Each one names what was missing — the
+GDD it looked for in `design/gdd/`, and whether the registry was absent or empty
+— and names `/design-system`, which writes both.
+
+---
+
+## Phase 4: Perform Analysis
+
+**Every domain: compare each value with its target.** For each named value in the
+data files, take its target from Phase 3 — a registry constant's `value`, a
+registry formula's `output_range`, or the range the GDD states — and compare. A
+value outside its target is a row in Outliers Detected (`player_damage_base` 140
+against 90–110). A value with no target anywhere is neither in range nor an
+outlier: list it under Values That Need Attention as `no stated range — not judged`.
+
+Then run domain-specific checks:
+
+**Combat balance:**
+- Calculate DPS for all weapons/abilities at each power tier
+- Check time-to-kill at each tier
+- Identify any options that dominate all others (strictly better)
+- Check if defensive options can create unkillable states
+- Verify damage type/resistance interactions are balanced
+
+**Economy balance:**
+- Map all resource faucets and sinks with flow rates
+- Project resource accumulation over time
+- Check for infinite resource loops
+- Verify gold sinks scale with gold generation
+- Check if any items are never worth purchasing
+
+**Progression balance:**
+- Plot the XP curve and power curve
+- Check for dead zones (no meaningful progression for too long)
+- Check for power spikes (sudden jumps in capability)
+- Verify content gates align with expected player power
+- Check if skip/grind strategies break intended pacing
+
+**Loot balance:**
+- Calculate expected time to acquire each rarity tier
+- Check pity timer math
+- Verify no loot is strictly useless at any stage
+- Check inventory pressure vs acquisition rate
+
+---
+
+## Phase 5: Output the Analysis
+
+```
+## Balance Check: [System Name]
+
+### Data Sources Analyzed
+- [List of files read]
+
+### Health Summary: [NOT ASSESSED / HEALTHY / CONCERNS / CRITICAL ISSUES]
+
+### Outliers Detected
+| Item/Value | Expected Range | Actual | Issue |
+|-----------|---------------|--------|-------|
+
+### Degenerate Strategies Found
+- [Strategy description and why it is problematic]
+
+### Progression Analysis
+[Graph description or table showing progression curve health]
+
+### Recommendations
+| Priority | Issue | Suggested Fix | Impact |
+|----------|-------|--------------|--------|
+
+### Values That Need Attention
+[Specific values with suggested adjustments and rationale]
+```
+
+Choose the Health Summary by the worst finding, first match wins:
+- **CRITICAL ISSUES** — a degenerate strategy (one choice dominates every
+  alternative), a progression that stalls or cannot be completed, or an economy
+  loop with no sink
+- **CONCERNS** — outliers or curve problems a tuning pass can fix, with no
+  finding of the critical kind
+- **NOT ASSESSED** — nothing to analyze (the no-data path above), a section that
+  needs targets is `NOT ASSESSED — NO DATA`, or a value had no stated range to
+  judge it against; name which. It ranks below the two finding verdicts, because
+  a measured problem is more actionable than a gap, and above HEALTHY
+- **HEALTHY** — every value judged against a stated target, no outliers, no
+  degenerate strategies, progression within the stated targets
+
+---
+
+## Phase 6: Fix & Verify Cycle
+
+After presenting the report, use `AskUserQuestion`:
+- Prompt: "Balance check complete. What would you like to do next?"
+- Options:
+  - `[A] Fix highest-priority issue now — walk me through it`
+  - `[B] Save report to design/balance/balance-check-[system]-[date].md`
+  - `[C] Stop here — I'll review the findings manually`
+
+**Run as a subagent?** `game-designer` preloads this skill, and a subagent has
+no `AskUserQuestion`. End your reply with the question and these three options
+as a short list, and stop: whoever called you asks the user and passes the
+answer back.
+
+If [A]:
+- Ask which issue to address first (refer to the Recommendations table by priority row)
+- Guide the user to update the relevant data file in `assets/data/` (`data/config.json` in a web game) or formula in `design/balance/`
+- After each fix, offer to re-run the relevant balance checks to verify no new outliers were introduced
+- If the fix changes a tuning knob defined in a GDD or referenced by an ADR, remind the user:
+  > "This value is defined in a design document. Run `/propagate-design-change [path]` on the affected GDD to find downstream impacts before committing."
+
+If [B]:
+- Write the report to `design/balance/balance-check-[system]-[date].md` (create the directory if needed). Use the current date for [date] in YYYY-MM-DD format.
+- Confirm the file was written, then end with: "Re-run `/balance-check` after fixes to verify."
+
+If [C]:
+- Summarize open issues and end with: "Re-run `/balance-check` after fixes to verify."
+---
+name: prototype-fast
+description: >
+  Builds a throwaway playable prototype in about an hour to answer one question, usually "is this
+  mechanic fun?": a one-question brief, a greybox, a debug HUD, a playtest and a keep, kill or
+  retune call. Use for "prototype this", "just get something playable" or whether to keep
+  prototype code. Not for a timed jam (`game-jam`) or level blockouts (`level-design`).
+---
+
+# Prototype Fast
+
+Get a mechanic playable fast to learn whether it is worth building. The output is a
+**decision** (keep, kill or retune) written down in the repo, not a product. The agent writes
+the brief, builds the smallest thing that answers it, instruments it, and asks the user to play;
+the user's report decides.
+
+## When to use
+
+- Validating one mechanic or "what if", a quick slice of one interaction, or de-risking an idea
+  before committing real time.
+
+**Not for:** a jam with a deadline and submission (`game-jam`); level layout and blockout
+(`level-design`); shipping (`steam-publish`, `itch-publish`); the production build of a
+validated feature (engine or genre skill).
+
+## Workflow
+
+1. **Write the brief first** to `prototypes/<idea>/BRIEF.md` (Pattern 1) and confirm it with the
+   user: one question, the core verb, keep and kill signals, a timebox. Two questions means two
+   prototypes; one that tests everything decides nothing.
+2. **Default to throwaway.** Hard-code values, one file is fine, no architecture. Choose "keep"
+   structure only when the user says the code will grow, because prototypes that pretend to be
+   production code rot into the shipping codebase.
+3. **Contain it.** Build in `prototypes/<idea>/` (a separate project or folder the main game
+   never imports) or on a throwaway branch.
+4. **Greybox everything but the verb.** Boxes, circles, capsules, the engine's default font,
+   no audio or one debug beep. Spend nothing on what the question does not depend on.
+5. **Instrument the question.** Draw a debug HUD with the values being judged (speed, jump
+   height, timing window, time to first success) and expose the tuning values as named
+   constants at the top of the file, so a retune is a one-line change.
+6. **Run it yourself first** (Verify), then **ask the user to play** without explanation and
+   report: did they do the core verb unprompted, how long it took, did they replay, what felt
+   off. If someone else can play, ask the user to watch them and report the same.
+7. **Make the call against the brief** and append it to `BRIEF.md`: keep (schedule a rewrite in
+   the real project), kill (one line on what was learned), or retune (change one constant and
+   play again).
+
+## Patterns
+
+### 1. `BRIEF.md`
+
+```text
+QUESTION:   The one thing this must prove, ideally yes/no.
+CORE VERB:  The single action the player repeats.
+THROWAWAY:  yes (default) | no, because ...
+TIMEBOX:    e.g. 60 min; stop when it ends, even if unfinished.
+KEEP IF:    observable signal (see Pattern 3).
+KILL IF:    observable signal.
+RESULT:     <date> keep | kill | retune - evidence from the playtest
+```
+
+### 2. Only the verb is real (engine-neutral pseudocode)
+
+```text
+const RUN_SPEED = 8.0, JUMP_VELOCITY = 12.0, GRAB_WINDOW = 0.15   # tune here
+
+on update(dt):
+    read_input()
+    apply_core_mechanic(dt)                  # the only thing being tested
+    draw_box(player)                         # a box, not a sprite
+    draw_debug_hud(speed, airtime, window_hits, time_to_first_success)
+    # enemies, menus, saves, audio, art: stubbed or absent
+```
+
+### 3. Keep, kill or retune
+
+```text
+KEEP when, with placeholder art:
+  - a fresh player does the core verb on purpose within about 30 s, unprompted, and
+  - they replay the loop without being asked.
+KILL when:
+  - the verb only feels good after it is explained, or
+  - making it fun needs systems far beyond the prototype, or
+  - art or levels are being added to avoid admitting the verb is flat.
+RETUNE when one value is clearly off (too slow, window too tight): change it, play again.
+```
+
+## Verify
+
+Run these yourself before handing the prototype to the user:
+
+1. It launches from the command line (the engine's run or headless command, or a local web
+   server on `127.0.0.1`) with no errors in the log or console.
+2. The loop completes: start, perform the verb, succeed or fail, restart. Drive it with a
+   scripted input or a short automated run where the engine allows; otherwise play it once.
+3. The debug HUD shows the values named in the brief and they change as expected.
+4. `git status` (or a search for imports) shows nothing outside `prototypes/<idea>/` changed
+   and the main game does not import it.
+5. `BRIEF.md` has a RESULT line after the user's playtest.
+
+## Gotchas
+
+- **Polishing too early.** Art, menus and audio make a flat verb look finished and delay the
+  verdict.
+- **No kill criteria.** Without a written "kill if", every prototype "has potential" and nothing
+  is cut. Decide the signal before anyone is attached to the code.
+- **Building systems instead of the mechanic.** Inventory, saves and settings are not the
+  question. Stub them.
+- **The spike becomes the product.** A keep authorizes a rewrite in the real project, not a
+  copy-paste of prototype code and its assumptions.
+- **Prototyping inside the real codebase.** It tangles experiments with shipping systems and
+  makes the spike expensive to delete.
+- **Only the author playtests.** The author knows the controls and the intent. One uncoached
+  player reveals more in two minutes than an hour of self-play, so always ask the user for a
+  report rather than judging it yourself.
+
+## Related skills
+
+- `game-jam`: the same scope discipline under a deadline with a submission.
+- `level-design`: when the question is about a level's layout rather than a mechanic.
+- `game-feel`: juice, only after the verb is proven.
+- Engine cores (`godot-gdscript`, `phaser-core`, `love2d-core`, `unity-csharp-scripting`, ...)
+  for the greybox itself and for the rewrite after a keep.
+
+exec
+/bin/zsh -lc 'rg -n "cat|kedi|rehber|jump|land|landing|pose|sıçra|zıpla" app/index.tsx src/game/rehber.ts' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+ succeeded in 0ms:
+src/game/rehber.ts:1:// PEŞİMDEKİ KEDİ — gri kutu (2026-11-28, kullanıcı: "peşimdeki kedi ile devam edelim"; anket 7 editör, kedi 17 puan).
+src/game/rehber.ts:2:// Bir tekir kedi amcanın önünde, iki kule ileride bekler. Oraya bir zıplayışta (aradaki kuleyi atlayarak) inmek
+src/game/rehber.ts:3:// "kediyi izlemek"tir; kolay yol bir sonraki kule. REHBER_N kez izleyince kedi ışıklı bir pencereye götürür.
+src/game/rehber.ts:4:// Zıplama fiziği, kamera, kule üretimi ve puan kuralı DEĞİŞMEZ: kedi yalnız VAR OLAN kuleleri seçer ve yalnız
+src/game/rehber.ts:5:// gerçek fizikle (jump.ts + landing.ts) en az REHBER_PENCERE_MIN genişlikte bir basış aralığı onu oraya indiriyorsa
+src/game/rehber.ts:8:import { advanceFlight, jumpVelocity } from "./jump";
+src/game/rehber.ts:9:import { findFootLanding } from "./landing";
+src/game/rehber.ts:43:    const v = jumpVelocity(k / ADIM, screenW);
+src/game/rehber.ts:60:export function rehberHedef(list: readonly P[], landedId: number, startX: number, screenW: number, footW: number) {
+src/game/rehber.ts:61:  if (bul(list, landedId + 2) && inisPenceresi(list, landedId, startX, landedId + 2, screenW, footW) >= REHBER_PENCERE_MIN) return landedId + 2;
+src/game/rehber.ts:62:  return bul(list, landedId + 1) ? landedId + 1 : -1;
+src/game/rehber.ts:65:/** YALNIZ KANIT VİDEOSU: otomatik pilot (telefona giden sürümde false). Hedef kuleye inen şarj aralığının ortasıyla zıplar. */
+src/game/rehber.ts:75:    const v = jumpVelocity(k / ADIM, screenW);
+src/game/rehber.ts:89:// Kedi amcanın PEŞİNDEN gelir (indiği kulenin arka ucuna sıçrar). Düşüş kesinleşince, hakkı varsa amcayı kendi kulesine
+src/game/rehber.ts:90:// (amcanın zıpladığı kule) geri çeker: koşu sürer, puan yok. Sonra uyur; KEDI_UYKU_N iniş sonra uyanıp öne geçer,
+src/game/rehber.ts:105:    const v = jumpVelocity(k / ADIM, screenW);
+app/index.tsx:47:import { CHARGE_POSES, FAZ2_IFADE, dususKesin, DUSUS_KARE_MS } from "../src/game/character-pose";
+app/index.tsx:49:import { ANCHOR_SHIFT_PX, GLOBAL_VISUAL_SCALE, POSE_FEET_SPAN_PX } from "../src/game/character-pose";
+app/index.tsx:60:import { MAHALLE_ON, MAHALLE_SPEECH_ON, CUMBA_SOURCE, CUMBA_KEDI_SOURCE, CUMBA_ASPECT, CUMBA_TEYZE_SOURCE, CUMBA_TEYZE_BAKIS_SOURCE, CUMBA_TEYZE_ASPECT, cumbaBox, MAHALLE_BOX, TEYZE_ASPECT, KEDI_ASPECT, KEDI_UYUYAN_FOOT, KEDI_DIK_FOOT, AMCA_ASPECT, COCUK_ASPECT, KEDI_GERINEN_ASPECT, KEDI_GRI_ASPECT, TEYZE_SOURCE, KEDI_SOURCE, AMCA_SOURCE, COCUK_SOURCE, KEDI_GERINEN_SOURCE, KEDI_GRI_SOURCE, KEDI_ADLARI, sakin, teyzeBox, kediBox, kediAdi, kediGri, kediGriNo, pencereAspect, pencereLafi, kediLafi, KEDI_DEFTER_KEY, mahalleKaynak, kediGorunum, kediGorunumNo, kadinNo, KADIN_KAYNAK, KEDI_YENI, KEDI_YENI_ASPECT, SAKIN_TOHUM } from "../src/game/mahalle";
+app/index.tsx:71:import { jumpVelocity, advanceFlight } from "../src/game/jump";
+app/index.tsx:72:import { findFootLanding } from "../src/game/landing";
+app/index.tsx:94:SplashScreen.preventAutoHideAsync().catch(() => {});
+app/index.tsx:95:try { SplashScreen.setOptions({ fade: true, duration: 250 }); } catch {}
+app/index.tsx:100:  SplashScreen.hideAsync().catch(() => {});
+app/index.tsx:104:import { REHBER_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU_N, iskaSarj } from "../src/game/rehber";
+app/index.tsx:133:// per platform from `p.cat` (0=wide,1=medium,2=narrow -- an EXISTING,
+app/index.tsx:137:// not duplicated, so the visual cap and the physical landing surface can
+app/index.tsx:144:// below every possible landing cap (rootedTopY max ~80.6) so no landing
+app/index.tsx:185:// -- see AI_REVIEW.md REVIZYON-054). The landing ridge is the existing cap at
+app/index.tsx:195:// değerlendirmesinin yeni maddeleri): ön planı arka plandan ayırmak için
+app/index.tsx:237:// jumps; removed (a charge-predicted glow would be an aim assist). Kept off.
+app/index.tsx:256:// tiles never restart at the landing edges.
+app/index.tsx:307:// spawn/cleanup, visuals are wrong on purpose). Only for a timed comparison.
+app/index.tsx:315:// and the "held one frame, then a big jump" pattern is caught from the render
+app/index.tsx:324:// FAZ2 (2026-11-11): landing feel + character size trial. All visual-only:
+app/index.tsx:325:// physics, collision, camera and the landing point are untouched.
+app/index.tsx:326:const FAZ2_SQUASH = true as boolean; // re-enable GORSEL-017 landing squash (pivot = feet)
+app/index.tsx:327:const FAZ2_DUST = true as boolean; // roof-dust puff on every new-tower landing
+app/index.tsx:332:// landing ("pof"). Visual/audio only. 6 pooled puffs, transform+opacity only.
+app/index.tsx:333:// 2026-11-11 KARAR (kullanıcı): "Her zıplamada kalsın" -- always on, no mode/unlock.
+app/index.tsx:366:// look wrong on purpose. false = R068 (masks on). Everything else is unchanged.
+app/index.tsx:398:const BUILD_TAG = PERF_PROBE ? "" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
+app/index.tsx:421:// tiled -> no repeated landmarks/clone seams); its embedded clouds/birds were
+app/index.tsx:465:// (terracotta roofs, chimneys, a cat, laundry line) at the bottom, measured
+app/index.tsx:472:// yapıyoruz; tutarlılığa aykırı"). Onaylı arka plandan renk işlemiyle türetildi (scripts/mevsim-arkaplan.py, yeni çizim
+app/index.tsx:478:  // TUTARLILIK (2026-11-24): yağmurda çatıdaki kilim, üstündeki kedi ve çamaşırlar yok (Kıvılcım temiz arka plan).
+app/index.tsx:513:  } catch {}
+app/index.tsx:523:// EXACTLY world Y = ROOFTOP_GROUND_Y (150), regardless of cat/width -- see
+app/index.tsx:557:const NEAR_IMG_TILE_COUNT = 8; // covers the "first screen + first 10 jumps" scope of this task
+app/index.tsx:560:// GORSEL-011/011B column/roof-island overlays are retired (see PlatformView
+app/index.tsx:571:// Fizik değişmez: fırlatma hızı yine jumpVelocity(1); değişen yalnız zamanlama.
+app/index.tsx:601:const BEST_SCORE_KEY = REFERENCE_TRIAL ? "jumpcharge.bestScore.reference.v1" : "jumpcharge.bestScore";
+app/index.tsx:634:// GORSEL-006: temporary single-pose main character (approved side-profile
+app/index.tsx:641:// as wide as the sole span landing detection already uses (CONFIG.footSoles
+app/index.tsx:642:// over CHARACTER_WIDTH*0.8), so the visible feet match what can land.
+app/index.tsx:677:// MAHALLE (2026-11-20): teyzenin/kedinin konuşma balonu; dünya noktası (wx, wy) ekrana çevrilir.
+app/index.tsx:960:    console.info("[jump-measurement]", JSON.stringify({ heldMs: ms, charge: power, visualCharge: lastVisualCharge, pressToFirstFrameMs, vx: launchVX, vy: launchVY, screenWidth: width, fromPlatformId: fromId }));
+app/index.tsx:1042:  const poseLoads = useRef(0); // all 9 R12 pose bitmaps must be decoded before the first live frame
+app/index.tsx:1048:  // REVIZYON-038A: R038 deliberately reduced the three category-specific
+app/index.tsx:1070:  const [landingLabel, setLandingLabel] = useState("Tam isabet!");
+app/index.tsx:1071:  const [landingSub, setLandingSub] = useState("");
+app/index.tsx:1082:  const rekorKutlandiRef = useRef(false);
+app/index.tsx:1100:  const catsRef = useRef<string[]>([]);
+app/index.tsx:1101:  const catWoken = useSharedValue(-1); // amcanın indiği kedili kule: turuncu kedi gerinir
+app/index.tsx:1103:  // PEŞİMDEKİ KEDİ (gri kutu): kedinin beklediği kule, bir önceki kulesi (sıçrama yayı), sıçrama 0→1, pencere finali.
+app/index.tsx:1104:  const rehberId = useSharedValue(-1);
+app/index.tsx:1105:  const rehberEski = useSharedValue(-1);
+app/index.tsx:1106:  const rehberHop = useSharedValue(1);
+app/index.tsx:1107:  const rehberFinal = useSharedValue(0);
+app/index.tsx:1108:  const rehberBak = useSharedValue(0); // izlenmeyince kedi amcaya döner bakar
+app/index.tsx:1109:  const rehberNefes = useSharedValue(0);
+app/index.tsx:1111:  const kediHak = useSharedValue(1);
+app/index.tsx:1112:  const kediUyku = useSharedValue(0);
+app/index.tsx:1113:  const kediTut = useSharedValue(1);
+app/index.tsx:1114:  const kediBorcRef = useRef(false);
+app/index.tsx:1115:  const kediUykuSayRef = useRef(0);
+app/index.tsx:1117:    if (REHBER_ON) rehberNefes.value = withRepeat(withTiming(1, { duration: 1300, easing: Easing.inOut(Easing.sin) }), -1, true);
+app/index.tsx:1120:  const rehberAdimRef = useRef(0);
+app/index.tsx:1122:  const rehberYerlesRef = useRef<() => void>(() => {});
+app/index.tsx:1139:  // KARGALAR: amca landedId kulesine inince (ratio = kule içindeki yer) yakın kargalar havalanır.
+app/index.tsx:1140:  const kargaKacirRef = useRef<(landedId: number, ratio: number) => void>(() => {});
+app/index.tsx:1141:  kargaKacirRef.current = (landedId: number, ratio: number) => {
+app/index.tsx:1149:      const lpk = platformById(list, landedId);
+app/index.tsx:1154:      for (let id = landedId - 1; id <= landedId + 1; id++) {
+app/index.tsx:1163:          if (id !== landedId && r < 0.15) continue; // cesur: komşu kuleye inişte yerinde kalır
+app/index.tsx:1169:        if (!e.on || e.id === -999 || now < (e.until ?? 0) || Math.abs(e.id - landedId) > 1) continue;
+app/index.tsx:1171:        if (e.id !== landedId && r < 0.15) continue;
+app/index.tsx:1199:        const ids = list.map((q: any) => q.id).filter((id: number) => id - landedId >= lo && id - landedId <= hi);
+app/index.tsx:1262:  const kargaPoolStyle = (i: number, pose: number) => {
+app/index.tsx:1288:      if (want !== pose) return KOFF;
+app/index.tsx:1292:  const kargaPoolStyles = KARGA_POOL_IDX.flatMap((i) => [0, 1, 2, 3].map((pose) => kargaPoolStyle(i, pose)));
+app/index.tsx:1293:  const [cats, setCats] = useState<string[]>([]);
+app/index.tsx:1294:  const [catBook, setCatBook] = useState(false);
+app/index.tsx:1297:    storage.getItem<string>(KEDI_DEFTER_KEY, "").then((raw) => { catsRef.current = raw ? raw.split(",").filter(Boolean) : []; setCats(catsRef.current); });
+app/index.tsx:1375:  // TUTTUM!: kedi amcayı tuttu (UI iş parçacığından çağrılır).
+app/index.tsx:1376:  const kediKurtardi = useCallback(() => {
+app/index.tsx:1377:    kediUykuSayRef.current = 0;
+app/index.tsx:1429:  // __DEV__-only visual pose freeze (0/25/50/75/100 % screenshot QA), never
+app/index.tsx:1430:  // touches `charge` itself. Declared here (not next to poseCharge below)
+app/index.tsx:1434:  // play area and have no visual "armed" indicator, so an accidental tap
+app/index.tsx:1435:  // during normal play could freeze the pose on a crouch frame indefinitely
+app/index.tsx:1438:  const poseOverride = useSharedValue(-1);
+app/index.tsx:1472:  // UCUS-SAYFA: inişte releasedCharge sıfırlandığı için son atışın gücü burada tutulur (çömelme karesi için).
+app/index.tsx:1490:  const landPulse = useSharedValue(0);
+app/index.tsx:1548:  // NEW high-score platform and must not be repurposed for this (see
+app/index.tsx:1552:  // read directly from platform data at landing time -- this, not a bare id
+app/index.tsx:1578:  // Perfect-landing particle burst
+app/index.tsx:1708:  // İÇ SES: oyun başında 9 sn hiç zıplanmazsa amca söylenir (koşu başına bir kez).
+app/index.tsx:1795:    GameCenter.authenticate().then((p) => {
+app/index.tsx:1798:      if (MEYDAN_ON && p.authenticated) {
+app/index.tsx:1823:    if (!p?.authenticated) {
+app/index.tsx:1824:      p = await GameCenter.authenticate();
+app/index.tsx:1827:    if (p.authenticated) GameCenter.showLeaderboard(LEADERBOARD_ID);
+app/index.tsx:1849:        } catch {}
+app/index.tsx:1871:  // hand-duplicated copy that could silently drift from the live game).
+app/index.tsx:1911:          // GORSEL-015 iPhone-reddi fix (2026-09-22): was cat:0 (long/wide) --
+app/index.tsx:1912:          // "uzun varyantı başlangıçta kullanma". Switched to cat:1 (medium)
+app/index.tsx:1915:          ?? { id: TEST_START_TOWER, x: 0, topY: 0, width: CONFIG.startTowerWidth, cat: 0, visualType: "normal" as PlatformVisualType };
+app/index.tsx:1934:      landPulse.value = 0;
+app/index.tsx:1947:        // exist and are on-screen before the first jump.
+app/index.tsx:1998:  const onLanding = useCallback((perfect: number, towersCrossed: number, landedId: number, ratio = 0.5) => {
+app/index.tsx:1999:    sonPatladiRef.current = false; // ipucu: yalnız son zıplamanın patlaması sayılır
+app/index.tsx:2002:    if (YARIS_ON && rcL && !rcL.ended) pushEvent(rcL.log, raceElapsed(rcL), EV_LAND, landedId, ratio);
+app/index.tsx:2004:      lastTowerRef.current = landedId;
+app/index.tsx:2005:      const before = stopsPassed(landedId - towersCrossed);
+app/index.tsx:2006:      const after = stopsPassed(landedId);
+app/index.tsx:2008:      const onBridge = bridgeAt(landedId);
+app/index.tsx:2036:        setStopBanner({ key: landedId, title: stopName(after), sub, pier });
+app/index.tsx:2042:          if (pier) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+app/index.tsx:2043:          else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+app/index.tsx:2047:        if (finale && !raceRef.current) setPierFx(landedId); // yarışta konfeti yok
+app/index.tsx:2052:      const durak = DURAK_SEFER ? stopsPassed(landedId) : 0;
+app/index.tsx:2053:      const varis = DURAK_SEFER && stopsPassed(landedId - towersCrossed) < BAGAJ_DURAK && durak >= BAGAJ_DURAK;
+app/index.tsx:2075:      // Komşu ya da kedi konuşacaksa iç ses susar (video: iki balon üst üste biniyordu).
+app/index.tsx:2076:      if (ICSES_ON && !raceRef.current && !(MAHALLE_ON && sakin(landedId) !== 0)) {
+app/index.tsx:2081:    if (KARGA_ON) kargaKacirRef.current(landedId, ratio);
+app/index.tsx:2082:    if (REHBER_ON && !raceRef.current && rehberId.value >= 0) {
+app/index.tsx:2083:      // TUTTUM!: kedi peşinden gelir; uyuyorsa sayar, uyanınca öne geçer, onun kulesine inersen hak geri gelir.
+app/index.tsx:2085:      const lp = platformById(list, landedId);
+app/index.tsx:2087:        rehberEski.value = rehberId.value >= 0 ? rehberId.value : landedId;
+app/index.tsx:2088:        rehberId.value = hedef;
+app/index.tsx:2089:        cancelAnimation(rehberHop);
+app/index.tsx:2090:        rehberHop.value = 0;
+app/index.tsx:2091:        rehberHop.value = withDelay(gecikme, withTiming(1, { duration: 800, easing: Easing.linear }));
+app/index.tsx:2093:      if (kediUyku.value === 1) {
+app/index.tsx:2094:        kediUykuSayRef.current += 1;
+app/index.tsx:2095:        if (kediUykuSayRef.current >= KEDI_UYKU_N && lp) {
+app/index.tsx:2096:          const hedef = rehberHedef(list, landedId, lp.x + lp.width * ratio, W, CHARACTER_WIDTH * 0.8);
+app/index.tsx:2098:            kediUyku.value = 0;
+app/index.tsx:2099:            kediBorcRef.current = true;
+app/index.tsx:2104:      } else if (kediBorcRef.current) {
+app/index.tsx:2105:        if (landedId === rehberId.value) {
+app/index.tsx:2106:          kediBorcRef.current = false;
+app/index.tsx:2107:          kediHak.value = 1;
+app/index.tsx:2110:          const hedef = rehberHedef(list, landedId, lp.x + lp.width * ratio, W, CHARACTER_WIDTH * 0.8);
+app/index.tsx:2111:          if (hedef >= 0 && hedef !== rehberId.value) sicra(hedef, 200);
+app/index.tsx:2113:      } else if (rehberId.value !== landedId) {
+app/index.tsx:2114:        sicra(landedId, 150);
+app/index.tsx:2119:      const kind = sakin(landedId);
+app/index.tsx:2121:      const lp = kind ? platformById(list, landedId) : null;
+app/index.tsx:2123:        const r = houseRun(lp, platformById(list, landedId - 1), platformById(list, landedId + 1));
+app/index.tsx:2127:          if (cumbaBox(g, HOUSE_GUTTER_H, FART_CHAR_H).w > 0) neighborLook.value = landedId;
+app/index.tsx:2132:          const b = kediBox(g, kediGri(landedId) ? KEDI_GRI_ASPECT : KEDI_ASPECT, FART_CHAR_H, HOUSE_GUTTER_H);
+app/index.tsx:2134:            if (!kediGri(landedId)) catWoken.value = landedId;
+app/index.tsx:2135:            // Balon oluğun altında, cephenin üstünde: amcanın ayaklarını ve kediyi örtmesin (video 63. sn).
+app/index.tsx:2136:            if (MAHALLE_SPEECH_ON) setTimeout(() => showSpeech(kediLafi(), lp.x - r + b.left + b.w * 0.2, lp.topY + g.rise + HOUSE_GUTTER_H + 150), 250);
+app/index.tsx:2137:            const name = kediAdi(landedId);
+app/index.tsx:2138:            if (!catsRef.current.includes(name)) {
+app/index.tsx:2139:              catsRef.current = [...catsRef.current, name];
+app/index.tsx:2140:              storage.setItem(KEDI_DEFTER_KEY, catsRef.current.join(","));
+app/index.tsx:2141:              setCats(catsRef.current);
+app/index.tsx:2142:              setTimeout(() => showToast(`🐈 ${name} ile tanıştın! Kedi defteri: ${catsRef.current.length}`), 900);
+app/index.tsx:2150:    if (FENER_ON && !raceRef.current && (FENER_TEST ? landedId === 1 : landedId - towersCrossed < FENER_BAS && landedId >= FENER_BAS)) {
+app/index.tsx:2161:        const rekor = !rekorKutlandiRef.current && best > 0 && prevScore <= best && scoreRef.current > best;
+app/index.tsx:2162:        if (rekor) rekorKutlandiRef.current = true;
+app/index.tsx:2164:        const komsu = MAHALLE_ON && !raceRef.current && sakin(landedId) !== 0;
+app/index.tsx:2195:      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+app/index.tsx:2213:      if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
+app/index.tsx:2219:      if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+app/index.tsx:2231:    setLandingSub(`Kuleler %${Math.round(Math.abs(k - 1) * 100)} ${k > 1 ? "büyüdü 😀" : "küçüldü 😬"} · ${left} zıplama`);
+app/index.tsx:2236:    if (Platform.OS !== "web") Haptics.notificationAsync(k > 1 ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
+app/index.tsx:2342:            if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+app/index.tsx:2392:      // GEÇİCİ deneme: koşu başlayınca 1,5 sn sonra bulmaca (simülatörde zıplamaya bağlı kalmadan).
+app/index.tsx:2402:    catWoken.value = -1;
+app/index.tsx:2405:      rehberId.value = -1; rehberEski.value = -1; cancelAnimation(rehberHop); rehberHop.value = 1;
+app/index.tsx:2406:      kediHak.value = 1; kediUyku.value = 0; cancelAnimation(kediTut); kediTut.value = 1; kediBorcRef.current = false; kediUykuSayRef.current = 0;
+app/index.tsx:2407:      // Koşu başında kedi ilk hedefinde beklesin (yeni kuleler üretildikten sonra).
+app/index.tsx:2408:      setTimeout(() => rehberYerlesRef.current(), 400);
+app/index.tsx:2420:      kusursuzSeriRef.current = 0; ohbeSayRef.current = 0; rekorKutlandiRef.current = false;
+app/index.tsx:2529:          else { gToId.value = gFromId.value; gToR.value = gFromR.value; } // aynı kulede küçük sıçrama
+app/index.tsx:2589:    if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+app/index.tsx:2643:  // Uygulama arka plandayken yarış saati durur.
+app/index.tsx:2661:    Share.share({ message: shareText(code, scoreRef.current, gcPlayer?.displayName ?? "") }).catch(() => {});
+app/index.tsx:2693:    if (!p?.authenticated) { p = await GameCenter.authenticate(); setGcPlayer(p); }
+app/index.tsx:2694:    if (!p.authenticated) { setFriendsMsg("Arkadaşlarını görmek için Game Center'a gir."); return; }
+app/index.tsx:2746:  // Use native event timestamps so JS/UI queue delays do not add jump power.
+app/index.tsx:2754:      // pose freeze (see the poseOverride declaration above), even one from
+app/index.tsx:2756:      poseOverride.value = -1;
+app/index.tsx:2799:  // KEDİ ÜŞÜYOR (2026-11-24, kullanıcı: "kediler ile ilgili işler yapılmamış ... tutarsızlıklar olmasın"): kış
+app/index.tsx:2801:  const kediUsur = MAHALLE_ON && (roofWx === "kar" || (roofWx !== "yagmur" && cepheHal === "kis"));
+app/index.tsx:2802:  const kediTitre = useSharedValue(0);
+app/index.tsx:2803:  const kediNefes = useSharedValue(0);
+app/index.tsx:2805:    cancelAnimation(kediTitre); cancelAnimation(kediNefes);
+app/index.tsx:2806:    kediTitre.value = 0; kediNefes.value = 0;
+app/index.tsx:2807:    if (!kediUsur) return;
+app/index.tsx:2809:    kediTitre.value = withRepeat(withSequence(t(1), t(-1), t(1), t(-1), t(1), t(-1), t(0), withTiming(0, { duration: 1700 })), -1, false);
+app/index.tsx:2810:    kediNefes.value = withRepeat(withSequence(withTiming(1, { duration: 1100, easing: Easing.out(Easing.quad) }), withTiming(0, { duration: 0 }), withTiming(0, { duration: 1500 })), -1, false);
+app/index.tsx:2811:  }, [kediUsur]);
+app/index.tsx:2856:      const launch = jumpVelocity(c, W);
+app/index.tsx:2902:      // launch, so the pose is guaranteed to track real charge/idle for the
+app/index.tsx:2903:      // jump that is about to play out, regardless of anything set earlier.
+app/index.tsx:2904:      poseOverride.value = -1;
+app/index.tsx:2917:    // Kanıt sırası: 2 güvenli zıplayış, 3. bilerek kısa (kurtarış), sonra güvenli; borçta kedinin kulesine.
+app/index.tsx:2920:    const hedef = kediBorcRef.current && rehberId.value > from ? rehberId.value : from + 1;
+app/index.tsx:2921:    // Hak geri geldikten sonraki ilk zıplayış bilerek UZUN ıska (video 16-53 durumu).
+app/index.tsx:2922:    const uzun = adim > 2 && kediHak.value === 1 && !otoUzunRef.current;
+app/index.tsx:2937:  rehberYerlesRef.current = () => {
+app/index.tsx:2938:    if (!REHBER_ON || raceRef.current || rehberId.value >= 0) return;
+app/index.tsx:2943:    // TUTTUM!: kedi koşu başında amcanın kulesinin arka ucunda oturur.
+app/index.tsx:2944:    rehberEski.value = sid; rehberId.value = sid; rehberHop.value = 1;
+app/index.tsx:2972:      poseOverride.value = -1;
+app/index.tsx:3086:      // GECIS: eğim çarpanı ve süzülme dalgası anında değil, ~70–100 ms'de geçer (gizli açı sıçraması yok).
+app/index.tsx:3148:          landPulse.value = withSequence(withTiming(0.6, { duration: 45 }), withTiming(-0.12, { duration: 85 }), withTiming(0, { duration: 100 }));
+app/index.tsx:3219:      // ŞEMSİYE: düşüşe geçince "pat" diye açılır (hafif yağmurda düşüşün ikinci yarısında); hızlandıkça kumaş ters döner.
+app/index.tsx:3255:          effectLeft.value = fx.jumps;
+app/index.tsx:3256:          runOnJS(onSkull)(fx.k, fx.jumps);
+app/index.tsx:3277:          platforms.value = list.concat(ek, seg);
+app/index.tsx:3332:        const landList = KURUKAFA_ON && effectLeft.value > 0 ? scaledPlatforms(effList, effectK.value) : effList;
+app/index.tsx:3333:        const contact = findFootLanding(landList, prevX, px.value, prevBottom, newBottom, CHARACTER_WIDTH * 0.8);
+app/index.tsx:3340:            const lp = landList[contact.index];
+app/index.tsx:3345:          // fair landing
+app/index.tsx:3352:          // Visual-only, unconditional on every successful landing (unlike
+app/index.tsx:3354:          // the actual resolved landing x (cx), not the platform's center,
+app/index.tsx:3355:          // so the cloud tracks an off-center landing and wraps the
+app/index.tsx:3363:          // GORSEL-017 (2026-09-23): visual-only landing squash. landPulse
+app/index.tsx:3365:          // (see ChargePoses.tsx) -- py.value/vx/vy, the resolved landing
+app/index.tsx:3366:          // point (cx/p.topY above) and the next jump's distance are all
+app/index.tsx:3372:          // FAZ2 sound: every landing contact says "tak" (also short hops on
+app/index.tsx:3374:          if (SFX_ON) runOnJS(playSfx)("land");
+app/index.tsx:3395:          landPulse.value = withSequence(
+app/index.tsx:3432:              // 2 adımla kapıya, sonra 2 adımla indiği yere: x kayar, her adımda hafif sıçrama.
+app/index.tsx:3477:      // DÜŞÜŞ (yalnız görüntü): ayak, inişin kullandığı listedeki tüm yüzeylerin altına indiyse düşüş kesin → çırpınma.
+app/index.tsx:3484:            // TUTTUM!: hakkı olan uyanık kedi amcayı, düştüğü yerin hemen GERİSİNDEKİ ekranda görünen kuleye çeker
+app/index.tsx:3485:            // (Şıp ile aynı yerleştirme; fizik/kamera/iniş değişmez). Video 16-53: zıplanan kuleye geri koymak uzun
+app/index.tsx:3488:            if (REHBER_ON && !denizde && kediHak.value === 1 && kediUyku.value === 0 && rehberId.value >= 0) {
+app/index.tsx:3497:                px.value = kp.x + kp.width * 0.25; // kedi ön kenarda tutuyor; amca arkasına çekilir
+app/index.tsx:3507:                kediHak.value = 0;
+app/index.tsx:3508:                kediUyku.value = 1;
+app/index.tsx:3509:                rehberEski.value = kp.id;
+app/index.tsx:3510:                rehberId.value = kp.id; // kedi kurtarış kulesine geçer (ön kenarda tutar)
+app/index.tsx:3511:                rehberHop.value = 1;
+app/index.tsx:3512:                kediTut.value = 0;
+app/index.tsx:3513:                kediTut.value = withTiming(1, { duration: 1500, easing: Easing.linear });
+app/index.tsx:3514:                runOnJS(kediKurtardi)();
+app/index.tsx:3525:      // End a missed jump after the player has left the VISIBLE fixed-Y
+app/index.tsx:3539:            platforms.value = list.concat([kurtar]);
+app/index.tsx:3554:          runOnJS(showThought)("Şıp! Islandık ama devam.");
+app/index.tsx:3563:    // Charge remains immediate; only recovery after landing is softened.
+app/index.tsx:3587:      working = working.concat(add);
+app/index.tsx:3615:    // every frame (never an instant jump, never platform-pool-dependent --
+app/index.tsx:3623:    // landing and later catching up to it.
+app/index.tsx:3647:              dExamples.value = dExamples.value.concat([{
+app/index.tsx:3668:    // 0.2 s during jumps. Render Y is set by initWorld at spawn/restart and
+app/index.tsx:3708:  // landing detection use (py = topY - PH/2 at rest, so feet == topY) -- and
+app/index.tsx:3713:  // compensation). poseOverride (declared above, near `charge`) >= 0 is a
+app/index.tsx:3715:  const poseCharge = useDerivedValue(() => {
+app/index.tsx:3716:    if (poseOverride.value >= 0) return poseOverride.value;
+app/index.tsx:3802:  // PEŞİMDEKİ KEDİ: tekir, beklediği kulenin çatısında (uzak yarısında) oturur; yeni kuleye yay çizerek sıçrar.
+app/index.tsx:3804:  // doğrudan okunur, kediDurum() yalnız değer alır.
+app/index.tsx:3805:  const kediStil = (k: number) =>
+app/index.tsx:3808:      const d = kediDurum(platforms.value, rehberId.value, rehberEski.value, rehberHop.value, kediTut.value, kediUyku.value);
+app/index.tsx:3811:      const nefes = k === 0 ? 1 + 0.025 * rehberNefes.value : 1;
+app/index.tsx:3826:  const tekirStil = [kediStil(0), kediStil(1), kediStil(2), kediStil(3), kediStil(4), kediStil(5), kediStil(6), kediStil(7)];
+app/index.tsx:3827:  // Final: kedinin oturduğu kulenin cephesinde ışıklı cumba (Kıvılcım 2026-11-28); belirerek gelir.
+app/index.tsx:3828:  const rehberPencereStyle = useAnimatedStyle(() => {
+app/index.tsx:3830:    const id = rehberId.value;
+app/index.tsx:3833:    if (!b || rehberFinal.value <= 0) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+app/index.tsx:3834:    return { opacity: Math.min(1, rehberFinal.value * 1.6), transform: [{ translateX: b.x + b.width / 2 - PENCERE_W / 2 }, { translateY: b.topY + PENCERE_UST }] };
+app/index.tsx:4026:  // is enough to cover the "first screen + first 10 jumps" scope this task
+app/index.tsx:4166:        locations={[0, 0.5, 1]} style={styles.fill} />}
+app/index.tsx:4242:            leaving most of the band exposed as flat color) painted OVER
+app/index.tsx:4248:            verification was interrupted by the GORSEL-017 request) -- so
+app/index.tsx:4412:              locations={[0, 0.4, 1]} style={{ width: "100%", height: "100%" }} />
+app/index.tsx:4419:              locations={[0, 0.55, 1]} style={{ width: "100%", height: "100%" }} />
+app/index.tsx:4461:          : <PlatformHouseView key={`house-${i}`} index={i} platforms={HOUSE_AB_FROZEN ? housePlatformsFrozen : platforms} styles={styles} probe={houseProbe} roofWx={roofWx} cepheHal={cepheHal} kediTitre={kediUsur ? kediTitre : undefined} kediNefes={kediUsur ? kediNefes : undefined} woken={MAHALLE_ON ? catWoken : undefined} look={MAHALLE_ON ? neighborLook : undefined} kTick={kTick} kGone={kGone} kAmcaX={kAmcaX} />
+app/index.tsx:4484:            <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: PENCERE_W, height: PENCERE_H }, rehberPencereStyle]}>
+app/index.tsx:4497:            <LinearGradient pointerEvents="none" colors={["rgba(255,236,170,0)", "rgba(255,226,140,0.55)", "rgba(255,248,214,0.95)"]} locations={[0, 0.75, 1]} style={styles.houseGradFill} />
+app/index.tsx:4525:        {/* Perfect-landing particle burst */}
+app/index.tsx:4541:        {/* GORSEL-006: temporary single-pose character (same sprite for idle/
+app/index.tsx:4542:            charge/jump/fall/landing until the 5-pose set exists). Drawn after
+app/index.tsx:4632:          poseCharge={poseCharge}
+app/index.tsx:4636:          // GORSEL-017 ROLLBACK-01 (2026-09-23): landing squash disabled --
+app/index.tsx:4637:          // "önce temel oyun güvenilir olsun". Not passing landPulse makes
+app/index.tsx:4640:          // the withSequence trigger in the landing-contact block still
+app/index.tsx:4641:          // sets landPulse.value, it's just never read by anything now.
+app/index.tsx:4642:          landPulse={FAZ2_SQUASH ? landPulse : undefined}
+app/index.tsx:4653:          onLoad={() => { poseLoads.current += 1; if (poseLoads.current >= CHARGE_POSES.length) markArtLoaded("character"); }}
+app/index.tsx:4747:        {OYUN_SONU_TEST && <Text style={[styles.skullChip, styles.skullChipUp]}>💀 GENİŞ kuleler %20 · 5 zıplama</Text>}
+app/index.tsx:4751:            💀 {skullHud.k > 1 ? "GENİŞ kuleler" : "DAR kuleler"} %{Math.round(Math.abs(skullHud.k - 1) * 100)} · {skullHud.left} zıplama
+app/index.tsx:4770:          tur başında (ilk zıplamadan önce) sol üstte mod seçici; dokununca
+app/index.tsx:4789:      {/* Hint (only before first jump) */}
+app/index.tsx:4794:              <Text style={styles.hintPillText}>Basılı tut… bırak, zıpla!</Text>
+app/index.tsx:4797:            <Text style={[styles.hintText, POPUP && styles.puHintText]}>Hold to charge · Release to jump</Text>
+app/index.tsx:4857:          <PerfectPop key={`${score}-${landingLabel}`} styles={styles} label={landingLabel} sub={landingSub} big={FAZ1_UI} />
+app/index.tsx:4873:          <Text style={styles.debugText}>land offset {debug.offset}</Text>
+app/index.tsx:4891:              <ScrollView style={styles.goScroll} bounces={false} showsVerticalScrollIndicator={false}>
+app/index.tsx:5096:                    <Pressable hitSlop={6} onPress={() => Linking.openURL(shownWeather.legalUrl || "https://weatherkit.apple.com/legal-attribution.html").catch(() => {})} testID="weather-attribution">
+app/index.tsx:5107:                  <Pressable testID="menu-play" style={({ pressed }) => [styles.trPlayBtn, styles.iconBtn, styles.pcTicket, { marginTop: 8 }, pressed && styles.playBtnPressed]} onPress={() => { setMenuOpen(false); announceDay(); setTimeout(() => rehberYerlesRef.current(), 300); }}>
+app/index.tsx:5138:                      <Pressable testID="menu-cats" style={({ pressed }) => [styles.pcIconBtn, pressed && styles.playBtnPressed]} onPress={() => setCatBook(true)}>
+app/index.tsx:5140:                        <Text style={styles.pcIconLabel}>Kediler {cats.length}/{KEDI_ADLARI.length}</Text>
+app/index.tsx:5307:      {MAHALLE_ON && catBook && (
+app/index.tsx:5308:        <View style={styles.albumOverlay} testID="cat-book">
+app/index.tsx:5311:            <Text style={styles.albumSub}>{cats.length}/{KEDI_ADLARI.length} · çatılardaki kedilerin yanına in, tanış</Text>
+app/index.tsx:5314:                const met = cats.includes(name);
+app/index.tsx:5315:                const gor = kediGorunumNo(n);
+app/index.tsx:5430:          smoke effect itself. The pose dev-freeze buttons are unrelated to
+app/index.tsx:5437:        <View style={styles.poseDevRow}>
+app/index.tsx:5439:            <Pressable key={v} onPress={() => { poseOverride.value = v; }} style={styles.poseDevBtn}>
+app/index.tsx:5511:// (setScore on each landing, setLastJump on each release in dev builds) used
+app/index.tsx:5514:// ~13 mappers per house on the UI thread at takeoff and landing. Props here
+app/index.tsx:5547:const PlatformHouseView = memo(function PlatformHouseView({ index, platforms, styles, probe, roofWx, cepheHal, kediTitre, kediNefes, woken, look, kTick, kGone, kAmcaX }: any) {
+app/index.tsx:5671:  // MAHALLE (2026-11-20): teyze cephede, kedi saçak köşesinde; yalnız seçilen kulelerde görünür.
+app/index.tsx:5673:  // Pencereler (1 teyze, 3 komşu amca, 4 çocuk) ve kediler (turuncu uyuyan / gerinen, gri uyuyan).
+app/index.tsx:5682:  // MEVSIM-MAHALLE: kış/yağmur turuncu kedisinde kuyruk sarkmıyor -> gövde alt çizgisi tuvalin altında (%99).
+app/index.tsx:5686:  const catStyle = (mode: number, aspect: number, footK = KEDI_DIK_FOOT) => useAnimatedStyle(() => {
+app/index.tsx:5689:    const gor = kediGorunum(g.p.id, soguk);
+app/index.tsx:5693:    const b = kediBox(g, aspect, FART_CHAR_H, HOUSE_GUTTER_H, mode === 0 ? uyuyanFoot : footK);
+app/index.tsx:5695:    const titre = kediTitre ? kediTitre.value * 0.9 : 0;
+app/index.tsx:5719:  const kediCumbaStyle = cumbaLayer(3, CUMBA_ASPECT); // kedili kulede aynı cumba (kedi pervazında)
+app/index.tsx:5723:    const n = kediNefes ? kediNefes.value : 0;
+app/index.tsx:5726:  const kediStyle = catStyle(0, KEDI_ASPECT);
+app/index.tsx:5727:  const kediGerStyle = catStyle(1, KEDI_GERINEN_ASPECT);
+app/index.tsx:5728:  const kediGriStyle = catStyle(2, KEDI_GRI_ASPECT);
+app/index.tsx:5729:  const kediY0 = catStyle(12, KEDI_YENI_ASPECT, KEDI_YENI[0].foot), kediY1 = catStyle(13, KEDI_YENI_ASPECT, KEDI_YENI[1].foot);
+app/index.tsx:5730:  const kediY2 = catStyle(14, KEDI_YENI_ASPECT, KEDI_YENI[2].foot), kediY3 = catStyle(15, KEDI_YENI_ASPECT, KEDI_YENI[3].foot);
+app/index.tsx:5731:  const kediYeniStyles = [kediY0, kediY1, kediY2, kediY3];
+app/index.tsx:5734:  const kargaStyle = (slot: number, pose: number) => useAnimatedStyle(() => {
+app/index.tsx:5742:    if (pose !== kargaBekle(tick, d.seed)) return OFF;
+app/index.tsx:5754:  // Mahalle: kar/yağmur kendi hâlleri; kar yağmayan kışta da üşüyen kediler ve şallı teyze (kış hâli).
+app/index.tsx:5792:          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: MAHALLE_BOX, height: MAHALLE_BOX * CUMBA_ASPECT }, kediCumbaStyle]}>
+app/index.tsx:5823:                    <LinearGradient colors={["rgba(250,252,255,0.97)", "rgba(244,248,255,0.9)", "rgba(240,246,255,0.35)"]} locations={[0, 0.45, 1]} style={styles.houseGradFill} />
+app/index.tsx:5828:                    <LinearGradient colors={["rgba(255,255,255,0)", "rgba(230,240,255,0.32)", "rgba(255,255,255,0)"]} locations={[0.25, 0.42, 0.6]} style={styles.houseGradFill} />
+app/index.tsx:5849:          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: MAHALLE_BOX, height: MAHALLE_BOX * KEDI_ASPECT }, kediStyle]}>
+app/index.tsx:5850:            <Image source={mk.kedi} style={styles.houseFill} resizeMode="stretch" fadeDuration={0} />
+app/index.tsx:5851:            {kediNefes ? <Animated.View pointerEvents="none" style={[{ position: "absolute", left: MAHALLE_BOX * 0.39 - 7, top: MAHALLE_BOX * KEDI_ASPECT * 0.74 - 4, width: 9, height: 6, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.95)" }, nefesStyle]} /> : null}
+app/index.tsx:5853:          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: MAHALLE_BOX, height: MAHALLE_BOX * KEDI_GERINEN_ASPECT }, kediGerStyle]}>
+app/index.tsx:5854:            <Image source={mk.kediGerinen} style={styles.houseFill} resizeMode="stretch" fadeDuration={0} />
+app/index.tsx:5855:            {kediNefes ? <Animated.View pointerEvents="none" style={[{ position: "absolute", left: MAHALLE_BOX * 0.26 - 7, top: MAHALLE_BOX * KEDI_GERINEN_ASPECT * 0.7 - 4, width: 9, height: 6, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.95)" }, nefesStyle]} /> : null}
+app/index.tsx:5857:          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: MAHALLE_BOX, height: MAHALLE_BOX * KEDI_GRI_ASPECT }, kediGriStyle]}>
+app/index.tsx:5858:            <Image source={mk.kediGri} style={styles.houseFill} resizeMode="stretch" fadeDuration={0} />
+app/index.tsx:5859:            {kediNefes ? <Animated.View pointerEvents="none" style={[{ position: "absolute", left: MAHALLE_BOX * 0.44 - 7, top: MAHALLE_BOX * KEDI_GRI_ASPECT * 0.7 - 4, width: 9, height: 6, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.95)" }, nefesStyle]} /> : null}
+app/index.tsx:5861:          {kediYeniStyles.map((sty, i) => (
+app/index.tsx:5862:            <Animated.View key={`kedi-yeni-${i}`} style={[{ position: "absolute", left: 0, top: 0, width: MAHALLE_BOX, height: MAHALLE_BOX * KEDI_YENI_ASPECT }, sty]}>
+app/index.tsx:5863:              <Image source={mk.kediYeni[i]} style={styles.houseFill} resizeMode="stretch" fadeDuration={0} />
+app/index.tsx:5864:              {kediNefes ? <Animated.View pointerEvents="none" style={[{ position: "absolute", left: MAHALLE_BOX * KEDI_YENI[i].burun[0] - 7, top: MAHALLE_BOX * KEDI_YENI_ASPECT * KEDI_YENI[i].burun[1] - 4, width: 9, height: 6, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.95)" }, nefesStyle]} /> : null}
+app/index.tsx:5884:// (PlatformView, exactly p.x/p.topY/p.width) stays the landing edge; the roof
+app/index.tsx:5967:// Worklet sıra kuralı: kediDurum() bu sabitleri tanımlandığı anda yakalar, bu yüzden ÖNCE tanımlanmalı.
+app/index.tsx:5968:/** Final cumbası (kedi-pencere.png 1024×1536 → 512×768): dünya ölçüsü; pervaz üstü görselin %63,5'inde,
+app/index.tsx:5969: *  kedinin oturduğu yer genişliğin %24,5'inde; görselin üstü kule tepesinin PENCERE_UST altında. Kedi finalde FIN_SC ölçekte. */
+app/index.tsx:5970:const PENCERE_SRC = require("@/assets/environment/mahalle/kedi-pencere.png");
+app/index.tsx:5978:  // Video 15-43 sonrası "Tuttum!" (Kıvılcım kedi-pozlar3.png, sabit gövde ölçeği). Sıra kod içi poz numarası.
+app/index.tsx:5988:/** Video 15-43: kedi amcanın boyunun ~2/3'üydü → oturan kedi ≈ amcanın %40'ı (≈ 81 birim). */
+app/index.tsx:5993:/** Sıçrama zaman çizelgesi (rehberHop 0→1): hazırlanma → kalkış → havada → iniş → oturma. */
+app/index.tsx:5997:function kediDurum(list: any[], id: number, eski: number, h: number, tut: number, uyku: number) {
+app/index.tsx:6123:  // roof-island overlays) is retired here -- see AI_REVIEW.md for the
+app/index.tsx:6127:  // Historical rooftop-island sprites were retired in REVIZYON-041. The
+app/index.tsx:6134:  // the R036 connector's own ghosts. Pure render: reads p.x/p.width/p.topY/p.cat.
+app/index.tsx:6136:  // mutually-hidden animated trees (cat 0/1/2); when a recycled slot changed
+app/index.tsx:6137:  // category, iOS occasionally retained the old clipped surface as a brown
+app/index.tsx:6138:  // rectangular ghost. A single shared medium roof-island silhouette removes
+app/index.tsx:6139:  // category switching and cuts the native image surfaces from 42 to 14.
+app/index.tsx:6140:  // REVIZYON-031: landing-cap rim (light top edge over a dark under-edge) on
+app/index.tsx:6186:          {/* REVIZYON-041: the separate roof-island sprite is deliberately
+app/index.tsx:6187:              gone. The landing surface is now one masonry shaft emerging
+app/index.tsx:6287:  // tap while trying to charge a jump could silently freeze the pose -- see
+app/index.tsx:6288:  // the poseOverride reset in onPressIn/onPressOut/cancelCharge above for
+app/index.tsx:6290:  // where a real charge press lands.
+app/index.tsx:6291:  poseDevRow: { position: "absolute", right: 4, top: 46, flexDirection: "row", flexWrap: "wrap", width: 132, justifyContent: "flex-end", gap: 3 },
+app/index.tsx:6292:  poseDevBtn: { backgroundColor: "rgba(0,0,0,0.6)", paddingHorizontal: 5, paddingVertical: 4, borderRadius: 5 },
+app/index.tsx:6315:  // any more: the player's landing surface is invisible, and the real
+app/index.tsx:6316:  // chimneys/rooftops the player appears to be jumping between are the
+app/index.tsx:6317:  // ones already painted into the background. towerCenter (perfect-landing
+app/index.tsx:6342:  // what's on screen is a short clean cap at the real landing surface and
+
+exec
+/bin/zsh -lc 'cat src/game/rehber.ts && rg -n "rehberHedef|rehberHop|rehber.*(Id|Kule|Hak)|kediUyku|KEDI_UYKU_N" app/index.tsx' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend
+ succeeded in 0ms:
+// PEŞİMDEKİ KEDİ — gri kutu (2026-11-28, kullanıcı: "peşimdeki kedi ile devam edelim"; anket 7 editör, kedi 17 puan).
+// Bir tekir kedi amcanın önünde, iki kule ileride bekler. Oraya bir zıplayışta (aradaki kuleyi atlayarak) inmek
+// "kediyi izlemek"tir; kolay yol bir sonraki kule. REHBER_N kez izleyince kedi ışıklı bir pencereye götürür.
+// Zıplama fiziği, kamera, kule üretimi ve puan kuralı DEĞİŞMEZ: kedi yalnız VAR OLAN kuleleri seçer ve yalnız
+// gerçek fizikle (jump.ts + landing.ts) en az REHBER_PENCERE_MIN genişlikte bir basış aralığı onu oraya indiriyorsa
+// iki ileri gider; yoksa bir sonraki kulede bekler (haksız zorluk yok). Kaçırmanın cezası yok.
+import { CONFIG } from "./config";
+import { advanceFlight, jumpVelocity } from "./jump";
+import { findFootLanding } from "./landing";
+
+export const REHBER_ON = true as boolean;
+/** Kaç kez izleyince pencere finali. */
+export const REHBER_N = 4;
+/** Kedinin iki kule ileri gitmesi için hedefe indiren şarj aralığının en az genişliği (0..1; 1 = 0,45 sn tam basış). */
+export const REHBER_PENCERE_MIN = 0.05;
+/** Şarj taraması adım sayısı. */
+const ADIM = 200;
+
+type P = { id: number; x: number; topY: number; width: number };
+
+function bul(list: readonly P[], id: number): P | null {
+  for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+
+/**
+ * fromId kulesinde, ayak merkezi startX'te duran amca için: hangi şarj oranları (0..1) gerçek uçuşla targetId'ye indirir?
+ * Dönüş: indiren şarjların oranı (ADIM taramasında) — "basış penceresi" genişliği.
+ */
+export function inisPenceresi(list: readonly P[], fromId: number, startX: number, targetId: number, screenW: number, footW: number) {
+  const a = bul(list, fromId);
+  const b = bul(list, targetId);
+  if (!a || !b) return 0;
+  const aday: P[] = [];
+  for (let id = fromId; id <= targetId; id++) {
+    const q = bul(list, id);
+    if (q) aday.push(q);
+  }
+  const PH = CONFIG.playerHeight;
+  const dt = 1 / 120;
+  let hit = 0;
+  for (let k = 1; k <= ADIM; k++) {
+    const v = jumpVelocity(k / ADIM, screenW);
+    let x = startX, y = a.topY - PH / 2, vy = v.vy;
+    for (let s = 0; s < 120 * 4; s++) {
+      const prevX = x, prevBottom = y + PH / 2;
+      const f = advanceFlight(x, y, v.vx, vy, dt, screenW);
+      x = f.x; y = f.y; vy = f.vy;
+      if (vy > 0) {
+        const c = findFootLanding(aday, prevX, x, prevBottom, y + PH / 2, footW);
+        if (c) { if (aday[c.index].id === targetId) hit++; break; }
+      }
+      if (y > 3000) break;
+    }
+  }
+  return hit / ADIM;
+}
+
+/** Kedinin bekleyeceği kule: iki ileri adil ise oraya, değilse bir sonraki kuleye. */
+export function rehberHedef(list: readonly P[], landedId: number, startX: number, screenW: number, footW: number) {
+  if (bul(list, landedId + 2) && inisPenceresi(list, landedId, startX, landedId + 2, screenW, footW) >= REHBER_PENCERE_MIN) return landedId + 2;
+  return bul(list, landedId + 1) ? landedId + 1 : -1;
+}
+
+/** YALNIZ KANIT VİDEOSU: otomatik pilot (telefona giden sürümde false). Hedef kuleye inen şarj aralığının ortasıyla zıplar. */
+export const REHBER_OTO = false as boolean;
+export function ortaSarj(list: readonly P[], fromId: number, startX: number, targetId: number, screenW: number, footW: number) {
+  const a = bul(list, fromId);
+  if (!a || !bul(list, targetId)) return -1;
+  const aday: P[] = [];
+  for (let id = fromId; id <= targetId; id++) { const q = bul(list, id); if (q) aday.push(q); }
+  const PH = CONFIG.playerHeight, dt = 1 / 120;
+  const isabet: number[] = [];
+  for (let k = 1; k <= ADIM; k++) {
+    const v = jumpVelocity(k / ADIM, screenW);
+    let x = startX, y = a.topY - PH / 2, vy = v.vy;
+    for (let s = 0; s < 480; s++) {
+      const prevX = x, prevBottom = y + PH / 2;
+      const f = advanceFlight(x, y, v.vx, vy, dt, screenW);
+      x = f.x; y = f.y; vy = f.vy;
+      if (vy > 0) { const c = findFootLanding(aday, prevX, x, prevBottom, y + PH / 2, footW); if (c) { if (aday[c.index].id === targetId) isabet.push(k / ADIM); break; } }
+      if (y > 3000) break;
+    }
+  }
+  return isabet.length ? isabet[Math.floor(isabet.length / 2)] : -1;
+}
+
+// TUTTUM! (2026-11-28, kullanıcı: "peşinden gelebilir, düşmek üzereyken ... kurtarabilmek"; 6 editör, şerit + poz onaylı).
+// Kedi amcanın PEŞİNDEN gelir (indiği kulenin arka ucuna sıçrar). Düşüş kesinleşince, hakkı varsa amcayı kendi kulesine
+// (amcanın zıpladığı kule) geri çeker: koşu sürer, puan yok. Sonra uyur; KEDI_UYKU_N iniş sonra uyanıp öne geçer,
+// onun kulesine inersen hak geri gelir ("pati borcu"). Fizik, kamera, kule üretimi, puan DEĞİŞMEZ.
+/** Kedi uyandıktan önce geçmesi gereken iniş sayısı. */
+export const KEDI_UYKU_N = 5;
+
+/** YALNIZ KANIT VİDEOSU: fromId'den hiçbir aday kuleye (from..from+2) inmeyen, from+1'e inen ilk şarjdan küçük bir şarj. */
+export function iskaSarj(list: readonly P[], fromId: number, startX: number, screenW: number, footW: number, uzun = false) {
+  const a = bul(list, fromId);
+  if (!a) return -1;
+  const aday: P[] = [];
+  for (let id = fromId; id <= fromId + (uzun ? 10 : 2); id++) { const q = bul(list, id); if (q) aday.push(q); }
+  const PH = CONFIG.playerHeight, dt = 1 / 120;
+  const bos: number[] = [];
+  let ilkIsabet = false;
+  for (let k = 1; k <= ADIM; k++) {
+    const v = jumpVelocity(k / ADIM, screenW);
+    let x = startX, y = a.topY - PH / 2, vy = v.vy, sonuc = -1;
+    for (let s = 0; s < 480; s++) {
+      const prevX = x, prevBottom = y + PH / 2;
+      const f = advanceFlight(x, y, v.vx, vy, dt, screenW);
+      x = f.x; y = f.y; vy = f.vy;
+      if (vy > 0) { const c = findFootLanding(aday, prevX, x, prevBottom, y + PH / 2, footW); if (c) { sonuc = aday[c.index].id; break; } }
+      if (y > 3000) break;
+    }
+    if (!uzun && sonuc === fromId + 1) break;
+    if (sonuc >= fromId + 2) ilkIsabet = true;
+    // Uzun ıska: en az iki kule öteye inen bir şarjdan SONRA gelen boşluk (amca uzağa uçup aradan düşer).
+    if (sonuc < 0 && (!uzun || ilkIsabet)) bos.push(k / ADIM);
+  }
+  return bos.length ? bos[Math.floor(bos.length / 2)] : -1;
+}
+104:import { REHBER_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU_N, iskaSarj } from "../src/game/rehber";
+1104:  const rehberId = useSharedValue(-1);
+1106:  const rehberHop = useSharedValue(1);
+1112:  const kediUyku = useSharedValue(0);
+1115:  const kediUykuSayRef = useRef(0);
+1377:    kediUykuSayRef.current = 0;
+2082:    if (REHBER_ON && !raceRef.current && rehberId.value >= 0) {
+2087:        rehberEski.value = rehberId.value >= 0 ? rehberId.value : landedId;
+2088:        rehberId.value = hedef;
+2089:        cancelAnimation(rehberHop);
+2090:        rehberHop.value = 0;
+2091:        rehberHop.value = withDelay(gecikme, withTiming(1, { duration: 800, easing: Easing.linear }));
+2093:      if (kediUyku.value === 1) {
+2094:        kediUykuSayRef.current += 1;
+2095:        if (kediUykuSayRef.current >= KEDI_UYKU_N && lp) {
+2096:          const hedef = rehberHedef(list, landedId, lp.x + lp.width * ratio, W, CHARACTER_WIDTH * 0.8);
+2098:            kediUyku.value = 0;
+2105:        if (landedId === rehberId.value) {
+2110:          const hedef = rehberHedef(list, landedId, lp.x + lp.width * ratio, W, CHARACTER_WIDTH * 0.8);
+2111:          if (hedef >= 0 && hedef !== rehberId.value) sicra(hedef, 200);
+2113:      } else if (rehberId.value !== landedId) {
+2405:      rehberId.value = -1; rehberEski.value = -1; cancelAnimation(rehberHop); rehberHop.value = 1;
+2406:      kediHak.value = 1; kediUyku.value = 0; cancelAnimation(kediTut); kediTut.value = 1; kediBorcRef.current = false; kediUykuSayRef.current = 0;
+2920:    const hedef = kediBorcRef.current && rehberId.value > from ? rehberId.value : from + 1;
+2938:    if (!REHBER_ON || raceRef.current || rehberId.value >= 0) return;
+2944:    rehberEski.value = sid; rehberId.value = sid; rehberHop.value = 1;
+3488:            if (REHBER_ON && !denizde && kediHak.value === 1 && kediUyku.value === 0 && rehberId.value >= 0) {
+3508:                kediUyku.value = 1;
+3510:                rehberId.value = kp.id; // kedi kurtarış kulesine geçer (ön kenarda tutar)
+3511:                rehberHop.value = 1;
+3808:      const d = kediDurum(platforms.value, rehberId.value, rehberEski.value, rehberHop.value, kediTut.value, kediUyku.value);
+3830:    const id = rehberId.value;
+5993:/** Sıçrama zaman çizelgesi (rehberHop 0→1): hazırlanma → kalkış → havada → iniş → oturma. */
+
+codex
+## Ada — zamanla değişen ilişki
+
+Brifteki ölçüte göre fikirleri, kediyi çıkardığımızda zıplama kararının değişip değişmediği üzerinden eledim. Kodda kedi şu an hedef kulelere sıçrıyor; öneriler tasarım fikri, uygulama kararı değil.
+
+**10 fikir**
+
+| # | Fikir: kedinin değiştirdiği kural | Zıplama kararı değişir mi? | İyi/kötü, kestirilemez mi? | Her koşuda sık mı? | Ucuz deneme |
+|---|---|---|---|---|---:|
+| 1 | **İniş kuralı:** Kedi bazen aynı kulede yer açar, bazen iniş çizgini daraltır; bunu son karşılaşmalarınıza göre daha sık yapar. | E | E | E | 1 |
+| 2 | **Kedi rotası:** Son birkaç inişinde ona yakın geçtiysen peşinden gelir; uzak durduysan kendi çatısını seçer. | E | E | E | 2 |
+| 3 | **Kule paylaşımı:** Yakın zamanda üzerine indiğin kulede kedi bir süre daha çok oyalanır; iniş için başka kule düşünürsün. | E | E | E | 1 |
+| 4 | **Yarış temposu:** Kedi bazen öne atılır, bazen geride kalır; geçmişte onu takip edip etmediğine göre temposu hafifçe değişir. | E | E | E | 2 |
+| 5 | **Güven kuralı:** Kedinin yanına güvenle indiğinde sonraki karşılaşmada alan açma eğilimi artar; sert çarpışmada itme eğilimi artar. | E | E | E | 1 |
+| 6 | **Kule tercihi:** Kedi bazen geniş, bazen dar kuleyi seçer; senin son rotana yakın mı uzak mı gideceği kesin olmaz. | E | E | E | 2 |
+| 7 | **Bekleme kuralı:** Aynı kulede uzun kaldığında kedi sıkılıp ayrılır ya da tam tersine yanına çöker; sıradaki hedefin değişir. | E | E | E | 1 |
+| 8 | **Geçiş kuralı:** Kedinin yakın zamanda kullandığı kuleye atlarsan bazen geçişi paylaşır, bazen seni başka hedefe yönelmek zorunda bırakır. | E | E | E | 2 |
+| 9 | **Yakınlık hafızası:** Birkaç iniş boyunca kedinin yanından geçmek, sonraki kulelerde yaklaşma ya da kaçınma davranışını değiştirir. | E | E | E | 1 |
+| 10 | **Üsküdar ilişkisi:** Duraklara yaklaşırken kedi bazen sana eşlik eder, bazen kestirme kulelere sıçrar; seçtiğin atlayışlar onun sonraki tavrını etkiler. | E | E | E | 2 |
+
+### En güçlü iki fikir
+
+**1. Güven hafızası:** Kedi, son üç karşılaşmada yakın inişlerin güvenli mi sert mi olduğuna göre aynı kulede yer açma veya iniş alanını daraltma eğilimi kazanır.
+
+- **Kural:** Son üç karşılaşmanın en az ikisi yumuşaksa yer açma olasılığı %65; en az ikisi sertse %65 itme; eşitse %50/%50. Her inişte bir karşılaşma kaydı kayar.
+- **Okuma:** Kuyruk gevşek ve gövde alçaksa yer açma ihtimali artar; kuyruk dik, gövde gerginse itme ihtimali artar. İşaretler garanti vermez.
+- **İyi an:** Kediye alan bırakan oyuncu beklenmedik biçimde rahat iniş bulur.
+- **Kötü an:** Oyuncu alıştığı kuleye inerken kedi alanı daraltır.
+- **Hedef/son:** Harem’e ulaşma ve düşüşte koşunun bitmesi aynı kalır; her kule yaklaşımı küçük bir ilişki kararı olur.
+- **Adalet riski/çözüm:** Görsel işaret okunmazsa sonuç rastgele görünür. İtme, kuleyi imkânsız yapmamalı; oyuncu alternatif kuleye ulaşabilmeli.
+- **1 saatlik deneme:** Basit gri kutu ve üç karşılaşmalık hafıza; KEEP: ilk kez oynayan iki kişi işareti fark edip iniş planını değiştirir. KILL: işaret davranışla bağ kurmaz veya oyuncular bunu haksız bulur.
+
+**2. Yakınlık hafızası:** Kedi, oyuncu son birkaç inişte yanından geçtiyse peşine yaklaşır; uzak rota seçildiyse kendi kulelerine yönelir.
+
+- **Kural:** Son dört inişin üçünde kedi kulesine bir kule mesafesinde kalındıysa takip eğilimi %60; aksi halde %60 uzaklaşma, kalan olasılıkta ters davranış.
+- **Okuma:** Yaklaşırken kulak ve kuyruk yönü; atlayışta hazırlanma pozu.
+- **İyi an:** Oyuncu kediyi kolladığı için ortak bir iniş fırsatı doğar.
+- **Kötü an:** Kedi uzaklaşıp oyuncuyu alıştığı sonraki kuleyi yeniden düşünmeye iter.
+- **Hedef/son:** Harem hedefi değişmez; rota, kediyle kurulan mesafeye göre dallanır.
+- **Adalet riski/çözüm:** Hafıza görünmezse davranış keyfî kalır; her inişte kedi tepkisi ve kısa geçmiş göstergesi olmalı.
+- **1 saatlik deneme:** 10 kulelik gri kutu rota; KEEP: oyuncu kedinin önceki tavrını anıp sonraki zıplamasını ona göre seçer. Aksi halde KILL.
+
+### Öz eleştiri
+
+Bunlar süs, rehber, ödül toplama veya kurtarma fikri değil; kedi zıplama hedefini ve iniş riskini değiştiriyor. Yine de 1. fikir beğenilen “aynı çatı” örneğine yakın akraba; farkı, yer açma/itmenin ilişki hafızasıyla zaman içinde değişmesi. **Kullanılan beceriler:** brainstorm, game-feel, puzzle, balance-check, prototype-fast.
+tokens used
+32.882
+## Ada — zamanla değişen ilişki
+
+Brifteki ölçüte göre fikirleri, kediyi çıkardığımızda zıplama kararının değişip değişmediği üzerinden eledim. Kodda kedi şu an hedef kulelere sıçrıyor; öneriler tasarım fikri, uygulama kararı değil.
+
+**10 fikir**
+
+| # | Fikir: kedinin değiştirdiği kural | Zıplama kararı değişir mi? | İyi/kötü, kestirilemez mi? | Her koşuda sık mı? | Ucuz deneme |
+|---|---|---|---|---|---:|
+| 1 | **İniş kuralı:** Kedi bazen aynı kulede yer açar, bazen iniş çizgini daraltır; bunu son karşılaşmalarınıza göre daha sık yapar. | E | E | E | 1 |
+| 2 | **Kedi rotası:** Son birkaç inişinde ona yakın geçtiysen peşinden gelir; uzak durduysan kendi çatısını seçer. | E | E | E | 2 |
+| 3 | **Kule paylaşımı:** Yakın zamanda üzerine indiğin kulede kedi bir süre daha çok oyalanır; iniş için başka kule düşünürsün. | E | E | E | 1 |
+| 4 | **Yarış temposu:** Kedi bazen öne atılır, bazen geride kalır; geçmişte onu takip edip etmediğine göre temposu hafifçe değişir. | E | E | E | 2 |
+| 5 | **Güven kuralı:** Kedinin yanına güvenle indiğinde sonraki karşılaşmada alan açma eğilimi artar; sert çarpışmada itme eğilimi artar. | E | E | E | 1 |
+| 6 | **Kule tercihi:** Kedi bazen geniş, bazen dar kuleyi seçer; senin son rotana yakın mı uzak mı gideceği kesin olmaz. | E | E | E | 2 |
+| 7 | **Bekleme kuralı:** Aynı kulede uzun kaldığında kedi sıkılıp ayrılır ya da tam tersine yanına çöker; sıradaki hedefin değişir. | E | E | E | 1 |
+| 8 | **Geçiş kuralı:** Kedinin yakın zamanda kullandığı kuleye atlarsan bazen geçişi paylaşır, bazen seni başka hedefe yönelmek zorunda bırakır. | E | E | E | 2 |
+| 9 | **Yakınlık hafızası:** Birkaç iniş boyunca kedinin yanından geçmek, sonraki kulelerde yaklaşma ya da kaçınma davranışını değiştirir. | E | E | E | 1 |
+| 10 | **Üsküdar ilişkisi:** Duraklara yaklaşırken kedi bazen sana eşlik eder, bazen kestirme kulelere sıçrar; seçtiğin atlayışlar onun sonraki tavrını etkiler. | E | E | E | 2 |
+
+### En güçlü iki fikir
+
+**1. Güven hafızası:** Kedi, son üç karşılaşmada yakın inişlerin güvenli mi sert mi olduğuna göre aynı kulede yer açma veya iniş alanını daraltma eğilimi kazanır.
+
+- **Kural:** Son üç karşılaşmanın en az ikisi yumuşaksa yer açma olasılığı %65; en az ikisi sertse %65 itme; eşitse %50/%50. Her inişte bir karşılaşma kaydı kayar.
+- **Okuma:** Kuyruk gevşek ve gövde alçaksa yer açma ihtimali artar; kuyruk dik, gövde gerginse itme ihtimali artar. İşaretler garanti vermez.
+- **İyi an:** Kediye alan bırakan oyuncu beklenmedik biçimde rahat iniş bulur.
+- **Kötü an:** Oyuncu alıştığı kuleye inerken kedi alanı daraltır.
+- **Hedef/son:** Harem’e ulaşma ve düşüşte koşunun bitmesi aynı kalır; her kule yaklaşımı küçük bir ilişki kararı olur.
+- **Adalet riski/çözüm:** Görsel işaret okunmazsa sonuç rastgele görünür. İtme, kuleyi imkânsız yapmamalı; oyuncu alternatif kuleye ulaşabilmeli.
+- **1 saatlik deneme:** Basit gri kutu ve üç karşılaşmalık hafıza; KEEP: ilk kez oynayan iki kişi işareti fark edip iniş planını değiştirir. KILL: işaret davranışla bağ kurmaz veya oyuncular bunu haksız bulur.
+
+**2. Yakınlık hafızası:** Kedi, oyuncu son birkaç inişte yanından geçtiyse peşine yaklaşır; uzak rota seçildiyse kendi kulelerine yönelir.
+
+- **Kural:** Son dört inişin üçünde kedi kulesine bir kule mesafesinde kalındıysa takip eğilimi %60; aksi halde %60 uzaklaşma, kalan olasılıkta ters davranış.
+- **Okuma:** Yaklaşırken kulak ve kuyruk yönü; atlayışta hazırlanma pozu.
+- **İyi an:** Oyuncu kediyi kolladığı için ortak bir iniş fırsatı doğar.
+- **Kötü an:** Kedi uzaklaşıp oyuncuyu alıştığı sonraki kuleyi yeniden düşünmeye iter.
+- **Hedef/son:** Harem hedefi değişmez; rota, kediyle kurulan mesafeye göre dallanır.
+- **Adalet riski/çözüm:** Hafıza görünmezse davranış keyfî kalır; her inişte kedi tepkisi ve kısa geçmiş göstergesi olmalı.
+- **1 saatlik deneme:** 10 kulelik gri kutu rota; KEEP: oyuncu kedinin önceki tavrını anıp sonraki zıplamasını ona göre seçer. Aksi halde KILL.
+
+### Öz eleştiri
+
+Bunlar süs, rehber, ödül toplama veya kurtarma fikri değil; kedi zıplama hedefini ve iniş riskini değiştiriyor. Yine de 1. fikir beğenilen “aynı çatı” örneğine yakın akraba; farkı, yer açma/itmenin ilişki hafızasıyla zaman içinde değişmesi. **Kullanılan beceriler:** brainstorm, game-feel, puzzle, balance-check, prototype-fast.
