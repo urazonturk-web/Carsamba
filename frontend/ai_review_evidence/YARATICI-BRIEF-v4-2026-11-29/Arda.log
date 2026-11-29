@@ -1,0 +1,121 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/YARATICI-BRIEF-v4-2026-11-29
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a225fe-80b2-7da3-9d5e-4586670d9f3c
+--------
+user
+# Byzantion — fikir turu v4: "Kabuğun dışı"
+
+Sen bu oyunun editörü DEĞİLSİN. Aşağıdaki rolde (Rolün: Kadıköy'de otuz yıldır sokak kedisi besleyen emekli bir öğretmen.), oyunu ilk kez duyan biri olarak yaz.
+
+## Oyun (yalnız bu kadarını bil)
+Bir telefon oyunu. İstanbul'da, deniz kıyısındaki çatılarda yaşlı bir amca kuleden kuleye zıplıyor. Ekrana ne kadar basılı tutarsan o kadar uzağa sıçrıyor. Şehrin kedileri de bu çatılarda yaşıyor. Kediler İstanbul'un simgesi: agresif olabilir ama istediği zaman kendini sevdirir; insan kedileri hâlâ çözemedi.
+
+## Görev
+Bu oyunda kedinin oyunu DEĞİŞTİRDİĞİ, kimsenin daha önce düşünmediği fikirler üret.
+Oyunun bugünkü kurallarını korumak zorunda değilsin. Puan, düşüş, hedef, hatta kimin zıpladığı değişebilir. Tek koşul: tek dokunuşla oynanan bir telefon oyunu olarak kalsın.
+
+## Senin tohumun
+Fikirlerinin en az yarısı aşağıdaki TOHUMDAN doğsun. Tohumu zorla bağla, garip olsun.
+İstanbul sokağından nesneler: balkondan iple sarkıtılan sepet, iki bina arasına gerilmiş çamaşır ipi, dolmuş, çay ocağının askılı tepsisi, iskele turnikesi, apartman zili paneli, simit tablası, uçurtma, kapı önündeki karton kedi evi.
+
+## Kurallar
+- **Adım 1:** 25 fikir, her biri TEK cümle. En az 8'i saçma ya da imkânsız görünsün.
+- Fikirlerde sayı ve yüzde KULLANMA. "Bir şeyi biraz artırır/azaltır" türü ayar fikri yazma; her fikir oyunun ne olduğunu değiştirsin.
+- Puanlama, uygulanabilirlik ya da adalet tartışması YAPMA.
+- **Adım 2:** 25 fikirden, oyunu yapan birine "bunu hiç düşünmemiştim" dedirtecek 3 tanesini seç. Her birini en fazla 3 cümleyle anlat: oyuncu ne yapıyor, kedi ne yapıyor, ekranda unutulmaz an ne.
+- Türkçe. Din motifi, Arapça ünlem, film ya da çizgi roman karakter adı yok.
+- Dosya ya da kod okuma veya değiştirme; yalnız düşün ve yaz.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+## Adım 1
+
+- Ekrana dokundukça balkondaki sepetteki kedi sokağın başka bir balkonuna taşınır, amca da sepetin peşinden değil kedinin seçtiği hayatın peşinden gider.
+- Kedi çamaşır ipine tırmanıp onu bir İstanbul sazına çevirir; oyuncunun dokunuşlarıyla ipten çıkan titreşimler çatıların yerini değiştirir.
+- Kedi dolmuşun şoför koltuğuna oturur ve her dokunuşta aracı başka bir çatıya yanaştırarak amcayı yolcu eder.
+- Askılı çay tepsisindeki kedi, tepsiyi döndürüp şehrin yerçekimini çaya doğru eğer; amca duvarlarda yürümeye başlar.
+- Kedi iskele turnikesinden geçmeyi reddedince oyuncu tek dokunuşla turnikeyi bütün mahalleye açılan bir kapıya dönüştürür.
+- Apartman zili panelindeki her düğmeye basınca kediler başka bir binadan cevap verir ve mahalle, miyavlamalarla yön bulan bir labirente dönüşür.
+- Simit tablasındaki kedi simitleri yuvarlayarak çatılara yeni yollar açar; amca da sıcak simidin peşinden zıplar.
+- Uçurtmanın ipine dolanan kedi bulutları aşağı çeker; oyuncu dokundukça çatılar göğe yükselir.
+- Karton kedi evi açıldıkça içinden başka bir İstanbul çıkar ve kedi amcayı bu şehirlerin arasında gezdirir.
+- Kedi vapurun düdüğünü patisiyle susturur, deniz donar ve amca donmuş dalgaların üstünde çatıdan çatıya değil, kıyıdan kıyıya gider.
+- Kedi martıların gölgelerini toplar; her dokunuşta gölgeler birer çatıya dönüşür ve şehir gündüz vakti karanlıkta büyür.
+- Kedinin kuyruğu Boğaz’ın iki yakasını birbirine bağlayan bir köprü olur, amca da kuyruğun kıvrımlarından geçerek mahalle değiştirir.
+- Kedi ayı çatılardan birine indirir; oyuncu ayı yuvarlayarak şehri geceyle gündüz arasında çevirir.
+- Kedi eski bir kalorifer borusundan İstanbul’un sesini içeri üfler ve her dokunuşta binalar şarkı söyleyerek yer değiştirir.
+- Kedi bir gökdelenin tepesinden esneyince bütün şehir esner, çatılar uzayıp kısalır ve amcanın yolu canlı bir merdivene dönüşür.
+- Kedi balıkçı ağını Boğaz’ın üstüne serer; amca çatılar yerine ağın düğümlerine basarak karşı kıyıya geçer.
+- Kedi sokak lambalarının ışığını patileriyle örer ve oyuncu dokundukça gecenin içinde yürünebilir ışık sokakları belirir.
+- Kedi bir vapur iskelesindeki saati geri çevirir, amca her dokunuşta aynı çatının başka bir zamandaki hâline sıçrar.
+- Kedi gökyüzündeki bulutları apartman kapıcısı gibi dağıtır ve her binayı başka bir mevsime taşır.
+- Kedi çatıdaki su deposunun içine girip İstanbul’un yağmurunu içer; oyuncu dokundukça şehir susuz bir denize dönüşür.
+- Kedi bir duvar yazısının içinden geçer ve oyuncu çizgiye dokundukça yazı kıvrılıp yeni sokaklar çizer.
+- Kedi bütün sokak kedilerini bir halının üstüne toplar; dokunuşla halı uçup şehri altından bambaşka bir harita çıkarır.
+- Kedi çatı antenlerini patisiyle çevirerek insanların rüyalarını yakalar ve amcayı rüyadan rüyaya zıplatır.
+- Kedi bir apartman boşluğunda miyavlayınca binalar yankıdan yapılmış balonlara dönüşür ve amca göğe doğru yürür.
+- Kedi denizin üstüne karton kedi evleri dizer; her dokunuşta evlerden biri açılıp içinden yeni bir ada çıkar.
+
+## Adım 2
+
+### Sepetteki hayat
+
+Oyuncu dokundukça sarkıtılan sepeti bir balkondan diğerine yollar, yaşlı amca da kediyi yakalamaya çalışırken mahalleyi dolaşır. Kedi her yeni balkonda inip inmeye kendi karar verir. Unutulmaz an, sepetin Boğaz’ın üstünde sallanırken kedinin içinden çıkıp başka bir binanın penceresinden eve girmesidir.
+
+### Zilli mahalle
+
+Oyuncu apartman zili paneline tek tek dokunur; her zilden başka bir sokaktaki kedi cevap verir ve amca miyavlamanın geldiği binaya sıçrar. Kediler bazen cevap verir, bazen de zili duymazdan gelir. Unutulmaz an, bütün mahallenin zillerinin aynı anda çalıp kedilerin amcayı yanlışlıkla denizin ortasındaki bir kayalığa çağırmasıdır.
+
+### Karton evin içindeki İstanbul
+
+Oyuncu dokundukça karton kedi evi açılır ve içinden yeni çatılar, sokaklar ve kediler çıkan bir şehir kurulur; amca bu şehrin içine girer. Kedi evin hangi duvarının açılacağına karar vererek yolun şeklini değiştirir. Unutulmaz an, son duvar açıldığında karton evin içinden, oyuncunun kendi mahallesinin minyatürünün çıkmasıdır.
+tokens used
+12.985
+## Adım 1
+
+- Ekrana dokundukça balkondaki sepetteki kedi sokağın başka bir balkonuna taşınır, amca da sepetin peşinden değil kedinin seçtiği hayatın peşinden gider.
+- Kedi çamaşır ipine tırmanıp onu bir İstanbul sazına çevirir; oyuncunun dokunuşlarıyla ipten çıkan titreşimler çatıların yerini değiştirir.
+- Kedi dolmuşun şoför koltuğuna oturur ve her dokunuşta aracı başka bir çatıya yanaştırarak amcayı yolcu eder.
+- Askılı çay tepsisindeki kedi, tepsiyi döndürüp şehrin yerçekimini çaya doğru eğer; amca duvarlarda yürümeye başlar.
+- Kedi iskele turnikesinden geçmeyi reddedince oyuncu tek dokunuşla turnikeyi bütün mahalleye açılan bir kapıya dönüştürür.
+- Apartman zili panelindeki her düğmeye basınca kediler başka bir binadan cevap verir ve mahalle, miyavlamalarla yön bulan bir labirente dönüşür.
+- Simit tablasındaki kedi simitleri yuvarlayarak çatılara yeni yollar açar; amca da sıcak simidin peşinden zıplar.
+- Uçurtmanın ipine dolanan kedi bulutları aşağı çeker; oyuncu dokundukça çatılar göğe yükselir.
+- Karton kedi evi açıldıkça içinden başka bir İstanbul çıkar ve kedi amcayı bu şehirlerin arasında gezdirir.
+- Kedi vapurun düdüğünü patisiyle susturur, deniz donar ve amca donmuş dalgaların üstünde çatıdan çatıya değil, kıyıdan kıyıya gider.
+- Kedi martıların gölgelerini toplar; her dokunuşta gölgeler birer çatıya dönüşür ve şehir gündüz vakti karanlıkta büyür.
+- Kedinin kuyruğu Boğaz’ın iki yakasını birbirine bağlayan bir köprü olur, amca da kuyruğun kıvrımlarından geçerek mahalle değiştirir.
+- Kedi ayı çatılardan birine indirir; oyuncu ayı yuvarlayarak şehri geceyle gündüz arasında çevirir.
+- Kedi eski bir kalorifer borusundan İstanbul’un sesini içeri üfler ve her dokunuşta binalar şarkı söyleyerek yer değiştirir.
+- Kedi bir gökdelenin tepesinden esneyince bütün şehir esner, çatılar uzayıp kısalır ve amcanın yolu canlı bir merdivene dönüşür.
+- Kedi balıkçı ağını Boğaz’ın üstüne serer; amca çatılar yerine ağın düğümlerine basarak karşı kıyıya geçer.
+- Kedi sokak lambalarının ışığını patileriyle örer ve oyuncu dokundukça gecenin içinde yürünebilir ışık sokakları belirir.
+- Kedi bir vapur iskelesindeki saati geri çevirir, amca her dokunuşta aynı çatının başka bir zamandaki hâline sıçrar.
+- Kedi gökyüzündeki bulutları apartman kapıcısı gibi dağıtır ve her binayı başka bir mevsime taşır.
+- Kedi çatıdaki su deposunun içine girip İstanbul’un yağmurunu içer; oyuncu dokundukça şehir susuz bir denize dönüşür.
+- Kedi bir duvar yazısının içinden geçer ve oyuncu çizgiye dokundukça yazı kıvrılıp yeni sokaklar çizer.
+- Kedi bütün sokak kedilerini bir halının üstüne toplar; dokunuşla halı uçup şehri altından bambaşka bir harita çıkarır.
+- Kedi çatı antenlerini patisiyle çevirerek insanların rüyalarını yakalar ve amcayı rüyadan rüyaya zıplatır.
+- Kedi bir apartman boşluğunda miyavlayınca binalar yankıdan yapılmış balonlara dönüşür ve amca göğe doğru yürür.
+- Kedi denizin üstüne karton kedi evleri dizer; her dokunuşta evlerden biri açılıp içinden yeni bir ada çıkar.
+
+## Adım 2
+
+### Sepetteki hayat
+
+Oyuncu dokundukça sarkıtılan sepeti bir balkondan diğerine yollar, yaşlı amca da kediyi yakalamaya çalışırken mahalleyi dolaşır. Kedi her yeni balkonda inip inmeye kendi karar verir. Unutulmaz an, sepetin Boğaz’ın üstünde sallanırken kedinin içinden çıkıp başka bir binanın penceresinden eve girmesidir.
+
+### Zilli mahalle
+
+Oyuncu apartman zili paneline tek tek dokunur; her zilden başka bir sokaktaki kedi cevap verir ve amca miyavlamanın geldiği binaya sıçrar. Kediler bazen cevap verir, bazen de zili duymazdan gelir. Unutulmaz an, bütün mahallenin zillerinin aynı anda çalıp kedilerin amcayı yanlışlıkla denizin ortasındaki bir kayalığa çağırmasıdır.
+
+### Karton evin içindeki İstanbul
+
+Oyuncu dokundukça karton kedi evi açılır ve içinden yeni çatılar, sokaklar ve kediler çıkan bir şehir kurulur; amca bu şehrin içine girer. Kedi evin hangi duvarının açılacağına karar vererek yolun şeklini değiştirir. Unutulmaz an, son duvar açıldığında karton evin içinden, oyuncunun kendi mahallesinin minyatürünün çıkmasıdır.
