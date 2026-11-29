@@ -44,7 +44,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AmbientBirds } from "../src/game/AmbientBirds";
 import { NO_IMAGE_CLIP, NoClipImage as Image } from "../src/game/NoClipImage";
 import { ChargePoses } from "../src/game/ChargePoses";
-import { CHARGE_POSES, FAZ2_IFADE, dususKesin, DUSUS_KARE_MS } from "../src/game/character-pose";
+import { CHARGE_POSES, REACTION_POSES, FAZ2_IFADE, dususKesin, DUSUS_KARE_MS } from "../src/game/character-pose";
 import { PIJAMA_ON, HAT_SOURCE, SLIPPER_SOURCE, DOOR_CLOSED_SOURCE, DOOR_OPEN_SOURCE, DOOR_ASPECT, DOOR_HEIGHT_RATIO, DOOR_MS, DOOR_SINK, STEP_LIFT, PIJAMA_TEST_EARLY, TEST_START_TOWER } from "../src/game/pijama";
 import { ANCHOR_SHIFT_PX, GLOBAL_VISUAL_SCALE, POSE_FEET_SPAN_PX } from "../src/game/character-pose";
 import { AMBIENT_ON, AmbientEvents } from "../src/game/AmbientEvents";
@@ -82,7 +82,7 @@ import { SEMSIYE_ON, SEMSIYE_TEST, umbrellaMode } from "../src/game/semsiye";
 import { OPEN_METEO_FALLBACK, fromApple, seasonFor, SEASON_NAME, type Season } from "../src/game/istanbul";
 import { ISTANBUL_ON, WEATHER_TEST_TAP, WEATHER_CACHE_KEY, WEATHER_TOAST_KEY, WEATHER_STALE_MS, WEATHER_REFRESH_MS, WEATHER_TEST_CYCLE, realSkyStep, moonInfo, fetchWeather, parseWeather, weatherStamp, weatherLine, trDayKey, type IstWeather } from "../src/game/istanbul";
 import { SkyWeather, PrecipLayer } from "../src/game/WeatherLayer";
-import { CANLI_ON, CANLI_OTO, CANLI_TEST_RAKIP_IZIN, CANLI_BITIS, CANLI_KEDI_KULE, CANLI_BALIK, CANLI_GECIKME_MS, BEN, RAKIP, KIMSE, canliYeni, canliInis, canliDusus, canliDogus, kediSonucMetni, testRakipYeni, testRakipAdim, type CanliDurum, type TestRakip, type Sahip, type Kim, type KediOlay } from "../src/game/canli";
+import { CANLI_ON, CANLI_KEDI_ON, CANLI_OTO, CANLI_TEST_RAKIP_IZIN, CANLI_BITIS, CANLI_KEDI_KULE, CANLI_BALIK, CANLI_GECIKME_MS, BEN, RAKIP, KIMSE, canliYeni, canliInis, canliDusus, canliDogus, kediSonucMetni, testRakipYeni, testRakipAdim, type CanliDurum, type TestRakip, type Sahip, type Kim, type KediOlay } from "../src/game/canli";
 import { AG_SURUM, AG_ARAMA_MS, AG_HAKEM_BEKLE_MS, AG_KOPMA_MS, AG_GERI_SAYIM_MS, mesajYaz, mesajCoz, hakemMi, misafirGeriSayim, hakemYeni, hakemAdim, misafirUygula, type Hakem, type Mesaj, type MsgDurum } from "../src/game/canli-ag";
 import { YARIS_ON, RACE_MS, RESPAWN_MS, EV_LAUNCH, EV_LAND, EV_FALL, EV_RESPAWN, pushEvent, encodeRace, decodeRace, compareRace, clockText, type RaceData, type RaceLog, type RaceSummary } from "../src/game/yaris";
 // AÇILIŞ (2026-11-17, kullanıcı videosu 10-52-11: "ilk 2 saniye kötü gözüküyor"): iPhone açılış ekranındaki
@@ -902,8 +902,8 @@ const RaceHud = memo(function RaceHud(props: {
             Sen {Math.min(d.ben, CANLI_BITIS)}/{CANLI_BITIS} · Rakip {Math.min(rk, CANLI_BITIS)}/{CANLI_BITIS}
           </Text>
           <View style={{ height: 8, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.18)", marginTop: 10, marginBottom: 4, marginHorizontal: 7 }}>
-            {CANLI_BALIK.map((b) => <View key={b} style={{ position: "absolute", top: 1, width: 6, height: 6, marginLeft: -3, borderRadius: 3, backgroundColor: "#7fc4e8", left: pos(b) }} />)}
-            <Text style={{ position: "absolute", top: -12, fontSize: 14, marginLeft: -9, left: pos(kediK) }}>🐈</Text>
+            {CANLI_KEDI_ON && CANLI_BALIK.map((b) => <View key={b} style={{ position: "absolute", top: 1, width: 6, height: 6, marginLeft: -3, borderRadius: 3, backgroundColor: "#7fc4e8", left: pos(b) }} />)}
+            {CANLI_KEDI_ON && <Text style={{ position: "absolute", top: -12, fontSize: 14, marginLeft: -9, left: pos(kediK) }}>🐈</Text>}
             <View style={{ position: "absolute", top: -3, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: "#b9a0ff", left: pos(rk) }} />
             <View style={{ position: "absolute", top: -3, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: "#ff9a3c", borderWidth: 2, borderColor: "#fff", left: pos(d.ben) }} />
             <Text style={{ position: "absolute", top: -6, right: -10, fontSize: 12 }}>🏁</Text>
@@ -1792,6 +1792,8 @@ export default function Game() {
   const gToId = useSharedValue(0);
   const gToR = useSharedValue(0.5);
   const gProg = useSharedValue(0);
+  // RAKIP-KARE (29.11 videosu "odun gibi dümdüz"): inişten sonra kısa çömelme (1 → 0).
+  const gInis = useSharedValue(0);
   // CANLI YARIŞ: kedinin sahibi (-2 kapalı, -1 4. kulede bekliyor, 0 ben, 1 rakip) + balık tabelaları görünür mü.
   const cKedi = useSharedValue(-2);
   // KURUKAFA (2026-11-16)
@@ -2649,6 +2651,7 @@ export default function Game() {
         }
       } else if (k === EV_LAND) {
         cancelAnimation(gProg);
+        if (gMode.value === 1) { gInis.value = 1; gInis.value = withTiming(0, { duration: 220 }); }
         gFromId.value = tw;
         gFromR.value = r;
         gMode.value = 0;
@@ -2755,6 +2758,7 @@ export default function Game() {
   }, []);
 
   const kediToast = useCallback((kim: Kim, olay: KediOlay) => {
+    if (!CANLI_KEDI_ON) return;
     if (olay === "aldi") showToast(kim === BEN ? "🐈 Kedi seninle geliyor!" : "🐈 Kediyi rakip kaptı");
     else if (olay === "caldi") showToast(kim === BEN ? "🐟 Kıl payı! Kediyi geri aldın" : "🐟 Rakip kıl payı indi, kedi ona geçti");
     else if (olay === "gecti") showToast(kim === BEN ? "🐈 Düştün, kedi rakibe geçti" : "🐈 Rakip düştü, kedi sana geçti");
@@ -4252,13 +4256,35 @@ export default function Game() {
     const same = a.id === standingPlatformId.value && phase.value !== PHASE.AIRBORNE;
     return { x: ax - (same ? GHOST_SIDE : 0), y: ay, vis: 1 };
   });
+  // RAKIP-KARE: rakip Amca uçuşta tek sayfanın 6 karesiyle (oyuncunun orta/uzun zıplamasıyla aynı çizimler):
+  // ilerlemeye göre itiş → yükseliş → süzülme → düşüş → uzanma, inişte kısa çömelme. -1 = duruş pozu.
+  const ghostKare = useDerivedValue(() => {
+    if (gMode.value === 1) {
+      const t = gProg.value;
+      return t < 0.15 ? 11 : t < 0.4 ? 12 : t < 0.6 ? 13 : t < 0.85 ? 14 : 15;
+    }
+    if (gMode.value === 0 && gInis.value > 0.02) return 16;
+    return -1;
+  });
   const ghostBodyStyle = useAnimatedStyle(() => ({
-    opacity: ghostPos.value.vis * (gOn.value === 2 ? 0.9 : 0.5), // canlı rakip daha belirgin
+    opacity: ghostKare.value >= 0 ? 0 : ghostPos.value.vis * (gOn.value === 2 ? 0.9 : 0.5), // canlı rakip daha belirgin
     transform: [
       { translateX: ghostPos.value.x + GHOST_FEET_DX - GHOST_POSE.pivotX * GHOST_SCALE },
       { translateY: ghostPos.value.y + PH / 2 - GHOST_POSE.pivotY * GHOST_SCALE },
     ],
   }));
+  const ghostKareStil = (k: number) => {
+    const pose = REACTION_POSES[k];
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    return useAnimatedStyle(() => ({
+      opacity: ghostKare.value === k ? ghostPos.value.vis * (gOn.value === 2 ? 0.9 : 0.5) : 0,
+      transform: [
+        { translateX: ghostPos.value.x + GHOST_FEET_DX - pose.pivotX * GHOST_SCALE },
+        { translateY: ghostPos.value.y + PH / 2 - pose.pivotY * GHOST_SCALE },
+      ],
+    }));
+  };
+  const ghostKareStiller = [ghostKareStil(11), ghostKareStil(12), ghostKareStil(13), ghostKareStil(14), ghostKareStil(15), ghostKareStil(16)];
   const ghostLabelStyle = useAnimatedStyle(() => ({
     opacity: ghostPos.value.vis,
     transform: [
@@ -5118,7 +5144,7 @@ export default function Game() {
             )}
           </Animated.View>
         )}
-        {CANLI_ON && raceOn && raceRef.current?.canli && CANLI_BALIK.map((id, i) => (
+        {CANLI_ON && CANLI_KEDI_ON && raceOn && raceRef.current?.canli && CANLI_BALIK.map((id, i) => (
           <Animated.View key={`balik-${id}`} pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: BALIK_W, height: BALIK_H, borderRadius: 8, borderWidth: 3, borderColor: "#5a3a22", backgroundColor: "#f3e4c4", alignItems: "center", justifyContent: "center" }, balikStiller[i]]}>
             <Text style={{ fontSize: 46 }}>🐟</Text>
           </Animated.View>
@@ -5128,6 +5154,11 @@ export default function Game() {
             <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: GHOST_POSE.w * GHOST_SCALE, height: GHOST_POSE.h * GHOST_SCALE }, ghostBodyStyle]}>
               <CachedImage source={GHOST_POSE.source} cachePolicy="memory-disk" transition={0} contentFit="fill" style={{ width: "100%", height: "100%" }} />
             </Animated.View>
+            {[11, 12, 13, 14, 15, 16].map((k, i) => (
+              <Animated.View key={`gk-${k}`} pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: REACTION_POSES[k].w * GHOST_SCALE, height: REACTION_POSES[k].h * GHOST_SCALE }, ghostKareStiller[i]]}>
+                <CachedImage source={REACTION_POSES[k].source} cachePolicy="memory-disk" transition={0} contentFit="fill" style={{ width: "100%", height: "100%" }} />
+              </Animated.View>
+            ))}
             <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: 220, alignItems: "center" }, ghostLabelStyle]}>
               <View style={{ paddingHorizontal: 14, paddingVertical: 4, borderRadius: 18, backgroundColor: "rgba(60,40,120,0.75)" }}>
                 <Text style={{ color: "#fff", fontSize: 28, fontWeight: "800" }} numberOfLines={1}>{raceRef.current?.canli ? (raceRef.current.canli.bot ? "TEST RAKİBİ" : raceRef.current.oppName || "Rakip") : `👻 ${raceRef.current?.oppName || "Rakip"}`}</Text>
@@ -5135,7 +5166,7 @@ export default function Game() {
             </Animated.View>
           </>
         )}
-        {CANLI_ON && raceOn && raceRef.current?.canli && (
+        {CANLI_ON && CANLI_KEDI_ON && raceOn && raceRef.current?.canli && (
           <Animated.View pointerEvents="none" testID="canli-kedi" style={[{ position: "absolute", left: 0, top: 0, width: CK_Q.w * TEKIR_S, height: CK_Q.h * TEKIR_S }, canliKediStyle]}>
             <Image source={CK_Q.src} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
           </Animated.View>
@@ -5727,7 +5758,7 @@ export default function Game() {
                           </View>
                         </View>
                         {c.ayrildi && <Text style={[styles.pcHand, { fontSize: 16 }]}>{raceResult.oppName || "Rakip"} yarıştan ayrıldı</Text>}
-                        <Text style={[styles.pcHand, { fontSize: 20, marginTop: 6 }]}>🐈 {kediSonucMetni(c.kedi)}</Text>
+                        {CANLI_KEDI_ON && <Text style={[styles.pcHand, { fontSize: 20, marginTop: 6 }]}>🐈 {kediSonucMetni(c.kedi)}</Text>}
                         <Pressable style={({ pressed }) => [styles.trPlayBtn, styles.iconBtn, styles.pcTicket, { marginTop: 12 }, pressed && styles.playBtnPressed]} onPress={() => { if (c.test) startRace({ canli: true, oppName: "TEST RAKİBİ" }); else { closeRace(); setMenuOpen(true); setCanliLobi({ asama: "secim", kalan: 0 }); } }} testID="canli-tekrar">
                           <View pointerEvents="none" style={[styles.pcNotch, { left: -9 }]} /><View pointerEvents="none" style={[styles.pcNotch, { right: -9 }]} />
                           <Ico name="arrow.counterclockwise" size={18} color="#fff8ec" />
@@ -5806,7 +5837,7 @@ export default function Game() {
             <View style={styles.albumCard}>
               {l.asama === "secim" && (<>
                 <Text style={styles.albumTitle}>Canlı yarış</Text>
-                <Text style={styles.albumSub}>25. kuleye ilk varan kazanır · Kedi kimin?</Text>
+                <Text style={styles.albumSub}>25. kuleye ilk varan kazanır{CANLI_KEDI_ON ? " · Kedi kimin?" : ""}</Text>
                 {kisitli && <Text style={styles.friendMsg} testID="canli-kisitli">{KISITLI_NOT}</Text>}
                 {yok && !kisitli && <Text style={styles.friendMsg}>Bu sürümde Game Center canlı yarışı yok.</Text>}
                 {!!l.not && <Text style={styles.friendMsg} testID="canli-not">{l.not}</Text>}

@@ -15,6 +15,8 @@ export const CANLI_TEST_RAKIP_IZIN: boolean = typeof __DEV__ !== "undefined" && 
 export const CANLI_OTO = false as boolean;
 
 export const CANLI_BITIS = 25; // 25. kuleye ilk inen kazanır (başlangıç kulesi 0)
+/** "Kedi kimin?" (2026-11-29, kullanıcı: "bu online oyun için kediye ihtiyaç yok gibi"): kapalı. Kurallar hesaplanır ama gösterilmez. */
+export const CANLI_KEDI_ON = false as boolean;
 export const CANLI_KEDI_KULE = 4;
 export const CANLI_BALIK = [9, 13, 17, 21] as const;
 /** Rakip olayları sabit gecikmeyle oynatılır (araştırma önerisi). */
