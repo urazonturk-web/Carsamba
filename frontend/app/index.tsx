@@ -1794,6 +1794,9 @@ export default function Game() {
   const gProg = useSharedValue(0);
   // RAKIP-KARE (29.11 videosu "odun gibi dümdüz"): inişten sonra kısa çömelme (1 → 0).
   const gInis = useSharedValue(0);
+  // CANLI-PERDE (29.11 videosu "kasılmalar"): düşüşten sonra ekran ~0,5–1 sn donuk kalıp harita birden kuruluyordu.
+  // Düşüşte kısa karartma, yeniden kurulum karanlıkta, sonra açılış.
+  const canliPerde = useSharedValue(0);
   // CANLI YARIŞ: kedinin sahibi (-2 kapalı, -1 4. kulede bekliyor, 0 ben, 1 rakip) + balık tabelaları görünür mü.
   const cKedi = useSharedValue(-2);
   // KURUKAFA (2026-11-16)
@@ -2345,7 +2348,10 @@ export default function Game() {
       rc.waiting = true;
       // CANLI YARIŞ: düşen, ikinizden geride olanın bir kule gerisinden başlar (baştan değil).
       const dogus = rc.canli ? canliOlayRef.current(BEN, "dusus", lastTowerRef.current, 0) : TEST_START_TOWER;
-      if (rc.canli) rc.canli.respawnAt = dogus;
+      if (rc.canli) {
+        rc.canli.respawnAt = dogus;
+        canliPerde.value = withDelay(200, withTiming(1, { duration: 180 }));
+      }
       setStopBanner(null);
       setBridgeStrip(null);
       setArrivalCard(null);
@@ -2371,7 +2377,7 @@ export default function Game() {
         if (r.canli) canliOlayRef.current(BEN, "dogus", kule, 0.5);
         restartRef.current();
       };
-      respawnTimer.current = setTimeout(yeniden, RESPAWN_MS);
+      respawnTimer.current = setTimeout(yeniden, rc.canli ? 420 : RESPAWN_MS);
       return;
     }
     if (POSTCARDS_ON) setRunNewCards(runNewCardsRef.current);
@@ -2565,6 +2571,7 @@ export default function Game() {
       const ca = raceRef.current.canli;
       if (ca && ca.respawnAt > 0) lastTowerRef.current = ca.respawnAt;
       initWorld(raceRef.current.seed, ca ? ca.respawnAt : 0);
+      if (ca) canliPerde.value = withDelay(60, withTiming(0, { duration: 260 }));
     } else if (MEYDAN_ON && challengeRef.current) {
       initWorld(challengeRef.current.seed);
     } else if (DAILY_MAP && modeRef.current === "daily") {
@@ -2587,6 +2594,7 @@ export default function Game() {
 
   // HAYALET YARIŞ: başlat / hayaleti ilerlet / bitir.
   const startRace = useCallback((opts: { seed?: number; ghost?: RaceData | null; oppName?: string; matchID?: string; canli?: boolean; online?: boolean }) => {
+    cancelAnimation(canliPerde); canliPerde.value = 0;
     challengeRef.current = null;
     setChallenge(null);
     if (respawnTimer.current) clearTimeout(respawnTimer.current);
@@ -2685,6 +2693,7 @@ export default function Game() {
     if (!rc || rc.ended) return;
     rc.ended = true;
     if (respawnTimer.current) clearTimeout(respawnTimer.current);
+    cancelAnimation(canliPerde); canliPerde.value = 0;
     runOnUI(() => {
       "worklet";
       running.value = 0;
@@ -4285,6 +4294,7 @@ export default function Game() {
     }));
   };
   const ghostKareStiller = [ghostKareStil(11), ghostKareStil(12), ghostKareStil(13), ghostKareStil(14), ghostKareStil(15), ghostKareStil(16)];
+  const canliPerdeStil = useAnimatedStyle(() => ({ opacity: canliPerde.value * 0.9 }));
   const ghostLabelStyle = useAnimatedStyle(() => ({
     opacity: ghostPos.value.vis,
     transform: [
@@ -5294,9 +5304,10 @@ export default function Game() {
         </Pressable>
       )}
       {MARTI_ON && <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: W, height: H, backgroundColor: "#fffaf0" }, flasStyle]} />}
+      {CANLI_ON && raceOn && <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: W, height: H, backgroundColor: "#141b2e" }, canliPerdeStil]} />}
       {/* Score HUD */}
       {!gameOver && assetsReady && !menuOpen && !raceResult && <View style={[styles.hud, { top: insets.top + 24 }]} onLayout={(e) => { const l = e.nativeEvent.layout; setHudBottom(l.y + l.height); }}>
-        <Text style={[styles.scoreText, (POPUP || nightHud) && styles.puScoreText]} testID="score-value">
+        <Text style={[styles.scoreText, (POPUP || nightHud) && styles.puScoreText, raceOn && raceRef.current?.canli ? { opacity: 0 } : null]} testID="score-value">
           {score}
         </Text>
         <Text style={[styles.bestText, (POPUP || nightHud) && styles.puBestText]} testID="best-value">
