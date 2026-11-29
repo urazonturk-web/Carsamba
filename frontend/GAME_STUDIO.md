@@ -2129,3 +2129,4 @@ TESLIM_HAZIR: YARATICI-BRIEF-v4 — yöntem teşhisi ve 150 fikirden 15'lik kıs
 TESLIM_HAZIR: TEKRAR-OYNAMA — 6 editörün araştırması: kedi hangi koşulda tekrar oynatır, 8 koşul + öldürenler + deneme paketi ai_review_evidence/TEKRAR-OYNAMA-2026-11-29/RAPOR.md; kullanıcı deneme paketini onaylayacak.
 TESLIM_HAZIR: AMAC-GELIR — 6 editörün amaç + gelir planı (Jeton, Mahalle Bakkalı, kedi evlat edinme, Jeton kesesi) ai_review_evidence/AMAC-GELIR-2026-11-29/RAPOR.md; kullanıcı para adı, ilk sürüm kapsamı ve reklam kararını verecek.
 TESLIM_HAZIR: EKONOMI-BECERI — jeton/seviye/sıralama için beceri araştırması frontend/ai_review_evidence/EKONOMI-BECERI-2026-11-29/ARASTIRMA.md; kullanıcı kurulacak beceriyi onaylayacak.
+TESLIM_HAZIR: EKONOMI-BECERI-KURULUM — gd-economy-balance + gd-pacing-progression frontend/.claude/skills içine kuruldu (MIT, 806dcf8), sim ve curve test edildi; Jeton fiyat/seviye kilidi konuşması kullanıcıyı bekliyor.
