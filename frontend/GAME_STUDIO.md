@@ -2134,7 +2134,7 @@ TESLIM_HAZIR: GERCEK-ZAMANLI-ARASTIRMA — Game Center canlı yarış araştırm
 
 ## KARAR — Canlı yarış kuralları (2026-11-29)
 - Altyapı: Game Center gerçek zamanlı maç (GKMatch), kendi `modules/byzantion-gamecenter` modülüne eklenecek; kendi sunucu yok. Araştırma: ai_review_evidence/GERCEK-ZAMANLI-2026-11-29/ARASTIRMA.md.
-- Eşleşme: arkadaşa Game Center daveti VEYA rastgele otomatik eşleşme (kullanıcı onayladı). 20–30 sn'de rakip yoksa hayalet yarışa düşer.
+- Eşleşme: arkadaşa Game Center daveti VEYA rastgele otomatik eşleşme (kullanıcı onayladı). 20–30 sn'de rakip bulunamazsa online oyun iptal olur, oyuncu tek kişilik oyuna döner; hayalet yarış YOK (kullanıcı kararı 2026-11-29).
 - Düşme kuralı: "Düşen, ikinizden geride olanın bir kule gerisinden başlar." Öndeki düşerse arkadakinin bir gerisine iner; arkadaki düşerse kendi kulesinin bir gerisine iner.
 - Bitiş: 25. kuleye ilk varan kazanır.
 - Bekleyen: "Kedi kimin?" (kedili kuleye ilk inen kediyi alır, düşenin kedisi rakibe geçer, sonda kedi kimdeyse Jeton bonusu) — tarayıcı denemesi kullanıcı kararını bekliyor; Jeton bonusu puan kuralı onayı ister.
