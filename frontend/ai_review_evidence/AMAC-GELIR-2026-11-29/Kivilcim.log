@@ -1,0 +1,349 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/AMAC-GELIR-2026-11-29
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22664-3c06-7590-b2f4-6b4e9ca9490f
+--------
+user
+# Byzantion — tur: "Amaç + gelir" (2026-11-29)
+
+## Oyun bugün
+- Telefon oyunu. İstanbul'da, deniz kıyısında yaşlı bir amca kuleden kuleye zıplıyor.
+- Ekrana basılı tutup bırakıyorsun; ne kadar uzun basarsan o kadar uzağa sıçrıyor.
+- Her kule puan getiriyor. Düşünce oyun bitiyor.
+- Çatılarda kediler var.
+- Oyunda tek satış var: oyun bittikten sonra "Amcaya çay ısmarla". Üç kademeli bir bağış; yalnızca rozet veriyor.
+
+## Sorun
+Oyun bugün "Spring Ninja etkisi" taşıyor: aynı bas-bırak mekaniği, amaçsız sonsuz tekrar. Oyuncu birkaç turdan sonra bırakıyor. Oyunda bir amaç ve ilerleme yok.
+
+Kedi ya da başka bir öğe eklemenin TEK amacı şu: oyuncuya bir amaç kazandırmak. Bu amaç hem iyi vakit geçirtecek hem de para kazandıracak.
+
+## Stüdyonun hedefleri (üçü birden)
+1. **İyi oyun ve takdir.** Oynayanlar beğensin, yorum yazsın.
+2. **İkinci oyun için itibar.** "Bu stüdyonun oyunları oynanır" izlenimi bırakmalı. Açgözlü, sinir eden ya da kandıran bir para sistemi bu itibarı yakar.
+3. **Gelir.** Stüdyonun şu an hiç geliri yok ve aylık giderleri var. Oyun gerçekten para kazanmalı.
+
+## Kullanıcının istediği yön
+- **Toplama:** Zor atlayışlarda ve belirli yerlerde altın ya da benzeri bir şey toplanıyor.
+- **Harcama:** Toplananla yeni kıyafet, karakter, aksesuar ya da yeni bir kedi alınıyor.
+- **Satış:** Sonra bunlar gerçek parayla da satılıyor: altın, kıyafet, aksesuar, kedi ya da başka bir şey.
+
+## Önceki araştırmadan bilinenler
+- Ölüm oyuncunun suçu olmalı. Kurtaran ya da kural değiştiren kedi istenmiyor.
+- Yeniden başlama anında olmalı. Ölümden sonra bekletme yok.
+- Zorunlu görev, mama toplama ve ayrı tur denendi, beğenilmedi.
+- Zıplama fiziği değişmeyecek.
+
+## Görev
+1. **Para birimi.** Oyunun kendi para birimi ne olsun? İstanbul'a ve kediye uygun olmalı. Nerede ve nasıl toplanıyor? "Zor atlayış", "belirli yerler" ve "kıl payı iniş" gibi anları somut yaz. Ekranda ne oluyor?
+2. **Dükkân.** Ne satılıyor?
+   - Kıyafet, aksesuar, karakter, kedi ya da başka bir şey olabilir.
+   - Her biri oyuncuya neden "bunu istiyorum" dedirtir?
+   - Kedi bu düzende nasıl bir amaç oluyor?
+   - İlk 10 ürünü listele.
+3. **Gerçek para.**
+   - Ne satılmalı? Seçenekler: altın paketi, tek seferlik "reklamı kaldır", başlangıç paketi, sezon/kartpostal setleri, ödüllü reklam.
+   - Fiyat aralığını App Store'un yaygın kademeleriyle yaz.
+   - Neyi ASLA yapmamalıyız ki itibar yanmasın?
+4. **Denge.** Ücretsiz oyuncu ne kadar sürede ilk ürünü alır, ne kadar sürede çoğunu alır? Tahminin gerekçesini yaz. Para ödeyen oyuncu neyi hızlandırır?
+5. **Örnekler.** Bunu iyi yapan oyunlar hangileri ve ne yapıyorlar? Örnek: Crossy Road (karakter makinesi), Alto, Jetpack Joyride, Stack, Spring Ninja, Subway Surfers. İtibar yakan örnekler de var mı?
+6. **İlk sürüm.** En küçük ama gerçekten para kazanabilecek ilk sürüm hangisi? En fazla 5 maddeyle yaz.
+
+## Kurallar
+- Türkçe yaz.
+- Kısa yaz: her madde en fazla 3 cümle.
+- Uydurma istatistik yok. Kaynak gösterebiliyorsan göster.
+- Kumar gibi işleyen sandık sistemi (para ödenip rastgele ürün çıkması) önerirsen, Apple kurallarını ve itibar riskini açıkça yaz.
+- Film ya da çizgi roman karakter adı, din motifi ve Arapça ünlem yok.
+- Dosya ya da kod değiştirme.
+
+## Senin bakış açın
+Görsel tasarımcı ve marka gözüyle bak. Satılacak kıyafet, aksesuar, karakter ve kedileri İstanbul'a özgü, çekici ve paylaşılabilir yap. Bir ürün oyuncuya neden 'bunu istiyorum' dedirtir? Stüdyonun ikinci oyunu için nasıl bir imza bırakır?
+Web araması yapabilirsin; kaynak adını yaz.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Byzantion kararlarını tutarlı kullanmak için ilgili proje belleğine bakıp Carsamba stüdyo yönergesini uygulayacağım; ardından güncel mağaza kurallarını ve oyun örneklerini kaynaklarıyla kontrol edeceğim. Dosya değiştirmeyeceğim.
+exec
+/bin/zsh -lc 'rg -n -i "Byzantion|amaç|gelir|cats|kedi" /Users/bekirurazonturk/.codex/memories/MEMORY.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/AMAC-GELIR-2026-11-29
+ succeeded in 0ms:
+1:# Task Group: Carsamba Peşimdeki Kedi and Tuttum rescue
+6:## Task 1: Peşimdeki Kedi prototype, animation and final
+15:- Peşimdeki Kedi, Tekir’in penceresi, 60f732f, cat scale, simulator, phone recording
+29:- Tuttum!, Şıp, kedi kurtarış, 9414e60, uzun ıska, 94233de, ölçek, eight poses
+46:- Peşimdeki Kedi, düşen kaybeder, Mama Payı, hedefli oyun, İstanbul kedisi, bab3d7b, altı editör, RAPOR.md, TESHIS.md, Super Mario Bros, Snow Bros, Superfrog, agent-device
+59:- Mama Payı proposed collecting food and giving it to cats; whether a landing without food loses only the bonus or all tower points was undecided. After 24 ideas failed to satisfy the user, a new cat-centered brief `bab3d7b` was approved for six editors; at 18:10 Codex output review and `RAPOR.md` were still in progress, and remote push was not confirmed. [Task 3] [skysight memory]
+140:- Byzantion, TestFlight, 1.0.0 (5), 1.0.0 (6), 1.0.0 (7), Arkadaşlar, Testing, App Store Connect, new frames
+155:- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+161:- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+254:- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+452:- facade-atlas-g018.jpg, KAR-CEPHE, 1035, kar-cephe-birlestir.py, MEVSIM-MAHALLE, 4426ca8, snow, rain, cats
+470:- For winter scenes the user pointed out that flowers fade and leaves fall, and that laundry, the window character and cats should match rain and winter; check the whole scene for seasonal consistency. [Task 1] [skysight memory]
+832:- game-over freeze, oyun sonu, sıralama, iOS 26, Game Center, ByzantionGameCenterModule.swift, worklet, telefon
+840:- A game-over video showed a stationary 12-point card. An old leaderboard invisibly blocking touches on iOS 26 was a hypothesis, not a confirmed diagnosis; no crash log and no Game Center account in simulator prevented reproduction. A change to `ByzantionGameCenterModule.swift`, typecheck/worklet test and phone installation were reported; opening and closing rankings then replaying on phone remained unverified, and no commit was reported. Verify current checkout and device. [Task 2] [skysight memory]
+841:- Two editors reportedly found written bubbles distracting during fast jumping. The user chose the 1.4× teyze preview; later phone video showed inconsistent scale across columns and cats too small. Claude reported fixing both relative to amca, omitting teyze on towers too narrow for the cumba, testing two towers in simulator and installing `TEYZE + KEDI SABIT BOY` on phone. The revised phone appearance and reaction pose were not yet tested; verify checkout, commit and device. [Task 1] [skysight memory]
+929:- özel gün, balkon seyircileri, çatı kedileri, OZEL-GUN-2-preview, sekiz-gorsel.jpg, RAPOR.md, diyalog, video
+934:- The user wants seasonal versions of balcony spectators, roof cats, postcard stamps and character inner voice; after sharing a new screen recording they said the dialogue was insufficient and requested other editors’ video reviews. [Task 2] [skysight memory]
+1065:scope: Byzantion game-over share card and November 18 GitHub Desktop push.
+1112:# Task Group: Byzantion weather, winter effects and startup feedback
+1130:- Byzantion, WeatherKit, istanbul.ts, WeatherLayer.tsx, b01bf04, bere, atkı, kar, seasonal backgrounds, physical phone
+1141:- BYZANTION, splash, blue screen, character head, temperature separator, battery, 21%
+1160:- The user requested “BYZANTION” and the character’s head on the blue startup screen, battery response below 21% instead of 15%, and flagged an ambiguous temperature minus sign; verify implementation. [Task 2] [skysight memory]
+1205:# Task Group: Byzantion three-bridge route, postcards and multiplayer testing
+1369:# Task Group: Byzantion Game Center and one-step difficulty adjustment
+1389:- Byzantion, Game Center, 362ba26, TestFlight, Arkadaşlar, 1.0.0 (3), src/game/config.ts, difficulty, typecheck
+
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/.codex/plugins/cache/openai-curated-remote 2>/dev/null >/dev/null; cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/carsamba-studio/SKILL.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/AMAC-GELIR-2026-11-29
+ succeeded in 0ms:
+---
+name: carsamba-studio
+description: Carsamba oyununda çalışma düzenini standardize eder — hangi görevin hangi "atölye"ye ait olduğunu, karar/kanıt kayıtlarının nereye yazılacağını ve hangi sınırların değiştirilemeyeceğini belirler. GORSEL-*, DIYALOG-*, GAME_STUDIO.md, AI_REVIEW.md ile ilgili herhangi bir Carsamba görevine başlarken, ya da hangi atölyenin sorumlu olduğu belirsizse kullan.
+---
+
+# Carsamba Studio — çalışma düzeni
+
+Bu beceri **genel bir agent paketi değildir**; yalnızca bu proje (Carsamba) için rol/kayıt/sınır tanımlarını tek yerde toplar. Yeni bir kod, asset veya davranış üretmez — mevcut çalışma biçimini standardize eder.
+
+## Dört atölye
+
+- **Atölye** — kod ve entegrasyon (fizik, oynanış, UI, asset'lerin koda bağlanması). Ana geliştirici rolü budur.
+- **Görsel** — asset üretimi (sprite, arka plan, çevre elemanları). Asset'i üretmez, üretilmiş asset'i teslim alıp **entegre eder**.
+- **Diyalog** — metin/yazı (oyun içi replikler, bildirimler, kopya metni). `src/game/copy.ts` gibi merkezi sabitlere yazılır.
+- **Antigravity** — salt-okunur QA/tanı. Kod değiştirmez; yalnız okur, ölçer, teşhis eder (örn. koordinat/render zinciri incelemesi). Bulgusu bir sonraki adımı belirler, kendisi düzeltme yapmaz.
+
+Bir görev hangi atölyeye aitse yalnız onun sınırları içinde kal; diğer atölyelerin açık görevlerine, dosyalarına veya kararlarına müdahale etme.
+
+## İki kayıt dosyası, iki farklı amaç
+
+- **`GAME_STUDIO.md`** — karar ve kapsam kaydı: hangi görsel/diyalog/tasarım kararı alındı, hangi aşamadayız, sıradaki teslim ne. `TESLIM_HAZIR:` satırları buraya yazılır (bkz. aşağıdaki kural).
+- **`AI_REVIEW.md`** — teknik kanıt kaydı: ölçüm, kod değişikliği, test sonucu, açık risk. Fizik/matematik incelemeleri için ayrıca `physics-evidence` becerisindeki yöntemi kullan (gerçek kodu çalıştır, gözlem/ölçüm/varsayım/simülasyon ayrımını koru).
+
+İkisini karıştırma: bir karar `AI_REVIEW.md`'ye, bir ölçüm/kanıt `GAME_STUDIO.md`'ye yazılmaz.
+
+## TESLIM_HAZIR satırı
+
+Bir iş **gerçekten bittiğinde** (ara ilerleme değil), `GAME_STUDIO.md`'nin SONUNA tek satır ekle:
+
+```
+TESLIM_HAZIR: <görev kimliği> — <teslimin kısa adı ve dosya/rapor konumu>; <bekleyen kullanıcı kararı varsa belirt>.
+```
+
+Bu satır koordinasyon tarafının otomatik bildirim alması içindir.
+
+## Platform sırası
+
+Doğrulama ve kabul her zaman **önce iPhone, sonra Android** sırasıyla ilerler. Android henüz doğrulanmamışsa bunu açıkça "doğrulanmadı" diye belirt; iPhone sonucunu Android için de geçerliymiş gibi sunma.
+
+## Asset entegrasyonu kuralı
+
+Kullanıcı kabulü olmadan hiçbir asset seti **aktif** (gerçek render ağacına bağlı) hale getirilmez. Kullanıcı bir set için "kabul edildi" demeden onu placeholder olarak bile oyuna bağlama; mimariyi/planı hazırlamak serbesttir, asset'i bağlamak değildir.
+
+## Asset teslim raporu zorunlu alanları
+
+Bir asset entegre edildiğinde `AI_REVIEW.md` girdisinde şu dört alan bulunmalı:
+1. **Dosya** — hangi PNG/kaynak, nereden kopyalandı, nereye konuldu.
+2. **Ölçü/pivot** — piksel ölçüleri, pivot/ankor noktası, hangi yöntemle (alpha taraması, JSON) belirlendiği.
+3. **Katman** — z-sırası, hangi bileşenin neyin önünde/arkasında çizildiği, karışım/geçiş yöntemi.
+4. **Risk** — bilinen sınırlama, cihazda doğrulanmamış nokta, olası yan etki.
+
+## Değişmeyen çekirdek (yeni kanıt olmadan)
+
+Şunlar bir görevin doğal kapsamı içinde bile **varsayılan olarak değişmez**; değiştirmek için ayrı, açık kullanıcı onayı ve yeni kanıt/ölçüm gerekir:
+- fizik sabitleri ve formülleri (`src/game/config.ts`, `jump.ts`, `landing.ts`)
+- collision / `footSoles`
+- procedural course üretimi (`procedural-course.ts`, `reference-course.ts`)
+- camera
+- charge → jump → landing matematiği (charge okuma, launch power hesabı, iniş tespiti)
+
+Bir görev bu dosyalardan birine dokunmayı gerektiriyor gibi görünüyorsa, önce durup kullanıcıya sor.
+
+## GORSEL-009 zorunlu kısıtları
+
+GORSEL-009 (veya onu genişleten bir görev) kapsamında:
+- Paralaks katmanları **ayrı PNG dosyaları** olarak gelir/entegre edilir (tek düzleştirilmiş görsel değil).
+- Kolon üstü **düz ve okunaklı** olmalı (karakterin iniş yaptığı yüzey net seçilebilir olmalı).
+- Kediler (veya benzer dekoratif hareketli öğeler) **çarpışma/iniş yolundan uzak** konumlandırılmalı; footSoles/iniş tespiti alanına görsel olarak bile girmemeli.
+
+## Commit/push/deploy
+
+**Commit ve push (GitHub):** kullanıcı talimatı (2026-11-23): "githubda bunun gibi işlemleri yapmak için benden onay bekleme". Doğrulanmış bir iş bitince onay beklemeden commit + push yapılır (push: GitHub Desktop; `git ls-remote origin main` ile doğrula) ve sonuç bildirilir. Yine de önce sorulur: force-push, push edilmiş geçmişi yeniden yazma, dal/etiket silme, gizli bilgi içeren dosyalar, büyük ham/üçüncü taraf içerik.
+
+**Deploy (TestFlight/App Store), para ve hesap işlemleri:** yalnızca kullanıcının o an açıkça istediği durumda; bir önceki onay sonrakine geçmez.
+
+exec
+/bin/zsh -lc "sed -n '150,170p' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/AMAC-GELIR-2026-11-29
+ succeeded in 0ms:
+- extensions/skysight/resources/2026-11-27T09-30-00-wJDi-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-30-00-wJDi-10min-memory-summary.md, updated_at=2026-11-27T09:30:00+00:00, simulator report) [skysight memory]
+- extensions/skysight/resources/2026-11-27T09-10-00-XCqE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-10-00-XCqE-10min-memory-summary.md, updated_at=2026-11-27T09:10:00+00:00, trial approved; result not observed) [skysight memory]
+- extensions/skysight/resources/2026-11-27T09-00-00-dAcY-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T09-00-00-dAcY-10min-memory-summary.md, updated_at=2026-11-27T09:00:00+00:00, Ada and Arda idea round) [skysight memory]
+- extensions/skysight/resources/2026-11-27T08-30-00-IknP-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T08-30-00-IknP-10min-memory-summary.md, updated_at=2026-11-27T08:30:00+00:00, earlier idea rejected) [skysight memory]
+
+- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+- extensions/skysight/resources/2026-11-27T19-00-00-zJkx-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T19-00-00-zJkx-10min-memory-summary.md, updated_at=2026-11-27T19:00:00+00:00, phone review and requested disable) [skysight memory]
+- extensions/skysight/resources/2026-11-27T18-40-00-cMkl-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T18-40-00-cMkl-10min-memory-summary.md, updated_at=2026-11-27T18:40:00+00:00, art and integration) [skysight memory]
+
+### keywords
+
+- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+
+## User preferences
+
+- After seeing a glide pose, the user liked it but wanted an action that flows rather than looking like one frame; use screen recordings to evaluate movement. The user later asked all editors to assess harsh transitions and whether testers received changes. [Task 1][Task 2] [skysight memory]
+- When five added in-between drawings made the animation harsher, the user chose segmented animation; after seeing it on the phone, they strongly disliked the tangled limbs and proportions, accepted a return to the earlier package and a consistent six-frame sheet, and found the new result better. Show candidate poses and validate on the phone. [Task 1] [skysight memory]
+- For new game experiences, preserve the core jumping mechanic; the user rejected the ferry-token time/place transition and requested fresh ideas with Ada and Arda and comparison with the game manager's proposal. [Task 3] [skysight memory]
+- After trying Martı Kaptı, the user selected “Fikir sarmadı” and asked whether the idea adds excitement; they proposed picking up an object in the air to switch suddenly to Kapalıçarşı rooftops and requested a drawing and similar creative ideas. Later, after a phone trial of the rooftop section, the user disliked it and chose “Evet, kapat”; completion of the requested disable was not observed. [Task 3] [skysight memory]
+
+## Reusable knowledge
+
+web search: 
+web search: site:developer.apple.com app review guidelines loot boxes odds in-app purchase price points 2026 ...
+web search: 
+web search: site:developer.apple.com/help/app-store-connect/reference price points in app purchase price tiers 0.99 1.99 ...
+web search: 
+web search: Star Wars Battlefront II loot box backlash removed progression controversy Reuters 2017 ...
+codex
+## Önerim: **Pati Pulu**
+
+Çatıları, kedileri ve koleksiyonu birbirine bağlayan tek bir oyun parası olsun: altın renkli, pati kabartmalı **Pati Pulu**. Kedi ve kıyafetler yalnızca görünüşü değiştirir; atlayışa, inişe veya hayatta kalmaya avantaj vermez.
+
+### 1. Nerede, nasıl toplanır?
+
+- **Her başarılı iniş:** 1 Pati Pulu; normal oyunun da küçük bir ilerleme getirdiğini gösterir.
+- **Zor atlayış:** Aradaki boşluğu mevcut bölümün olağan boşluklarından belirgin biçimde uzun olan atlayışta güvenli iniş yapılırsa 3 bonus pul. Fizik ve rota kuralı değişmez; yalnızca başarılı uzun atlayış ödüllenir.
+- **Kıl payı iniş:** Kule üstünün dış kenar şeridine, düşmeden basılırsa 2 bonus pul. Ayaklar yere oturunca kenar çizgisi bir an parlar, pulu amcanın cebine uçuran kısa bir efekt ve net bir “+2” görünür.
+- **Belirli yer:** Bazı kulelerin üstünde sabit bir pul kümesi bulunur; o kuleye inişle alınır. Örneğin vapur iskelesi çatısı veya belirgin bir saat kulesi; havada dikkat dağıtan hedef takibi yoktur.
+
+Ölümden sonra ödül toplamı hemen gösterilir ve yeniden başlama hazır olur; bekletme ya da devam hakkı satışı yoktur.
+
+### 2. Dükkân: ilk 10 ürün
+
+Katalog doğrudan satın almalı; oyuncu ne alacağını görmeli. Kedi, yeni bir “kurtarıcı” mekanik değil, çatıda karşılaşmayı ve koleksiyonu kişiselleştiren sevimli bir eşlikçi olsun.
+
+1. **Karaköy yağmurluğu — 60 pul:** Parlak sarı silueti, İstanbul yağmurunda amcayı uzaktan tanınır yapar.
+2. **Vapurcu kasketi — 75 pul:** Küçük, ikonik bir başlık; oyun sonu kartında hemen seçilir.
+3. **Kadıköy çizgili atkısı — 90 pul:** Renkli, gündelik ve kıyafetlerle kolay eşleşir.
+4. **Martı desenli çapraz çanta — 100 pul:** Şehirli, paylaşılabilir bir aksesuar; koşu boyunca sallanır.
+5. **Mavi emaye termos — 110 pul:** “Çay ısmarla” temasını fiziksel bir karakter aksesuarına bağlar.
+6. **Kiremit rengi yelek — 120 pul:** Amcaya farklı bir renk paleti ve daha sıcak bir mahalle görünümü verir.
+7. **Pencere önü tekiri — 150 pul:** Her kulede kısa bir kuyruk hareketiyle görünür; kedili oyuncular için imza eşlikçi olur.
+8. **Vapur iskelesi kedisi — 170 pul:** Koyu denizci renkleri ve beyaz patileriyle diğer kediden belirgin biçimde ayrılır.
+9. **Simitçi önlüğü görünümü — 190 pul:** Amcayı İstanbul’un günlük hayatına bağlayan, mizahi bir karakter görünümü sunar.
+10. **Boğaz mavisi takım — 240 pul:** Daha özel ve tam bir görünüm; oyun sonu kartında güçlü bir koleksiyon hedefi olur.
+
+Kediler için oyuncuya “bunu istiyorum” dedirten şey, yalnızca kedi resmi değil; her birinin kendine özgü deseni, adı ve çatılarda görünen küçük kişiliği olmalı. İlk sürümde kediler yeni kural, görev veya mama ihtiyacı getirmesin.
+
+### 3. Gerçek para
+
+Önerim, **doğrudan görünen kozmetik satışları**, küçük bir başlangıç paketi ve istenirse reklam ödülü. Apple fiyat noktaları çok sayıda ve ülkeye göre yerelleştiriliyor; aşağıdaki ABD dolar karşılıkları yaygın örnek kademelerdir, Türkiye fiyatı olarak sabitlenmemelidir. [Apple’ın fiyat belirleme açıklaması](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/set-a-price-for-an-in-app-purchase/)
+
+- **Başlangıç paketi — $1.99–$2.99:** Belirli bir kıyafet + kedi + bir miktar Pati Pulu; içerik ve değer satın almadan önce açıkça yazsın.
+- **Doğrudan kozmetik — $0.99–$4.99:** Tek kıyafet, aksesuar veya kedi; oyuncu rastgele sonuç beklemesin.
+- **Pati Pulu paketi — $0.99–$4.99:** Yalnızca katalogdaki bilinen ürünleri daha erken almak için; temel içerik ücretsiz oynanışla da kazanılabilsin.
+- **İsteğe bağlı ödüllü reklam:** Tur sonunda kazanılan pulları bir kez ikiye katlama teklifi; reddedilince ceza veya tekrar eden baskı olmasın.
+- **Reklamı kaldır — şu an önermiyorum:** Zorunlu reklam eklenmeyecekse kaldırılacak bir şey de yok. İleride zorunlu reklam konursa tek seferlik bir kaldırma seçeneği eklenebilir.
+
+Bugünkü “çay ısmarla” ürünü rozet veriyorsa, bunu bağış gibi sunmak yerine içeriği ve fiyatı açık bir dijital kozmetik paketi olarak tanımlayın; dijital içerikle bağlantılı satın alımlar için Apple uygulama içi satın alma kurallarını kontrol edin. [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+
+### 4. Denge
+
+**Tasarım tahmini:** Ortalama bir turda 10–15 pul kazanıldığı ve ilk ürünün 60 pul olduğu varsayılırsa ilk kozmetik yaklaşık **4–6 turda** alınır. Bu hesap, her inişte 1 pul ve bazı başarılı uzun/kenar inişlerinde bonus varsayımına dayanıyor; gerçek tur uzunluğu bilinmediği için telefon testinde ayarlanmalı.
+
+İlk 10 ürünün toplamı yaklaşık 1.300 pul olur; 12–15 pul/tur varsayımıyla kataloğun çoğu **yaklaşık 60–85 tur** ister. Ödeme, kozmetiği daha erken alma veya isteğe bağlı reklamla bir tur ödülünü artırma kolaylığı sağlar; daha yüksek kuleye çıkma ya da ölümü geri alma gücü vermez.
+
+### 5. Örnekler
+
+- **Crossy Road:** Tur sırasında para toplama ve karakter koleksiyonu, tek dokunuşlu döngüye uzun vadeli bir hedef ekliyor; Byzantion için ders, koleksiyon hissini almak, ücretli rastgele makineyi almamak. [App Store sayfası](https://apps.apple.com/us/app/crossy-road/id924373886), [oyunun reklam yaklaşımına dair geliştirici röportajı](https://www.gamedeveloper.com/business/how-i-crossy-road-i-made-1-million-from-video-ads)
+- **Alto’s Odyssey:** App Store açıklaması oyunu reklamsız ve uygulama içi satın alımsız premium deneyim olarak sunuyor; atmosfer ve sanat yönetiminin kendi başına değer olabileceğini gösteren bir kalite çıtası. [App Store sayfası](https://apps.apple.com/us/app/altos-odyssey/id1182456409)
+- **Subway Surfers:** Koşu sırasında coin toplama ve karakter/tahta koleksiyonu var; düzenli sezon teklifleri de kullanılıyor. Byzantion, bu yapıdan görsel koleksiyonu alıp zaman baskısı ve sürekli teklif yoğunluğunu almamalı. [Coin sistemi](https://sybo.helpshift.com/hc/en/5-subway-surfers/faq/147-coins/), [sezon teklifleri](https://sybo.helpshift.com/hc/en/5-subway-surfers/faq/153-seasonal-offers/)
+- **Jetpack Joyride:** Geniş bir satın alma kataloğu var; App Store’daki bazı güncel yorumlar sık reklamların oyunu bozduğundan yakınıyor. Bu, reklamsız oynamayı ücretli avantaj gibi hissettirecek sıklığa çıkmama uyarısı. [App Store sayfası](https://apps.apple.com/us/app/jetpack-joyride/id457446957)
+- **Stack ve Spring Ninja:** Basit, tekrar edilen tek hareketin skor hedefi tek başına uzun vadeli amaç kurmayabilir; Byzantion’daki Pati Pulu döngüsü bu boşluğu doldurmalı, atlayış hissinin yerine geçmemeli.
+- **İtibar riski örneği:** Star Wars Battlefront II’nin ücretli rastgele sandıkları ve ilerleme sistemi ciddi tepki gördü; Apple da ücretle rastgele sanal eşya sunuluyorsa olasılıkların satın almadan önce açıklanmasını istiyor. Byzantion’da ücretli sandık hiç açmayın; doğrudan ürün satın alın. [Tepki ve satın alımların kapatılması](https://arstechnica.com/gaming/2017/11/after-fan-outcry-ea-kicks-real-money-purchases-out-of-battlefield-ii/), [Apple kuralı](https://developer.apple.com/app-store/review/guidelines/)
+
+### 6. İlk sürüm: en küçük çalışan paket
+
+1. Tek para birimi: **Pati Pulu**; iniş başına temel ödül, uzun atlayış ve kıl payı iniş bonusu.
+2. Dükkânda 10 doğrudan satın alınan kozmetik; kediler eşlikçi ve görünüş öğesi.
+3. İlk ürün 60 pul; fiyat ve kazanım, gerçek telefon turlarında ayarlanır.
+4. Tek gerçek para teklifi: içeriği açık bir başlangıç paketi; isteyen oyuncuya tur sonunda bir kez ödüllü reklam seçeneği.
+5. Ücretli rastgele sandık, zorunlu reklam, sınırlı süre baskısı, ölümden kurtarma ve atlayış avantajı yok.
+
+Bu sistem gelir getirebilir, ancak gelir miktarı için oyuncu sayısı, geri dönüş ve satın alma verisi gerekir; elimizde bunlar olmadığı için gelir tahmini uydurmak doğru olmaz. [Önceki Byzantion kararları](#), kedi kurtarmanın ve zıplama fiziğini değiştirmenin istenmediği yönündeydi.
+
+
+tokens used
+47.961
+## Önerim: **Pati Pulu**
+
+Çatıları, kedileri ve koleksiyonu birbirine bağlayan tek bir oyun parası olsun: altın renkli, pati kabartmalı **Pati Pulu**. Kedi ve kıyafetler yalnızca görünüşü değiştirir; atlayışa, inişe veya hayatta kalmaya avantaj vermez.
+
+### 1. Nerede, nasıl toplanır?
+
+- **Her başarılı iniş:** 1 Pati Pulu; normal oyunun da küçük bir ilerleme getirdiğini gösterir.
+- **Zor atlayış:** Aradaki boşluğu mevcut bölümün olağan boşluklarından belirgin biçimde uzun olan atlayışta güvenli iniş yapılırsa 3 bonus pul. Fizik ve rota kuralı değişmez; yalnızca başarılı uzun atlayış ödüllenir.
+- **Kıl payı iniş:** Kule üstünün dış kenar şeridine, düşmeden basılırsa 2 bonus pul. Ayaklar yere oturunca kenar çizgisi bir an parlar, pulu amcanın cebine uçuran kısa bir efekt ve net bir “+2” görünür.
+- **Belirli yer:** Bazı kulelerin üstünde sabit bir pul kümesi bulunur; o kuleye inişle alınır. Örneğin vapur iskelesi çatısı veya belirgin bir saat kulesi; havada dikkat dağıtan hedef takibi yoktur.
+
+Ölümden sonra ödül toplamı hemen gösterilir ve yeniden başlama hazır olur; bekletme ya da devam hakkı satışı yoktur.
+
+### 2. Dükkân: ilk 10 ürün
+
+Katalog doğrudan satın almalı; oyuncu ne alacağını görmeli. Kedi, yeni bir “kurtarıcı” mekanik değil, çatıda karşılaşmayı ve koleksiyonu kişiselleştiren sevimli bir eşlikçi olsun.
+
+1. **Karaköy yağmurluğu — 60 pul:** Parlak sarı silueti, İstanbul yağmurunda amcayı uzaktan tanınır yapar.
+2. **Vapurcu kasketi — 75 pul:** Küçük, ikonik bir başlık; oyun sonu kartında hemen seçilir.
+3. **Kadıköy çizgili atkısı — 90 pul:** Renkli, gündelik ve kıyafetlerle kolay eşleşir.
+4. **Martı desenli çapraz çanta — 100 pul:** Şehirli, paylaşılabilir bir aksesuar; koşu boyunca sallanır.
+5. **Mavi emaye termos — 110 pul:** “Çay ısmarla” temasını fiziksel bir karakter aksesuarına bağlar.
+6. **Kiremit rengi yelek — 120 pul:** Amcaya farklı bir renk paleti ve daha sıcak bir mahalle görünümü verir.
+7. **Pencere önü tekiri — 150 pul:** Her kulede kısa bir kuyruk hareketiyle görünür; kedili oyuncular için imza eşlikçi olur.
+8. **Vapur iskelesi kedisi — 170 pul:** Koyu denizci renkleri ve beyaz patileriyle diğer kediden belirgin biçimde ayrılır.
+9. **Simitçi önlüğü görünümü — 190 pul:** Amcayı İstanbul’un günlük hayatına bağlayan, mizahi bir karakter görünümü sunar.
+10. **Boğaz mavisi takım — 240 pul:** Daha özel ve tam bir görünüm; oyun sonu kartında güçlü bir koleksiyon hedefi olur.
+
+Kediler için oyuncuya “bunu istiyorum” dedirten şey, yalnızca kedi resmi değil; her birinin kendine özgü deseni, adı ve çatılarda görünen küçük kişiliği olmalı. İlk sürümde kediler yeni kural, görev veya mama ihtiyacı getirmesin.
+
+### 3. Gerçek para
+
+Önerim, **doğrudan görünen kozmetik satışları**, küçük bir başlangıç paketi ve istenirse reklam ödülü. Apple fiyat noktaları çok sayıda ve ülkeye göre yerelleştiriliyor; aşağıdaki ABD dolar karşılıkları yaygın örnek kademelerdir, Türkiye fiyatı olarak sabitlenmemelidir. [Apple’ın fiyat belirleme açıklaması](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/set-a-price-for-an-in-app-purchase/)
+
+- **Başlangıç paketi — $1.99–$2.99:** Belirli bir kıyafet + kedi + bir miktar Pati Pulu; içerik ve değer satın almadan önce açıkça yazsın.
+- **Doğrudan kozmetik — $0.99–$4.99:** Tek kıyafet, aksesuar veya kedi; oyuncu rastgele sonuç beklemesin.
+- **Pati Pulu paketi — $0.99–$4.99:** Yalnızca katalogdaki bilinen ürünleri daha erken almak için; temel içerik ücretsiz oynanışla da kazanılabilsin.
+- **İsteğe bağlı ödüllü reklam:** Tur sonunda kazanılan pulları bir kez ikiye katlama teklifi; reddedilince ceza veya tekrar eden baskı olmasın.
+- **Reklamı kaldır — şu an önermiyorum:** Zorunlu reklam eklenmeyecekse kaldırılacak bir şey de yok. İleride zorunlu reklam konursa tek seferlik bir kaldırma seçeneği eklenebilir.
+
+Bugünkü “çay ısmarla” ürünü rozet veriyorsa, bunu bağış gibi sunmak yerine içeriği ve fiyatı açık bir dijital kozmetik paketi olarak tanımlayın; dijital içerikle bağlantılı satın alımlar için Apple uygulama içi satın alma kurallarını kontrol edin. [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+
+### 4. Denge
+
+**Tasarım tahmini:** Ortalama bir turda 10–15 pul kazanıldığı ve ilk ürünün 60 pul olduğu varsayılırsa ilk kozmetik yaklaşık **4–6 turda** alınır. Bu hesap, her inişte 1 pul ve bazı başarılı uzun/kenar inişlerinde bonus varsayımına dayanıyor; gerçek tur uzunluğu bilinmediği için telefon testinde ayarlanmalı.
+
+İlk 10 ürünün toplamı yaklaşık 1.300 pul olur; 12–15 pul/tur varsayımıyla kataloğun çoğu **yaklaşık 60–85 tur** ister. Ödeme, kozmetiği daha erken alma veya isteğe bağlı reklamla bir tur ödülünü artırma kolaylığı sağlar; daha yüksek kuleye çıkma ya da ölümü geri alma gücü vermez.
+
+### 5. Örnekler
+
+- **Crossy Road:** Tur sırasında para toplama ve karakter koleksiyonu, tek dokunuşlu döngüye uzun vadeli bir hedef ekliyor; Byzantion için ders, koleksiyon hissini almak, ücretli rastgele makineyi almamak. [App Store sayfası](https://apps.apple.com/us/app/crossy-road/id924373886), [oyunun reklam yaklaşımına dair geliştirici röportajı](https://www.gamedeveloper.com/business/how-i-crossy-road-i-made-1-million-from-video-ads)
+- **Alto’s Odyssey:** App Store açıklaması oyunu reklamsız ve uygulama içi satın alımsız premium deneyim olarak sunuyor; atmosfer ve sanat yönetiminin kendi başına değer olabileceğini gösteren bir kalite çıtası. [App Store sayfası](https://apps.apple.com/us/app/altos-odyssey/id1182456409)
+- **Subway Surfers:** Koşu sırasında coin toplama ve karakter/tahta koleksiyonu var; düzenli sezon teklifleri de kullanılıyor. Byzantion, bu yapıdan görsel koleksiyonu alıp zaman baskısı ve sürekli teklif yoğunluğunu almamalı. [Coin sistemi](https://sybo.helpshift.com/hc/en/5-subway-surfers/faq/147-coins/), [sezon teklifleri](https://sybo.helpshift.com/hc/en/5-subway-surfers/faq/153-seasonal-offers/)
+- **Jetpack Joyride:** Geniş bir satın alma kataloğu var; App Store’daki bazı güncel yorumlar sık reklamların oyunu bozduğundan yakınıyor. Bu, reklamsız oynamayı ücretli avantaj gibi hissettirecek sıklığa çıkmama uyarısı. [App Store sayfası](https://apps.apple.com/us/app/jetpack-joyride/id457446957)
+- **Stack ve Spring Ninja:** Basit, tekrar edilen tek hareketin skor hedefi tek başına uzun vadeli amaç kurmayabilir; Byzantion’daki Pati Pulu döngüsü bu boşluğu doldurmalı, atlayış hissinin yerine geçmemeli.
+- **İtibar riski örneği:** Star Wars Battlefront II’nin ücretli rastgele sandıkları ve ilerleme sistemi ciddi tepki gördü; Apple da ücretle rastgele sanal eşya sunuluyorsa olasılıkların satın almadan önce açıklanmasını istiyor. Byzantion’da ücretli sandık hiç açmayın; doğrudan ürün satın alın. [Tepki ve satın alımların kapatılması](https://arstechnica.com/gaming/2017/11/after-fan-outcry-ea-kicks-real-money-purchases-out-of-battlefield-ii/), [Apple kuralı](https://developer.apple.com/app-store/review/guidelines/)
+
+### 6. İlk sürüm: en küçük çalışan paket
+
+1. Tek para birimi: **Pati Pulu**; iniş başına temel ödül, uzun atlayış ve kıl payı iniş bonusu.
+2. Dükkânda 10 doğrudan satın alınan kozmetik; kediler eşlikçi ve görünüş öğesi.
+3. İlk ürün 60 pul; fiyat ve kazanım, gerçek telefon turlarında ayarlanır.
+4. Tek gerçek para teklifi: içeriği açık bir başlangıç paketi; isteyen oyuncuya tur sonunda bir kez ödüllü reklam seçeneği.
+5. Ücretli rastgele sandık, zorunlu reklam, sınırlı süre baskısı, ölümden kurtarma ve atlayış avantajı yok.
+
+Bu sistem gelir getirebilir, ancak gelir miktarı için oyuncu sayısı, geri dönüş ve satın alma verisi gerekir; elimizde bunlar olmadığı için gelir tahmini uydurmak doğru olmaz. [Önceki Byzantion kararları](#), kedi kurtarmanın ve zıplama fiziğini değiştirmenin istenmediği yönündeydi.
+
+

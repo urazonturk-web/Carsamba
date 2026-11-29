@@ -1,0 +1,376 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/AMAC-GELIR-2026-11-29
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22664-3c06-7450-a490-aa15f295f9af
+--------
+user
+# Byzantion — tur: "Amaç + gelir" (2026-11-29)
+
+## Oyun bugün
+- Telefon oyunu. İstanbul'da, deniz kıyısında yaşlı bir amca kuleden kuleye zıplıyor.
+- Ekrana basılı tutup bırakıyorsun; ne kadar uzun basarsan o kadar uzağa sıçrıyor.
+- Her kule puan getiriyor. Düşünce oyun bitiyor.
+- Çatılarda kediler var.
+- Oyunda tek satış var: oyun bittikten sonra "Amcaya çay ısmarla". Üç kademeli bir bağış; yalnızca rozet veriyor.
+
+## Sorun
+Oyun bugün "Spring Ninja etkisi" taşıyor: aynı bas-bırak mekaniği, amaçsız sonsuz tekrar. Oyuncu birkaç turdan sonra bırakıyor. Oyunda bir amaç ve ilerleme yok.
+
+Kedi ya da başka bir öğe eklemenin TEK amacı şu: oyuncuya bir amaç kazandırmak. Bu amaç hem iyi vakit geçirtecek hem de para kazandıracak.
+
+## Stüdyonun hedefleri (üçü birden)
+1. **İyi oyun ve takdir.** Oynayanlar beğensin, yorum yazsın.
+2. **İkinci oyun için itibar.** "Bu stüdyonun oyunları oynanır" izlenimi bırakmalı. Açgözlü, sinir eden ya da kandıran bir para sistemi bu itibarı yakar.
+3. **Gelir.** Stüdyonun şu an hiç geliri yok ve aylık giderleri var. Oyun gerçekten para kazanmalı.
+
+## Kullanıcının istediği yön
+- **Toplama:** Zor atlayışlarda ve belirli yerlerde altın ya da benzeri bir şey toplanıyor.
+- **Harcama:** Toplananla yeni kıyafet, karakter, aksesuar ya da yeni bir kedi alınıyor.
+- **Satış:** Sonra bunlar gerçek parayla da satılıyor: altın, kıyafet, aksesuar, kedi ya da başka bir şey.
+
+## Önceki araştırmadan bilinenler
+- Ölüm oyuncunun suçu olmalı. Kurtaran ya da kural değiştiren kedi istenmiyor.
+- Yeniden başlama anında olmalı. Ölümden sonra bekletme yok.
+- Zorunlu görev, mama toplama ve ayrı tur denendi, beğenilmedi.
+- Zıplama fiziği değişmeyecek.
+
+## Görev
+1. **Para birimi.** Oyunun kendi para birimi ne olsun? İstanbul'a ve kediye uygun olmalı. Nerede ve nasıl toplanıyor? "Zor atlayış", "belirli yerler" ve "kıl payı iniş" gibi anları somut yaz. Ekranda ne oluyor?
+2. **Dükkân.** Ne satılıyor?
+   - Kıyafet, aksesuar, karakter, kedi ya da başka bir şey olabilir.
+   - Her biri oyuncuya neden "bunu istiyorum" dedirtir?
+   - Kedi bu düzende nasıl bir amaç oluyor?
+   - İlk 10 ürünü listele.
+3. **Gerçek para.**
+   - Ne satılmalı? Seçenekler: altın paketi, tek seferlik "reklamı kaldır", başlangıç paketi, sezon/kartpostal setleri, ödüllü reklam.
+   - Fiyat aralığını App Store'un yaygın kademeleriyle yaz.
+   - Neyi ASLA yapmamalıyız ki itibar yanmasın?
+4. **Denge.** Ücretsiz oyuncu ne kadar sürede ilk ürünü alır, ne kadar sürede çoğunu alır? Tahminin gerekçesini yaz. Para ödeyen oyuncu neyi hızlandırır?
+5. **Örnekler.** Bunu iyi yapan oyunlar hangileri ve ne yapıyorlar? Örnek: Crossy Road (karakter makinesi), Alto, Jetpack Joyride, Stack, Spring Ninja, Subway Surfers. İtibar yakan örnekler de var mı?
+6. **İlk sürüm.** En küçük ama gerçekten para kazanabilecek ilk sürüm hangisi? En fazla 5 maddeyle yaz.
+
+## Kurallar
+- Türkçe yaz.
+- Kısa yaz: her madde en fazla 3 cümle.
+- Uydurma istatistik yok. Kaynak gösterebiliyorsan göster.
+- Kumar gibi işleyen sandık sistemi (para ödenip rastgele ürün çıkması) önerirsen, Apple kurallarını ve itibar riskini açıkça yaz.
+- Film ya da çizgi roman karakter adı, din motifi ve Arapça ünlem yok.
+- Dosya ya da kod değiştirme.
+
+## Senin bakış açın
+Mobil oyun ekonomisi tasarımcısı gözüyle bak: para birimi, kaynağı ve harcandığı yer, fiyatlar, ödüllü reklam ve ilk 7 günde ilerleme.
+Web araması yapabilirsin; kaynak adını yaz.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Bu öneriyi Byzantion’un önceki oyun kararlarıyla tutarlı tutacağım; önce ilgili proje hafızasını ve Carsamba atölye yönergesini kontrol edip, ardından güncel mağaza kuralları ve oyun örneklerini kaynaklardan doğrulayacağım. Dosya veya kod değiştirmeyeceğim.
+exec
+/bin/zsh -lc 'rg -n -i "Byzantion|ked|amaç|gelir|coin|para birimi|oyun ekonomisi" /Users/bekirurazonturk/.codex/memories/MEMORY.md' in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/AMAC-GELIR-2026-11-29
+ succeeded in 0ms:
+1:# Task Group: Carsamba Peşimdeki Kedi and Tuttum rescue
+6:## Task 1: Peşimdeki Kedi prototype, animation and final
+15:- Peşimdeki Kedi, Tekir’in penceresi, 60f732f, cat scale, simulator, phone recording
+29:- Tuttum!, Şıp, kedi kurtarış, 9414e60, uzun ıska, 94233de, ölçek, eight poses
+41:- extensions/skysight/resources/2026-11-28T15-50-00-RheI-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-28T15-50-00-RheI-10min-memory-summary.md, updated_at=2026-11-28T15:50:00+00:00, previous idea round and blocked playtest) [skysight memory]
+46:- Peşimdeki Kedi, düşen kaybeder, Mama Payı, hedefli oyun, İstanbul kedisi, bab3d7b, altı editör, RAPOR.md, TESHIS.md, Super Mario Bros, Snow Bros, Superfrog, agent-device
+52:- The user rejected all ideas in the first goal-based round and requested a new brief and six editor opinions; when an editor had only read the brief because of an access block, the user asked to enable access and repeat the playtest. [Task 3] [skysight memory]
+53:- The user wanted the cat to affect gameplay directly and asked all editors for ideas, then criticized suggestions for deriving from their own example and questioned whether the brief constrained creativity. They rejected later rounds too and cited Super Mario Bros, Snow Bros and Superfrog as games they like; these are references, not approved mechanics. [Task 3] [skysight memory]
+140:- Byzantion, TestFlight, 1.0.0 (5), 1.0.0 (6), 1.0.0 (7), Arkadaşlar, Testing, App Store Connect, new frames
+155:- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+161:- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+165:- After seeing a glide pose, the user liked it but wanted an action that flows rather than looking like one frame; use screen recordings to evaluate movement. The user later asked all editors to assess harsh transitions and whether testers received changes. [Task 1][Task 2] [skysight memory]
+166:- When five added in-between drawings made the animation harsher, the user chose segmented animation; after seeing it on the phone, they strongly disliked the tangled limbs and proportions, accepted a return to the earlier package and a consistent six-frame sheet, and found the new result better. Show candidate poses and validate on the phone. [Task 1] [skysight memory]
+168:- After trying Martı Kaptı, the user selected “Fikir sarmadı” and asked whether the idea adds excitement; they proposed picking up an object in the air to switch suddenly to Kapalıçarşı rooftops and requested a drawing and similar creative ideas. Later, after a phone trial of the rooftop section, the user disliked it and chose “Evet, kapat”; completion of the requested disable was not observed. [Task 3] [skysight memory]
+172:- The user requested a fresh round with Arda after changing models and asked “hangisi daha güzel bir değerlendirme yapın”; compare alternatives against the stated goal and name a winner. For surprise and a different destination, reviewers chose Martı Kaptı; Çayı Dökmeden was the smaller mechanics experiment. This advisory comparison preceded phone testing and the user questioning the experience. Game briefs live in `Carsamba/frontend/ai_review_evidence/MERAK2-2026-11-27/` even when the active chat is the book workspace. [Task 3]
+175:- Claude's frame review attributed harshness to inconsistent head scale (reported about 20%), body, jacket and expressions. `oyun-olcegi.jpg` compares poses at game scale. Segmented animation was later tried and rejected on phone; the user approved a six-frame sheet and preferred its phone appearance. The reported landing bug read jump power after it reset on contact; saving the last jump power made crouch visible in simulator (`8e8354d`), and a later stand-up smoothing was simulator checked but initially untested on phone. Verify current code and actual device. [Task 1] [skysight memory]
+177:- Ada and Arda favored Çayı Dökmeden, a tea-glass landing choice that preserves jump physics and does not end the run on a spill. A later report said five of seven editors favored Martı Kaptı, with Sarnıç second; the user approved a two-day gray-box test. Proposed test: simple boxes, two slow buoys, reachability proof and phone assessment of unfair falls. Claude later reported the gray-box installed on phone and pushed as `2685c24`; simulator observed pickup, seagull transport, ship/container landings and scoring, and a script found no unreachable surface pairs in 40 ship sections. The user reported simit was hard to collect and the seagull did not pick up the character once collected. Claude subsequently reported v2 (`f0a2153`), three fixes, a larger simit and wider contact area; follow-up phone results were not observed. Moving-boat landing was not visually observed in simulator despite script reachability. Separate TestFlight 1.0.0 (7) is not evidence this prototype was uploaded. Later Kapalıçarşı art was generated and integration and phone installation reported; the user disliked the phone recording and requested disabling the section. The reported reachability test covered 2,000 surface pairs, but the section resembled the existing tower layout, fog obscured scenery, and the transition failed to convey arrival. The disable was in progress, not confirmed; inspect current code and device state. [Task 3] [skysight memory]
+242:- Edge balancing was reported implemented but not tested on a real edge landing. The approved slow-glide pose was later reported integrated, simulator checked and installed on the phone, but phone visual assessment had not yet occurred; seasonal outfit variants were unavailable. [Task 1] [skysight memory]
+254:- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+351:- On November 26, a later report said all four C2 cover updates were published in KDP; Amazon product-page appearance was still to be checked. Confirm both live states. [Task 1] [skysight memory]
+410:- The user asked for Istanbul's skyline to reflect the weather and season; after the snow scene looked pale, requested a lighter snow filter and considered the revision better. Verify the scene on the phone. [Task 1] [skysight memory]
+471:- Before integrating the winter and autumn atlas, the user asked for ideas to make the 12 facades more varied, such as changing rug patterns and placements. Check the current implementation and later corrections. [Task 2] [skysight memory]
+472:- The user asked how completion of Kıvılcım's work could be checked without needing to remind the coordinator. Follow through on active delegated work when authorized. [Task 1] [skysight memory]
+477:- Claude reported the snow atlas simulator-checked and installed on phone (`306603c`), then rain/snow neighborhood art integrated, simulator-checked, installed and pushed (`4426ca8`). Real snow-day phone appearance, a possible green seam remnant, orange cat in-game appearance, and two disabled window neighbors remained unverified or open; check current state. [Task 1] [skysight memory]
+478:- `MEVSIM-CEPHE-2026-11-24` covers 12 snow-free winter and 12 autumn cells. Claude later reported 24 facades integrated, simulator-checked, installed on phone and pushed as `ce57b08`; larger asset performance was unmeasured. The user’s phone video then showed cat inconsistencies and a rug in snow, and they approved a 16-drawing correction. Follow-up atlas/background work and Worklet and crow tests were reported; type check, simulator verification and the requested phone build/install were not evidenced as complete. Check `frontend/ai_review_evidence/TUTARLILIK-2026-11-24/DENETIM-LISTESI.md` and current state. [Task 2] [skysight memory]
+525:- The user noticed Adel's legs and torso looked too thick and asked all five editors to reassess and revise the artist message; compare full-body silhouette against the approved reference as well as face and hair. [Task 1][Task 2] [skysight memory]
+547:- extensions/skysight/resources/2026-11-24T11-40-00-OSfr-10min-memory-summary.md (cwd=Öntürkler website, rollout_path=extensions/skysight/resources/2026-11-24T11-40-00-OSfr-10min-memory-summary.md, updated_at=2026-11-24T11:40:00+00:00, temporary site pages checked) [skysight memory]
+564:- Site archive and SQL backup were saved from WhatsApp; verify files and contents. The gallery was reported to show nine photos on desktop and later received work names and districts; mobile was not checked in that review. [Task 1] [skysight memory]
+565:- On November 25 Claude reported the main domain and www connected via Cloudflare DNS, six pages and HTTPS checked, Search Console domain property verified by TXT and sitemap submitted; the user visited the site. Registrar transfer completion was not directly observed. Verify current registrar and live DNS state. [Task 1] [skysight memory]
+586:- The user requested an open assessment of the video’s tools and asked the editor workflow to check the game manager’s work to avoid duplication. [Task 1] [skysight memory]
+590:- Claude reported repository checks and editor reviews, user approval to try Claudex Loop and project-local installation; the first real task was still pending at that point. Advertised performance numbers were attributed to tool authors, not validated for this project. Later Claude corrected the report: a local Whisper large-v3-turbo model worked on a short Turkish clip but misspelled a proper name. Verify current setup and reports. [Task 1] [skysight memory]
+629:- After phone testing, the user disliked the neighborhood sounds and some timing, reported late-game stutter and repetitive crow motion, and requested a visible arms-and-legs-spread falling reaction. Use device feedback to guide the next iteration. [Task 1] [skysight memory]
+657:- For parallel editor work the user asked to check the game manager so the same work is not repeated. [Task 1] [skysight memory]
+719:- Window scaling and cat placement on the cumba ledge were revised after phone video feedback. A later video review reported skull behavior, cat, windows and aunt looked correct; the leaderboard was not opened in that video. The earlier installed build was reported uncommitted; check current Git state. [Task 1] [skysight memory]
+802:- Do not claim raster PNGs are layered, unchanged pixels are locked, or a current production master exists without file-structure evidence. Stop prompt-only full-scene iterations after the V4–V8 plateau; obtain editable/separable source or a separately authorized controlled compositor route. [Task 1]
+832:- game-over freeze, oyun sonu, sıralama, iOS 26, Game Center, ByzantionGameCenterModule.swift, worklet, telefon
+836:- The user disliked the new written dialogue, liked the women appearing from buildings, and asked for their proportions to be corrected; obtain editor input on rescaling windows. [Task 1] [skysight memory]
+840:- A game-over video showed a stationary 12-point card. An old leaderboard invisibly blocking touches on iOS 26 was a hypothesis, not a confirmed diagnosis; no crash log and no Game Center account in simulator prevented reproduction. A change to `ByzantionGameCenterModule.swift`, typecheck/worklet test and phone installation were reported; opening and closing rankings then replaying on phone remained unverified, and no commit was reported. Verify current checkout and device. [Task 2] [skysight memory]
+841:- Two editors reportedly found written bubbles distracting during fast jumping. The user chose the 1.4× teyze preview; later phone video showed inconsistent scale across columns and cats too small. Claude reported fixing both relative to amca, omitting teyze on towers too narrow for the cumba, testing two towers in simulator and installing `TEYZE + KEDI SABIT BOY` on phone. The revised phone appearance and reaction pose were not yet tested; verify checkout, commit and device. [Task 1] [skysight memory]
+888:- For T118 the user asked to consider the children’s height difference and chose the third trial as closest to BOOK-01 for both faces; treat this as direction, not canon approval. [Task 3] [skysight memory]
+896:- Later T118i fifth trial retained B composition; five reviewers reportedly scored Alpi ≥9 and Adel ≥9 from four reviewers (one 8.8). User liked it but requested Alpi ear correction; five editors reportedly approved the local correction and it became a BOOK-02/03 scene-direction reference, not automatically master v2 canon. Verify reports and canon decision. User paid rvshiro 2,000 TL for both full-body figures, Bionluk #2335725; full brief and references reportedly sent. Check delivery/current terms before follow-up. [Task 3] [skysight memory]
+901:- Incremental review of isolated features missed cumulative face drift and led to paid rework; compare the whole face against BOOK-01 every round. V2 masked hair better but likeness plateaued and the continuation stop rule was not met across both characters; stop local warping, do not make V3, transfer to other angles, or use V2 as master or scene input. [Task 1]
+929:- özel gün, balkon seyircileri, çatı kedileri, OZEL-GUN-2-preview, sekiz-gorsel.jpg, RAPOR.md, diyalog, video
+933:- The user asked to compare menu, gameplay and game-over on available simulators, and prioritized fixing late weather data before choosing iPad portrait lock. [Task 1] [skysight memory]
+1009:- The user said there was no budget to outsource the whole book: later BOOK-02/03 scenes should be made internally from character masters, with at most one external full-body reference considered. They asked whether 1,500 TL could be proposed instead of 2,000 TL; this was not an approved order. [Task 3] [skysight memory]
+1065:scope: Byzantion game-over share card and November 18 GitHub Desktop push.
+1078:- Paylaşım kartpostalı, ShareCard.tsx, JPEG, iOS share sheet, WhatsApp, d12848d, GitHub Desktop, ios/ untracked
+1083:- After terminal GitHub authentication and `gh` were unavailable, the visible Claude status reported GitHub Desktop pushed `b01bf04`, `64a2a4d`, and `d12848d` to remote `main`; this updates prior unpushed notes. Some `ios/` files were untracked and outside the commit, so a clean Desktop view does not prove those assets were included. Verify remote and current checkout. [Task 1] [skysight memory]
+1110:- A later project status reported nine rain-coat poses integrated with seasonal changes in local commit d12848d; on November 18 Claude reported it pushed via GitHub Desktop; ios/ was not tracked and some iOS assets/settings were outside the commit. Verify checkout and device results. [Task 1] [skysight memory]
+1112:# Task Group: Byzantion weather, winter effects and startup feedback
+1130:- Byzantion, WeatherKit, istanbul.ts, WeatherLayer.tsx, b01bf04, bere, atkı, kar, seasonal backgrounds, physical phone
+1141:- BYZANTION, splash, blue screen, character head, temperature separator, battery, 21%
+1158:- For real İstanbul weather, the selected direction was a visual atmosphere layer that does not change gameplay; the user asked to assess seasonal clothes and weather effects on backgrounds and columns. [Task 1] [skysight memory]
+1160:- The user requested “BYZANTION” and the character’s head on the blue startup screen, battery response below 21% instead of 15%, and flagged an ambiguous temperature minus sign; verify implementation. [Task 2] [skysight memory]
+1198:- Later status reported updates submitted for four books and “Updates in review”; French keywords and third category were submitted, but the description was left unchanged because two sentences shared an opening. Elise was asked for a non-repetitive final with age 3–7 only once, at outputs/t106c-elise-fr-aciklama-final-v1.md. Verify the report and live KDP. [Task 1] [skysight memory]
+1205:# Task Group: Byzantion three-bridge route, postcards and multiplayer testing
+1263:- Phone and simulator using the same Apple account blocked a two-person friend test; use distinct accounts/devices and verify the receiving side. [Task 2] [skysight memory]
+1299:- Arda, Ada, Deniz and Bora were assigned independent review of the single grayscale preview. Historical feedback included smaller eyes and simpler hair; the later T114 face-drift lesson supersedes eye-reduction guidance. Profile chin, ponytail volume and rear hair connection could not be checked from one view. [Task 1] [skysight memory]
+1369:# Task Group: Byzantion Game Center and one-step difficulty adjustment
+1389:- Byzantion, Game Center, 362ba26, TestFlight, Arkadaşlar, 1.0.0 (3), src/game/config.ts, difficulty, typecheck
+1393:- After the harder build, the user disliked its early difficulty and requested an easier path through the first stop, then gradual difficulty by stop; assess two-player online play and an airborne skull power-up changing landing-platform size about 10% for 15 seconds, with the timer paused while waiting. These were requests for evaluation, not approved implementation. [Task 1] [skysight memory]
+1402:- Alternating column removal risked unsolvable sections. A later session reported all jumps feasible in a 30-game/90-tower simulation and installation of the release build labeled `ZORLUK 1 + GAME CENTER` on the phone. At that point typecheck, real-device play, commit and TestFlight build 4 were not evidenced; the later phone test is described above, and the other items still need verification. [Task 1] [skysight memory]
+1433:- T98n local preflight checked 34 pages, embedded fonts, page boxes and at least 300 ppi; minimum text/folio margins exceeded 27 pt. `outputs/t98n-rana-son-teknik-v1.md` records separate interior and cover PASS; local checks do not substitute for Previewer. Page 4 has a custom layout; measure glyph bounds and text-to-folio clearance. Check uncropped source art and spread context before calling an image/text mismatch. [Task 1]
+1462:- HTTPS timed out in the review tool while HTTP worked; this does not establish a universal visitor HTTPS failure. Workspace title is `ÖNTÜRKLER – 04 Web Sitesi & Reklam`; public or paid actions require scoped approval. [Task 1]
+1481:- User first asked for a structural summary and approval before analysis, then authorized “bütün sayfaları tek tek incele ... hiç bir değişiklik yapma bana rapor olarak sun.” Respect the actual stage and keep the live workbook unchanged. It is updated daily by bookkeeping; pin a fresh version each run. [Task 1]
+1621:- rollout_summaries/2026-10-28T09-10-58-tirW-add_machinery_equipment_to_corporate_profile.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-28/sen-in-aat-ve-altyap-sekt, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/10/28/rollout-2026-10-28T12-10-58-01a181c6-e54a-7570-8231-ad79aa660f34.jsonl, updated_at=2026-11-02T09:28:53+00:00, source-attributed 26-record inventory added; v04 PDF/DOCX rendered and checked)
+1635:- `work/editorial_profile.py` generates `outputs/onturkler-insaat-kurumsal-profil-v04.pdf`; `work/build_profile_docx_9.py` generates `.docx`. Both final rendered outputs were checked at 9 pages; retain previous versions. [Task 1]
+1668:- v11 had no mandatory science correction. Keep Microraptor feathered/four-limbed and color uncertain; keep Ankylosaurus body armor and tail club correct; Patagotitan reads as a long-necked/tail giant sauropod without unsupported exact size claims. Cross-era dinosaurs and the camera mechanism remain magical fiction. [Task 1]
+1737:- Adding a public Instagram URL is not Meta Facebook–Instagram account linking. The actual connection was intentionally left incomplete when a personal account was suggested; do not report it as linked. [Task 1]
+
+exec
+/bin/zsh -lc "sed -n '155,180p' /Users/bekirurazonturk/.codex/memories/MEMORY.md && cat /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/.claude/skills/carsamba-studio/SKILL.md" in /Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend/ai_review_evidence/AMAC-GELIR-2026-11-29
+ succeeded in 0ms:
+- rollout_summaries/2026-10-31T07-58-27-4weH-byzantion_ideation_and_t121_adel_reviews.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=/Users/bekirurazonturk/.codex/sessions/2026/11/27/rollout-2026-11-27T11-49-55-01a190f7-94bd-70b0-bb8d-f31c5741de1f_01a21c32-690a-7192-bc55-0ec4409ef9fe.jsonl, updated_at=2026-11-28T15:51:44+00:00, thread_id=01a190f7-94bd-70b0-bb8d-f31c5741de1f)
+- extensions/skysight/resources/2026-11-27T19-00-00-zJkx-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T19-00-00-zJkx-10min-memory-summary.md, updated_at=2026-11-27T19:00:00+00:00, phone review and requested disable) [skysight memory]
+- extensions/skysight/resources/2026-11-27T18-40-00-cMkl-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-27T18-40-00-cMkl-10min-memory-summary.md, updated_at=2026-11-27T18:40:00+00:00, art and integration) [skysight memory]
+
+### keywords
+
+- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+
+## User preferences
+
+- After seeing a glide pose, the user liked it but wanted an action that flows rather than looking like one frame; use screen recordings to evaluate movement. The user later asked all editors to assess harsh transitions and whether testers received changes. [Task 1][Task 2] [skysight memory]
+- When five added in-between drawings made the animation harsher, the user chose segmented animation; after seeing it on the phone, they strongly disliked the tangled limbs and proportions, accepted a return to the earlier package and a consistent six-frame sheet, and found the new result better. Show candidate poses and validate on the phone. [Task 1] [skysight memory]
+- For new game experiences, preserve the core jumping mechanic; the user rejected the ferry-token time/place transition and requested fresh ideas with Ada and Arda and comparison with the game manager's proposal. [Task 3] [skysight memory]
+- After trying Martı Kaptı, the user selected “Fikir sarmadı” and asked whether the idea adds excitement; they proposed picking up an object in the air to switch suddenly to Kapalıçarşı rooftops and requested a drawing and similar creative ideas. Later, after a phone trial of the rooftop section, the user disliked it and chose “Evet, kapat”; completion of the requested disable was not observed. [Task 3] [skysight memory]
+
+## Reusable knowledge
+
+- The user requested a fresh round with Arda after changing models and asked “hangisi daha güzel bir değerlendirme yapın”; compare alternatives against the stated goal and name a winner. For surprise and a different destination, reviewers chose Martı Kaptı; Çayı Dökmeden was the smaller mechanics experiment. This advisory comparison preceded phone testing and the user questioning the experience. Game briefs live in `Carsamba/frontend/ai_review_evidence/MERAK2-2026-11-27/` even when the active chat is the book workspace. [Task 3]
+
+- The reported sequence progressed from glide to launch and dive (`cff367c`), then a no-new-drawing smoothing package (`9e2a900`); the user still saw harsh transitions. Five additional frames were reportedly integrated with clean type checking, but the 30 fps simulator recording ended in a fall, so landing squash was not verified; phone performance was not measured. Dirty/clothed variants still used old poses. [Task 1] [skysight memory]
+- Claude's frame review attributed harshness to inconsistent head scale (reported about 20%), body, jacket and expressions. `oyun-olcegi.jpg` compares poses at game scale. Segmented animation was later tried and rejected on phone; the user approved a six-frame sheet and preferred its phone appearance. The reported landing bug read jump power after it reset on contact; saving the last jump power made crouch visible in simulator (`8e8354d`), and a later stand-up smoothing was simulator checked but initially untested on phone. Verify current code and actual device. [Task 1] [skysight memory]
+- Build 5 excluded the later frames. Build 6 reached Testing; a snapshot showed one of six friends had updated. Claude later reported build 7, including landing smoothing, Testing in Arkadaşlar and notifications sent. Verify current build and individual installs separately. [Task 2] [skysight memory]
+- Ada and Arda favored Çayı Dökmeden, a tea-glass landing choice that preserves jump physics and does not end the run on a spill. A later report said five of seven editors favored Martı Kaptı, with Sarnıç second; the user approved a two-day gray-box test. Proposed test: simple boxes, two slow buoys, reachability proof and phone assessment of unfair falls. Claude later reported the gray-box installed on phone and pushed as `2685c24`; simulator observed pickup, seagull transport, ship/container landings and scoring, and a script found no unreachable surface pairs in 40 ship sections. The user reported simit was hard to collect and the seagull did not pick up the character once collected. Claude subsequently reported v2 (`f0a2153`), three fixes, a larger simit and wider contact area; follow-up phone results were not observed. Moving-boat landing was not visually observed in simulator despite script reachability. Separate TestFlight 1.0.0 (7) is not evidence this prototype was uploaded. Later Kapalıçarşı art was generated and integration and phone installation reported; the user disliked the phone recording and requested disabling the section. The reported reachability test covered 2,000 surface pairs, but the section resembled the existing tower layout, fog obscured scenery, and the transition failed to convey arrival. The disable was in progress, not confirmed; inspect current code and device state. [Task 3] [skysight memory]
+
+## Failures and how to do differently
+
+---
+name: carsamba-studio
+description: Carsamba oyununda çalışma düzenini standardize eder — hangi görevin hangi "atölye"ye ait olduğunu, karar/kanıt kayıtlarının nereye yazılacağını ve hangi sınırların değiştirilemeyeceğini belirler. GORSEL-*, DIYALOG-*, GAME_STUDIO.md, AI_REVIEW.md ile ilgili herhangi bir Carsamba görevine başlarken, ya da hangi atölyenin sorumlu olduğu belirsizse kullan.
+---
+
+# Carsamba Studio — çalışma düzeni
+
+Bu beceri **genel bir agent paketi değildir**; yalnızca bu proje (Carsamba) için rol/kayıt/sınır tanımlarını tek yerde toplar. Yeni bir kod, asset veya davranış üretmez — mevcut çalışma biçimini standardize eder.
+
+## Dört atölye
+
+- **Atölye** — kod ve entegrasyon (fizik, oynanış, UI, asset'lerin koda bağlanması). Ana geliştirici rolü budur.
+- **Görsel** — asset üretimi (sprite, arka plan, çevre elemanları). Asset'i üretmez, üretilmiş asset'i teslim alıp **entegre eder**.
+- **Diyalog** — metin/yazı (oyun içi replikler, bildirimler, kopya metni). `src/game/copy.ts` gibi merkezi sabitlere yazılır.
+- **Antigravity** — salt-okunur QA/tanı. Kod değiştirmez; yalnız okur, ölçer, teşhis eder (örn. koordinat/render zinciri incelemesi). Bulgusu bir sonraki adımı belirler, kendisi düzeltme yapmaz.
+
+Bir görev hangi atölyeye aitse yalnız onun sınırları içinde kal; diğer atölyelerin açık görevlerine, dosyalarına veya kararlarına müdahale etme.
+
+## İki kayıt dosyası, iki farklı amaç
+
+- **`GAME_STUDIO.md`** — karar ve kapsam kaydı: hangi görsel/diyalog/tasarım kararı alındı, hangi aşamadayız, sıradaki teslim ne. `TESLIM_HAZIR:` satırları buraya yazılır (bkz. aşağıdaki kural).
+- **`AI_REVIEW.md`** — teknik kanıt kaydı: ölçüm, kod değişikliği, test sonucu, açık risk. Fizik/matematik incelemeleri için ayrıca `physics-evidence` becerisindeki yöntemi kullan (gerçek kodu çalıştır, gözlem/ölçüm/varsayım/simülasyon ayrımını koru).
+
+İkisini karıştırma: bir karar `AI_REVIEW.md`'ye, bir ölçüm/kanıt `GAME_STUDIO.md`'ye yazılmaz.
+
+## TESLIM_HAZIR satırı
+
+Bir iş **gerçekten bittiğinde** (ara ilerleme değil), `GAME_STUDIO.md`'nin SONUNA tek satır ekle:
+
+```
+TESLIM_HAZIR: <görev kimliği> — <teslimin kısa adı ve dosya/rapor konumu>; <bekleyen kullanıcı kararı varsa belirt>.
+```
+
+Bu satır koordinasyon tarafının otomatik bildirim alması içindir.
+
+## Platform sırası
+
+Doğrulama ve kabul her zaman **önce iPhone, sonra Android** sırasıyla ilerler. Android henüz doğrulanmamışsa bunu açıkça "doğrulanmadı" diye belirt; iPhone sonucunu Android için de geçerliymiş gibi sunma.
+
+## Asset entegrasyonu kuralı
+
+Kullanıcı kabulü olmadan hiçbir asset seti **aktif** (gerçek render ağacına bağlı) hale getirilmez. Kullanıcı bir set için "kabul edildi" demeden onu placeholder olarak bile oyuna bağlama; mimariyi/planı hazırlamak serbesttir, asset'i bağlamak değildir.
+
+## Asset teslim raporu zorunlu alanları
+
+Bir asset entegre edildiğinde `AI_REVIEW.md` girdisinde şu dört alan bulunmalı:
+1. **Dosya** — hangi PNG/kaynak, nereden kopyalandı, nereye konuldu.
+2. **Ölçü/pivot** — piksel ölçüleri, pivot/ankor noktası, hangi yöntemle (alpha taraması, JSON) belirlendiği.
+3. **Katman** — z-sırası, hangi bileşenin neyin önünde/arkasında çizildiği, karışım/geçiş yöntemi.
+4. **Risk** — bilinen sınırlama, cihazda doğrulanmamış nokta, olası yan etki.
+
+## Değişmeyen çekirdek (yeni kanıt olmadan)
+
+Şunlar bir görevin doğal kapsamı içinde bile **varsayılan olarak değişmez**; değiştirmek için ayrı, açık kullanıcı onayı ve yeni kanıt/ölçüm gerekir:
+- fizik sabitleri ve formülleri (`src/game/config.ts`, `jump.ts`, `landing.ts`)
+- collision / `footSoles`
+- procedural course üretimi (`procedural-course.ts`, `reference-course.ts`)
+- camera
+- charge → jump → landing matematiği (charge okuma, launch power hesabı, iniş tespiti)
+
+Bir görev bu dosyalardan birine dokunmayı gerektiriyor gibi görünüyorsa, önce durup kullanıcıya sor.
+
+## GORSEL-009 zorunlu kısıtları
+
+GORSEL-009 (veya onu genişleten bir görev) kapsamında:
+- Paralaks katmanları **ayrı PNG dosyaları** olarak gelir/entegre edilir (tek düzleştirilmiş görsel değil).
+- Kolon üstü **düz ve okunaklı** olmalı (karakterin iniş yaptığı yüzey net seçilebilir olmalı).
+- Kediler (veya benzer dekoratif hareketli öğeler) **çarpışma/iniş yolundan uzak** konumlandırılmalı; footSoles/iniş tespiti alanına görsel olarak bile girmemeli.
+
+## Commit/push/deploy
+
+**Commit ve push (GitHub):** kullanıcı talimatı (2026-11-23): "githubda bunun gibi işlemleri yapmak için benden onay bekleme". Doğrulanmış bir iş bitince onay beklemeden commit + push yapılır (push: GitHub Desktop; `git ls-remote origin main` ile doğrula) ve sonuç bildirilir. Yine de önce sorulur: force-push, push edilmiş geçmişi yeniden yazma, dal/etiket silme, gizli bilgi içeren dosyalar, büyük ham/üçüncü taraf içerik.
+
+**Deploy (TestFlight/App Store), para ve hesap işlemleri:** yalnızca kullanıcının o an açıkça istediği durumda; bir önceki onay sonrakine geçmez.
+
+web search: 
+web search: site:developer.apple.com App Store in-app purchase price points tiers 2026 Apple developer ...
+web search: 
+web search: Alto's Adventure free to play monetization one time purchase coins official game ...
+web search: 
+web search: 
+web search: 
+web search: site:halfbrick.com Jetpack Joyride missions coins outfits stash ...
+codex
+## 1. Para birimi: **Pati**
+
+Çatı kenarlarında görünen küçük, mavi **Pati pulları** toplanır; bunlar skor veya zıplama gücü vermez, yalnızca dükkânda harcanır. Normal ve güvenli inişlerde **+1**, uzun kule aralığını başarıyla geçip özel işaretli çatıya inince **+3**, çatının güvenli iç alanında kenara yakın inişte ek **+2** kazanılır. Pullar havada ya da inişten hemen sonra parlayıp sayaçta “+1 Pati” olarak görünür; kıl payı inişte “Kıl payı! +2” çıkar.
+
+Kedi veya pul hiçbir zaman ölümün önüne geçmez: erişilmesi imkânsız yere konmaz, pulu almak için zorunlu rota yaratılmaz ve düşüşte kaybedilmez. Yakın iniş bonusu yalnızca karakter çatıya güvenle bastıktan sonra verilir; zıplama fiziği değişmez.
+
+## 2. Dükkân: görünüş ve koleksiyon
+
+Kediler burada oyuncuya **biriktirip sahip olacağı, seçip göstereceği** koleksiyon hedefini verir: seçilen kedi çatılarda görünür ve kendine özgü bekleme/miyavlama animasyonuna sahip olur. Hiçbiri kurtarmaz, düşüş kuralını değiştirmez veya oynanış avantajı sağlamaz.
+
+| İlk 10 ürün | Fiyat | “Bunu istiyorum” nedeni |
+|---|---:|---|
+| Çizgili yelek | 30 Pati | Amcayı ilk bakışta değiştirir |
+| Örgü bere | 40 Pati | İstanbul kış görünüşü |
+| Renkli atkı | 50 Pati | Mevsimlik kombin |
+| Cep mendili ve gözlük seti | 60 Pati | Komik, belirgin siluet |
+| Yağmurluk | 70 Pati | Boğaz yağmuruna uygun görünüş |
+| Fes değil, desenli kasket | 80 Pati | Şehirli, farklı baş silueti |
+| Sarı tekir | 90 Pati | İlk kedi koleksiyonu hedefi |
+| Siyah-beyaz kedi | 130 Pati | Çatıda uzaktan seçilen kontrast |
+| Tombul gri kedi | 180 Pati | Farklı duruş ve animasyon |
+| Boğaz kedisi: beyaz, mavi tasmalı | 240 Pati | En pahalı, vitrinlik koleksiyon parçası |
+
+## 3. Gerçek para
+
+İlk ürünler için **doğrudan satın alma** sunun: örneğin 120 Pati **$0.99**, 300 Pati **$1.99**, 900 Pati **$4.99**; başlangıç paketi olarak özel kıyafet + 100 Pati **$1.99**. Bunlar ABD dolarında öneri fiyatlarıdır; Apple ülke mağazalarındaki yerel fiyatları temel bölge ve kur/vergi eşitlemesine göre ayarlayabildiğinden Türkiye fiyatını App Store Connect’te ayrıca kontrol etmek gerekir. [Apple fiyatlandırma rehberi](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/set-a-price-for-an-in-app-purchase)
+
+İsteğe bağlı ödüllü reklam, oyuncu isterse koşu sonunda Pati kazancını bir kez ikiye katlasın; reklamı reddetmek ödülü veya yeniden başlamayı geciktirmesin. Tek seferlik **“Reklamı kaldır” ($2.99–$4.99)** ancak oyuna sonradan geçiş reklamı eklenirse anlamlı olur; ilk sürümde zorunlu reklam koymam. Mevcut “Amcaya çay ısmarla” üç kademesi ayrı, isteğe bağlı destek ve rozet olarak kalabilir; **sezon/kartpostal setlerini** içerik üretim yükü nedeniyle sonraya bırakırım.
+
+**İtibarı korumak için:** para verip rastgele ürün çıkan sandık, zorunlu reklam, ölümden sonra bekletme, oynanış avantajı satan ürün, kaybolan/süresi dolan ücretli para, yanıltıcı indirim veya satın almaya iten sahte aciliyet kullanmayın. Apple, ücretli rastgele sanal ürünlerde olasılıkların satın almadan önce açıklanmasını istiyor; ayrıca kullanıcıyı kandıran veya istenmeyen satın almaya yönelten uygulamaları açıkça yasaklıyor. [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+
+## 4. Denge: ilk 7 gün ve devamı
+
+**Başlangıç tahmini:** ortalama bir koşuda 8–12 güvenli iniş ve işaretli çatılar/kenar bonuslarıyla yaklaşık **10 Pati** varsayıyorum; bu ölçülmüş veri değil, deneme sürümünde ayarlanacak tasarım varsayımıdır. İlk ürün 30 Pati olduğundan yaklaşık **3 koşuda** alınır; günde iki koşu oynayan biri ilk haftada yaklaşık 140 Pati biriktirip ilk üç ürünü seçebilir.
+
+İlk yedi ürün toplam 420 Pati; günde iki koşu varsayımıyla yaklaşık **üç haftada** alınabilir. Ödeme yapan oyuncu Pati veya başlangıç paketini alarak kozmetik koleksiyonunu hızlandırır; zıplama mesafesi, skor veya düşüşten kurtulma satın alamaz.
+
+## 5. Örneklerden alınacak dersler
+
+**Crossy Road**, kısa tekrar döngüsünü karakter koleksiyonuyla birleştiriyor; ödül makinesi heyecanlı olsa da kopya ödül ve reklam tekrarları itici olabilir, bu yüzden burada ürünleri doğrudan satmak daha güvenli. [Hipster Whale destek sayfası](https://www.hipsterwhale.com/crossy-road-support) [TIME incelemesi](https://time.com/3602328/crossy-road-iphone/)
+
+**Alto’s Odyssey** bir kez satın alınıp reklamsız oynanan bir karşı örnek; **Jetpack Joyride** ise görev, rütbe, para ve kostümü koşu hedeflerine bağlıyor. Byzantion için ilkinden sakin ve güven veren sunumu, ikincisinden kozmetik koleksiyon fikrini alın; görev sistemi eklemeyin. [Alto’s Odyssey App Store](https://apps.apple.com/us/app/altos-odyssey/id1182456409) [Jetpack Joyride App Store](https://apps.apple.com/us/app/jetpack-joyride/id457446957)
+
+**Stack** kısa ve tekrar oynanır, reklam kaldırma ve isteğe bağlı video ödülü kullanmış; eski bir çocuk uygulaması incelemesi reklamların oyun akışını bölebildiğini kaydediyor, bu yüzden Byzantion’da koşu aralarına zorunlu reklam koymayın. **Spring Ninja** ise mevcut sorununuzdaki tek mekanik/amaçsız tekrar için karşılaştırma noktası; **Subway Surfers** sezon jetonlarını karakter ve tahta gibi ödüllere bağlıyor, ama süreli sezonlar küçük stüdyoya sürekli içerik yükü getirir. [Stack incelemesi](https://childrenandmedia.org.au/app-reviews/apps/stack) [Subway Surfers etkinlik jetonları](https://sybo.helpshift.com/hc/en/5-subway-surfers/faq/149-event-coins/?p=web)
+
+Kötü örnek olarak ücretli rastgele ödül ve karmaşık sanal para dönüşümü, FTC’nin Genshin Impact hakkındaki şikâyet ve uzlaşmasında aldatıcı maliyet/olasılık ve çocuklara pazarlama endişeleriyle gündeme geldi. Ürünleri açıkça fiyatlandırmak bu itibar riskinden kaçınır. [FTC açıklaması](https://www.ftc.gov/news-events/news/press-releases/2025/01/genshin-impact-game-developer-will-be-banned-selling-lootboxes-teens-without-parental)
+
+## 6. İlk sürüm: küçük ve gelir denemesi yapabilir
+
+1. Pati’yi güvenli iniş, özel uzun atlayış ve güvenli kıl payı inişten kazandır; ölüm anında yeniden başlatmayı aynen koru.
+2. Yukarıdaki 10 ürünü dükkâna koy; kedileri yalnızca koleksiyon ve görünüş hedefi yap.
+3. Doğrudan Pati paketleri, bir başlangıç paketi ve mevcut çay desteğini sun; sandık ve zorunlu reklam ekleme.
+4. İsteğe bağlı ödüllü reklamı yalnızca koşu kazancını ikiye katlayan bir seçenek olarak dene.
+5. İlk haftada koşu başına Pati, ilk ürün süresi, dükkân dönüşümü, reklamı reddetme ve yorumları izle; gerçek gelir ve oyuncu tepkisi görülmeden daha fazla sistem ekleme.
+
+Önceki Byzantion denemelerinde kullanıcı yeni mekaniğin heyecan katıp katmadığını sorgulamış; simit toplamanın zor bulunması ve Kapalıçarşı çatısı bölümünün beğenilmemesi not edilmiş. Bu nedenle öneri, mevcut kule-zıplama döngüsüne küçük ve okunaklı toplama/kozmetik hedefi ekliyor; ürünün eğlence ve gelir etkisi yine oyuncu testinde doğrulanmalı. [Memory notu](<>)  
+
+
+tokens used
+59.700
+## 1. Para birimi: **Pati**
+
+Çatı kenarlarında görünen küçük, mavi **Pati pulları** toplanır; bunlar skor veya zıplama gücü vermez, yalnızca dükkânda harcanır. Normal ve güvenli inişlerde **+1**, uzun kule aralığını başarıyla geçip özel işaretli çatıya inince **+3**, çatının güvenli iç alanında kenara yakın inişte ek **+2** kazanılır. Pullar havada ya da inişten hemen sonra parlayıp sayaçta “+1 Pati” olarak görünür; kıl payı inişte “Kıl payı! +2” çıkar.
+
+Kedi veya pul hiçbir zaman ölümün önüne geçmez: erişilmesi imkânsız yere konmaz, pulu almak için zorunlu rota yaratılmaz ve düşüşte kaybedilmez. Yakın iniş bonusu yalnızca karakter çatıya güvenle bastıktan sonra verilir; zıplama fiziği değişmez.
+
+## 2. Dükkân: görünüş ve koleksiyon
+
+Kediler burada oyuncuya **biriktirip sahip olacağı, seçip göstereceği** koleksiyon hedefini verir: seçilen kedi çatılarda görünür ve kendine özgü bekleme/miyavlama animasyonuna sahip olur. Hiçbiri kurtarmaz, düşüş kuralını değiştirmez veya oynanış avantajı sağlamaz.
+
+| İlk 10 ürün | Fiyat | “Bunu istiyorum” nedeni |
+|---|---:|---|
+| Çizgili yelek | 30 Pati | Amcayı ilk bakışta değiştirir |
+| Örgü bere | 40 Pati | İstanbul kış görünüşü |
+| Renkli atkı | 50 Pati | Mevsimlik kombin |
+| Cep mendili ve gözlük seti | 60 Pati | Komik, belirgin siluet |
+| Yağmurluk | 70 Pati | Boğaz yağmuruna uygun görünüş |
+| Fes değil, desenli kasket | 80 Pati | Şehirli, farklı baş silueti |
+| Sarı tekir | 90 Pati | İlk kedi koleksiyonu hedefi |
+| Siyah-beyaz kedi | 130 Pati | Çatıda uzaktan seçilen kontrast |
+| Tombul gri kedi | 180 Pati | Farklı duruş ve animasyon |
+| Boğaz kedisi: beyaz, mavi tasmalı | 240 Pati | En pahalı, vitrinlik koleksiyon parçası |
+
+## 3. Gerçek para
+
+İlk ürünler için **doğrudan satın alma** sunun: örneğin 120 Pati **$0.99**, 300 Pati **$1.99**, 900 Pati **$4.99**; başlangıç paketi olarak özel kıyafet + 100 Pati **$1.99**. Bunlar ABD dolarında öneri fiyatlarıdır; Apple ülke mağazalarındaki yerel fiyatları temel bölge ve kur/vergi eşitlemesine göre ayarlayabildiğinden Türkiye fiyatını App Store Connect’te ayrıca kontrol etmek gerekir. [Apple fiyatlandırma rehberi](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/set-a-price-for-an-in-app-purchase)
+
+İsteğe bağlı ödüllü reklam, oyuncu isterse koşu sonunda Pati kazancını bir kez ikiye katlasın; reklamı reddetmek ödülü veya yeniden başlamayı geciktirmesin. Tek seferlik **“Reklamı kaldır” ($2.99–$4.99)** ancak oyuna sonradan geçiş reklamı eklenirse anlamlı olur; ilk sürümde zorunlu reklam koymam. Mevcut “Amcaya çay ısmarla” üç kademesi ayrı, isteğe bağlı destek ve rozet olarak kalabilir; **sezon/kartpostal setlerini** içerik üretim yükü nedeniyle sonraya bırakırım.
+
+**İtibarı korumak için:** para verip rastgele ürün çıkan sandık, zorunlu reklam, ölümden sonra bekletme, oynanış avantajı satan ürün, kaybolan/süresi dolan ücretli para, yanıltıcı indirim veya satın almaya iten sahte aciliyet kullanmayın. Apple, ücretli rastgele sanal ürünlerde olasılıkların satın almadan önce açıklanmasını istiyor; ayrıca kullanıcıyı kandıran veya istenmeyen satın almaya yönelten uygulamaları açıkça yasaklıyor. [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+
+## 4. Denge: ilk 7 gün ve devamı
+
+**Başlangıç tahmini:** ortalama bir koşuda 8–12 güvenli iniş ve işaretli çatılar/kenar bonuslarıyla yaklaşık **10 Pati** varsayıyorum; bu ölçülmüş veri değil, deneme sürümünde ayarlanacak tasarım varsayımıdır. İlk ürün 30 Pati olduğundan yaklaşık **3 koşuda** alınır; günde iki koşu oynayan biri ilk haftada yaklaşık 140 Pati biriktirip ilk üç ürünü seçebilir.
+
+İlk yedi ürün toplam 420 Pati; günde iki koşu varsayımıyla yaklaşık **üç haftada** alınabilir. Ödeme yapan oyuncu Pati veya başlangıç paketini alarak kozmetik koleksiyonunu hızlandırır; zıplama mesafesi, skor veya düşüşten kurtulma satın alamaz.
+
+## 5. Örneklerden alınacak dersler
+
+**Crossy Road**, kısa tekrar döngüsünü karakter koleksiyonuyla birleştiriyor; ödül makinesi heyecanlı olsa da kopya ödül ve reklam tekrarları itici olabilir, bu yüzden burada ürünleri doğrudan satmak daha güvenli. [Hipster Whale destek sayfası](https://www.hipsterwhale.com/crossy-road-support) [TIME incelemesi](https://time.com/3602328/crossy-road-iphone/)
+
+**Alto’s Odyssey** bir kez satın alınıp reklamsız oynanan bir karşı örnek; **Jetpack Joyride** ise görev, rütbe, para ve kostümü koşu hedeflerine bağlıyor. Byzantion için ilkinden sakin ve güven veren sunumu, ikincisinden kozmetik koleksiyon fikrini alın; görev sistemi eklemeyin. [Alto’s Odyssey App Store](https://apps.apple.com/us/app/altos-odyssey/id1182456409) [Jetpack Joyride App Store](https://apps.apple.com/us/app/jetpack-joyride/id457446957)
+
+**Stack** kısa ve tekrar oynanır, reklam kaldırma ve isteğe bağlı video ödülü kullanmış; eski bir çocuk uygulaması incelemesi reklamların oyun akışını bölebildiğini kaydediyor, bu yüzden Byzantion’da koşu aralarına zorunlu reklam koymayın. **Spring Ninja** ise mevcut sorununuzdaki tek mekanik/amaçsız tekrar için karşılaştırma noktası; **Subway Surfers** sezon jetonlarını karakter ve tahta gibi ödüllere bağlıyor, ama süreli sezonlar küçük stüdyoya sürekli içerik yükü getirir. [Stack incelemesi](https://childrenandmedia.org.au/app-reviews/apps/stack) [Subway Surfers etkinlik jetonları](https://sybo.helpshift.com/hc/en/5-subway-surfers/faq/149-event-coins/?p=web)
+
+Kötü örnek olarak ücretli rastgele ödül ve karmaşık sanal para dönüşümü, FTC’nin Genshin Impact hakkındaki şikâyet ve uzlaşmasında aldatıcı maliyet/olasılık ve çocuklara pazarlama endişeleriyle gündeme geldi. Ürünleri açıkça fiyatlandırmak bu itibar riskinden kaçınır. [FTC açıklaması](https://www.ftc.gov/news-events/news/press-releases/2025/01/genshin-impact-game-developer-will-be-banned-selling-lootboxes-teens-without-parental)
+
+## 6. İlk sürüm: küçük ve gelir denemesi yapabilir
+
+1. Pati’yi güvenli iniş, özel uzun atlayış ve güvenli kıl payı inişten kazandır; ölüm anında yeniden başlatmayı aynen koru.
+2. Yukarıdaki 10 ürünü dükkâna koy; kedileri yalnızca koleksiyon ve görünüş hedefi yap.
+3. Doğrudan Pati paketleri, bir başlangıç paketi ve mevcut çay desteğini sun; sandık ve zorunlu reklam ekleme.
+4. İsteğe bağlı ödüllü reklamı yalnızca koşu kazancını ikiye katlayan bir seçenek olarak dene.
+5. İlk haftada koşu başına Pati, ilk ürün süresi, dükkân dönüşümü, reklamı reddetme ve yorumları izle; gerçek gelir ve oyuncu tepkisi görülmeden daha fazla sistem ekleme.
+
+Önceki Byzantion denemelerinde kullanıcı yeni mekaniğin heyecan katıp katmadığını sorgulamış; simit toplamanın zor bulunması ve Kapalıçarşı çatısı bölümünün beğenilmemesi not edilmiş. Bu nedenle öneri, mevcut kule-zıplama döngüsüne küçük ve okunaklı toplama/kozmetik hedefi ekliyor; ürünün eğlence ve gelir etkisi yine oyuncu testinde doğrulanmalı. [Memory notu](<>)  
+
+
