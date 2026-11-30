@@ -397,7 +397,10 @@ const AnimatedImage = Animated.createAnimatedComponent(Image);
 const BG_SCROLL_TEST = true as boolean;
 const BG_SCROLL_RATIO = 0.45;
 const BG_SCROLL_TILES = 4;
-const BUILD_TAG = PERF_PROBE ? "" : CANLI_ON ? "CANLI YARIS v2 (GAME CENTER)" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
+// KC-ARKA (2026-11-30, kullanıcı "Normal kulelerin arkasında"): Kapalıçarşı katmanları (uzak Haliç + çatı şeridi)
+// normal kulelerin arkasında manzara; ayrı bölüm yok, kuleler/zıplama aynı. false = Boğaz manzarası.
+const KC_ARKA_ON = true as boolean;
+const BUILD_TAG = PERF_PROBE ? "" : KC_ARKA_ON ? "KAPALICARSI ARKA PLAN v1" : CANLI_ON ? "CANLI YARIS v2 (GAME CENTER)" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
 const DIAG_MAX_EXAMPLES = 6;
 const HOUSE_AB_FROZEN = false as boolean;
 // REVIZYON-066 experiment (one variable): expo-linear-gradient's iOS layer
@@ -505,6 +508,7 @@ const PRELOAD_MODULES: number[] = [
   ...(PIJAMA_ON ? [HAT_SOURCE, SLIPPER_SOURCE, DOOR_CLOSED_SOURCE, DOOR_OPEN_SOURCE] : []),
   ...(KIS_ON ? [WINTER_HAT_SOURCE, WINTER_SCARF_SOURCE] : []),
   ...(KURUKAFA_ON ? [SKULL_SOURCE] : []),
+  ...(KC_ARKA_ON ? [CARSI_UZAK, CARSI_SERIT] : []),
   ...(MARTI_ON && BOLUM_TEMA === "carsi" ? [CARSI_UZAK, CARSI_SERIT, ...CARSI_PARCA.map((q) => q.src)] : []),
 ];
 (async () => {
@@ -4408,6 +4412,16 @@ export default function Game() {
     const mid = cx + (W * 0.5) / CONFIG.cameraZoom;
     return Math.max(0, Math.min(1, (mid - a) / Math.max(1, b - a)));
   };
+  // KC-ARKA: ayna döşemeli sonsuz kayma (karo + aynası birebir tekrar eder); uzak katman şeritten yavaş.
+  const kcKay = (cx: number, oran: number, w: number) => {
+    "worklet";
+    const period = 2 * w;
+    let off = (cx * CONFIG.cameraZoom * oran) % period;
+    if (off < 0) off += period;
+    return -off;
+  };
+  const kcUzakStyle = useAnimatedStyle(() => ({ transform: [{ translateX: kcKay(camXR.value, BG_SCROLL_RATIO * 0.35, CU_W) }] }));
+  const kcSeritStyle = useAnimatedStyle(() => ({ transform: [{ translateX: kcKay(camXR.value, BG_SCROLL_RATIO, CS_W) }] }));
   const carsiBgStyle = useAnimatedStyle(() => ({ opacity: carsiAktif.value }));
   const carsiUzakStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -carsiIlerle(camXR.value, segX0.value, segX1.value) * (CU_W - W) * 0.35 }] }));
   const carsiSeritStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -carsiIlerle(camXR.value, segX0.value, segX1.value) * (CS_W - W) }] }));
@@ -4654,7 +4668,27 @@ export default function Game() {
           full scene (sky/sea/skyline + foreground rooftops in one image), so
           there is no separate far/near split to draw -- see the panel
           rendering inside the world container below. */}
-      {!USE_FIXED_PANEL_COURSE && !POPUP && BG_SCROLL_TEST && (
+      {KC_ARKA_ON && !POPUP && (
+        <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", backgroundColor: "#9cc3e6" }}>
+          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: CU_W * 3, height: CU_H }, kcUzakStyle]}>
+            {[0, 1, 2].map((k) => (
+              <View key={`kc-uzak-${k}`} style={{ position: "absolute", left: k * CU_W, top: 0, width: CU_W, height: CU_H, transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
+                <Image source={CARSI_UZAK} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0}
+                  onLoadStart={k === 0 ? () => markArtStarted("background") : undefined}
+                  onLoad={k === 0 ? () => markArtLoaded("background") : undefined} onError={k === 0 ? failArt : undefined} />
+              </View>
+            ))}
+          </Animated.View>
+          <Animated.View style={[{ position: "absolute", left: 0, top: H - CS_H, width: CS_W * 3, height: CS_H }, kcSeritStyle]}>
+            {[0, 1, 2].map((k) => (
+              <View key={`kc-serit-${k}`} style={{ position: "absolute", left: k * CS_W, top: 0, width: CS_W, height: CS_H, transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
+                <Image source={CARSI_SERIT} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
+              </View>
+            ))}
+          </Animated.View>
+        </View>
+      )}
+      {!KC_ARKA_ON && !USE_FIXED_PANEL_COURSE && !POPUP && BG_SCROLL_TEST && (
         <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: bgTileW * BG_SCROLL_TILES, height: bgTileH }, bgScrollStyle]} pointerEvents="none">
           {Array.from({ length: BG_SCROLL_TILES }).map((_, k) => (
             <View key={`bg-tile-${k}`} pointerEvents="none"
@@ -4682,7 +4716,7 @@ export default function Game() {
           ))}
         </Animated.View>
       )}
-      {!USE_FIXED_PANEL_COURSE && !POPUP && !BG_SCROLL_TEST && (
+      {!KC_ARKA_ON && !USE_FIXED_PANEL_COURSE && !POPUP && !BG_SCROLL_TEST && (
         <Animated.View style={[{ position: "absolute", left: 0, top: 0 }, bgFarStyle]} pointerEvents="none">
           {LIVE_RN_IMAGE ? (
             <Image source={MASTER_NEIGHBORHOOD_SOURCE} resizeMode="stretch" fadeDuration={0}
