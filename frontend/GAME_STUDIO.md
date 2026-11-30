@@ -2172,3 +2172,4 @@ TESLIM_HAZIR: TESTFLIGHT-12-2026-11-30 — TestFlight 1.0.0 (12) yüklendi (Ekip
 TESLIM_HAZIR: HAVA-KARE-CAMUR-SAPKA-2026-11-30 — çamur ve özel gün şapkasında da uçuş kareleri açık; artık hiçbir kıyafette kazık zıplama yok (şemsiye özelliği kapalı); simülatörde görüldü, telefonda denenmedi, TestFlight'ta değil.
 - 2026-11-30 Kullanıcı: "Evet, build 13".
 TESLIM_HAZIR: TESTFLIGHT-13-2026-11-30 — TestFlight 1.0.0 (13) yüklendi (Ekip iç grubu; main.jsbundle "KAPALICARSI ARKA PLAN v1" ve özel gün şapka kutuları doğrulandı): build 12 + çamur ve özel gün şapkasında hareketli uçuş kareleri. Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor. Sonraki yükleme build 14.
+- 2026-11-30 Kullanıcı: "Evet, ekle" — 1.0.0 (13) "Arkadaşlar" grubuna eklendi (ilk gönderme tutmadı, ikinci denemede oldu), Türkçe test notu (çamurlu ve özel gün şapkalı hareketli zıplama; Kapalıçarşı, kış, yağmur, pijama), otomatik bildirim açık; durum Testing.
