@@ -13,7 +13,7 @@ import { KOL_K } from "./hareket";
 import { CHARGE_POSES, poseOpacity, REACTION_POSES, reactionVisible, reactionPivotFix, FALL_POSES, FALL_POSES_YAGMUR, FALL_POSES_KIS, FALL_KIS_H, FALL_KIS_TOP, FALL_POSES_SEMSIYE, FALL_SEMSIYE_H, FALL_SEMSIYE_TOP, FALL_BOXES, fallVisible } from "./character-pose";
 import { HAT_BOX, HAT_SOURCE, SLIPPER_BOXES, SLIPPER_SOURCE } from "./pijama";
 import { RAIN_POSE_SOURCES, RAIN_CAP_SOURCE, RAIN_CAP_BOX, RAIN_SAYFA } from "./yagmur";
-import { KIS_SAYFA_ON, KIS_SAYFA, PIJAMA_SAYFA_ON, PIJAMA_SAYFA, sayfaGiyimUygun, type SayfaKare } from "./ucus-kiyafet";
+import { KIS_SAYFA_ON, KIS_SAYFA, PIJAMA_SAYFA_ON, PIJAMA_SAYFA, SAPKA_SAYFA, CAMUR_SAYFA, sayfaGiyimUygun, type SayfaKare } from "./ucus-kiyafet";
 import { UMB_OPEN, UMB_CLOSED, UMB_FABRIC, UMB_FABRIC_LIGHT, UMB_LINE, UMB_WOOD } from "./semsiye";
 import { WINTER_HAT_BOX, WINTER_HAT_SOURCE, WINTER_SCARF_BOX, WINTER_SCARF_SOURCE, SNOW_A, SNOW_B, SNOW_C, SNOW_D, NOSE_RED, BREATH, type SnowBlob } from "./kis";
 
@@ -89,7 +89,7 @@ const DIRT_COLORS = ["rgba(150,104,48,0.92)", "rgba(126,86,40,0.92)", "rgba(171,
 
 function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, strain, dirty, pajama, winter, snow, nose, breath, rain, rainLayers, eventHat, umbrella, umbOpen, umbFlip, offsetX, offsetY, tepki, phase, dusus, ucusKol, ...cb }: Props & { i: number }) {
   const yagmurKatman = !!(rain && rainLayers); // UCUS-SAYFA-YAGMUR: ReactionLayer yağmurluklu sayfa karesini yalnız bu durumda çizer
-  const kisKatman = !!(winter && KIS_SAYFA_ON); // HAVA-KARE: kışlık sayfa kareleri
+  const kisKatman = !!(winter && KIS_SAYFA_ON && !(eventHat && !eventHat.keepCaps)); // HAVA-KARE: kışlık sayfa kareleri (özel gün şapkası bereyi örter -> eşofmanlı kare)
   const pijamaKatman = !!(pajama && PIJAMA_SAYFA_ON); // HAVA-KARE: gece sayfa kareleri
   const pose = CHARGE_POSES[i];
   const style = useAnimatedStyle(() => {
@@ -113,8 +113,9 @@ function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, l
       umbrella ? umbrella.value : 0, snow ? snow.value : 0, eventHat ? 1 : 0);
     const giysi = 0; // hiçbir kıyafet düşüşü engellemez
     // UCUS-SAYFA-YAGMUR: yağmurda (başka kıyafet yokken) sayfa uçuş kareleri yağmurluklu çizilir -> şarj pozu gizlenir.
-    // HAVA-KARE (2026-11-30): sayfası olmayan kıyafetler; pijama > yağmur > kış baskınlığı sayfaGiyimUygun'da.
-    const digerKiyafet = Math.max(dirty ? dirty.value : 0, umbrella ? umbrella.value : 0, eventHat ? 1 : 0);
+    // HAVA-KARE (2026-11-30): sayfası olmayan kıyafet yalnız şemsiye (kapalı özellik); çamur ve özel gün şapkası sayfa
+    // karelerine bindirilir. Pijama > yağmur > kış baskınlığı sayfaGiyimUygun'da.
+    const digerKiyafet = umbrella ? umbrella.value : 0;
     const pjD = pajama ? pajama.value : 0, rnD = rain ? rain.value : 0, wnD = winter ? winter.value : 0;
     const ukP = ucusKol ? ucusKol.value : 0;
     const kolAcik = ukP >= 1 && sayfaGiyimUygun(KOL_K[ukP], outfit, digerKiyafet, pjD, rnD, wnD, pijamaKatman, yagmurKatman, kisKatman);
@@ -343,7 +344,10 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
   const rs: SayfaKare | undefined = rain && rainLayers ? RAIN_SAYFA[k] : undefined;
   const rsVar = !!rs;
   // HAVA-KARE (2026-11-30): kışlık ve gece sayfa kareleri; baskınlık pijama > yağmur > kış.
-  const ks: SayfaKare | undefined = winter && KIS_SAYFA_ON ? KIS_SAYFA[k] : undefined;
+  const ks: SayfaKare | undefined = winter && KIS_SAYFA_ON && !(eventHat && !eventHat.keepCaps) ? KIS_SAYFA[k] : undefined;
+  // Çamur lekeleri ve özel gün şapkası sayfa karesine bindirilir (duruştaki gibi; şapka pijamada gizli).
+  const camur = dirty ? CAMUR_SAYFA[k] : undefined;
+  const sapka = eventHat && eventHat.dusus ? SAPKA_SAYFA[k]?.[eventHat.dusus] : undefined;
   const ksVar = !!ks;
   const ps: SayfaKare | undefined = pajama && PIJAMA_SAYFA_ON ? PIJAMA_SAYFA[k] : undefined;
   const psVar = !!ps;
@@ -358,8 +362,9 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
     // Başka bir tepki pozu (silkele/oh be) çiziliyorsa kollu poz eklenmez: aynı anda iki gövde yok.
     // ucusKol: 1 = kollar açık denge pozu (k 2), 2 = süzülme (k 4), 3 = fırlama (k 5), 4 = dalış (k 6).
     const uk = ucusKol ? ucusKol.value : 0;
-    // HAVA-KARE (2026-11-30): sayfası olmayan kıyafetler; pijama > yağmur > kış baskınlığı sayfaGiyimUygun'da.
-    const digerKiyafet = Math.max(dirty ? dirty.value : 0, umbrella ? umbrella.value : 0, eventHat ? 1 : 0);
+    // HAVA-KARE (2026-11-30): sayfası olmayan kıyafet yalnız şemsiye (kapalı özellik); çamur ve özel gün şapkası sayfa
+    // karelerine bindirilir. Pijama > yağmur > kış baskınlığı sayfaGiyimUygun'da.
+    const digerKiyafet = umbrella ? umbrella.value : 0;
     const pjD = pajama ? pajama.value : 0, rnD = rain ? rain.value : 0, wnD = winter ? winter.value : 0;
     const giyimUygun = sayfaGiyimUygun(k, outfit, digerKiyafet, pjD, rnD, wnD, psVar, rsVar, ksVar);
     const kolAcik = uk > 0 && KOL_K[uk] === k && giyimUygun && (tk === 0 || tk === 2 || ph !== 0);
@@ -394,6 +399,8 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
   const rainStyle = useAnimatedStyle(() => ({ opacity: agirlik().R }));
   const kisStyle = useAnimatedStyle(() => ({ opacity: agirlik().W }));
   const pijamaStyle = useAnimatedStyle(() => ({ opacity: agirlik().P }));
+  const camurStyle = useAnimatedStyle(() => ({ opacity: dirty ? dirty.value : 0 }));
+  const sapkaStyle = useAnimatedStyle(() => ({ opacity: 1 - (pajama ? pajama.value : 0) }));
   const govde = (source: number, top: number, h: number, left = 0, w: number | "100%" = "100%") => (
     <>
       {halo && LIVE_RN_IMAGE
@@ -420,6 +427,20 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
       ) : (
         govde(pose.source, 0, pose.h * scale)
       )}
+      {camur ? (
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, camurStyle]}>
+          {camur.map((c, j) => (
+            <View key={`c${j}`} style={{ position: "absolute", left: (c.x - c.d / 2) * scale, top: (c.y - c.d / 1.25 / 3) * scale, width: c.d * scale, height: (c.d / 1.25) * scale,
+              borderRadius: 999, borderWidth: 1, borderColor: "rgba(60,36,16,0.7)", backgroundColor: DIRT_COLORS[j % 3] }} />
+          ))}
+        </Animated.View>
+      ) : null}
+      {sapka ? (
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, sapkaStyle]}>
+          <Image source={eventHat!.source} resizeMode="stretch" fadeDuration={0}
+            style={{ position: "absolute", left: sapka.x * scale, top: sapka.y * scale, width: sapka.w * scale, height: sapka.h * scale, transform: [{ rotate: `${sapka.rot}deg` }] }} />
+        </Animated.View>
+      ) : null}
     </Animated.View>
   );
 }
