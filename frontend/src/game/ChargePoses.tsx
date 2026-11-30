@@ -110,8 +110,8 @@ function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, l
       umbrella ? umbrella.value : 0, snow ? snow.value : 0, eventHat ? 1 : 0);
     const giysi = 0; // hiçbir kıyafet düşüşü engellemez
     // UCUS-SAYFA-YAGMUR: yağmurda (başka kıyafet yokken) sayfa uçuş kareleri yağmurluklu çizilir -> şarj pozu gizlenir.
-    const digerKiyafet = Math.max(winter ? winter.value : 0, pajama ? pajama.value : 0, dirty ? dirty.value : 0,
-      umbrella ? umbrella.value : 0, snow ? snow.value : 0, eventHat ? 1 : 0);
+    // HAVA-KARE (2026-11-30): yağmur kış/kar kıyafetine baskın (düşüş karelerindeki gibi) -> soğukta yağmurda da yağmurluklu uçuş kareleri.
+    const digerKiyafet = Math.max(pajama ? pajama.value : 0, dirty ? dirty.value : 0, umbrella ? umbrella.value : 0, eventHat ? 1 : 0);
     const ukP = ucusKol ? ucusKol.value : 0;
     const kolAcik = ukP >= 1 && (outfit <= 0.01 || (yagmurKatman && sayfaYagmurda(KOL_K[ukP], digerKiyafet)));
     const hideAll = reactionVisible(tk, ph, outfit) || fallVisible(dusus ? dusus.value : 0, giysi) || kolAcik; // tepki/düşüş/uçuş kolu varken şarj/idle pozu çizilmez
@@ -348,8 +348,8 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
     // Başka bir tepki pozu (silkele/oh be) çiziliyorsa kollu poz eklenmez: aynı anda iki gövde yok.
     // ucusKol: 1 = kollar açık denge pozu (k 2), 2 = süzülme (k 4), 3 = fırlama (k 5), 4 = dalış (k 6).
     const uk = ucusKol ? ucusKol.value : 0;
-    const digerKiyafet = Math.max(winter ? winter.value : 0, pajama ? pajama.value : 0, dirty ? dirty.value : 0,
-      umbrella ? umbrella.value : 0, snow ? snow.value : 0, eventHat ? 1 : 0);
+    // HAVA-KARE (2026-11-30): yağmur kış/kar kıyafetine baskın (düşüş karelerindeki gibi) -> soğukta yağmurda da yağmurluklu uçuş kareleri.
+    const digerKiyafet = Math.max(pajama ? pajama.value : 0, dirty ? dirty.value : 0, umbrella ? umbrella.value : 0, eventHat ? 1 : 0);
     const giyimUygun = outfit <= 0.01 || (rsVar && sayfaYagmurda(k, digerKiyafet));
     const kolAcik = uk > 0 && KOL_K[uk] === k && giyimUygun && (tk === 0 || tk === 2 || ph !== 0);
     const on = ((tk === k && reactionVisible(tk, ph, outfit)) || kolAcik) && !dusuyor;
