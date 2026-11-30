@@ -7,7 +7,7 @@ import { RAIN_SAYFA_ON } from "./yagmur";
 
 export type SayfaKare = { source: number; ust: number; sol?: number; w?: number; h: number };
 
-export const KIS_SAYFA_ON = false as boolean; // kullanıcı kabulünü bekliyor
+export const KIS_SAYFA_ON = true as boolean; // 2026-11-30 kullanıcı: "Evet, bağla"
 export const KIS_SAYFA: Record<number, SayfaKare> = {
   12: { source: require("@/assets/characters/kis/amca-sayfa-1-itis-kis.png"), ust: 53, sol: 2, w: 854, h: 1244 },
   13: { source: require("@/assets/characters/kis/amca-sayfa-2-yukselis-kis.png"), ust: 4, sol: 4, w: 823, h: 1228 },
@@ -17,7 +17,7 @@ export const KIS_SAYFA: Record<number, SayfaKare> = {
   17: { source: require("@/assets/characters/kis/amca-sayfa-6-comelme-kis.png"), ust: 78, sol: 78, w: 887, h: 1252 },
 };
 
-export const PIJAMA_SAYFA_ON = false as boolean; // kullanıcı kabulünü bekliyor
+export const PIJAMA_SAYFA_ON = true as boolean; // 2026-11-30 kullanıcı: "Evet, bağla"
 export const PIJAMA_SAYFA: Record<number, SayfaKare> = {
   12: { source: require("@/assets/characters/pijama/amca-sayfa-1-itis-pijama.png"), ust: 20, sol: 0, w: 852, h: 1211 },
   13: { source: require("@/assets/characters/pijama/amca-sayfa-2-yukselis-pijama.png"), ust: 0, sol: 0, w: 819, h: 1224 },
