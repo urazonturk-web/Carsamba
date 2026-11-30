@@ -2165,3 +2165,5 @@ TESLIM_HAZIR: KC-ARKA-2026-11-30 — KC_ARKA_ON (app/index.tsx): Boğaz manzaras
 TESLIM_HAZIR: HAVA-KARE-2026-11-30 — soğuk yağmurda yağmurluk kareleri açık (6c84e21); kış ve pijama 6'şar uçuş karesi çizildi, hizalandı, kodu hazır ama kapalı; kullanıcı kabulü bekleniyor. Hâlâ kazık kalan hava dışı durumlar: gaz sonrası çamur lekesi, özel gün şapkaları.
 - 2026-11-30 Kullanıcı: "Evet, bağla" — KIS_SAYFA_ON ve PIJAMA_SAYFA_ON true: soğuk havalarda bere+atkılı, pijamada gece külahı+terlikli 6 uçuş karesi oyunda.
 TESLIM_HAZIR: HAVA-KARE-BAGLA-2026-11-30 — kış ve pijama uçuş kareleri bağlandı (src/game/ucus-kiyafet.ts); simülatörde görüldü (HAVA-KARE-2026-11-30/uc-kiyafet.jpg), telefonda denenmedi; çamur lekesi ve özel gün şapkasında hâlâ uçuş karesi yok.
+- 2026-11-30 Kullanıcı: "Evet, build 12".
+TESLIM_HAZIR: TESTFLIGHT-12-2026-11-30 — TestFlight 1.0.0 (12) yüklendi (Ekip iç grubu; main.jsbundle "KAPALICARSI ARKA PLAN v1" ve kış sayfa kareleri doğrulandı): Kapalıçarşı manzarası kulelerin arkasında, soğuk yağmurda yağmurluk, soğukta bere+atkı, pijamada gece külahı uçuş kareleri. Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor. Sonraki yükleme build 13.
