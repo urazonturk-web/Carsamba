@@ -2177,3 +2177,11 @@ TESLIM_HAZIR: TESTFLIGHT-13-2026-11-30 — TestFlight 1.0.0 (13) yüklendi (Ekip
 TESLIM_HAZIR: MEYDAN-KALDIR-2026-12-01 — Meydan oku kapalı; telefonda denenmedi, TestFlight'ta değil (sonraki yükleme build 14).
 - 2026-12-01 Kullanıcı: "Evet, build 14". Ayrıca yeni bir kişi Arkadaşlar genel bağlantısıyla (https://testflight.apple.com/join/rTMbjKcS) eklendi; kullanıcıya göre grupta ~8 kişi (bağlantı sınırı 10, App Store Connect oturumu kapalı olduğu için doğrulanmadı).
 TESLIM_HAZIR: TESTFLIGHT-14-2026-12-01 — TestFlight 1.0.0 (14) yüklendi (Ekip iç grubu; main.jsbundle "KAPALICARSI ARKA PLAN v1" var, "Meydan oku · 2 dakika" yok): build 13 + Meydan oku/Kod gir kaldırıldı. Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor. Sonraki yükleme build 15.
+
+## SKOR-TABLO — Arkadaşlarla skor (2026-12-01)
+- İstek: "arkadaşlar aralarında oynadığı oyunların skorboard u olsun kim kaç kere oyun kazanmış yazsın".
+- Yapılan: Canlı yarış sonuçları telefonda, rakibin Game Center kimliğine göre tutulur (`src/game/skor.ts`, anahtar `byzantion.canliSkor.v1`, en çok 50 rakip). Canlı yarış penceresinde "Arkadaşlarla skor" tablosu (Rakip / Sen / O, son oynanan üstte, 6 satır); yarış sonu kartında "Aranızda: Sen X – Y Ad".
+- Sayılmayanlar: "Rakip ayrıldı" ile yarım kalan yarış; test rakibi yalnız geliştirme paketinde sayılır (TestFlight'ta yok).
+- Sınır: Tablo her telefonda ayrı tutulur (sunucu yok); iki telefon aynı yarışları gördüğü için sayılar aynası olur. Uygulama silinirse sıfırlanır.
+- Kanıt: `ai_review_evidence/SKOR-TABLO-2026-12-01/` (sonuc-karti.jpg: otomatik pilotla kazanılan test yarışı "Sen 1 – 0"; lobi-skor.jpg: uygulama yeniden açıldıktan sonra kayıt duruyor, Ayşe/Mert satırları simülatöre elle yazılmış örnek veri). Simülatör, gerçek iki telefonla denenmedi.
+TESLIM_HAZIR: SKOR-TABLO — canlı yarış arkadaş skor tablosu (src/game/skor.ts, app/index.tsx, ai_review_evidence/SKOR-TABLO-2026-12-01/); iki telefonda deneme ve TestFlight build 15 kullanıcı kararına bağlı.

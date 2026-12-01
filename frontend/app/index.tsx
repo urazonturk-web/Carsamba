@@ -83,6 +83,7 @@ import { OPEN_METEO_FALLBACK, fromApple, seasonFor, SEASON_NAME, type Season } f
 import { ISTANBUL_ON, WEATHER_TEST_TAP, WEATHER_CACHE_KEY, WEATHER_TOAST_KEY, WEATHER_STALE_MS, WEATHER_REFRESH_MS, WEATHER_TEST_CYCLE, realSkyStep, moonInfo, fetchWeather, parseWeather, weatherStamp, weatherLine, trDayKey, type IstWeather } from "../src/game/istanbul";
 import { SkyWeather, PrecipLayer } from "../src/game/WeatherLayer";
 import { CANLI_ON, CANLI_KEDI_ON, CANLI_OTO, CANLI_TEST_RAKIP_IZIN, CANLI_BITIS, CANLI_KEDI_KULE, CANLI_BALIK, CANLI_GECIKME_MS, BEN, RAKIP, KIMSE, canliYeni, canliInis, canliDusus, canliDogus, kediSonucMetni, testRakipYeni, testRakipAdim, type CanliDurum, type TestRakip, type Sahip, type Kim, type KediOlay } from "../src/game/canli";
+import { SKOR_ON, SKOR_KEY, skorOku, skorEkle, skorListe, type SkorTablo } from "../src/game/skor";
 import { AG_SURUM, AG_ARAMA_MS, AG_HAKEM_BEKLE_MS, AG_KOPMA_MS, AG_GERI_SAYIM_MS, mesajYaz, mesajCoz, hakemMi, misafirGeriSayim, hakemYeni, hakemAdim, misafirUygula, type Hakem, type Mesaj, type MsgDurum } from "../src/game/canli-ag";
 import { YARIS_ON, RACE_MS, RESPAWN_MS, EV_LAUNCH, EV_LAND, EV_FALL, EV_RESPAWN, pushEvent, encodeRace, decodeRace, compareRace, clockText, type RaceData, type RaceLog, type RaceSummary } from "../src/game/yaris";
 // AÇILIŞ (2026-11-17, kullanıcı videosu 10-52-11: "ilk 2 saniye kötü gözüküyor"): iPhone açılış ekranındaki
@@ -1409,7 +1410,11 @@ export default function Game() {
   const raceRef = useRef<RaceState | null>(null);
   const ghostRef = useRef({ idx: 0, tower: 0, far: 0, falling: false });
   const [raceOn, setRaceOn] = useState(false);
-  const [raceResult, setRaceResult] = useState<null | { me: RaceSummary; opp: RaceSummary | null; oppName: string; seed: number; race: string; canli?: { kazanan: Sahip; ben: number; rakip: number; kedi: Sahip; test: boolean; ayrildi: boolean } }>(null);
+  // ARKADAŞ SKOR TABLOSU: canlı yarış galibiyetleri rakip başına (telefonda).
+  const [skorTablo, setSkorTablo] = useState<SkorTablo>({});
+  const skorRef = useRef<SkorTablo>({});
+  useEffect(() => { if (SKOR_ON) storage.getItem<string>(SKOR_KEY, "").then((raw) => { skorRef.current = skorOku(raw); setSkorTablo(skorRef.current); }); }, []);
+  const [raceResult, setRaceResult] = useState<null | { me: RaceSummary; opp: RaceSummary | null; oppName: string; seed: number; race: string; canli?: { kazanan: Sahip; ben: number; rakip: number; kedi: Sahip; test: boolean; ayrildi: boolean; skorId?: string } }>(null);
   // CANLI YARIŞ 2. aşama: lobi (seçim / rastgele arama 30 sn / bağlanıyor / 3-2-1) ve Game Center maç oturumu.
   const [canliLobi, setCanliLobi] = useState<null | { asama: "secim" | "araniyor" | "baglaniyor" | "geri"; kalan: number; not?: string; rakip?: string }>(null);
   const agRef = useRef<CanliAgOturum | null>(null);
@@ -2763,9 +2768,17 @@ export default function Game() {
     if (Platform.OS !== "web") Haptics.notificationAsync(d.kazanan === BEN ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
     setRaceOn(false);
     const test = !!rc.canli.bot;
+    // Skor: gerçek rakip (Game Center kimliği) ya da yalnız geliştirmede test rakibi; yarım kalan yarış sayılmaz.
+    const agS = rc.canli.ag ? agRef.current : null;
+    const skorId = agS ? agS.rakipId : test && CANLI_TEST_RAKIP_IZIN ? "test" : "";
+    if (SKOR_ON && skorId && !ayrildi && d.bitti && d.kazanan !== KIMSE) {
+      skorRef.current = skorEkle(skorRef.current, skorId, test ? "TEST RAKİBİ" : rc.oppName || "Rakip", d.kazanan === BEN, Date.now());
+      setSkorTablo(skorRef.current);
+      storage.setItem(SKOR_KEY, JSON.stringify(skorRef.current));
+    }
     setRaceResult({
       me: { far: d.ben, best: scoreRef.current, runs: rc.runs }, opp: null, oppName: test ? "TEST RAKİBİ" : rc.oppName, seed: rc.seed, race: "",
-      canli: { kazanan: ayrildi ? KIMSE : d.kazanan, ben: d.ben, rakip: rc.canli.ag ? d.rakip : ghostRef.current.tower, kedi: d.kedi, test, ayrildi },
+      canli: { kazanan: ayrildi ? KIMSE : d.kazanan, ben: d.ben, rakip: rc.canli.ag ? d.rakip : ghostRef.current.tower, kedi: d.kedi, test, ayrildi, skorId },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -5803,6 +5816,11 @@ export default function Game() {
                           </View>
                         </View>
                         {c.ayrildi && <Text style={[styles.pcHand, { fontSize: 16 }]}>{raceResult.oppName || "Rakip"} yarıştan ayrıldı</Text>}
+                        {SKOR_ON && !!c.skorId && !!skorTablo[c.skorId] && (
+                          <Text testID="canli-skor-ara" style={[styles.pcHand, { fontSize: 18, marginTop: 6 }]} numberOfLines={1} adjustsFontSizeToFit>
+                            Aranızda: Sen {skorTablo[c.skorId].g} – {skorTablo[c.skorId].m} {raceResult.oppName || "Rakip"}
+                          </Text>
+                        )}
                         {CANLI_KEDI_ON && <Text style={[styles.pcHand, { fontSize: 20, marginTop: 6 }]}>🐈 {kediSonucMetni(c.kedi)}</Text>}
                         <Pressable style={({ pressed }) => [styles.trPlayBtn, styles.iconBtn, styles.pcTicket, { marginTop: 12 }, pressed && styles.playBtnPressed]} onPress={() => { if (c.test) startRace({ canli: true, oppName: "TEST RAKİBİ" }); else { closeRace(); setMenuOpen(true); setCanliLobi({ asama: "secim", kalan: 0 }); } }} testID="canli-tekrar">
                           <View pointerEvents="none" style={[styles.pcNotch, { left: -9 }]} /><View pointerEvents="none" style={[styles.pcNotch, { right: -9 }]} />
@@ -5886,6 +5904,23 @@ export default function Game() {
                 {kisitli && <Text style={styles.friendMsg} testID="canli-kisitli">{KISITLI_NOT}</Text>}
                 {yok && !kisitli && <Text style={styles.friendMsg}>Bu sürümde Game Center canlı yarışı yok.</Text>}
                 {!!l.not && <Text style={styles.friendMsg} testID="canli-not">{l.not}</Text>}
+                {SKOR_ON && skorListe(skorTablo).length > 0 && (
+                  <View testID="canli-skor" style={styles.skorKutu}>
+                    <Text style={styles.skorBaslik}>Arkadaşlarla skor · kim kaç kez kazandı</Text>
+                    <View style={styles.skorSatir}>
+                      <Text style={[styles.skorAd, styles.skorEtiket]}>Rakip</Text>
+                      <Text style={[styles.skorSayi, styles.skorEtiket]}>Sen</Text>
+                      <Text style={[styles.skorSayi, styles.skorEtiket]}>O</Text>
+                    </View>
+                    {skorListe(skorTablo).slice(0, 6).map((r) => (
+                      <View key={r.id} style={styles.skorSatir}>
+                        <Text style={styles.skorAd} numberOfLines={1}>{r.ad}</Text>
+                        <Text style={[styles.skorSayi, r.g > r.m && { color: "#2f7d32" }]}>{r.g}</Text>
+                        <Text style={[styles.skorSayi, r.m > r.g && { color: "#c0472b" }]}>{r.m}</Text>
+                      </View>
+                    ))}
+                  </View>
+                )}
                 <Pressable testID="canli-davet" disabled={kapali} style={({ pressed }) => [styles.modeBtn, styles.iconBtn, kapali && { opacity: 0.45 }, pressed && styles.playBtnPressed]} onPress={() => canliAra("invite")}>
                   <Ico name="person.crop.circle.badge.plus" size={18} color="#c0472b" />
                   <Text style={styles.modeBtnText}>Arkadaşını davet et</Text>
@@ -7234,6 +7269,12 @@ const useStyles = makeStyles((colors) => ({
   albumOverlay: { position: "absolute", left: 0, right: 0, top: 0, bottom: 0, backgroundColor: "rgba(20,12,6,0.55)", alignItems: "center", justifyContent: "center", zIndex: 80 },
   albumCard: { width: "90%", maxWidth: 400, maxHeight: "82%", backgroundColor: "#fff8ec", borderRadius: 22, borderWidth: 3, borderColor: "#c0472b", padding: 16 },
   albumTitle: { fontSize: 22, fontWeight: "900", color: "#2a1b12", textAlign: "center" },
+  skorKutu: { alignSelf: "stretch", backgroundColor: "#f6ead6", borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 10 },
+  skorBaslik: { fontSize: 13, fontWeight: "900", color: "#6e4632", textAlign: "center", marginBottom: 4 },
+  skorSatir: { flexDirection: "row", alignItems: "center", paddingVertical: 3 },
+  skorAd: { flex: 1, fontSize: 15, fontWeight: "700", color: "#2a1b12", marginRight: 8 },
+  skorSayi: { width: 44, fontSize: 15, fontWeight: "900", color: "#2a1b12", textAlign: "center", fontVariant: ["tabular-nums"] },
+  skorEtiket: { fontSize: 12, fontWeight: "800", color: "#9a7a62" },
   albumSub: { fontSize: 13, fontWeight: "700", color: "#7a5a44", textAlign: "center", marginTop: 2, marginBottom: 10 },
   albumGrid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", paddingBottom: 10 },
   albumItem: { width: "48%", marginBottom: 12, alignItems: "center" },
