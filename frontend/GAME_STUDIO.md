@@ -2191,3 +2191,5 @@ TESLIM_HAZIR: SKOR-TABLO — canlı yarış arkadaş skor tablosu (src/game/skor
 - Arşiv byzantion-15, yükleme başarılı ("Uploaded frontend"). Paket doğrulaması: main.jsbundle içinde "canliSkor" ve "KAPALICARSI ARKA PLAN v1" var. dSYM uyarıları (SDWebImage, hermesvm) yüklemeyi engellemedi.
 - Arkadaşlar grubuna eklenmedi (ayrı onay gerekir); Ekip grubuna Apple işlemesinden sonra düşer.
 TESLIM_HAZIR: TESTFLIGHT-15 — build 15 App Store Connect'e yüklendi (skor tablosu dahil); Arkadaşlar grubuna ekleme kullanıcı kararına bağlı.
+- 2026-12-01 kullanıcı: "Evet, ekle" → build 15 Arkadaşlar grubuna eklendi (not: "Meydan oku kaldırıldı; iki kişi için Canlı yarış kullanılıyor. Canlı yarışta arkadaşlarla skor tablosu eklendi: kim kaç kez kazandı."). Grup sayfası: Builds (12), 1.0.0 (15) Testing. Build 14 gruba eklenmedi.
+TESLIM_HAZIR: TESTFLIGHT-15-ARKADASLAR — build 15 Arkadaşlar grubunda (Testing); iki telefonda skor tablosu denemesi kullanıcıda.
