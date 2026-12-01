@@ -2185,3 +2185,9 @@ TESLIM_HAZIR: TESTFLIGHT-14-2026-12-01 — TestFlight 1.0.0 (14) yüklendi (Ekip
 - Sınır: Tablo her telefonda ayrı tutulur (sunucu yok); iki telefon aynı yarışları gördüğü için sayılar aynası olur. Uygulama silinirse sıfırlanır.
 - Kanıt: `ai_review_evidence/SKOR-TABLO-2026-12-01/` (sonuc-karti.jpg: otomatik pilotla kazanılan test yarışı "Sen 1 – 0"; lobi-skor.jpg: uygulama yeniden açıldıktan sonra kayıt duruyor, Ayşe/Mert satırları simülatöre elle yazılmış örnek veri). Simülatör, gerçek iki telefonla denenmedi.
 TESLIM_HAZIR: SKOR-TABLO — canlı yarış arkadaş skor tablosu (src/game/skor.ts, app/index.tsx, ai_review_evidence/SKOR-TABLO-2026-12-01/); iki telefonda deneme ve TestFlight build 15 kullanıcı kararına bağlı.
+
+## TESTFLIGHT-15 (2026-12-01)
+- Kullanıcı: "Evet, build 15". İçerik: build 14 + arkadaşlarla skor tablosu (SKOR-TABLO).
+- Arşiv byzantion-15, yükleme başarılı ("Uploaded frontend"). Paket doğrulaması: main.jsbundle içinde "canliSkor" ve "KAPALICARSI ARKA PLAN v1" var. dSYM uyarıları (SDWebImage, hermesvm) yüklemeyi engellemedi.
+- Arkadaşlar grubuna eklenmedi (ayrı onay gerekir); Ekip grubuna Apple işlemesinden sonra düşer.
+TESLIM_HAZIR: TESTFLIGHT-15 — build 15 App Store Connect'e yüklendi (skor tablosu dahil); Arkadaşlar grubuna ekleme kullanıcı kararına bağlı.
