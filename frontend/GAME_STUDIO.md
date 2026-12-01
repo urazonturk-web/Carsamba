@@ -2173,3 +2173,5 @@ TESLIM_HAZIR: HAVA-KARE-CAMUR-SAPKA-2026-11-30 — çamur ve özel gün şapkas�
 - 2026-11-30 Kullanıcı: "Evet, build 13".
 TESLIM_HAZIR: TESTFLIGHT-13-2026-11-30 — TestFlight 1.0.0 (13) yüklendi (Ekip iç grubu; main.jsbundle "KAPALICARSI ARKA PLAN v1" ve özel gün şapka kutuları doğrulandı): build 12 + çamur ve özel gün şapkasında hareketli uçuş kareleri. Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor. Sonraki yükleme build 14.
 - 2026-11-30 Kullanıcı: "Evet, ekle" — 1.0.0 (13) "Arkadaşlar" grubuna eklendi (ilk gönderme tutmadı, ikinci denemede oldu), Türkçe test notu (çamurlu ve özel gün şapkalı hareketli zıplama; Kapalıçarşı, kış, yağmur, pijama), otomatik bildirim açık; durum Testing.
+- 2026-12-01 Kullanıcı: "Meydan oku bölümünü kaldır" — MEYDAN_ON false (src/game/meydan.ts): menüden "Meydan oku · 2 dakika" ve "Kod gir", oyun sonu kartından "Meydan oku", gelen meydan okuma bildirimleri kalktı; kod depoda duruyor. Simülatörde menü ve oyun sonu kartı görüldü. Canlı yarış iki telefonda düzeltmelerden sonra henüz denenmedi.
+TESLIM_HAZIR: MEYDAN-KALDIR-2026-12-01 — Meydan oku kapalı; telefonda denenmedi, TestFlight'ta değil (sonraki yükleme build 14).

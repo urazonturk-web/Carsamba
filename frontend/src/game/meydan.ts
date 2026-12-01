@@ -3,7 +3,7 @@
 // haritayı oynar (kule dizisi, kurukafa yerleri ve etkileri tohumdan gelir) ve sonuç karşılaştırılır.
 // Sunucu yok; kod mesajla paylaşılır. Not: kule dizisi telefon genişliğinden çok az etkilenebilir.
 
-export const MEYDAN_ON = true as boolean;
+export const MEYDAN_ON = false as boolean; // 2026-12-01 kullanıcı: "Meydan oku bölümünü kaldır" (canlı yarış yerine geçti); kod depoda duruyor
 
 export type Challenge = { seed: number; target: number; from: string; matchID?: string };
 
