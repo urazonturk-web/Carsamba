@@ -2277,3 +2277,9 @@ TESLIM_HAZIR: VIDEO-1926-2026-12-02 — build 19'da dükkânlar telefonda görü
 - Kullanıcı: "dükkanların boyutu hiç olmamış kulelerin tabanı çok geniş olmuş ve ayrıca çok sık olmuş. çok beğenmedim bu dükkan işini" → "Evet, kapat". src/game/dukkan.ts DUKKAN_ON false: dükkân kuleleri genişletilmez, çizim ve ikram yok; kule üretimi dükkân öncesi hâline döner (dükkân yalnız sonradan genişletiyordu, RNG akışına dokunmuyordu). Kod, çizimler (assets/dukkan) ve kanıtlar depoda duruyor.
 - Simülatörde açılış ekranında ilk 4 kule normal genişlikte görüldü (DUKKAN_ON açıkken 3./4. kule teras oluyordu). Uzun koşu kaydı alınmadı. TestFlight'ta değil (build 19'da dükkânlar açık); sonraki yükleme build 20.
 TESLIM_HAZIR: DUKKAN-KAPAT-2026-12-02 — dükkânlar kapatıldı; TestFlight'ta değil, arkadaşlardaki build 19'da hâlâ açık.
+
+## TESTFLIGHT-20 — 2026-12-02
+
+- Kullanıcı: "Evet, build 20". Build 1.0.0 (20) arşivlendi ve TestFlight'a yüklendi. İçerik: dükkânlar kapalı (DUKKAN_ON false, commit 2d5d121). DUKKAN_TEST, REHBER_OTO, CANLI_OTO false.
+- Arkadaşlar grubuna eklenmedi (kullanıcı onayı gerekir; grupta dükkânlı build 19 var). Telefonda denenmedi.
+TESLIM_HAZIR: TESTFLIGHT-20 — build 1.0.0 (20) TestFlight'ta (dükkânsız); Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor; sonraki yükleme build 21.
