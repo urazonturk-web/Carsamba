@@ -2208,3 +2208,13 @@ TESLIM_HAZIR: TESTFLIGHT-16-2026-12-02 — TestFlight 1.0.0 (16) yüklendi: buil
 TESLIM_HAZIR: DEPO-TASIMA-2026-12-02 — depo ~/Projeler/Carsamba'da, eski yol bağlantı; eski iCloud klasörünün silinmesi kullanıcı kararı bekliyor.
 - 2026-12-02 Kullanıcı (12:39 videosu, build 16): "terası hiç göremedim, o kadar uzakta olmasına gerek yok". Denetim: 2,5 dk, 9 koşu, en uzağı ~15. kule (Harem), kullanıcı çoğu zıplamada 2–3 kule birden aşıyor; hiçbir karede teras yok. Sebep: eski kural (10 kulede bir, ilk 6 kule ve durak çevresi hariç) ilk dükkânı çoğu koşuda 23. kuleden sonraya atıyordu; kanıt videosu DUKKAN_TEST ile 2/5/8. kulelere zorlanmıştı, gerçek yerleşimi göstermiyordu. Düzeltme (`dukkanTuru`): ilk teras 3. ya da 4. kulede, sonra her 4–6 kulede bir; DUKKAN_TEST artık yerleşimi değiştirmez (yalnız otomatik pilot). Kanıt: sim-v2-erken-teras.mp4, sim-v2-3-kule.jpg (gerçek yerleşim); sim_dukkan_erisim.cjs (8 tohum, 200 dükkân): ulaşılamayan kule 0, dükkândan kalkışta en dar pencere 12/200 (normal kulede 18), ortalama 27,9 (normal 31), dükkâna iniş en az 42.
 TESLIM_HAZIR: DUKKAN-ERKEN-2026-12-02 — dükkân terası 3./4. kuleden başlıyor, 4–6 kulede bir; simülatörde görüldü, TestFlight'ta değil (build 16'da eski seyrek kural var; sonraki yükleme build 17). Build 16 Arkadaşlar grubuna eklenmedi.
+
+## TESTFLIGHT-17 — 2026-12-02
+
+- Build 1.0.0 (17) arşivlendi ve TestFlight'a yüklendi (12:57). İçerik: dükkân terasları erken ve sık (ilk teras 3./4. kulede, sonra 4–6 kulede bir); commit 1b72be8.
+- Arşiv paketi doğrulandı: `strings` ile "dukkan-soz" 1, "canliSkor" 1. DUKKAN_TEST, REHBER_OTO, CANLI_OTO false.
+- Kullanıcı onayıyla ("Evet, ekle") Arkadaşlar grubuna eklendi; grup sayfasında 1.0.0 (17) durumu "Testing", Builds (13). Build 16 gruba eklenmedi.
+- Test notu: "Yeni: çatılarda dükkân terasları (çaycı, simitçi, berber). İlk teras 3. ya da 4. kulede; terasta biraz durursan dükkân sahibi ikram eder. Puan vermez. Canlı yarışta arkadaşlarla skor tablosu duruyor."
+- Telefonda doğrulanmadı; kullanıcı testi bekleniyor. Android doğrulanmadı.
+
+TESLIM_HAZIR: TESTFLIGHT-17 — build 1.0.0 (17) TestFlight'ta ve Arkadaşlar grubunda (Testing); kullanıcının telefonda teras yerleşimini denemesi bekleniyor.
