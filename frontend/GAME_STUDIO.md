@@ -2233,3 +2233,11 @@ TESLIM_HAZIR: DUKKAN-CIZIM-V2-2026-12-02 — çaycı yeniden çizildi (Amca'ya b
 - Simülatörde görüldü (otomatik pilot, geçici DUKKAN_TEST/REHBER_OTO; ikisi de false'a döndü): berber ve simitçi terasları, konuşma balonu ve ikram pozu. Kanıt: ai_review_evidence/DUKKAN-CIZIM-2026-12-02/sim-dukkan-cizim.jpg ve .mp4. Çaycı bu kayıtta denk gelmedi (ilk, küçük ölçekli kayıtta görüldü).
 - Bilinen sınır: Amca terasın ortasına ya da sağına inerse dükkânın önünde durup sahibini kısmen kapatıyor (Amca önde çiziliyor). Çaycıda semaver iki poz arasında biraz yer değiştiriyor. Telefonda denenmedi; TestFlight'ta değil (build 17'de gri kutu var).
 TESLIM_HAZIR: DUKKAN-CIZIM-BAGLA-2026-12-02 — dükkân çizimleri oyunda (çaycı, simitçi, berber; bekleme + ikram); simülatörde görüldü, telefonda denenmedi, TestFlight'ta değil; sonraki yükleme build 18.
+
+## TESTFLIGHT-18 — 2026-12-02
+
+- Kullanıcı: "Evet, build 18". Build 1.0.0 (18) arşivlendi ve TestFlight'a yüklendi (13:39). İçerik: dükkân çizimleri (çaycı, simitçi, berber; bekleme + ikram), commit b1ba1a1.
+- Arşiv paketi doğrulandı: `strings` ile "cay-ikram" 1, "dukkan-soz" 1; 6 dükkân karesi paket içinde. DUKKAN_TEST, REHBER_OTO, CANLI_OTO false.
+- Arkadaşlar grubuna eklenmedi (kullanıcı onayı gerekir). Telefonda denenmedi.
+
+TESLIM_HAZIR: TESTFLIGHT-18 — build 1.0.0 (18) TestFlight'ta (dükkân çizimleri); Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor; sonraki yükleme build 19.
