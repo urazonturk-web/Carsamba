@@ -2262,3 +2262,10 @@ TESLIM_HAZIR: DUKKAN-KAPANMA-2026-12-02 — dükkân sağa alındı ve çift gö
 TESLIM_HAZIR: TESTFLIGHT-19 — build 1.0.0 (19) TestFlight'ta; Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor; sonraki yükleme build 20.
 - 2026-12-02 Kullanıcı: "Evet, ekle" — 1.0.0 (19) Arkadaşlar grubuna eklendi; durum "Testing", Builds (15); otomatik bildirim açık. Test notu: "Düzeltme: dükkân terasın sağ ucuna alındı, Amca artık dükkân sahibini kapatmıyor; ikramda sahibin iki kez görünmesi giderildi."
 TESLIM_HAZIR: TESTFLIGHT-19-ARKADASLAR — build 1.0.0 (19) Arkadaşlar grubunda (Testing); telefonda denenmedi.
+
+## VIDEO-1913 — 2026-12-02
+
+- Kullanıcı videosu ScreenRecording_12-02-2026 19-13-33 (93 sn, iPhone 16 Pro Max, "incele"). Gözlem: 9 koşu (en uzun 28 puan, ~6–7 kule); hiçbir koşuda dükkân terası ya da geniş kule görünmüyor; tüm kuleler dar. Görüntü baştan sona (durum çubuğu dahil) karanlık: kayıt/ekran parlaklığı, oyun değil.
+- Kod (b1ba1a1 sonrası) ve simülatör: normal "Oyna" koşusu initWorld() ile tohumsuz başlar, dükkân 3./4. kulede çıkar. Build 17, 18, 19 paketlerinde dükkân kodu `strings` ile doğrulandı.
+- App Store Connect (şimdi): kullanıcının telefonunda 1.0.0 (18) yüklü; arkadaşların hepsinde 19. Videonun hangi build'le çekildiği videodan anlaşılamıyor; dükkânsız görünüm eski seyrek kurala (build 16 ve öncesi) uyuyor. Varsayım, doğrulanmadı.
+TESLIM_HAZIR: VIDEO-1913-2026-12-02 — videoda dükkân hiç yok; kod ve simülatörde var; büyük olasılıkla eski build; kullanıcının build 19'u yükleyip yeniden denemesi bekleniyor.
