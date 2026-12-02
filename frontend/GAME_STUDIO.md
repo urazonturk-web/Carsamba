@@ -2227,3 +2227,5 @@ TESLIM_HAZIR: TESTFLIGHT-17 — build 1.0.0 (17) TestFlight'ta ve Arkadaşlar gr
 - Oyuna bağlanmadı; kullanıcı kabulü bekleniyor.
 
 TESLIM_HAZIR: DUKKAN-CIZIM-2026-12-02 — Kıvılcım dükkân sayfası (3 dükkân × 2 poz) önizleme: ai_review_evidence/DUKKAN-CIZIM-2026-12-02/onizleme.jpg; oyuna bağlanmadı, kullanıcı kabulü bekleniyor.
+- 2026-12-02 Kullanıcı: "ilk karakter aynı bizim amcaya benzemiş olmadı" → "Evet, bu görünüşle çizdir". Kıvılcım 1 çağrı: dukkan-sayfa-v2.png (1536×1024, şeffaf). Çaycı artık zayıf, bıyıksız, kır saçlı, yuvarlak gözlüklü, mavi gömlekli ve önlüklü; simitçi ve berber aynı kaldı (küçük piksel farkları var). Kalan kusur: çaycının semaveri ve demliği ikram pozunda yine biraz kayık ve küçük. Önizleme: ai_review_evidence/DUKKAN-CIZIM-2026-12-02/onizleme-v2.jpg. Oyuna bağlanmadı.
+TESLIM_HAZIR: DUKKAN-CIZIM-V2-2026-12-02 — çaycı yeniden çizildi (Amca'ya benzemiyor), önizleme ai_review_evidence/DUKKAN-CIZIM-2026-12-02/onizleme-v2.jpg; oyuna bağlanmadı, kullanıcı kabulü bekleniyor.
