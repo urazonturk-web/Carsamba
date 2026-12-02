@@ -2241,3 +2241,5 @@ TESLIM_HAZIR: DUKKAN-CIZIM-BAGLA-2026-12-02 — dükkân çizimleri oyunda (çay
 - Arkadaşlar grubuna eklenmedi (kullanıcı onayı gerekir). Telefonda denenmedi.
 
 TESLIM_HAZIR: TESTFLIGHT-18 — build 1.0.0 (18) TestFlight'ta (dükkân çizimleri); Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor; sonraki yükleme build 19.
+- 2026-12-02 Kullanıcı: "Evet, ekle" — 1.0.0 (18) Arkadaşlar grubuna eklendi; grup sayfasında durum "Testing", Builds (14); otomatik bildirim açık. Test notu: "Yeni: çatı teraslarındaki dükkânlar artık çizimli (çaycı, simitçi, berber). Terasta biraz durursan dükkân sahibi ikram eder. Puan vermez."
+TESLIM_HAZIR: TESTFLIGHT-18-ARKADASLAR — build 1.0.0 (18) Arkadaşlar grubunda (Testing); telefonda denenmedi.
