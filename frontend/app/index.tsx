@@ -4392,17 +4392,22 @@ export default function Game() {
       return { opacity: 1, transform: [{ translateX: p.x + p.width - DK_W - 4 }, { translateY: p.topY - DK_H }] };
     });
   const dukkanStiller = [dukkanStil(0), dukkanStil(1), dukkanStil(2)];
-  const dukkanSahipStil = useAnimatedStyle(() => {
-    const a = dukkanAnim.value;
-    const egil = a <= 0 ? 0 : Math.sin(Math.min(1, a / 0.35) * Math.PI) * 14;
-    return { transform: [{ rotate: `${-egil}deg` }] };
-  });
+  // İkram karesi: yalnız canlandırması süren dükkânda bekleme karesinin üstüne açılır (kısa geçiş).
+  const dukkanIkramKareStil = (tur: number) =>
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    useAnimatedStyle(() => {
+      const a = dukkanAnim.value;
+      const p = dukkanAnimId.value >= 0 ? platformById(platforms.value, dukkanAnimId.value) : undefined;
+      if (!p || p.dukkan !== tur || a <= 0 || a >= 1) return { opacity: 0 };
+      return { opacity: a < 0.08 ? a / 0.08 : a > 0.8 ? Math.max(0, (0.88 - a) / 0.08) : 1 };
+    });
+  const dukkanIkramKareStiller = [dukkanIkramKareStil(0), dukkanIkramKareStil(1), dukkanIkramKareStil(2)];
   // İkram: tezgâhtan amcanın eline yay çizerek gider, sonra elde kalır ve söner. Dünya koordinatı.
   const dukkanIkramStil = useAnimatedStyle(() => {
     const a = dukkanAnim.value;
     const p = dukkanAnimId.value >= 0 ? platformById(platforms.value, dukkanAnimId.value) : undefined;
     if (!p || a <= 0 || a >= 1 || phase.value !== PHASE.IDLE) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
-    const sx = p.x + p.width - DK_W * 0.55, sy = p.topY - DK_TEZGAH_H - 18;
+    const sx = p.x + p.width - DK_W - 20, sy = p.topY - DK_H * 0.42;
     const ex = px.value + 22, ey = py.value - 6;
     const t = Math.min(1, Math.max(0, (a - 0.25) / 0.3));
     const x = sx + (ex - sx) * t, y = sy + (ey - sy) * t - Math.sin(t * Math.PI) * 70;
@@ -5273,24 +5278,15 @@ export default function Game() {
         )}
         {DUKKAN_ON && DUKKANLAR.map((d, i) => (
           <Animated.View key={`dukkan-${i}`} pointerEvents="none" testID={`dukkan-${i}`} style={[{ position: "absolute", left: 0, top: 0, width: DK_W, height: DK_H }, dukkanStiller[i]]}>
-            {/* tente: çizgili saçak */}
-            <View style={{ position: "absolute", left: -6, top: 0, width: DK_W + 12, height: 30, flexDirection: "row", borderRadius: 4, overflow: "hidden" }}>
-              {[0, 1, 2, 3, 4, 5].map((k) => <View key={k} style={{ flex: 1, backgroundColor: k % 2 ? "#f4eee0" : d.tente }} />)}
-            </View>
-            <View style={{ position: "absolute", left: 4, top: 30, width: 5, height: DK_H - 30, backgroundColor: "#5a3a22" }} />
-            <View style={{ position: "absolute", right: 4, top: 30, width: 5, height: DK_H - 30, backgroundColor: "#5a3a22" }} />
-            {/* tabela */}
-            <View style={{ position: "absolute", left: 8, top: 34, width: DK_W - 16, height: 22, borderRadius: 3, backgroundColor: "#fff7e6", borderWidth: 2, borderColor: d.tente, alignItems: "center", justifyContent: "center" }}>
-              <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 11, fontWeight: "900", color: d.tente }}>{d.tabela}</Text>
-            </View>
-            {/* sahip (gri kutu): baş + gövde, tezgâhın arkasında */}
-            <Animated.View style={[{ position: "absolute", left: DK_W * 0.38, top: 62, width: 30, height: DK_H - 62 - DK_TEZGAH_H + 16, alignItems: "center", transformOrigin: "bottom" }, dukkanSahipStil]}>
-              <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: "#d9a77c" }} />
-              <View style={{ width: 30, flex: 1, borderTopLeftRadius: 10, borderTopRightRadius: 10, backgroundColor: i === 2 ? "#f4f4f4" : "#3d3d3d" }} />
+            {/* Kıvılcım çizimi (kullanıcı kabulü 2026-12-02 "Evet, bağla"): bekleme karesi altta, ikram karesi üstte açılıp kapanır. */}
+            <CachedImage source={DUKKAN_KARE[i].bekle} contentFit="fill" style={{ position: "absolute", left: DK_W - DK_IMG_W, top: 0, width: DK_IMG_W, height: DK_H }} />
+            <Animated.View style={[{ position: "absolute", left: DK_W - DK_IMG_W, top: 0, width: DK_IMG_W, height: DK_H }, dukkanIkramKareStiller[i]]}>
+              <CachedImage source={DUKKAN_KARE[i].ikram} contentFit="fill" style={{ width: DK_IMG_W, height: DK_H }} />
             </Animated.View>
-            {/* tezgâh */}
-            <View style={{ position: "absolute", left: 10, bottom: 0, width: DK_W - 20, height: DK_TEZGAH_H, backgroundColor: "#8a5a34", borderTopWidth: 5, borderTopColor: "#6b4226" }} />
-            <Text style={{ position: "absolute", left: 14, bottom: DK_TEZGAH_H - 2, fontSize: 18 }}>{i === 0 ? "🫖" : i === 1 ? "🥯" : "✂️"}</Text>
+            {/* tabela yazısı: görselde boş, yazıyı oyun basar */}
+            <View style={{ position: "absolute", left: DK_W - DK_IMG_W + 70, top: 32, width: 68, height: 23, alignItems: "center", justifyContent: "center" }}>
+              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} style={{ fontSize: 13, fontWeight: "900", color: d.tente }}>{d.tabela}</Text>
+            </View>
           </Animated.View>
         ))}
         {DUKKAN_ON && dukkanSoz && (
@@ -6828,7 +6824,13 @@ const TEKIR_S = 81 / 345;
 /** CANLI YARIŞ balık tabelası (dünya birimi). */
 const BALIK_W = 104, BALIK_H = 70, BALIK_DY = 110;
 // DÜKKÂN terası (dünya birimi): tente + direkler + tezgâh + sahip; alt kenarı kule yüzeyinde.
-const DK_W = 70, DK_H = 170, DK_TEZGAH_H = 46;
+// Dükkân çizimi: kare 394x459; dünyada 190 yüksek (Amca ~165). DK_W dükkân gövdesi, DK_IMG_W uzanan kol payıyla tüm kare.
+const DK_W = 118, DK_H = 190, DK_IMG_W = 163;
+const DUKKAN_KARE = [
+  { bekle: require("../assets/dukkan/cay-bekle.png"), ikram: require("../assets/dukkan/cay-ikram.png") },
+  { bekle: require("../assets/dukkan/simit-bekle.png"), ikram: require("../assets/dukkan/simit-ikram.png") },
+  { bekle: require("../assets/dukkan/berber-bekle.png"), ikram: require("../assets/dukkan/berber-ikram.png") },
+];
 /** Kedi kulenin arka ucunda oturur (amcanın üstüne binmesin). */
 const KEDI_ARKA = 0.16;
 const KEDI_ON_UC = 0.86;
