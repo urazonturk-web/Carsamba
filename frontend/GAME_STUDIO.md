@@ -2260,3 +2260,5 @@ TESLIM_HAZIR: DUKKAN-KAPANMA-2026-12-02 — dükkân sağa alındı ve çift gö
 - Arkadaşlar grubuna eklenmedi (kullanıcı onayı gerekir; grupta build 18 var). Telefonda denenmedi.
 
 TESLIM_HAZIR: TESTFLIGHT-19 — build 1.0.0 (19) TestFlight'ta; Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor; sonraki yükleme build 20.
+- 2026-12-02 Kullanıcı: "Evet, ekle" — 1.0.0 (19) Arkadaşlar grubuna eklendi; durum "Testing", Builds (15); otomatik bildirim açık. Test notu: "Düzeltme: dükkân terasın sağ ucuna alındı, Amca artık dükkân sahibini kapatmıyor; ikramda sahibin iki kez görünmesi giderildi."
+TESLIM_HAZIR: TESTFLIGHT-19-ARKADASLAR — build 1.0.0 (19) Arkadaşlar grubunda (Testing); telefonda denenmedi.
