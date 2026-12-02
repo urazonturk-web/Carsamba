@@ -2283,3 +2283,8 @@ TESLIM_HAZIR: DUKKAN-KAPAT-2026-12-02 — dükkânlar kapatıldı; TestFlight'ta
 - Kullanıcı: "Evet, build 20". Build 1.0.0 (20) arşivlendi ve TestFlight'a yüklendi. İçerik: dükkânlar kapalı (DUKKAN_ON false, commit 2d5d121). DUKKAN_TEST, REHBER_OTO, CANLI_OTO false.
 - Arkadaşlar grubuna eklenmedi (kullanıcı onayı gerekir; grupta dükkânlı build 19 var). Telefonda denenmedi.
 TESLIM_HAZIR: TESTFLIGHT-20 — build 1.0.0 (20) TestFlight'ta (dükkânsız); Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor; sonraki yükleme build 21.
+
+## TESTFLIGHT-20-ARKADASLAR — 2026-12-02
+
+- Kullanıcı: "Evet, ekle". Build 1.0.0 (20) Arkadaşlar grubuna eklendi; durum "Testing", grupta 16 build. Testçilere bildirim açık. Not: "Dükkânlar kaldırıldı; oyun önceki sade hâline döndü."
+TESLIM_HAZIR: TESTFLIGHT-20-ARKADASLAR — build 20 (dükkânsız) Arkadaşlar grubunda; bekleyen kullanıcı kararı yok.
