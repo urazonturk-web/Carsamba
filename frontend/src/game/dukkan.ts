@@ -7,7 +7,7 @@
 // canlandırma yapar (yalnız çizim). RNG akışına dokunmaz: ayrı karma.
 
 export const DUKKAN_ON = true as boolean;
-/** Kanıt videosu için: 2, 5, 8. kuleler sırayla çaycı/simitçi/berber. Yayında false. */
+/** Kanıt videosu için: otomatik pilot bilerek ıskalamaz ve terasta uzun bekler (yerleşim aynı). Yayında false. */
 export const DUKKAN_TEST = false as boolean;
 
 /** Teras genişliği (dünya birimi). En geniş normal kule 96. */
@@ -33,17 +33,19 @@ function hash(seed: number, id: number) {
   return (h ^ (h >>> 16)) >>> 0;
 }
 
-/** Her 10 kulelik blokta tek dükkân (blok içi 3..7. kule) → iki dükkân arası 6..14 kule. Durak kulesi (15'in katı) ve
- *  yanındakiler, ilk 6 kule dükkân olmaz. Dükkân değilse -1, dükkânsa türü. */
+/** Her 5 kulelik blokta tek dükkân (blok içi 3. ya da 4. kule) → ilk dükkân 3. ya da 4. kulede, sonra 4–6 kulede bir.
+ *  (2026-12-02 video 12-39: "terası hiç göremedim, o kadar uzakta olmasına gerek yok"; eski kural ilk dükkânı
+ *  çoğu koşuda 23. kuleden sonraya atıyordu.) Durak kulesi (15'in katı) ve iki yanı dükkân olmaz; o zaman blok içi
+ *  3. kule alınır (15'e göre 3, 8, 13: hiçbiri durak komşusu değil). Dükkân değilse -1, dükkânsa türü. */
 export function dukkanTuru(seed: number, id: number): number {
   "worklet";
-  if (DUKKAN_TEST) return id >= 2 && id <= 8 && (id - 2) % 3 === 0 ? (id - 2) / 3 : -1;
-  if (id < 6) return -1;
-  const m = id % 15;
-  if (m === 0 || m === 1 || m === 14) return -1;
-  const blok = Math.floor(id / 10);
+  if (id < 3) return -1;
+  const blok = Math.floor(id / 5);
   const h = hash(seed, blok);
-  if (id !== blok * 10 + 3 + (h % 5)) return -1;
+  let aday = blok * 5 + 3 + (h % 2);
+  const m = aday % 15;
+  if (m === 0 || m === 1 || m === 14) aday = blok * 5 + 3;
+  if (id !== aday) return -1;
   return (h >>> 8) % DUKKANLAR.length;
 }
 

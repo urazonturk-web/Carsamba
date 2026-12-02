@@ -51,6 +51,7 @@ for (const seed of seeds) {
   dukkanSay += list.filter((p) => p.dukkan !== undefined).length;
 }
 const oz = (a) => ({ adet: a.length, enAz: Math.min(...a), ort: +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(1), sifir: a.filter((x) => x === 0).length });
+console.log("ilk 40 kulede dükkânlar (tohum 1, 12345):", [1, 12345].map((sd) => course(sd, 41, true).filter((p) => p.dukkan !== undefined).map((p) => p.id).join(",")).join(" | "));
 console.log("tohum:", seeds.length, "kule/tohum: 125, dükkân kulesi:", dukkanSay, "şarj adımı:", ADIM);
 console.log("dükkândan kalkış (sonraki kuleye inen şarj adımı):", JSON.stringify(oz(r.kalkis)));
 console.log("dükkâna iniş:", JSON.stringify(oz(r.inis)));
