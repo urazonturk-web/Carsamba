@@ -2243,3 +2243,12 @@ TESLIM_HAZIR: DUKKAN-CIZIM-BAGLA-2026-12-02 — dükkân çizimleri oyunda (çay
 TESLIM_HAZIR: TESTFLIGHT-18 — build 1.0.0 (18) TestFlight'ta (dükkân çizimleri); Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor; sonraki yükleme build 19.
 - 2026-12-02 Kullanıcı: "Evet, ekle" — 1.0.0 (18) Arkadaşlar grubuna eklendi; grup sayfasında durum "Testing", Builds (14); otomatik bildirim açık. Test notu: "Yeni: çatı teraslarındaki dükkânlar artık çizimli (çaycı, simitçi, berber). Terasta biraz durursan dükkân sahibi ikram eder. Puan vermez."
 TESLIM_HAZIR: TESTFLIGHT-18-ARKADASLAR — build 1.0.0 (18) Arkadaşlar grubunda (Testing); telefonda denenmedi.
+
+## DUKKAN-KAPANMA — 2026-12-02
+
+- Kullanıcı: "kapanmayı düzelt". Yalnız çizim değişti (app/index.tsx): dükkân 190 → 175 yüksek (gövde 109), terasın sağ kenarından 14 taşacak biçimde sağa alındı (DK_TASMA); Amca'ya solda yer açıldı. Teras genişliği, puan, fizik, kamera, kule üretimi değişmedi.
+- Bulunan hata (build 18'de var): ikram sırasında bekleme karesi altta görünmeye devam ediyor, dükkân sahibi iki kez görünüyordu. Düzeltme: ikram karesi açıkken bekleme karesi gizleniyor.
+- Simülatörde görüldü (otomatik pilot, geçici bayraklar false'a döndü): berber, simitçi ve çaycıda Amca terasın ortasına inince dükkân sahibi görünüyor; Amca yalnız tezgâhın sol ucundaki eşyaları ve uzanan kolun bir kısmını kapatıyor. Kanıt: ai_review_evidence/DUKKAN-CIZIM-2026-12-02/sim-kapanma-sonrasi.jpg ve .mp4.
+- Sınır: oyuncu terasın en sağına inerse Amca yine dükkânın önünde kalır. Telefonda denenmedi; TestFlight'ta değil.
+
+TESLIM_HAZIR: DUKKAN-KAPANMA-2026-12-02 — dükkân sağa alındı ve çift görünme hatası giderildi; simülatörde üç dükkânda görüldü, telefonda denenmedi, TestFlight'ta değil (build 18'de eski hâli var); sonraki yükleme build 19.

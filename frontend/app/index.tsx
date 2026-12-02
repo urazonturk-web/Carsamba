@@ -4389,7 +4389,7 @@ export default function Game() {
       let p: any;
       for (let i = 0; i < list.length; i++) if (list[i].dukkan === tur) { p = list[i]; break; }
       if (!DUKKAN_ON || !p) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
-      return { opacity: 1, transform: [{ translateX: p.x + p.width - DK_W - 4 }, { translateY: p.topY - DK_H }] };
+      return { opacity: 1, transform: [{ translateX: p.x + p.width - DK_W + DK_TASMA }, { translateY: p.topY - DK_H }] };
     });
   const dukkanStiller = [dukkanStil(0), dukkanStil(1), dukkanStil(2)];
   // İkram karesi: yalnız canlandırması süren dükkânda bekleme karesinin üstüne açılır (kısa geçiş).
@@ -4402,12 +4402,22 @@ export default function Game() {
       return { opacity: a < 0.08 ? a / 0.08 : a > 0.8 ? Math.max(0, (0.88 - a) / 0.08) : 1 };
     });
   const dukkanIkramKareStiller = [dukkanIkramKareStil(0), dukkanIkramKareStil(1), dukkanIkramKareStil(2)];
+  // Bekleme karesi ikram karesi açıkken gizlenir (iki dükkân sahibi üst üste görünmesin).
+  const dukkanBekleKareStil = (tur: number) =>
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    useAnimatedStyle(() => {
+      const a = dukkanAnim.value;
+      const p = dukkanAnimId.value >= 0 ? platformById(platforms.value, dukkanAnimId.value) : undefined;
+      if (!p || p.dukkan !== tur || a <= 0 || a >= 1) return { opacity: 1 };
+      return { opacity: a < 0.04 ? 1 : a < 0.08 ? 1 - (a - 0.04) / 0.04 : a > 0.84 ? 1 : a > 0.8 ? (a - 0.8) / 0.04 : 0 };
+    });
+  const dukkanBekleKareStiller = [dukkanBekleKareStil(0), dukkanBekleKareStil(1), dukkanBekleKareStil(2)];
   // İkram: tezgâhtan amcanın eline yay çizerek gider, sonra elde kalır ve söner. Dünya koordinatı.
   const dukkanIkramStil = useAnimatedStyle(() => {
     const a = dukkanAnim.value;
     const p = dukkanAnimId.value >= 0 ? platformById(platforms.value, dukkanAnimId.value) : undefined;
     if (!p || a <= 0 || a >= 1 || phase.value !== PHASE.IDLE) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
-    const sx = p.x + p.width - DK_W - 20, sy = p.topY - DK_H * 0.42;
+    const sx = p.x + p.width - DK_W + DK_TASMA - 16, sy = p.topY - DK_H * 0.42;
     const ex = px.value + 22, ey = py.value - 6;
     const t = Math.min(1, Math.max(0, (a - 0.25) / 0.3));
     const x = sx + (ex - sx) * t, y = sy + (ey - sy) * t - Math.sin(t * Math.PI) * 70;
@@ -5279,13 +5289,15 @@ export default function Game() {
         {DUKKAN_ON && DUKKANLAR.map((d, i) => (
           <Animated.View key={`dukkan-${i}`} pointerEvents="none" testID={`dukkan-${i}`} style={[{ position: "absolute", left: 0, top: 0, width: DK_W, height: DK_H }, dukkanStiller[i]]}>
             {/* Kıvılcım çizimi (kullanıcı kabulü 2026-12-02 "Evet, bağla"): bekleme karesi altta, ikram karesi üstte açılıp kapanır. */}
-            <CachedImage source={DUKKAN_KARE[i].bekle} contentFit="fill" style={{ position: "absolute", left: DK_W - DK_IMG_W, top: 0, width: DK_IMG_W, height: DK_H }} />
+            <Animated.View style={[{ position: "absolute", left: DK_W - DK_IMG_W, top: 0, width: DK_IMG_W, height: DK_H }, dukkanBekleKareStiller[i]]}>
+              <CachedImage source={DUKKAN_KARE[i].bekle} contentFit="fill" style={{ width: DK_IMG_W, height: DK_H }} />
+            </Animated.View>
             <Animated.View style={[{ position: "absolute", left: DK_W - DK_IMG_W, top: 0, width: DK_IMG_W, height: DK_H }, dukkanIkramKareStiller[i]]}>
               <CachedImage source={DUKKAN_KARE[i].ikram} contentFit="fill" style={{ width: DK_IMG_W, height: DK_H }} />
             </Animated.View>
             {/* tabela yazısı: görselde boş, yazıyı oyun basar */}
-            <View style={{ position: "absolute", left: DK_W - DK_IMG_W + 70, top: 32, width: 68, height: 23, alignItems: "center", justifyContent: "center" }}>
-              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} style={{ fontSize: 13, fontWeight: "900", color: d.tente }}>{d.tabela}</Text>
+            <View style={{ position: "absolute", left: DK_W - DK_IMG_W + 64, top: 29, width: 64, height: 21, alignItems: "center", justifyContent: "center" }}>
+              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} style={{ fontSize: 12, fontWeight: "900", color: d.tente }}>{d.tabela}</Text>
             </View>
           </Animated.View>
         ))}
@@ -6824,8 +6836,8 @@ const TEKIR_S = 81 / 345;
 /** CANLI YARIŞ balık tabelası (dünya birimi). */
 const BALIK_W = 104, BALIK_H = 70, BALIK_DY = 110;
 // DÜKKÂN terası (dünya birimi): tente + direkler + tezgâh + sahip; alt kenarı kule yüzeyinde.
-// Dükkân çizimi: kare 394x459; dünyada 190 yüksek (Amca ~165). DK_W dükkân gövdesi, DK_IMG_W uzanan kol payıyla tüm kare.
-const DK_W = 118, DK_H = 190, DK_IMG_W = 163;
+// Dükkân çizimi: kare 394x459; dünyada 175 yüksek (Amca ~165). DK_TASMA: dükkân sağ kenardan bu kadar taşar (çatı kapağı payı), Amca'ya yer açar. DK_W dükkân gövdesi, DK_IMG_W uzanan kol payıyla tüm kare.
+const DK_W = 109, DK_H = 175, DK_IMG_W = 150, DK_TASMA = 14;
 const DUKKAN_KARE = [
   { bekle: require("../assets/dukkan/cay-bekle.png"), ikram: require("../assets/dukkan/cay-ikram.png") },
   { bekle: require("../assets/dukkan/simit-bekle.png"), ikram: require("../assets/dukkan/simit-ikram.png") },
