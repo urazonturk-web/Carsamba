@@ -2193,3 +2193,4 @@ TESLIM_HAZIR: SKOR-TABLO — canlı yarış arkadaş skor tablosu (src/game/skor
 TESLIM_HAZIR: TESTFLIGHT-15 — build 15 App Store Connect'e yüklendi (skor tablosu dahil); Arkadaşlar grubuna ekleme kullanıcı kararına bağlı.
 - 2026-12-01 kullanıcı: "Evet, ekle" → build 15 Arkadaşlar grubuna eklendi (not: "Meydan oku kaldırıldı; iki kişi için Canlı yarış kullanılıyor. Canlı yarışta arkadaşlarla skor tablosu eklendi: kim kaç kez kazandı."). Grup sayfası: Builds (12), 1.0.0 (15) Testing. Build 14 gruba eklenmedi.
 TESLIM_HAZIR: TESTFLIGHT-15-ARKADASLAR — build 15 Arkadaşlar grubunda (Testing); iki telefonda skor tablosu denemesi kullanıcıda.
+TESLIM_HAZIR: FIKIR-AMAC-2026-12-02 — amaç veren 3 öneri (kusursuz seri, dükkân kuleleri, vapura atla) ve kaynaklar ai_review_evidence/FIKIR-AMAC-2026-12-02/RAPOR.md; kullanıcı seçimi bekleniyor.
