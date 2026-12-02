@@ -6,7 +6,7 @@
 // jump.ts, landing.ts, kamera ve puan DEĞİŞMEZ. Amca terasta bir süre durursa dükkân sahibi küçük bir
 // canlandırma yapar (yalnız çizim). RNG akışına dokunmaz: ayrı karma.
 
-export const DUKKAN_ON = true as boolean;
+export const DUKKAN_ON = false as boolean;
 /** Kanıt videosu için: otomatik pilot bilerek ıskalamaz ve terasta uzun bekler (yerleşim aynı). Yayında false. */
 export const DUKKAN_TEST = false as boolean;
 

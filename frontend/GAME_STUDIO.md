@@ -2271,3 +2271,9 @@ TESLIM_HAZIR: TESTFLIGHT-19-ARKADASLAR — build 1.0.0 (19) Arkadaşlar grubunda
 TESLIM_HAZIR: VIDEO-1913-2026-12-02 — videoda dükkân hiç yok; kod ve simülatörde var; büyük olasılıkla eski build; kullanıcının build 19'u yükleyip yeniden denemesi bekleniyor.
 - 2026-12-02 Kullanıcı videosu 19-26-15 (58 sn, build 19; başta TestFlight notu görünüyor). Gözlem: dükkânlar telefonda çıkıyor (ilk koşuda berber terası 2. kulede, sonra simitçi ve çaycı); ikram pozu ve konuşma balonu ("Sakal tıraşı da var!") çalışıyor; çift görünme yok. Amca terasın sağına inip çömeldiğinde (şarj) dükkân sahibini yine kısmen kapatıyor (19,3. sn). 19:13 videosunun eski build'le çekildiği varsayımı bununla uyumlu.
 TESLIM_HAZIR: VIDEO-1926-2026-12-02 — build 19'da dükkânlar telefonda görüldü; kalan küçük kusur: Amca terasın sağına inince sahibi kısmen kapatıyor.
+
+## DUKKAN-KAPAT — 2026-12-02
+
+- Kullanıcı: "dükkanların boyutu hiç olmamış kulelerin tabanı çok geniş olmuş ve ayrıca çok sık olmuş. çok beğenmedim bu dükkan işini" → "Evet, kapat". src/game/dukkan.ts DUKKAN_ON false: dükkân kuleleri genişletilmez, çizim ve ikram yok; kule üretimi dükkân öncesi hâline döner (dükkân yalnız sonradan genişletiyordu, RNG akışına dokunmuyordu). Kod, çizimler (assets/dukkan) ve kanıtlar depoda duruyor.
+- Simülatörde açılış ekranında ilk 4 kule normal genişlikte görüldü (DUKKAN_ON açıkken 3./4. kule teras oluyordu). Uzun koşu kaydı alınmadı. TestFlight'ta değil (build 19'da dükkânlar açık); sonraki yükleme build 20.
+TESLIM_HAZIR: DUKKAN-KAPAT-2026-12-02 — dükkânlar kapatıldı; TestFlight'ta değil, arkadaşlardaki build 19'da hâlâ açık.
