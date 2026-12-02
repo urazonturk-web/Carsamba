@@ -2252,3 +2252,11 @@ TESLIM_HAZIR: TESTFLIGHT-18-ARKADASLAR — build 1.0.0 (18) Arkadaşlar grubunda
 - Sınır: oyuncu terasın en sağına inerse Amca yine dükkânın önünde kalır. Telefonda denenmedi; TestFlight'ta değil.
 
 TESLIM_HAZIR: DUKKAN-KAPANMA-2026-12-02 — dükkân sağa alındı ve çift görünme hatası giderildi; simülatörde üç dükkânda görüldü, telefonda denenmedi, TestFlight'ta değil (build 18'de eski hâli var); sonraki yükleme build 19.
+
+## TESTFLIGHT-19 — 2026-12-02
+
+- Kullanıcı: "Evet, build 19". Build 1.0.0 (19) arşivlendi ve TestFlight'a yüklendi (14:32). İçerik: dükkân sağa alındı, ikramda çift görünme giderildi (commit 495e9d8).
+- Arşiv paketi doğrulandı: `strings` ile "cay-ikram" 1, "dukkan-soz" 1. DUKKAN_TEST, REHBER_OTO, CANLI_OTO false.
+- Arkadaşlar grubuna eklenmedi (kullanıcı onayı gerekir; grupta build 18 var). Telefonda denenmedi.
+
+TESLIM_HAZIR: TESTFLIGHT-19 — build 1.0.0 (19) TestFlight'ta; Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor; sonraki yükleme build 20.
