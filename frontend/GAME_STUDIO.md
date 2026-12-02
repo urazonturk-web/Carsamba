@@ -2218,3 +2218,12 @@ TESLIM_HAZIR: DUKKAN-ERKEN-2026-12-02 — dükkân terası 3./4. kuleden başlı
 - Telefonda doğrulanmadı; kullanıcı testi bekleniyor. Android doğrulanmadı.
 
 TESLIM_HAZIR: TESTFLIGHT-17 — build 1.0.0 (17) TestFlight'ta ve Arkadaşlar grubunda (Testing); kullanıcının telefonda teras yerleşimini denemesi bekleniyor.
+
+## DUKKAN-CIZIM — 2026-12-02
+
+- Kullanıcı: "dükkânların gerçek çizimini yapalım" → "Evet, çizdir". Kıvılcım 1 çağrı (codex exec, gpt-6.2-sol / high): dukkan-sayfa.png, 1536×1024, şeffaf, 3×2 (üst satır bekleme, alt satır ikram; çaycı, simitçi, berber). Tabelalar boş; yazıyı oyun basacak.
+- Konum: ai_review_evidence/DUKKAN-CIZIM-2026-12-02/ (dukkan-sayfa.png, onizleme.jpg, brief.md).
+- Kusurlar: tezgâhlar yandan değil önden görünüyor; iki poz arasında bazı eşyalar yer değiştiriyor (semaver ve demlik, simit askısı, berberin tarak-makası). Dükkân sahipleri sola, Amca'ya bakıyor.
+- Oyuna bağlanmadı; kullanıcı kabulü bekleniyor.
+
+TESLIM_HAZIR: DUKKAN-CIZIM-2026-12-02 — Kıvılcım dükkân sayfası (3 dükkân × 2 poz) önizleme: ai_review_evidence/DUKKAN-CIZIM-2026-12-02/onizleme.jpg; oyuna bağlanmadı, kullanıcı kabulü bekleniyor.
