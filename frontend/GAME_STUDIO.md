@@ -2194,3 +2194,11 @@ TESLIM_HAZIR: TESTFLIGHT-15 — build 15 App Store Connect'e yüklendi (skor tab
 - 2026-12-01 kullanıcı: "Evet, ekle" → build 15 Arkadaşlar grubuna eklendi (not: "Meydan oku kaldırıldı; iki kişi için Canlı yarış kullanılıyor. Canlı yarışta arkadaşlarla skor tablosu eklendi: kim kaç kez kazandı."). Grup sayfası: Builds (12), 1.0.0 (15) Testing. Build 14 gruba eklenmedi.
 TESLIM_HAZIR: TESTFLIGHT-15-ARKADASLAR — build 15 Arkadaşlar grubunda (Testing); iki telefonda skor tablosu denemesi kullanıcıda.
 TESLIM_HAZIR: FIKIR-AMAC-2026-12-02 — amaç veren 3 öneri (kusursuz seri, dükkân kuleleri, vapura atla) ve kaynaklar ai_review_evidence/FIKIR-AMAC-2026-12-02/RAPOR.md; kullanıcı seçimi bekleniyor.
+
+## DUKKAN — Dükkân kulesi, gri kutu (2026-12-02)
+- İstek: "dükkan kulesi fikri fena değil ama puan kazanma olmasın sadece animasyon olarak oyuna renk katabilir hatta dükkan kuleleri biraz daha geniş teras gibi olsun".
+- Yapılan: `src/game/dukkan.ts` (DUKKAN_ON) + `app/index.tsx`. Tek kişilik koşuda 6–14 kulede bir kule çaycı, simitçi ya da berber terası olur: genişlik 190–210 (en geniş normal kule 96), sağ ucunda tenteli tezgâh ve sahibi. Amca terasta 1,2 sn durursa sahip öne eğilir, balon çıkar ("Taze demlendi, buyur!" vb.), ikram amcanın eline uçar. Puan, can, fizik, kamera, kule üreticisi değişmedi; kule üretildikten sonra sağa doğru genişletiliyor. Durak kuleleri, ilk 6 kule, canlı yarış ve hayalet yarış dükkânsız.
+- Çizimler yer tutucu (düz kutular ve emoji); yeni görsel üretilmedi, Kıvılcım çağrısı yapılmadı.
+- Kanıt: `ai_review_evidence/DUKKAN-2026-12-02/` (sim-dukkan-kisa.mp4, sim-cay/simit/berber.jpg; kayıt için geçici DUKKAN_TEST + REHBER_OTO açıldı, ikisi de yine false). `sim_dukkan_erisim.cjs` (gerçek oyun koduyla ulaşılabilirlik araması, 8 tohum, 82 dükkân): dükkândan kalkışta sonraki kuleye inen şarj adımı en az 17/200 (normal kulede 18), dükkâna inişte en az 35; ulaşılamayan kule 0.
+- Sınır: yalnız simülatörde görüldü; telefonda ve TestFlight'ta değil. Tezgâh terasın sağ ucunda iniş yüzeyinin üstünde durur (amca önünde çizilir).
+TESLIM_HAZIR: DUKKAN-2026-12-02 — dükkân terası gri kutu (çaycı, simitçi, berber; puan yok) simülatörde; ai_review_evidence/DUKKAN-2026-12-02/; kullanıcı değerlendirmesi ve çizim/telefon kararı bekleniyor.

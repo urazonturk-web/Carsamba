@@ -108,6 +108,7 @@ import { REHBER_ON, KEDI_TUTTUM_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU
 import { MARTI_ON, MARTI_TETIK_ID, SIMIT_LIFT, SIMIT_SIZE, SIMIT_HIT_R, TASIMA_MS, TASIMA_YAY, PHASE_CARRIED, BOLUM_N, KONTEYNER_N, BOLUM_TEMA, bolumSigar, bolumUret, denizX, hareketliListe } from "../src/game/deniz";
 import { KURUKAFA_ON, SKULL_SOURCE, SKULL_SIZE, SKULL_HIT_R, skullTouches, skullAfter, skullLift, skullPoint, scaledPlatforms, rollSkullEffect } from "../src/game/kurukafa";
 import { referencePlatform, referenceTowerWidth } from "../src/game/reference-course";
+import { DUKKAN_ON, DUKKAN_TEST, DUKKANLAR, DUKKAN_BEKLE_MS, DUKKAN_ANIM_MS, dukkanTuru, dukkanGenislik } from "../src/game/dukkan";
 import { generateProceduralPlatform, mulberry32Step, classifyPlatformVisualType, ROOFTOP_GROUND_Y, type PlatformVisualType } from "../src/game/procedural-course";
 import { FIXED_PANEL_PLATFORMS, PANEL_SOURCES, PANEL_WORLD_WIDTH, PANEL_WORLD_HEIGHT, PANEL_FILL_STRIP_HEIGHT, PANEL_TOP_EDGE_SOURCES, PANEL_BOTTOM_EDGE_SOURCES, PANEL_SEAM_OVERLAP } from "../src/game/panel-course";
 import { CONFIG, DEBUG_MODE, EXPERIMENTAL_COURSE, PHASE, REFERENCE_TRIAL } from "@/src/game/config";
@@ -1382,6 +1383,8 @@ export default function Game() {
   const scoreRef = useRef(0);
   // DURAK SEFERİ state
   const lastTowerRef = useRef(TEST_START_TOWER);
+  const [dukkanSoz, setDukkanSoz] = useState<{ id: number; tur: number } | null>(null);
+  const dukkanTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const farthestRef = useRef(0);
   const [stopBanner, setStopBanner] = useState<{ key: number; title: string; sub: string; pier?: boolean } | null>(null);
   const [pierFx, setPierFx] = useState(0); // final kutlaması anahtarı (0 = yok)
@@ -1644,6 +1647,9 @@ export default function Game() {
   // the exact same tower sequence (foundation for future shared-seed modes).
   const rngState = useSharedValue(1);
   const runSeed = useSharedValue(1);
+  const dukkanRun = useSharedValue(0); // DÜKKÂN: yalnız tek kişilik koşuda 1
+  const dukkanAnim = useSharedValue(0); // DÜKKÂN canlandırması 0..1 (yalnız çizim)
+  const dukkanAnimId = useSharedValue(-1);
 
   // Perfect-landing particle burst
   const burst = useSharedValue(0);
@@ -1953,6 +1959,11 @@ export default function Game() {
     const generated = generateProceduralPlatform(prev, id, rand, W);
     const width = USE_REFERENCE_COURSE ? referenceTowerWidth(W, CONFIG.cameraZoom) : generated.width;
     const out: any = { ...generated, width, visualType: classifyPlatformVisualType(id) };
+    // DÜKKÂN: seçili kule sağa doğru teras olur (sol kenar aynı); ayrı karma, RNG akışına dokunmaz.
+    if (DUKKAN_ON && dukkanRun.value === 1) {
+      const tur = dukkanTuru(runSeed.value, id);
+      if (tur >= 0) { out.dukkan = tur; out.width = dukkanGenislik(runSeed.value, id, out.width); }
+    }
     // KURUKAFA: prev -> bu kule arasındaki boşlukta mı? Ayrı karma; RNG akışına dokunmaz.
     if (KURUKAFA_ON && DURAK_SEFER && skullAfter(runSeed.value, prev.id)) out.skull = skullPoint(prev, out, PH / 2, W, skullLift(runSeed.value, prev.id));
     return out;
@@ -1971,6 +1982,7 @@ export default function Game() {
     seedRef.current = seedVal;
     // Native SharedValue writes from JS are asynchronous. Build and publish
     // the entire round on the UI thread before rendering or advancing it.
+    const solo = seed === undefined;
     runOnUI((seedVal: number, startAt: number) => {
       "worklet";
       running.value = 0;
@@ -1978,6 +1990,9 @@ export default function Game() {
       const viewW = W / s;
       runSeed.value = seedVal;
       rngState.value = seedVal;
+      dukkanRun.value = solo ? 1 : 0;
+      dukkanAnim.value = 0;
+      dukkanAnimId.value = -1;
 
       const first = USE_FIXED_PANEL_COURSE
         ? FIXED_PANEL_PLATFORMS[0]
@@ -2096,6 +2111,25 @@ export default function Game() {
   // ------------------------------------------------------------------------
   const onLanding = useCallback((perfect: number, towersCrossed: number, landedId: number, ratio = 0.5) => {
     sonPatladiRef.current = false; // ipucu: yalnız son zıplamanın patlaması sayılır
+    // DÜKKÂN: terasa inip DUKKAN_BEKLE_MS durursa sahip ikram eder (yalnız tek kişilik, yalnız çizim).
+    if (DUKKAN_ON && dukkanTimer.current) { clearTimeout(dukkanTimer.current); dukkanTimer.current = null; }
+    if (DUKKAN_ON && dukkanRun.value === 1) {
+      const tur = dukkanTuru(seedRef.current, landedId);
+      if (tur >= 0) {
+        dukkanTimer.current = setTimeout(() => {
+          dukkanTimer.current = null;
+          if (lastTowerRef.current !== landedId || phase.value !== PHASE.IDLE) return;
+          setDukkanSoz({ id: landedId, tur });
+          runOnUI((id: number) => {
+            "worklet";
+            dukkanAnimId.value = id;
+            dukkanAnim.value = 0;
+            dukkanAnim.value = withTiming(1, { duration: DUKKAN_ANIM_MS, easing: Easing.linear });
+          })(landedId);
+          setTimeout(() => setDukkanSoz((o) => (o && o.id === landedId ? null : o)), DUKKAN_ANIM_MS + 150);
+        }, DUKKAN_BEKLE_MS);
+      }
+    }
     let durakKonustu = false; // HAREKET "tek sözcü": durak bandı/komşu konuşuyorsa amca poz yapmaz
     const rcL = raceRef.current;
     if (YARIS_ON && rcL && !rcL.ended) { pushEvent(rcL.log, raceElapsed(rcL), EV_LAND, landedId, ratio); agEvRef.current(rcL); }
@@ -2213,7 +2247,7 @@ export default function Game() {
       } else if (rehberId.value !== landedId) {
         sicra(landedId, 150);
       }
-      if (REHBER_OTO) setTimeout(() => otoZiplaRef.current(), 1700);
+      if (REHBER_OTO) setTimeout(() => otoZiplaRef.current(), DUKKAN_TEST ? 4600 : 1700);
     }
     if (MAHALLE_ON && !raceRef.current) {
       const kind = sakin(landedId);
@@ -3420,9 +3454,9 @@ export default function Game() {
     otoAdimRef.current += 1;
     const hedef = kediBorcRef.current && rehberId.value > from ? rehberId.value : from + 1;
     // Hak geri geldikten sonraki ilk zıplayış bilerek UZUN ıska (video 16-53 durumu).
-    const uzun = adim > 2 && kediHak.value === 1 && !otoUzunRef.current;
+    const uzun = !DUKKAN_TEST && adim > 2 && kediHak.value === 1 && !otoUzunRef.current;
     if (uzun) otoUzunRef.current = true;
-    const c = adim === 2 ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : uzun ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8, true) : ortaSarj(list, from, px.value, hedef, W, CHARACTER_WIDTH * 0.8);
+    const c = adim === 2 && !DUKKAN_TEST ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : uzun ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8, true) : ortaSarj(list, from, px.value, hedef, W, CHARACTER_WIDTH * 0.8);
     if (c < 0) return;
     runOnUI((cc: number) => {
       "worklet";
@@ -4346,6 +4380,42 @@ export default function Game() {
       return { opacity: 1, transform: [{ translateX: p.x + p.width * 0.5 - BALIK_W / 2 }, { translateY: p.topY + BALIK_DY }] };
     });
   const balikStiller = [balikStil(CANLI_BALIK[0]), balikStil(CANLI_BALIK[1]), balikStil(CANLI_BALIK[2]), balikStil(CANLI_BALIK[3])];
+  // DÜKKÂN KULESİ (gri kutu): her tür için ekrandaki ilk dükkân kulesinin terasına tente + tezgâh + sahip.
+  // Yalnız çizim; teras kulenin sağ ucunda, amca sol tarafa iner. Canlandırma: sahip öne eğilir, ikram amcaya uçar.
+  const dukkanStil = (tur: number) =>
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    useAnimatedStyle(() => {
+      const list = platforms.value;
+      let p: any;
+      for (let i = 0; i < list.length; i++) if (list[i].dukkan === tur) { p = list[i]; break; }
+      if (!DUKKAN_ON || !p) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+      return { opacity: 1, transform: [{ translateX: p.x + p.width - DK_W - 4 }, { translateY: p.topY - DK_H }] };
+    });
+  const dukkanStiller = [dukkanStil(0), dukkanStil(1), dukkanStil(2)];
+  const dukkanSahipStil = useAnimatedStyle(() => {
+    const a = dukkanAnim.value;
+    const egil = a <= 0 ? 0 : Math.sin(Math.min(1, a / 0.35) * Math.PI) * 14;
+    return { transform: [{ rotate: `${-egil}deg` }] };
+  });
+  // İkram: tezgâhtan amcanın eline yay çizerek gider, sonra elde kalır ve söner. Dünya koordinatı.
+  const dukkanIkramStil = useAnimatedStyle(() => {
+    const a = dukkanAnim.value;
+    const p = dukkanAnimId.value >= 0 ? platformById(platforms.value, dukkanAnimId.value) : undefined;
+    if (!p || a <= 0 || a >= 1 || phase.value !== PHASE.IDLE) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+    const sx = p.x + p.width - DK_W * 0.55, sy = p.topY - DK_TEZGAH_H - 18;
+    const ex = px.value + 22, ey = py.value - 6;
+    const t = Math.min(1, Math.max(0, (a - 0.25) / 0.3));
+    const x = sx + (ex - sx) * t, y = sy + (ey - sy) * t - Math.sin(t * Math.PI) * 70;
+    const op = a < 0.85 ? 1 : (1 - a) / 0.15;
+    return { opacity: op, transform: [{ translateX: x - 18 }, { translateY: y - 18 }] };
+  });
+  const dukkanSozStil = useAnimatedStyle(() => {
+    const a = dukkanAnim.value;
+    const p = dukkanAnimId.value >= 0 ? platformById(platforms.value, dukkanAnimId.value) : undefined;
+    if (!p || a <= 0 || a >= 1) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+    const op = a < 0.1 ? a / 0.1 : a > 0.85 ? (1 - a) / 0.15 : 1;
+    return { opacity: op, transform: [{ translateX: p.x + p.width - DK_W - 190 }, { translateY: p.topY - DK_H - 150 }] };
+  });
 
   // GORSEL-018 sartname 5: one glow for the whole course, parked on the next
   // tower's cap only while charging; opacity follows the charge (non-layout).
@@ -5200,6 +5270,40 @@ export default function Game() {
               </View>
             )}
           </Animated.View>
+        )}
+        {DUKKAN_ON && DUKKANLAR.map((d, i) => (
+          <Animated.View key={`dukkan-${i}`} pointerEvents="none" testID={`dukkan-${i}`} style={[{ position: "absolute", left: 0, top: 0, width: DK_W, height: DK_H }, dukkanStiller[i]]}>
+            {/* tente: çizgili saçak */}
+            <View style={{ position: "absolute", left: -6, top: 0, width: DK_W + 12, height: 30, flexDirection: "row", borderRadius: 4, overflow: "hidden" }}>
+              {[0, 1, 2, 3, 4, 5].map((k) => <View key={k} style={{ flex: 1, backgroundColor: k % 2 ? "#f4eee0" : d.tente }} />)}
+            </View>
+            <View style={{ position: "absolute", left: 4, top: 30, width: 5, height: DK_H - 30, backgroundColor: "#5a3a22" }} />
+            <View style={{ position: "absolute", right: 4, top: 30, width: 5, height: DK_H - 30, backgroundColor: "#5a3a22" }} />
+            {/* tabela */}
+            <View style={{ position: "absolute", left: 8, top: 34, width: DK_W - 16, height: 22, borderRadius: 3, backgroundColor: "#fff7e6", borderWidth: 2, borderColor: d.tente, alignItems: "center", justifyContent: "center" }}>
+              <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 11, fontWeight: "900", color: d.tente }}>{d.tabela}</Text>
+            </View>
+            {/* sahip (gri kutu): baş + gövde, tezgâhın arkasında */}
+            <Animated.View style={[{ position: "absolute", left: DK_W * 0.38, top: 62, width: 30, height: DK_H - 62 - DK_TEZGAH_H + 16, alignItems: "center", transformOrigin: "bottom" }, dukkanSahipStil]}>
+              <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: "#d9a77c" }} />
+              <View style={{ width: 30, flex: 1, borderTopLeftRadius: 10, borderTopRightRadius: 10, backgroundColor: i === 2 ? "#f4f4f4" : "#3d3d3d" }} />
+            </Animated.View>
+            {/* tezgâh */}
+            <View style={{ position: "absolute", left: 10, bottom: 0, width: DK_W - 20, height: DK_TEZGAH_H, backgroundColor: "#8a5a34", borderTopWidth: 5, borderTopColor: "#6b4226" }} />
+            <Text style={{ position: "absolute", left: 14, bottom: DK_TEZGAH_H - 2, fontSize: 18 }}>{i === 0 ? "🫖" : i === 1 ? "🥯" : "✂️"}</Text>
+          </Animated.View>
+        ))}
+        {DUKKAN_ON && dukkanSoz && (
+          <>
+            <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: 36, height: 36, alignItems: "center", justifyContent: "center" }, dukkanIkramStil]}>
+              <Text style={{ fontSize: 28 }}>{dukkanSoz.tur === 0 ? "🍵" : dukkanSoz.tur === 1 ? "🥯" : "💈"}</Text>
+            </Animated.View>
+            <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: 300 }, dukkanSozStil]} testID="dukkan-soz">
+              <View style={{ alignSelf: "flex-start", backgroundColor: "#fffdf6", borderRadius: 14, borderWidth: 2, borderColor: "#5a3a22", paddingHorizontal: 12, paddingVertical: 8 }}>
+                <Text style={{ fontSize: 28, fontWeight: "800", color: "#3b2a1c" }}>{DUKKANLAR[dukkanSoz.tur].soz}</Text>
+              </View>
+            </Animated.View>
+          </>
         )}
         {CANLI_ON && CANLI_KEDI_ON && raceOn && raceRef.current?.canli && CANLI_BALIK.map((id, i) => (
           <Animated.View key={`balik-${id}`} pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: BALIK_W, height: BALIK_H, borderRadius: 8, borderWidth: 3, borderColor: "#5a3a22", backgroundColor: "#f3e4c4", alignItems: "center", justifyContent: "center" }, balikStiller[i]]}>
@@ -6723,6 +6827,8 @@ const TEKIR_POZ = [
 const TEKIR_S = 81 / 345;
 /** CANLI YARIŞ balık tabelası (dünya birimi). */
 const BALIK_W = 104, BALIK_H = 70, BALIK_DY = 110;
+// DÜKKÂN terası (dünya birimi): tente + direkler + tezgâh + sahip; alt kenarı kule yüzeyinde.
+const DK_W = 70, DK_H = 170, DK_TEZGAH_H = 46;
 /** Kedi kulenin arka ucunda oturur (amcanın üstüne binmesin). */
 const KEDI_ARKA = 0.16;
 const KEDI_ON_UC = 0.86;
