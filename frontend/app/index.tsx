@@ -126,7 +126,7 @@ const LEADERBOARD_ID = "byzantion.rekor";
 // HAFTALIK SIRALAMA (2026-12-03, kullanıcı: "Evet, 1 ve 2"): her pazartesi sıfırlanan yinelenen tablo.
 // Skor iki tabloya birden gider; "Sıralama" düğmesi haftalık tabloyu açar.
 const HAFTALIK_ID = "byzantion.haftalik";
-const HAFTALIK_ON = false as boolean; // App Store Connect tablosu açılınca true
+const HAFTALIK_ON = true as boolean; // App Store Connect: "Bu Hafta" (byzantion.haftalik), 7 günde bir, ilk dönem 7 Aralık 2026 pazartesi 00:00
 // ARKADAŞ BAYRAKLARI (2026-12-03): Game Center arkadaşlarının rekor kulelerinde adlı bayrak +
 // bitiş kartında "X'i geçtin! / Y'ye N kule kaldı". Yalnız serbest koşu (günün haritası ve yarış hariç).
 const ARKADAS_BAYRAK_ON = true as boolean;
