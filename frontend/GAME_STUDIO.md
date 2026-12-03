@@ -2320,3 +2320,5 @@ TESLIM_HAZIR: TESTFLIGHT-21 — build 21 Ekip'te; bekleyen: Arkadaşlar grubuna 
 - Sis süresi/karanlığı değişmedi (zorluk; kullanıcı onayı gerekir). Bitiş kartı yazı tipi sadeleştirmesi yapılmadı.
 - Simülatörde test rakipleriyle doğrulandı (kanıt: ai_review_evidence/EDITOR-INCELEME-2026-12-03/tur4-*). Yalnız JS değişti; arkadaşlara gitmesi için yeni TestFlight build gerekir.
 TESLIM_HAZIR: EDITOR-TUR4-DUZELTME — bayrak çakışması, geçme anı, tek rekor kutlaması, ipucu metni; bekleyen: build 22 ve sis kararı.
+- 2026-12-03: TestFlight build 22 yüklendi (editör tur 4 düzeltmeleri). Ekip grubunda hazır; Arkadaşlar grubuna eklenmedi (kullanıcı onayı bekliyor).
+TESLIM_HAZIR: TESTFLIGHT-22 — build 22 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
