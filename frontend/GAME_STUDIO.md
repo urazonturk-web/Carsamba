@@ -2309,3 +2309,5 @@ TESLIM_HAZIR: EDITOR-INCELEME-TUR3 — kod ve rapor commit edildi, simülatörde
 TESLIM_HAZIR: ARKADAS-BAYRAK-2026-12-03 — arkadaş bayrakları + bitiş kartı satırı, haftalık tablo kodu; bekleyen: App Store Connect'te haftalık tablo (kullanıcı oturum açmalı), build 21.
 - 2026-12-03: App Store Connect'te "Bu Hafta" yinelenen tablosu açıldı (byzantion.haftalik; 7 günlük süre, 7 günde bir yeniden başlar; ilk dönem 7 Aralık 2026 pazartesi 00:00 GMT+3; en iyi skor, yüksekten düşüğe; Türkçe ad + " kule" eki). HAFTALIK_ON=true. 7 Aralık'tan önce haftalık tablo boş görünür.
 TESLIM_HAZIR: HAFTALIK-SIRALAMA-2026-12-03 — haftalık tablo App Store Connect'te açıldı ve kodda etkin; bekleyen: build 21 (yerel modül değişti) ve Arkadaşlar grubu onayı.
+- 2026-12-03: TestFlight build 21 yüklendi (arkadaş bayrakları + haftalık sıralama, yerel Game Center modülü güncel). Ekip grubunda hazır; Arkadaşlar grubuna eklenmedi (kullanıcı onayı bekliyor).
+TESLIM_HAZIR: TESTFLIGHT-21 — build 21 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
