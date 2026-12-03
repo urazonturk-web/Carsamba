@@ -38,3 +38,24 @@ Yapılanlar (fizik, kule üretimi, kamera, puan kuralı değişmedi):
 Tur 3'te tekrar eden bulgular: gündüz skor rakamı puslu gökte silik (3 editör); "YENİ REKOR!" sürekli duruyor, bir kez parlamalı (2); bitiş kartındaki YENİ REKOR damgası kart dışına taşıyor (2); açılış rozeti / bitiş kartı yüzü / oyun içi Amca hâlâ üç farklı çizim (2); sis bölümünde sonraki çatı kenarı zor seçiliyor (Codex); zar çok sık ve ilk 5 kuleye çok şey yığılıyor (oynanış); "Kediler" / "Kedi defteri" adlandırma; dar/geniş kule sayacı iki yerde; durak geçişi (15/30) yeterince büyük değil; mağaza görselleri için güneşli hava; İngilizce alt başlık/yerelleştirme ve "Byzantion" adı.
 Sınır: editörler yalnız karelere baktı, ses ve gerçek dokunuş yok; otomatik pilot oynadı.
 TESLIM_HAZIR: EDITOR-INCELEME-TUR3 — 3 tur sonuç tablosu ve kalan bulgular bu dosyada; 8,5 hedefine ulaşılmadı, 4. tur kapsamı kullanıcı kararı bekliyor.
+
+## Tur 4 — 2026-12-03 (build 21: arkadaş bayrakları + haftalık sıralama)
+Yöntem aynı (otomatik pilot kareleri, ses yok). Arkadaş bayrakları ve bitiş kartı satırı simülatörde TEST verisiyle (Ayşe/Ali/Can) gösterildi. Uzun koşu kayıt için kesildi, bu yüzden kısa koşunun bitiş kartı "Rekor 2" diyor (kayıt düzeni, hata değil).
+
+| Editör | Tur 1 | Tur 2 | Tur 3 | Tur 4 |
+|---|---|---|---|---|
+| Codex (gpt-6.2-sol, high) | 7 | 7,2 | 7,3 | 7,2 |
+| Görsel | 6,5 | 6,5 | 7,5 | 7,5 |
+| Oynanış | 6,5 | 6,5 | 6,5 | 7,4 |
+| Mağaza | 6,5 | 7 | 6 | 7,7 |
+| Ortalama | 6,6 | 6,8 | 6,8 | 7,45 |
+
+Karar: 4/4 "şu düzeltmelerle sunulabilir".
+Tekrar eden bulgular:
+- Arkadaş bayrakları Amca, duman ve kediyle çakışıyor, yazı küçük (4/4).
+- Sis bölümü uzun/karanlık, sonraki çatı zor seçiliyor (3/4).
+- Bitiş kartı kalabalık; "Fren de var evlat" ipucu anlaşılmıyor (3/4).
+- "YENİ REKOR!" her kulede tekrar ediyor, bir kez çıkmalı (2/4).
+- Portre ile oyundaki Amca farklı çizim; zar düz vektör (görsel).
+Öneriler: arkadaşı geçince oyun içinde "Ayşe'yi geçtin!" anı + devrilen bayrak (oynanış); menüde "Bu hafta 4.'sün · Ali'ye 3 kule" (oynanış); paylaş kartında kartpostal + arkadaşı geçme satırı (mağaza); gün batımı/gece ışığı (görsel).
+TESLIM_HAZIR: EDITOR-INCELEME-TUR4 — build 21 puanları ve bulgular RAPOR.md'de; ortalama 7,45, 8,5 hedefi için düzeltme paketi kullanıcı kararı bekliyor.
