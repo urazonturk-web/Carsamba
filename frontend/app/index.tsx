@@ -123,6 +123,47 @@ import { CayKart } from "../src/game/CayKart";
 // arkadaş sıralaması. Kimlik App Store Connect'teki skor tablosuyla aynı olmalı.
 const GAME_CENTER_ON = true;
 const LEADERBOARD_ID = "byzantion.rekor";
+// HAFTALIK SIRALAMA (2026-12-03, kullanıcı: "Evet, 1 ve 2"): her pazartesi sıfırlanan yinelenen tablo.
+// Skor iki tabloya birden gider; "Sıralama" düğmesi haftalık tabloyu açar.
+const HAFTALIK_ID = "byzantion.haftalik";
+const HAFTALIK_ON = false as boolean; // App Store Connect tablosu açılınca true
+// ARKADAŞ BAYRAKLARI (2026-12-03): Game Center arkadaşlarının rekor kulelerinde adlı bayrak +
+// bitiş kartında "X'i geçtin! / Y'ye N kule kaldı". Yalnız serbest koşu (günün haritası ve yarış hariç).
+const ARKADAS_BAYRAK_ON = true as boolean;
+const ARKADAS_BAYRAK_MAX = 3;
+/** Simülatörde Game Center arkadaşı olmaz: yalnız kanıt kaydı için sahte rakipler. Yayında false. */
+const ARKADAS_TEST = false as boolean;
+type Rakip = { ad: string; score: number; tower: number };
+/** Türkçe ek: "i" (belirtme: Ayşe'yi, Ali'yi, Can'ı) ya da "e" (yönelme: Ayşe'ye, Can'a). */
+function adEki(ad: string, tur: "i" | "e" | "le") {
+  const k = ad.toLocaleLowerCase("tr");
+  const unluler = k.match(/[aeıioöuü]/g);
+  const son = unluler ? unluler[unluler.length - 1] : "e";
+  const kalin = "aıou".includes(son);
+  const ek = tur === "le" ? (kalin ? "la" : "le") : tur === "e" ? (kalin ? "a" : "e") : ({ a: "ı", ı: "ı", o: "u", u: "u", e: "i", i: "i", ö: "ü", ü: "ü" } as Record<string, string>)[son] ?? "i";
+  const unluyleBiter = /[aeıioöuü]$/.test(k);
+  return `${ad}'${unluyleBiter ? "y" : ""}${ek}`;
+}
+function kisaAd(ad: string) {
+  const ilk = (ad || "").trim().split(/\s+/)[0] || "Arkadaş";
+  return ilk.length > 10 ? ilk.slice(0, 9) + "." : ilk;
+}
+/** Arkadaşın rekor kulesinde adlı bayrak (mavi bez). lift: aynı kulede üst üste binmesin. */
+function RakipBayrak({ i, ids, platforms, label, lift, styles }: { i: number; ids: any; platforms: any; label: string; lift: number; styles: any }) {
+  const st = useAnimatedStyle(() => {
+    const id = ids.value[i] ?? 0;
+    const f = id > 0 ? platformById(platforms.value, id) : null;
+    if (!f) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+    return { opacity: 1, transform: [{ translateX: f.x + 6 }, { translateY: f.topY - 54 - lift }] };
+  });
+  if (!label) return null;
+  return (
+    <Animated.View pointerEvents="none" style={[styles.burst, st]}>
+      <View style={[styles.flagPole, lift ? { height: 54 + lift } : null]} />
+      <View style={[styles.flagCloth, styles.rakipCloth, { width: 16 + label.length * 9 }]}><Text style={styles.flagText} numberOfLines={1}>{label}</Text></View>
+    </Animated.View>
+  );
+}
 
 // Small shared texture travels with the JS bundle, avoiding a separate Metro image request.
 const BRICK_SOURCE = require("@/assets/environment/brick-inline.json");
@@ -1466,6 +1507,10 @@ export default function Game() {
   const [friendSheet, setFriendSheet] = useState(false);
   const [friends, setFriends] = useState<GameCenter.GameCenterFriend[]>([]);
   const [friendsMsg, setFriendsMsg] = useState<string | null>(null);
+  // ARKADAŞ BAYRAKLARI
+  const rakiplerRef = useRef<Rakip[]>([]);
+  const [rakipEtiket, setRakipEtiket] = useState<{ label: string; lift: number }[]>([]);
+  const [rakipSonuc, setRakipSonuc] = useState<string | null>(null);
   const [sendingTo, setSendingTo] = useState<string | null>(null);
   // HAYALET YARIŞ
   const raceRef = useRef<RaceState | null>(null);
@@ -1937,6 +1982,38 @@ export default function Game() {
   const splatY = useSharedValue(0);
   const flyT = useSharedValue(0);
   const recordFlagId = useSharedValue(0);
+  const rakipFlagIds = useSharedValue<number[]>([]);
+  // Bayraklar: önce kendi rekorunun ilerisindeki en yakın arkadaşlar, sonra gerisindekiler (en uzak önce).
+  const bayraklariKur = useCallback(() => {
+    const own = recordFlagId.value;
+    const rs = rakiplerRef.current.filter((r) => r.tower > 0);
+    const ileri = rs.filter((r) => r.tower > own).sort((a, b) => a.tower - b.tower);
+    const geri = rs.filter((r) => r.tower <= own).sort((a, b) => b.tower - a.tower);
+    const sec = [...ileri, ...geri].slice(0, ARKADAS_BAYRAK_MAX);
+    const kat: Record<number, number> = {};
+    if (own > 0) kat[own] = 1;
+    const et = sec.map((r) => {
+      const n = kat[r.tower] ?? 0;
+      kat[r.tower] = n + 1;
+      return { label: `${r.ad} · ${r.score}`, lift: n * 30 };
+    });
+    rakipFlagIds.value = sec.map((r) => r.tower);
+    setRakipEtiket(et);
+  }, [recordFlagId, rakipFlagIds]);
+  const loadRakipler = useCallback(async () => {
+    if (!ARKADAS_BAYRAK_ON) return;
+    let list: Rakip[];
+    if (ARKADAS_TEST) {
+      list = [{ ad: "Ayşe", score: 6, tower: 6 }, { ad: "Ali", score: 14, tower: 13 }, { ad: "Can", score: 22, tower: 20 }];
+    } else {
+      if (!GAME_CENTER_ON || !GameCenter.gameCenterAvailable) return;
+      const r = await GameCenter.loadFriends(LEADERBOARD_ID);
+      if (r.status !== "ok") return;
+      list = r.friends.filter((f) => (f.score ?? 0) > 0).map((f) => ({ ad: kisaAd(f.name || f.alias), score: f.score ?? 0, tower: f.tower ?? 0 }));
+    }
+    rakiplerRef.current = list;
+    bayraklariKur();
+  }, [bayraklariKur]);
   const dust = useSharedValue(1);
   const fartPuffs = useSharedValue<any[]>([]);
   const fartNow = useSharedValue(0);
@@ -1958,6 +2035,7 @@ export default function Game() {
     GameCenter.authenticate().then((p) => {
       if (!alive) return;
       setGcPlayer(p);
+      if (ARKADAS_BAYRAK_ON && p.authenticated) loadRakipler();
       if (MEYDAN_ON && p.authenticated) {
         GameCenter.loadChallenges().then((r) => {
           if (!alive) return;
@@ -1979,7 +2057,8 @@ export default function Game() {
       offIn();
       offRes();
     };
-  }, [showToast]);
+  }, [showToast, loadRakipler]);
+  useEffect(() => { if (ARKADAS_TEST) loadRakipler(); }, [loadRakipler]);
 
   const openLeaderboard = useCallback(async () => {
     let p = gcPlayer;
@@ -1987,7 +2066,7 @@ export default function Game() {
       p = await GameCenter.authenticate();
       setGcPlayer(p);
     }
-    if (p.authenticated) GameCenter.showLeaderboard(LEADERBOARD_ID);
+    if (p.authenticated) GameCenter.showLeaderboard(HAFTALIK_ON ? HAFTALIK_ID : LEADERBOARD_ID);
   }, [gcPlayer]);
 
   // ------------------------------------------------------------------------
@@ -2568,6 +2647,17 @@ export default function Game() {
       const prevBest = bestRef.current;
       const sc = scoreRef.current;
       setGoInfo({ prevBest, newRecord: sc > prevBest && sc > 0 });
+      if (ARKADAS_BAYRAK_ON) {
+        // Bu koşuda yeni geçilen en güçlü arkadaş (önceki rekorun yetmediği) + sıradaki hedef.
+        const rs = modeRef.current === "daily" || raceRef.current ? [] : rakiplerRef.current;
+        const gecilen = rs.filter((r) => r.score < sc && r.score >= prevBest).sort((a, b) => b.score - a.score)[0];
+        const sonraki = rs.filter((r) => r.score >= sc).sort((a, b) => a.score - b.score)[0];
+        const parca: string[] = [];
+        if (gecilen) parca.push(`${adEki(gecilen.ad, "i")} geçtin!`);
+        if (sonraki) parca.push(sonraki.score === sc ? `${adEki(sonraki.ad, "le")} berabere!` : `${adEki(sonraki.ad, "e")} ${sonraki.score - sc + 1} kule kaldı`);
+        setRakipSonuc(parca.length ? parca.join(" · ") : null);
+        if (gecilen) bayraklariKur();
+      }
       if (CAY_ON) {
         // Öneri yalnız iyi bir anda: rekor ya da yeni durak; ilk 3 oyunda ve çay ısmarlamışsa hiç; oturumda bir kez.
         cayOyunRef.current += 1;
@@ -2628,7 +2718,10 @@ export default function Game() {
     goAtRef.current = Date.now();
     setGameOver(true);
     // Free-mode runs only: the daily map is a different course every day.
-    if (GAME_CENTER_ON && modeRef.current !== "daily") GameCenter.submitScore(scoreRef.current, LEADERBOARD_ID);
+    if (GAME_CENTER_ON && modeRef.current !== "daily") {
+      GameCenter.submitScoreTower(scoreRef.current, lastTowerRef.current, HAFTALIK_ON ? [LEADERBOARD_ID, HAFTALIK_ID] : [LEADERBOARD_ID])
+        .then(() => { if (ARKADAS_BAYRAK_ON && !ARKADAS_TEST) setTimeout(() => loadRakipler(), 1500); });
+    }
     if (FRAME_DIAG) {
       // One read of the UI-thread counters per Game Over (no per-frame JS work).
       const n = dB12.value + dB20.value + dB25.value + dBOver.value;
@@ -5341,9 +5434,12 @@ export default function Game() {
         {DURAK_SEFER && (
           <Animated.View pointerEvents="none" style={[styles.burst, recordFlagStyle]}>
             <View style={styles.flagPole} />
-            <View style={styles.flagCloth}><Text style={styles.flagText}>REKOR</Text></View>
+            <View style={[styles.flagCloth, { width: 70 }]}><Text style={styles.flagText} numberOfLines={1}>REKOR</Text></View>
           </Animated.View>
         )}
+        {ARKADAS_BAYRAK_ON && mode !== "daily" && !raceOn && rakipEtiket.map((e, i) => (
+          <RakipBayrak key={`rakip-${i}`} i={i} ids={rakipFlagIds} platforms={platforms} label={e.label} lift={e.lift} styles={styles} />
+        ))}
         {KIS_ON && SHED_FLAKES.map((f, i) => <ShedFlake key={`shed${i}`} f={f} shed={shed} shedX={shedX} shedY={shedY} shedAmt={shedAmt} />)}
         {FAZ2_DUST && (
           <Animated.View style={[styles.burst, dustStyle]}>
@@ -5806,6 +5902,9 @@ export default function Game() {
                     ? `Önceki rekor ${goInfo.prevBest}`
                     : best - score > 0 ? `Rekora ${best - score} kule kaldı · Rekor ${best}` : `Rekor ${best}${best === score && score > 0 ? " · rekora eşitledin" : ""}`}
                 </Text>
+                {ARKADAS_BAYRAK_ON && rakipSonuc && mode !== "daily" && (
+                  <Text style={styles.rakipSonuc} numberOfLines={1} adjustsFontSizeToFit testID="rival-line">{rakipSonuc}</Text>
+                )}
             {MEYDAN_ON && challenge ? (
               <View style={[styles.goInfoPill, score > challenge.target ? styles.challengeWin : styles.challengeLose]} testID="challenge-result">
                 <Text style={styles.goInfoMain}>
@@ -7790,6 +7889,8 @@ const useStyles = makeStyles((colors) => ({
   flagPole: { position: "absolute", left: 0, top: 0, width: 4, height: 54, backgroundColor: "#3a281c" },
   flagCloth: { position: "absolute", left: 4, top: 2, backgroundColor: "#c0472b", borderWidth: 1.5, borderColor: "#fff8ec", paddingHorizontal: 7, paddingVertical: 4, borderTopRightRadius: 6, borderBottomRightRadius: 6 },
   flagText: { color: "#fff8ec", fontSize: 14, fontWeight: "900", letterSpacing: 0.5 },
+  rakipCloth: { backgroundColor: "#1f4e79" },
+  rakipSonuc: { color: "#1f4e79", fontSize: 15, fontWeight: "900", textAlign: "center", marginTop: 4 },
   overlay: {
     ...absoluteFill(),
     backgroundColor: "rgba(20,48,58,0.35)",

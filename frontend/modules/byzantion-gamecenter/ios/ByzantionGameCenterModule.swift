@@ -483,7 +483,7 @@ public class ByzantionGameCenterModule: Module {
       // Kullanıcı: "ilk olarak sıralamadaki arkadaşlar çıksın, sonra diğerleri; yanlarında en yüksek puanları yazsın".
       let me = GKLocalPlayer.local.gamePlayerID
       let lock = NSLock()
-      var ranked: [(rank: Int, score: Int, player: GKPlayer)] = []
+      var ranked: [(rank: Int, score: Int, context: Int, player: GKPlayer)] = []
       var others: [GKPlayer] = []
       var recent: [GKPlayer] = []
       let group = DispatchGroup()
@@ -496,7 +496,7 @@ public class ByzantionGameCenterModule: Module {
       GKLeaderboard.loadLeaderboards(IDs: [leaderboardId]) { boards, _ in
         guard let board = boards?.first else { group.leave(); return }
         board.loadEntries(for: .friendsOnly, timeScope: .allTime, range: NSRange(location: 1, length: 100)) { _, entries, _, _ in
-          lock.lock(); ranked = (entries ?? []).map { (rank: $0.rank, score: $0.score, player: $0.player) }; lock.unlock()
+          lock.lock(); ranked = (entries ?? []).map { (rank: $0.rank, score: $0.score, context: Int(clamping: $0.context), player: $0.player) }; lock.unlock()
           group.leave()
         }
       }
@@ -508,16 +508,18 @@ public class ByzantionGameCenterModule: Module {
       group.notify(queue: .main) {
         var seen = Set<String>([me])
         var list: [[String: Any]] = []
-        func push(_ p: GKPlayer, _ score: Int?) {
+        func push(_ p: GKPlayer, _ score: Int?, _ tower: Int = 0) {
           let id = p.gamePlayerID
           guard !seen.contains(id) else { return }
           seen.insert(id)
           self.friendCache[id] = p
           var row: [String: Any] = ["id": id, "name": p.displayName, "alias": p.alias]
           if let score = score { row["score"] = score }
+          // ARKADAŞ BAYRAĞI (2026-12-03): skor bağlamı = arkadaşın o skordaki en uzak kulesi.
+          if tower > 0 { row["tower"] = tower }
           list.append(row)
         }
-        for e in ranked.sorted(by: { $0.rank < $1.rank }) { push(e.player, e.score) }
+        for e in ranked.sorted(by: { $0.rank < $1.rank }) { push(e.player, e.score, e.context) }
         for p in others { push(p, nil) }
         for p in recent { push(p, nil) }
         promise.resolve(["status": "ok", "friends": list])
@@ -712,6 +714,27 @@ public class ByzantionGameCenterModule: Module {
           promise.resolve(true)
         }
       }
+    }
+
+    // ARKADAŞ BAYRAĞI + HAFTALIK SIRALAMA (2026-12-03): tek skor birden çok tabloya,
+    // bağlam (context) olarak koşunun son kulesiyle gönderilir.
+    AsyncFunction("submitScoreTower") { (score: Int, tower: Int, leaderboardIds: [String], promise: Promise) in
+      guard GKLocalPlayer.local.isAuthenticated else {
+        promise.resolve(false)
+        return
+      }
+      // Tablo tablo gönder: henüz açılmamış bir tablo (ör. haftalık) rekor tablosunu bozmasın.
+      let group = DispatchGroup()
+      let lock = NSLock()
+      var ok = false
+      for id in leaderboardIds {
+        group.enter()
+        GKLeaderboard.submitScore(score, context: max(0, tower), player: GKLocalPlayer.local, leaderboardIDs: [id]) { error in
+          if error == nil { lock.lock(); ok = true; lock.unlock() }
+          group.leave()
+        }
+      }
+      group.notify(queue: .main) { promise.resolve(ok) }
     }
 
     // PAYLAŞIM KARTPOSTALI (2026-11-18): ekrandaki kartın dikdörtgenini (nokta, pencere koordinatı)

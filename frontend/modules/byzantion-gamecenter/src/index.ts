@@ -7,6 +7,7 @@ type Native = {
   isAuthenticated(): boolean;
   authenticate(): Promise<GameCenterPlayer>;
   submitScore(score: number, leaderboardId: string): Promise<boolean>;
+  submitScoreTower?(score: number, tower: number, leaderboardIds: string[]): Promise<boolean>;
   showLeaderboard(leaderboardId: string): Promise<boolean>;
   copyText?(text: string): boolean;
   challengeFriend?(seed: number, score: number, from: string): Promise<ChallengeSendResult>;
@@ -31,7 +32,7 @@ type Native = {
   addListener?(event: string, cb: (e: any) => void): { remove(): void };
 };
 
-export type GameCenterFriend = { id: string; name: string; alias: string; score?: number };
+export type GameCenterFriend = { id: string; name: string; alias: string; score?: number; tower?: number };
 export type FriendChallenge = { matchID: string; seed: number; score: number; from: string; reply?: number; replier?: string; race?: string; replyRace?: string };
 export type ChallengeSendResult = { status: "sent" | "cancelled" | "error" | "not_signed_in" | "replaced"; matchID?: string; message?: string };
 
@@ -56,6 +57,18 @@ export async function submitScore(score: number, leaderboardId: string): Promise
   if (!native || score <= 0) return false;
   try {
     return await native.submitScore(Math.floor(score), leaderboardId);
+  } catch {
+    return false;
+  }
+}
+
+/** Skoru birden çok tabloya (rekor + haftalık) gönderir; bağlam = koşunun son kulesi (arkadaş bayrağı).
+ *  Eski derlemede işlev yoksa yalnız ilk tabloya eski yolla gönderir. */
+export async function submitScoreTower(score: number, tower: number, leaderboardIds: string[]): Promise<boolean> {
+  if (!native || score <= 0 || !leaderboardIds.length) return false;
+  try {
+    if (typeof native.submitScoreTower === "function") return await native.submitScoreTower(Math.floor(score), Math.max(0, Math.floor(tower)), leaderboardIds);
+    return await native.submitScore(Math.floor(score), leaderboardIds[0]);
   } catch {
     return false;
   }

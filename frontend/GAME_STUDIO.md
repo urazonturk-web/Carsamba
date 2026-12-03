@@ -2298,3 +2298,12 @@ TESLIM_HAZIR: EDITOR-INCELEME-2026-12-03 — dört editör puanı ve ortak düze
 
 - Kullanıcı: "puanlamayı en az 8.5 seviyesine çıkaralım". İki tur arayüz/cila düzeltmesi + kullanıcı onaylı dört ekleme (5. kule ara ödülü, günlük durak hedefi, yeni Amca rozeti, kurukafa yerine tavla zarı). Şarj çubuğu kullanıcı kararıyla kapalı. Puanlar tur 3: Codex 7,3 · görsel 7,5 · oynanış 6,5 · mağaza 6. Ayrıntı: ai_review_evidence/EDITOR-INCELEME-2026-12-03/RAPOR.md.
 TESLIM_HAZIR: EDITOR-INCELEME-TUR3 — kod ve rapor commit edildi, simülatörde doğrulandı, telefonda denenmedi; 8,5'e ulaşılmadı, 4. tur kullanıcı kararı bekliyor.
+
+## ARKADAŞ BAYRAKLARI + HAFTALIK SIRALAMA — 2026-12-03 (kullanıcı: "Evet, 1 ve 2")
+- Koşuda Game Center arkadaşlarının rekor kulelerine mavi adlı bayrak ("Ayşe · 6"), en fazla 3; önce kendi rekorunun ilerisindekiler. Yalnız serbest koşu.
+- Bitiş kartında: "Ayşe'yi geçtin! · Ali'ye 8 kule kaldı" / "Ali'yle berabere!" (Türkçe ekler otomatik).
+- Skor artık bağlam olarak koşunun son kulesiyle gönderiliyor (bayrağın yeri buradan). Eski kayıtlarda kule yok: bayrak çıkmaz, kart satırı çıkar.
+- REKOR bayrağının yazısı görünmüyordu (1 px kap); düzeltildi.
+- Haftalık tablo (byzantion.haftalik) kodda hazır, HAFTALIK_ON=false: App Store Connect'te tablo açılınca true yapılacak. Yerel modül değişti → yeni yerel derleme gerekir (build 21).
+- Kanıt: ai_review_evidence/ARKADAS-BAYRAK-2026-12-03/ (simülatör, sahte rakiplerle; gerçek Game Center arkadaşıyla cihazda denenmedi).
+TESLIM_HAZIR: ARKADAS-BAYRAK-2026-12-03 — arkadaş bayrakları + bitiş kartı satırı, haftalık tablo kodu; bekleyen: App Store Connect'te haftalık tablo (kullanıcı oturum açmalı), build 21.
