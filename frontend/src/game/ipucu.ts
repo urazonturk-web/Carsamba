@@ -8,7 +8,8 @@ export type IpucuTur = "kisa" | "uzun" | "patladi";
 // Her durumda iki satır sırayla çıkar; ilk satır favori.
 export const IPUCU_METIN: Record<IpucuTur, readonly string[]> = {
   kisa: ["Az bastın evlat! Biraz daha tut.", "Bu dizlere güven evlat, daha uzun bas."],
-  uzun: ["Fren de var evlat, biraz erken bırak.", "Fazla bastın, kuleyi aştım. Biraz erken bırak."],
+  // EDITOR-INCELEME TUR 4: "Fren de var" ayrı bir fren düğmesi sanıldı (3/4 editör).
+  uzun: ["Fazla bastın evlat, biraz erken bırak.", "Kuleyi aştın evlat, daha kısa bas."],
   patladi: ["Bırak artık evlat, eşofman dayanmıyor!", "Çok bekletme evlat, gaz birikiyor!"],
 };
 /** Hızlı yeniden başlama: kart açıldıktan bu kadar sonra boş yere dokunmak "Bir daha" sayılır. */

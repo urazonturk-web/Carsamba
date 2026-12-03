@@ -2311,3 +2311,12 @@ TESLIM_HAZIR: ARKADAS-BAYRAK-2026-12-03 — arkadaş bayrakları + bitiş kartı
 TESLIM_HAZIR: HAFTALIK-SIRALAMA-2026-12-03 — haftalık tablo App Store Connect'te açıldı ve kodda etkin; bekleyen: build 21 (yerel modül değişti) ve Arkadaşlar grubu onayı.
 - 2026-12-03: TestFlight build 21 yüklendi (arkadaş bayrakları + haftalık sıralama, yerel Game Center modülü güncel). Ekip grubunda hazır; Arkadaşlar grubuna eklenmedi (kullanıcı onayı bekliyor).
 TESLIM_HAZIR: TESTFLIGHT-21 — build 21 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
+
+## EDİTÖR TUR 4 DÜZELTMELERİ — 2026-12-03 (kullanıcı: "Evet, düzelt")
+- Arkadaş bayrağı: yazı büyüdü (16,5), Amca o kulenin üstündeyken/yanındayken soluklaşır; bu koşuda geçilen arkadaşın bayrağı yarıya iner ve grileşir.
+- Koşuda "Ayşe'yi geçtin! · Sıradaki: Ali · 14" bandı (durak kulesinde tabeladan sonra gelir).
+- "YENİ REKOR!" artık rekor geçildiği anda ~2,2 sn; sonra "REKOR <güncel skor>".
+- Fazla basma ipucu: "Fren de var evlat" → "Fazla bastın evlat, biraz erken bırak." (ayrı fren düğmesi sanılıyordu).
+- Sis süresi/karanlığı değişmedi (zorluk; kullanıcı onayı gerekir). Bitiş kartı yazı tipi sadeleştirmesi yapılmadı.
+- Simülatörde test rakipleriyle doğrulandı (kanıt: ai_review_evidence/EDITOR-INCELEME-2026-12-03/tur4-*). Yalnız JS değişti; arkadaşlara gitmesi için yeni TestFlight build gerekir.
+TESLIM_HAZIR: EDITOR-TUR4-DUZELTME — bayrak çakışması, geçme anı, tek rekor kutlaması, ipucu metni; bekleyen: build 22 ve sis kararı.

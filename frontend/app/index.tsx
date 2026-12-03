@@ -149,18 +149,31 @@ function kisaAd(ad: string) {
   return ilk.length > 10 ? ilk.slice(0, 9) + "." : ilk;
 }
 /** Arkadaşın rekor kulesinde adlı bayrak (mavi bez). lift: aynı kulede üst üste binmesin. */
-function RakipBayrak({ i, ids, platforms, label, lift, styles }: { i: number; ids: any; platforms: any; label: string; lift: number; styles: any }) {
+// EDITOR-INCELEME TUR 4 (4/4 editör): bayrak Amca/duman/kedi altında kalıyordu ve yazı küçüktü.
+// Amca o kulenin üstündeyken ya da yanından geçerken bayrak soluklaşır; bu koşuda geçilen arkadaşın bayrağı devrilir.
+function RakipBayrak({ i, ids, devrik, px, platforms, label, lift, styles }: { i: number; ids: any; devrik: any; px: any; platforms: any; label: string; lift: number; styles: any }) {
   const st = useAnimatedStyle(() => {
     const id = ids.value[i] ?? 0;
     const f = id > 0 ? platformById(platforms.value, id) : null;
     if (!f) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
-    return { opacity: 1, transform: [{ translateX: f.x + 6 }, { translateY: f.topY - 54 - lift }] };
+    const yakin = px.value > f.x - 70 && px.value < f.x + f.width + 30;
+    const dev = devrik.value[i] ? 1 : 0;
+    return {
+      opacity: withTiming(yakin ? 0.25 : dev ? 0.6 : 1, { duration: 220 }),
+      transform: [{ translateX: f.x + 6 }, { translateY: f.topY - 60 - lift }],
+    };
   });
+  const h = 60 + lift;
+  // Geçilen arkadaşın bayrağı yarıya iner (gri bez).
+  const dev = useAnimatedStyle(() => ({
+    transform: [{ translateY: withTiming(devrik.value[i] ? h - 30 : 0, { duration: 500 }) }],
+    backgroundColor: devrik.value[i] ? "#7d8792" : "#1f4e79",
+  }));
   if (!label) return null;
   return (
     <Animated.View pointerEvents="none" style={[styles.burst, st]}>
-      <View style={[styles.flagPole, lift ? { height: 54 + lift } : null]} />
-      <View style={[styles.flagCloth, styles.rakipCloth, { width: 16 + label.length * 9 }]}><Text style={styles.flagText} numberOfLines={1}>{label}</Text></View>
+      <View style={[styles.flagPole, { height: h }]} />
+      <Animated.View style={[styles.flagCloth, styles.rakipCloth, { width: 20 + label.length * 10.5 }, dev]}><Text style={[styles.flagText, styles.rakipText]} numberOfLines={1}>{label}</Text></Animated.View>
     </Animated.View>
   );
 }
@@ -1842,7 +1855,19 @@ export default function Game() {
     ? Math.max(0.72, (menuAmcaUst - 8 - menuKart.y) / menuKart.h) : 1;
   const fogHud = FENER_ON && !raceOn && fenerAktif(lastTowerRef.current);
   // Koşuda önceki rekor geçilince alt satır etiketi (rekorun kaydı oyun sonunda, değişmedi).
-  const yeniRekorHud = FAZ1_UI && !raceOn && best > 0 && score > best;
+  // EDITOR-INCELEME TUR 4: "YENİ REKOR!" her kulede duruyordu; artık rekor geçildiği anda ~2,2 sn parlar,
+  // sonra üst yazı güncel rekoru (bu koşunun skoru) gösterir.
+  const [rekorFlash, setRekorFlash] = useState(false);
+  const rekorFlashRef = useRef(false);
+  const rekorGecildi = FAZ1_UI && !raceOn && best > 0 && score > best;
+  useEffect(() => {
+    if (!rekorGecildi || rekorFlashRef.current) return;
+    rekorFlashRef.current = true;
+    setRekorFlash(true);
+    const t = setTimeout(() => setRekorFlash(false), 2200);
+    return () => clearTimeout(t);
+  }, [rekorGecildi]);
+  const yeniRekorHud = rekorGecildi && rekorFlash;
   // Günün ilk koşusunda bir satır İstanbul havası; pil azsa (oturumda bir kez) amcanın şarj şakası öncelikli.
   const announceDay = useCallback(async () => {
     if (!ISTANBUL_ON) return;
@@ -1983,6 +2008,8 @@ export default function Game() {
   const flyT = useSharedValue(0);
   const recordFlagId = useSharedValue(0);
   const rakipFlagIds = useSharedValue<number[]>([]);
+  const rakipDevrik = useSharedValue<boolean[]>([]);
+  const rakipSecRef = useRef<Rakip[]>([]);
   // Bayraklar: önce kendi rekorunun ilerisindeki en yakın arkadaşlar, sonra gerisindekiler (en uzak önce).
   const bayraklariKur = useCallback(() => {
     const own = recordFlagId.value;
@@ -1998,8 +2025,10 @@ export default function Game() {
       return { label: `${r.ad} · ${r.score}`, lift: n * 30 };
     });
     rakipFlagIds.value = sec.map((r) => r.tower);
+    rakipDevrik.value = sec.map(() => false);
+    rakipSecRef.current = sec;
     setRakipEtiket(et);
-  }, [recordFlagId, rakipFlagIds]);
+  }, [recordFlagId, rakipFlagIds, rakipDevrik]);
   const loadRakipler = useCallback(async () => {
     if (!ARKADAS_BAYRAK_ON) return;
     let list: Rakip[];
@@ -2380,6 +2409,19 @@ export default function Game() {
       (perfect ? CONFIG.scorePerfectBonus : 0);
     scoreRef.current += gained;
     setScore(scoreRef.current);
+    if (ARKADAS_BAYRAK_ON && modeRef.current !== "daily" && !raceRef.current && rakiplerRef.current.length) {
+      // ARKADAŞI GEÇME ANI (editör tur 4): bu inişte, önceki rekorun yetmediği bir arkadaş geçildiyse bant + bayrak devrilir.
+      const sc = scoreRef.current, once = sc - gained;
+      const gecilen = rakiplerRef.current.filter((r) => r.score >= once && r.score < sc && r.score >= bestRef.current).sort((a, b) => b.score - a.score)[0];
+      if (gecilen) {
+        const sonraki = rakiplerRef.current.filter((r) => r.score >= sc).sort((a, b) => a.score - b.score)[0];
+        const bant = () => showKural(`${adEki(gecilen.ad, "i")} geçtin!`, sonraki ? `Sıradaki: ${sonraki.ad} · ${sonraki.score}` : "Arkadaşlarının hepsinin önündesin!");
+        // Durak kulesinde durak tabelası aynı yerde çıkar: bant ondan sonra gelsin.
+        if (DURAK_SEFER && lastTowerRef.current > 0 && lastTowerRef.current % 15 === 0) setTimeout(bant, 1900); else bant();
+        const sec = rakipSecRef.current;
+        rakipDevrik.value = sec.map((r, k) => !!rakipDevrik.value[k] || (r.score < sc && r.score >= bestRef.current));
+      }
+    }
     if (ICSES_ON || LAKAP_ON) {
       const rs = runStatsRef.current;
       noteLanding(rs, ratio, towersCrossed, perfect > 0);
@@ -2793,6 +2835,8 @@ export default function Game() {
       cancelAnimation(ucusEsne); ucusEsne.value = 0; ucusAci.value = 0;
       kenar.value = 0; kenarSal.value = 0;
       kusursuzSeriRef.current = 0; ohbeSayRef.current = 0; rekorKutlandiRef.current = false;
+      rekorFlashRef.current = false; setRekorFlash(false);
+      if (ARKADAS_BAYRAK_ON) rakipDevrik.value = rakipSecRef.current.map(() => false);
     }
     dusus.value = 0;
     // OSURUK DUMANI (2026-11-23 video 14:39): uçarken düşüp oyun bitince bulutlar hafızada kalıyor, kare döngüsü durduğu
@@ -5438,7 +5482,7 @@ export default function Game() {
           </Animated.View>
         )}
         {ARKADAS_BAYRAK_ON && mode !== "daily" && !raceOn && rakipEtiket.map((e, i) => (
-          <RakipBayrak key={`rakip-${i}`} i={i} ids={rakipFlagIds} platforms={platforms} label={e.label} lift={e.lift} styles={styles} />
+          <RakipBayrak key={`rakip-${i}`} i={i} ids={rakipFlagIds} devrik={rakipDevrik} px={px} platforms={platforms} label={e.label} lift={e.lift} styles={styles} />
         ))}
         {KIS_ON && SHED_FLAKES.map((f, i) => <ShedFlake key={`shed${i}`} f={f} shed={shed} shedX={shedX} shedY={shedY} shedAmt={shedAmt} />)}
         {FAZ2_DUST && (
@@ -5729,7 +5773,7 @@ export default function Game() {
           {score}
         </Text>
         <Text style={[styles.bestText, (POPUP || nightHud || fogHud) && styles.puBestText, fogHud && styles.fogHudShadow, yeniRekorHud && styles.newRecordHud]} testID="best-value">
-          {yeniRekorHud ? "YENİ REKOR!" : `${FAZ1_UI ? (mode === "daily" ? "GÜNÜN REKORU" : "REKOR") : "BEST"} ${best}`}
+          {yeniRekorHud ? "YENİ REKOR!" : `${FAZ1_UI ? (mode === "daily" ? "GÜNÜN REKORU" : "REKOR") : "BEST"} ${rekorGecildi ? score : best}`}
         </Text>
         {MEYDAN_ON && (challenge || OYUN_SONU_TEST) && <Text style={styles.challengeChip}>Hedef {challenge?.target ?? 99}</Text>}
         {OYUN_SONU_TEST && <Text style={[styles.skullChip, styles.skullChipUp]}>🎲 GENİŞ kuleler %20 · 5 zıplama</Text>}
@@ -7889,7 +7933,8 @@ const useStyles = makeStyles((colors) => ({
   flagPole: { position: "absolute", left: 0, top: 0, width: 4, height: 54, backgroundColor: "#3a281c" },
   flagCloth: { position: "absolute", left: 4, top: 2, backgroundColor: "#c0472b", borderWidth: 1.5, borderColor: "#fff8ec", paddingHorizontal: 7, paddingVertical: 4, borderTopRightRadius: 6, borderBottomRightRadius: 6 },
   flagText: { color: "#fff8ec", fontSize: 14, fontWeight: "900", letterSpacing: 0.5 },
-  rakipCloth: { backgroundColor: "#1f4e79" },
+  rakipCloth: { backgroundColor: "#1f4e79", borderWidth: 2 },
+  rakipText: { fontSize: 16.5 },
   rakipSonuc: { color: "#1f4e79", fontSize: 15, fontWeight: "900", textAlign: "center", marginTop: 4 },
   overlay: {
     ...absoluteFill(),
