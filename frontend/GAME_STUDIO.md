@@ -2288,3 +2288,8 @@ TESLIM_HAZIR: TESTFLIGHT-20 — build 1.0.0 (20) TestFlight'ta (dükkânsız); A
 
 - Kullanıcı: "Evet, ekle". Build 1.0.0 (20) Arkadaşlar grubuna eklendi; durum "Testing", grupta 16 build. Testçilere bildirim açık. Not: "Dükkânlar kaldırıldı; oyun önceki sade hâline döndü."
 TESLIM_HAZIR: TESTFLIGHT-20-ARKADASLAR — build 20 (dükkânsız) Arkadaşlar grubunda; bekleyen kullanıcı kararı yok.
+
+## EDITOR-INCELEME — 2026-12-03
+
+- Kullanıcı: "diğer editörlere bu oyunu görsel oynanış vb özellikler açısından incelet puanlama yapsınlar". Dört bağımsız editör (Codex, görsel, oynanış, mağaza): genel 7 / 6,5 / 6,5 / 6,5; dördü de "şu düzeltmelerle sunulabilir". Ayrıntı: ai_review_evidence/EDITOR-INCELEME-2026-12-03/RAPOR.md.
+TESLIM_HAZIR: EDITOR-INCELEME-2026-12-03 — dört editör puanı ve ortak düzeltme listesi raporda; düzeltme paketi kullanıcı onayı bekliyor.
