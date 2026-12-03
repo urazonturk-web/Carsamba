@@ -21,10 +21,11 @@ const LEAF_COLORS = ["#d98b2b", "#c4581e", "#e2b33a"];
 const PETAL_COLORS = ["#ee9cc4", "#e07fb0", "#f8c7dd"];
 // RÜZGÂR v2 (2026-11-18): kısa, iki ucu sivri (yarı saydam degrade), hafif eğik; 3 dalga hâlinde gelip gider;
 // skor bandından (ekranın %6–21'i) geçmez.
-const GUST = Array.from({ length: 24 }, (_, i) => {
+// EDITOR-DUZELTME (2026-12-03): uzun beyaz çizgiler görüntü bozulması gibi okunuyordu -> daha az, kısa, ince, soluk.
+const GUST = Array.from({ length: 12 }, (_, i) => {
   const r = hash(i, 10);
   const y = r < 0.12 ? 2 + r * 30 : 22 + (r - 0.12) / 0.88 * 42;
-  return { x: hash(i, 9), y, w: 40 + hash(i, 11) * 50, o: 0.62 + hash(i, 12) * 0.25, rot: (hash(i, 17) - 0.5) * 6, g: i % 3 };
+  return { x: hash(i, 9), y, w: 22 + hash(i, 11) * 22, o: 0.26 + hash(i, 12) * 0.14, rot: (hash(i, 17) - 0.5) * 6, g: i % 3 };
 });
 // Yakamoz: aşağı indikçe genişleyen, dağınık kısa parıltılar (3 grup, ayrı ayrı yanıp söner).
 const GLINT = Array.from({ length: 34 }, (_, i) => {
@@ -138,7 +139,7 @@ export const SkyWeather = memo(function SkyWeather(props: {
             <Animated.View key={gi} style={[{ position: "absolute", left: 0, top: 0, width: 2 * W, height: H }, ws]}>
               {[0, 1].map((k) => GUST.filter((g) => g.g === gi).map((g, i) => (
                 <LinearGradient key={`${k}-${i}`} colors={["rgba(255,250,240,0)", `rgba(255,250,240,${g.o})`, "rgba(255,250,240,0)"]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }}
-                  style={{ position: "absolute", left: (g.x + k) * W, top: `${g.y}%`, width: g.w, height: 3, borderRadius: 1.5, transform: [{ rotate: `${g.rot}deg` }] }} />
+                  style={{ position: "absolute", left: (g.x + k) * W, top: `${g.y}%`, width: g.w, height: 1.5, borderRadius: 0.75, transform: [{ rotate: `${g.rot}deg` }] }} />
               )))}
             </Animated.View>
           ))}

@@ -152,25 +152,32 @@ export function parseWeather(raw: unknown): IstWeather | null {
 
 /** Menü kartpostalındaki damga: "17 Kasım, Lodos, 14°". 2026-11-17 kullanıcı: el yazısında "·" eksi gibi
  *  görünüp "-15°" sanılıyordu -> virgülle ayrılır; eksi yalnız sıcaklık gerçekten sıfırın altındaysa görünür. */
+/** Türkçe küçük harf (İ→i, I→ı); Hermes'te yerel ayarlı toLocaleLowerCase'e güvenmeden. */
+export function trKucuk(s: string) {
+  return s.replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase();
+}
+
 export function weatherStamp(w: IstWeather, months: readonly string[], now = Date.now()) {
   const d = new Date(now + TR_OFFSET_MS);
   const parts = [`${d.getUTCDate()} ${months[d.getUTCMonth()]}`];
   if (w.wind) parts.push(w.wind === "lodos" ? "Lodos" : "Poyraz");
   if (w.kind !== "acik" || !w.wind) parts.push(w.light ? "Hafif yağmurlu" : KIND_NAME[w.kind]);
   parts.push(`${w.temp}°`);
-  return parts.join(", ");
+  // EDITOR-DUZELTME-2: virgülden sonrası küçük harf ("3 Aralık, poyraz, hafif yağmurlu, 7°"); ay adı büyük kalır.
+  return parts.map((p, i) => (i === 0 ? p : trKucuk(p))).join(", ");
 }
 
 /** Günün ilk koşusunda tek satır. */
+// EDITOR-DUZELTME (2026-12-03): bildirimler kısa (≤6 kelime).
 export function weatherLine(w: IstWeather, night: boolean, fullMoon: boolean) {
-  if (w.kind === "kar") return "İstanbul'a kar yağıyor! Okullar tatil mi acaba?";
-  if (w.kind === "yagmur") return w.light ? "İstanbul'da hafif yağmur çiseliyor, şemsiyeni unutma!" : "Bugün İstanbul'da yağmur var, şemsiyeni unutma!";
-  if (w.kind === "sis") return "Boğaz'da sis var, vapurlar düdük çalıyor.";
-  if (w.wind === "lodos") return "Bugün İstanbul'da lodos var, çamaşırları topla!";
-  if (w.wind === "poyraz") return "Poyraz esiyor, atkını tak amca!";
-  if (night && fullMoon) return "Bu gece dolunay, Boğaz'da yakamoz var.";
-  if (w.kind === "bulutlu") return "Bugün İstanbul kapalı, tam çay havası.";
-  return night ? "İstanbul'da gece, yıldızlar çatıların üstünde." : "Bugün İstanbul'da hava açık, tam zıplamalık!";
+  if (w.kind === "kar") return "İstanbul'a kar yağıyor!";
+  if (w.kind === "yagmur") return w.light ? "Yağmur çiseliyor, şemsiyeni unutma!" : "Yağmur var, şemsiyeni unutma!";
+  if (w.kind === "sis") return "Boğaz'da sis var, vapurlar düdükte.";
+  if (w.wind === "lodos") return "Lodos var, çamaşırları topla!";
+  if (w.wind === "poyraz") return "Poyraz esiyor, atkını tak!";
+  if (night && fullMoon) return "Bu gece dolunay, Boğaz'da yakamoz.";
+  if (w.kind === "bulutlu") return "Hava kapalı, tam çay havası.";
+  return night ? "Gece oldu, yıldızlar çatılarda." : "Hava açık, tam zıplamalık!";
 }
 
 // MEVSİM (2026-11-17, kullanıcı: "mevsimine göre de"; ai_review_evidence/MEVSIM-2026-11-17/RAPOR.md):

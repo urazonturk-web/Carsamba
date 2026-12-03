@@ -110,3 +110,19 @@ export function nextStopLine(lastTowerId: number) {
   if (k <= STOP_DATIVE.length) return `${STOP_DATIVE[k - 1]} ${left} kule kaldı`;
   return `Sonraki gece durağına ${left} kule kaldı`;
 }
+
+// GÜNLÜK DURAK HEDEFİ (2026-12-03, kullanıcı onayı): menüde "Bugünün hedefi: <durak>".
+// Harita/tohum değişmez; yalnız gün tarihinden ve oyuncunun rekorundan (kule) türetilen ulaşılabilir bir durak.
+export const GUNUN_HEDEFI_KEY = "byzantion.gununHedefi.v1";
+export type GununHedefi = { date: string; stop: number; done: boolean };
+/** Rekor (kule) 15'ten azsa Harem (1. durak); değilse rekorun altındaki son durak ile bir üstü arasından tarihe göre biri. */
+export function gununHedefDuragi(rekorKule: number, dateKey: string) {
+  if (rekorKule < FIRST_STOP) return 1;
+  const k = stopsPassed(rekorKule);
+  let h = 2166136261;
+  for (let i = 0; i < dateKey.length; i++) h = Math.imul(h ^ dateKey.charCodeAt(i), 16777619);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0x5bd1e995);
+  h ^= h >>> 15;
+  return k + ((h >>> 0) % 2);
+}

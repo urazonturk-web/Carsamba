@@ -2293,3 +2293,8 @@ TESLIM_HAZIR: TESTFLIGHT-20-ARKADASLAR — build 20 (dükkânsız) Arkadaşlar g
 
 - Kullanıcı: "diğer editörlere bu oyunu görsel oynanış vb özellikler açısından incelet puanlama yapsınlar". Dört bağımsız editör (Codex, görsel, oynanış, mağaza): genel 7 / 6,5 / 6,5 / 6,5; dördü de "şu düzeltmelerle sunulabilir". Ayrıntı: ai_review_evidence/EDITOR-INCELEME-2026-12-03/RAPOR.md.
 TESLIM_HAZIR: EDITOR-INCELEME-2026-12-03 — dört editör puanı ve ortak düzeltme listesi raporda; düzeltme paketi kullanıcı onayı bekliyor.
+
+## EDITOR-INCELEME TUR 2–3 — 2026-12-03
+
+- Kullanıcı: "puanlamayı en az 8.5 seviyesine çıkaralım". İki tur arayüz/cila düzeltmesi + kullanıcı onaylı dört ekleme (5. kule ara ödülü, günlük durak hedefi, yeni Amca rozeti, kurukafa yerine tavla zarı). Şarj çubuğu kullanıcı kararıyla kapalı. Puanlar tur 3: Codex 7,3 · görsel 7,5 · oynanış 6,5 · mağaza 6. Ayrıntı: ai_review_evidence/EDITOR-INCELEME-2026-12-03/RAPOR.md.
+TESLIM_HAZIR: EDITOR-INCELEME-TUR3 — kod ve rapor commit edildi, simülatörde doğrulandı, telefonda denenmedi; 8,5'e ulaşılmadı, 4. tur kullanıcı kararı bekliyor.

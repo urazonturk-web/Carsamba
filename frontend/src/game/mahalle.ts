@@ -117,13 +117,20 @@ function mhash(id: number, salt: number) {
  *  (pencere ya da kedi) üst üste gelmez. */
 // GEÇİCİ test: her kulede sırayla teyze/kedi (yalnız simülatör doğrulaması; false bırak).
 export const MAHALLE_TEST = false as boolean;
+// 5. KULEDE ARA ÖDÜL (2026-12-03, kullanıcı onayı): kedi defteri boşken (tek kişilik koşuda) 5. kulenin pencere
+// sakini kedi olur; Amca inince mevcut akış ilk kediyi deftere yazar. Yalnız pencere süsü; kule üretimi değişmez.
+export const ILK_KEDI_KULE = 5;
+export const ILK_KEDI = makeMutable(0);
 export function sakin(id: number): number {
   "worklet";
   if (MAHALLE_TEST) return id < 1 ? 0 : id % 2 === 1 ? 1 : 2;
   if (!MAHALLE_ON || id < 3) return 0;
+  if (ILK_KEDI.value === 1 && id === ILK_KEDI_KULE) return 2;
   const h = mhash(id, 71);
   const k = h < 0.13 ? 1 : h < 0.24 ? 2 : 0; // 1 = pencere, 2 = kedi
   if (k === 0) return 0;
+  // Zorunlu kedinin komşusunda ikinci kedi olmasın (komşu kulelerde aynı tür üst üste gelmez kuralı).
+  if (k === 2 && ILK_KEDI.value === 1 && (id === ILK_KEDI_KULE - 1 || id === ILK_KEDI_KULE + 1)) return 0;
   const hp = mhash(id - 1, 71);
   const prev = hp < 0.13 ? 1 : hp < 0.24 ? 2 : 0;
   if (prev === k) return 0;

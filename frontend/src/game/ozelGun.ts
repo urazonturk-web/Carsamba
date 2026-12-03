@@ -34,7 +34,7 @@ export const OZEL_GUNLER: Record<string, OzelGun> = {
     hanim: ["Şeker isteyen çocuklar seni çatıda görüp kaçtı.", "Kostüme gerek yok, o eşofmanla herkesi korkutuyorsun."] },
   cumhuriyet: { id: "cumhuriyet", title: "🇹🇷 Cumhuriyet Bayramı kutlu olsun!",
     hanim: ["Bayrağı balkona astım. İn de fener alayına yetişelim.", "Fişekler atılacak. Çatıda durma, aşağıdan izleyelim."] },
-  sevgililer: { id: "sevgililer", title: "❤️ Sevgililer Günün kutlu olsun!", hat: GOZLUK_SEVGILI,
+  sevgililer: { id: "sevgililer", title: "💕 Sevgililer Günün kutlu olsun!", hat: GOZLUK_SEVGILI,
     hanim: ["Bugün ne gün biliyor musun? Ben biliyorum, çiçekçi de biliyor.", "Çiçek almadan gelme; çatı buketi sayılmaz."] },
   paskalya: { id: "paskalya", title: "🥚 Paskalya: boyalı yumurta zamanı!", hat: HAT_PASKALYA,
     hanim: ["Komşu boyalı yumurta getirdi. En sağlamı bende, gel tokuşturalım.", "Yumurtalardan birine bıyık çizdim. Kimi andırıyor acaba?"] },

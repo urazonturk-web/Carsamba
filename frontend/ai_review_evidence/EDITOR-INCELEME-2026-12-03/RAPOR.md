@@ -20,3 +20,21 @@ Tekil bulgular: açılış/bitiş portresindeki Amca (kasketsiz) oyundakine benz
 Ekleme önerileri: Codex "gerekmez"; oynanış editörü "bitiş kartında sıradaki kilitli kedi/kartpostal"; görsel editör "portreyi oyundaki Amca'ya eşitle".
 Mağaza için önerilen kareler: zıplama + duman + kedi, Üsküdar · Kız Kulesi durağı, menü (etiket silinince).
 TESLIM_HAZIR: EDITOR-INCELEME-2026-12-03 — rapor ve kareler frontend/ai_review_evidence/EDITOR-INCELEME-2026-12-03/; düzeltme paketi kullanıcı onayı bekliyor.
+
+## Tur 2 ve 3 — 2026-12-03 (kullanıcı: "puanlamayı en az 8.5 seviyesine çıkaralım")
+
+Yapılanlar (fizik, kule üretimi, kamera, puan kuralı değişmedi):
+- Tur 1 düzeltmesi: hata ayıklama etiketi yalnız __DEV__; menü kartı Amca'yı örtmüyor; koşuda "YENİ REKOR!"; sis bölümünde skor açık renk; kısa kural bildirimleri; ilk anda yalnız ipucu; zar/kurukafa tanıtımı; düşüşte "Az bastın!/Fazla bastın!"; rüzgâr çizgileri sadeleşti; arka plan şeridindeki şeffaf sütun boşluğu kapandı; durak bandı koyu zemin; bitiş kartı birimleri; açılış zemini krem.
+- Tur 2 düzeltmesi: çizilmeyen emojiler (🌫️ vb.) kaldırıldı; kural bildirimi büyük bant; sis katmanı kuleleri de örtüyor (ışık halkası boyu FENER_MAX 1,8 korundu); yağmur kartların arkasında; menü yazıları büyüdü, hava satırı küçük harf; arka plan çarşı şeridi soluk/uzak. Şarj çubuğu yazıldı ama kullanıcı kararıyla KAPALI (SARJ_CUBUK_ON=false).
+- Kullanıcı onaylı (AskUserQuestion, 2026-12-03): 5. kulede ara ödül (kedi defteri boşsa 5. kule kedi; "Mahalle girişi" bandı), günlük durak hedefi (menü satırı + "Günün hedefi tamam!"), yeni Amca rozeti (Kıvılcım, kabul edildi; ios/ AmcaRozet.imageset + assets/images/amca-rozet.png), kurukafa yerine tavla zarı (Kıvılcım, kabul edildi; assets/environment/kurukafa/zar.png).
+
+| Editör | Tur 1 | Tur 2 | Tur 3 |
+|---|---|---|---|
+| Codex (gpt-6.2-sol, high) | 7 | 7,2 | 7,3 |
+| Görsel | 6,5 | 6,5 | 7,5 |
+| Oynanış | 6,5 | 6,5 | 6,5 |
+| Mağaza | 6,5 | 7 | 6 |
+
+Tur 3'te tekrar eden bulgular: gündüz skor rakamı puslu gökte silik (3 editör); "YENİ REKOR!" sürekli duruyor, bir kez parlamalı (2); bitiş kartındaki YENİ REKOR damgası kart dışına taşıyor (2); açılış rozeti / bitiş kartı yüzü / oyun içi Amca hâlâ üç farklı çizim (2); sis bölümünde sonraki çatı kenarı zor seçiliyor (Codex); zar çok sık ve ilk 5 kuleye çok şey yığılıyor (oynanış); "Kediler" / "Kedi defteri" adlandırma; dar/geniş kule sayacı iki yerde; durak geçişi (15/30) yeterince büyük değil; mağaza görselleri için güneşli hava; İngilizce alt başlık/yerelleştirme ve "Byzantion" adı.
+Sınır: editörler yalnız karelere baktı, ses ve gerçek dokunuş yok; otomatik pilot oynadı.
+TESLIM_HAZIR: EDITOR-INCELEME-TUR3 — 3 tur sonuç tablosu ve kalan bulgular bu dosyada; 8,5 hedefine ulaşılmadı, 4. tur kapsamı kullanıcı kararı bekliyor.

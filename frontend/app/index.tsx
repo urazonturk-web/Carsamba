@@ -50,14 +50,14 @@ import { ANCHOR_SHIFT_PX, GLOBAL_VISUAL_SCALE, POSE_FEET_SPAN_PX } from "../src/
 import { AMBIENT_ON, AmbientEvents } from "../src/game/AmbientEvents";
 import { POSTCARDS, POSTCARDS_KEY, POSTCARDS_ON, parseUnlocked } from "../src/game/postcards";
 import { DAILY_KEY, DAILY_MAP, dailySeed, todayKey, todayLabel, type DailyRecord } from "../src/game/daily";
-import { DURAK_SEFER, nextStopLine, reachedLine, stopName, stopTowerId, stopsPassed, NIGHT_STOP, FINAL_STOP, bridgeAt, bridgeFromFoot, bridgeArrivingAt, skyStepForStops } from "../src/game/stops";
+import { DURAK_SEFER, nextStopLine, reachedLine, stopName, stopTowerId, stopsPassed, NIGHT_STOP, FINAL_STOP, bridgeAt, bridgeFromFoot, bridgeArrivingAt, skyStepForStops, FIRST_STOP, GUNUN_HEDEFI_KEY, gununHedefDuragi, type GununHedefi } from "../src/game/stops";
 const START_SKY = DURAK_SEFER ? skyStepForStops(stopsPassed(TEST_START_TOWER)) : 0;
 import { SFX_ON, initSfx, playFart, playSfx, setSfxMuted, stopFart, stopSfx } from "../src/game/sfx";
 import { GAME_OVER_LINE, QUIP_ON, multiJumpShout, pickQuip, quipContext } from "../src/game/copy";
 import { mahalleSes } from "../src/game/mahalleSes";
 import { KARGA_ON, KARGA_TUNEMIS, KARGA_BAKIS, KARGA_YEM, KARGA_HAVALANMA, KARGA_FOOT_Y, KARGA_BOX_K, KARGA_MAX_Y, kargaSayisi, kargaTunek, kargaTunekAny, kargaBekle, kargaHedefTuru, kargaRngYap, kargaUcus, KARGA_TEST, KARGA_HAVUZ, KARGA_UCUS_MS } from "../src/game/karga";
 import { CEPHE_HUCRE, CEPHE_DONEM_PX, CEPHE_BASLANGIC_PX } from "../src/game/cepheCesit";
-import { MAHALLE_ON, MAHALLE_SPEECH_ON, CUMBA_SOURCE, CUMBA_KEDI_SOURCE, CUMBA_ASPECT, CUMBA_TEYZE_SOURCE, CUMBA_TEYZE_BAKIS_SOURCE, CUMBA_TEYZE_ASPECT, cumbaBox, MAHALLE_BOX, TEYZE_ASPECT, KEDI_ASPECT, KEDI_UYUYAN_FOOT, KEDI_DIK_FOOT, AMCA_ASPECT, COCUK_ASPECT, KEDI_GERINEN_ASPECT, KEDI_GRI_ASPECT, TEYZE_SOURCE, KEDI_SOURCE, AMCA_SOURCE, COCUK_SOURCE, KEDI_GERINEN_SOURCE, KEDI_GRI_SOURCE, KEDI_ADLARI, sakin, teyzeBox, kediBox, kediAdi, kediGri, kediGriNo, pencereAspect, pencereLafi, kediLafi, KEDI_DEFTER_KEY, mahalleKaynak, kediGorunum, kediGorunumNo, kadinNo, KADIN_KAYNAK, KEDI_YENI, KEDI_YENI_ASPECT, SAKIN_TOHUM } from "../src/game/mahalle";
+import { MAHALLE_ON, MAHALLE_SPEECH_ON, CUMBA_SOURCE, CUMBA_KEDI_SOURCE, CUMBA_ASPECT, CUMBA_TEYZE_SOURCE, CUMBA_TEYZE_BAKIS_SOURCE, CUMBA_TEYZE_ASPECT, cumbaBox, MAHALLE_BOX, TEYZE_ASPECT, KEDI_ASPECT, KEDI_UYUYAN_FOOT, KEDI_DIK_FOOT, AMCA_ASPECT, COCUK_ASPECT, KEDI_GERINEN_ASPECT, KEDI_GRI_ASPECT, TEYZE_SOURCE, KEDI_SOURCE, AMCA_SOURCE, COCUK_SOURCE, KEDI_GERINEN_SOURCE, KEDI_GRI_SOURCE, KEDI_ADLARI, sakin, teyzeBox, kediBox, kediAdi, kediGri, kediGriNo, pencereAspect, pencereLafi, kediLafi, KEDI_DEFTER_KEY, mahalleKaynak, kediGorunum, kediGorunumNo, kadinNo, KADIN_KAYNAK, KEDI_YENI, KEDI_YENI_ASPECT, SAKIN_TOHUM, ILK_KEDI, ILK_KEDI_KULE } from "../src/game/mahalle";
 import { OZEL_GUN_ON, OZEL_GUN_TEST_TAP, OZEL_GUNLER, OZEL_GUN_TEST_ORDER, todaysEvent } from "../src/game/ozelGun";
 import { RIG_ON, rigUcus, rigInis } from "../src/game/rig";
 import { RigAmca } from "../src/game/RigAmca";
@@ -65,7 +65,7 @@ import { ARA_KARE_ON, SAYFA_ON, GOVDE_ACI, TELAFI_MAX, TELAFI_SONUM, YUZ_DX, YUZ
 import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_DALGA, SUZUL_NEFES, SUZUL_HZ } from "../src/game/hareket";
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
-import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_MESAJ, FENER_BAS, FENER_TEST, fenerAktif } from "../src/game/fener";
+import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, fenerAktif } from "../src/game/fener";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, HIZLI_TEKRAR_MS } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
 import { jumpVelocity, advanceFlight } from "../src/game/jump";
@@ -74,13 +74,13 @@ import { MEYDAN_ON, makeCode, parseCode, shareText, type Challenge } from "../sr
 import { SymbolView } from "expo-symbols";
 import * as SplashScreen from "expo-splash-screen";
 import { KIS_ON, WINTER_HAT_SOURCE, WINTER_SCARF_SOURCE } from "../src/game/kis";
-import { YAGMUR_ON } from "../src/game/yagmur";
+import { YAGMUR_ON, RAIN_POSE_SOURCES, RAIN_CAP_SOURCE, RAIN_CAP_BOX } from "../src/game/yagmur";
 import { SHARE_CARD_ON, ShareSheet } from "../src/game/ShareCard";
 const HAVA_GALERI = false as boolean; // GEÇİCİ: hava ekran görüntüleri için (gündüz); iş bitince false
 const HAVA_GALERI_DONGU = false as boolean; // GEÇİCİ: oyunda hava 4 sn'de bir değişsin
 import { SEMSIYE_ON, SEMSIYE_TEST, umbrellaMode } from "../src/game/semsiye";
 import { OPEN_METEO_FALLBACK, fromApple, seasonFor, SEASON_NAME, type Season } from "../src/game/istanbul";
-import { ISTANBUL_ON, WEATHER_TEST_TAP, WEATHER_CACHE_KEY, WEATHER_TOAST_KEY, WEATHER_STALE_MS, WEATHER_REFRESH_MS, WEATHER_TEST_CYCLE, realSkyStep, moonInfo, fetchWeather, parseWeather, weatherStamp, weatherLine, trDayKey, type IstWeather } from "../src/game/istanbul";
+import { ISTANBUL_ON, WEATHER_TEST_TAP, WEATHER_CACHE_KEY, WEATHER_TOAST_KEY, WEATHER_STALE_MS, WEATHER_REFRESH_MS, WEATHER_TEST_CYCLE, realSkyStep, moonInfo, fetchWeather, parseWeather, weatherStamp, weatherLine, trDayKey, trKucuk, type IstWeather } from "../src/game/istanbul";
 import { SkyWeather, PrecipLayer } from "../src/game/WeatherLayer";
 import { CANLI_ON, CANLI_KEDI_ON, CANLI_OTO, CANLI_TEST_RAKIP_IZIN, CANLI_BITIS, CANLI_KEDI_KULE, CANLI_BALIK, CANLI_GECIKME_MS, BEN, RAKIP, KIMSE, canliYeni, canliInis, canliDusus, canliDogus, kediSonucMetni, testRakipYeni, testRakipAdim, type CanliDurum, type TestRakip, type Sahip, type Kim, type KediOlay } from "../src/game/canli";
 import { SKOR_ON, SKOR_KEY, skorOku, skorEkle, skorListe, type SkorTablo } from "../src/game/skor";
@@ -90,7 +90,8 @@ import { YARIS_ON, RACE_MS, RESPAWN_MS, EV_LAUNCH, EV_LAND, EV_FALL, EV_RESPAWN,
 // görsel küçük bir kutuda çıkıyor, ardından eski, farklı ölçekli bulanık bir geçiş görseli geliyordu. Artık açılış
 // ekranı ve yükleme örtüsü aynı düz gökyüzü rengi (ios SplashScreen.storyboard, SplashScreenBackground); sahne ve
 // menü bu renkten yumuşakça belirir. (Açılış ekranında görsel simülatörde güvenilir çizilmedi.)
-const OPENING_SKY = "#70c7f2"; // = SplashScreenBackground (kök görünüm de bu renkte)
+// EDITOR-DUZELTME (2026-12-03): açılış zemini düz mavi yerine kartpostal kremi (menü kartı pcCard ile aynı).
+const OPENING_SKY = "#fbf3e2"; // = SplashScreenBackground (app.json + ios colorset)
 // 2026-11-17 kullanıcı (video 11-14-07): "direk menü ekranı açılmalı". iPhone açılış ekranı, menü ve sahne
 // tamamen hazır olana kadar ekranda kalır (otomatik kapanmaz); sonra kısa bir geçişle doğrudan menü görünür.
 // Aradaki çıplak arka plan karesi ve ikinci mavi ekran böylece görünmez.
@@ -402,7 +403,9 @@ const BG_SCROLL_TILES = 4;
 // KC-ARKA (2026-11-30, kullanıcı "Normal kulelerin arkasında"): Kapalıçarşı katmanları (uzak Haliç + çatı şeridi)
 // normal kulelerin arkasında manzara; ayrı bölüm yok, kuleler/zıplama aynı. false = Boğaz manzarası.
 const KC_ARKA_ON = true as boolean;
-const BUILD_TAG = PERF_PROBE ? "" : KC_ARKA_ON ? "KAPALICARSI ARKA PLAN v1" : CANLI_ON ? "CANLI YARIS v2 (GAME CENTER)" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
+const KURUKAFA_TANIT_KEY = "carsamba.kurukafa.tanit.v1";
+// EDITOR-DUZELTME (2026-12-03): hata ayıklama etiketi yayında görünmez (yalnız __DEV__).
+const BUILD_TAG = !__DEV__ || PERF_PROBE ? "" : KC_ARKA_ON ? "KAPALICARSI ARKA PLAN v1" : CANLI_ON ? "CANLI YARIS v2 (GAME CENTER)" : HOUSE_ROOF_MASK_DIAG ? "R069-B: MASKE KAPALI (cati koseleri GECICI bozuk, olcum)" : GORUNUM_REV ? (TEST_START_TOWER > 0 ? `DENEME (${TEST_START_TOWER}. KULEDEN)` : PIJAMA_TEST_EARLY ? "PIJAMA DENEME (15. KULE)" : "KEDI TUTTUM v2") : DAILY_MAP ? "DURAK v2 + GUNUN HARITASI v1" : DURAK_SEFER ? "DURAK SEFERI v2 (15 KULE)" : FAZ2_IFADE ? "FAZ2 IFADE + HALE + GAZ" : FAZ2_HALO ? "FAZ2 HALE + GAZ" : FART_TRIAL ? "GAZ DENEME v3 GERCEK SES + FAZ2" : FAZ2_DUST || FAZ2_SQUASH || CHAR_SIZE_TRIAL !== 1 ? `FAZ2 ${SFX_ON ? "SES + " : ""}TOZ+ESNEME, KARAKTER x${CHAR_SIZE_TRIAL}` : FAZ1_UI ? "FAZ1 TR ARAYUZ + G018 KONTUR" : KONTUR_PARILTI ? (HEDEF_PARILTI ? "G018 KONTUR + PARILTI" : "G018 KONTUR") : FACADE_ATLAS ? "G018 12 CEPHE + R077" : GORSEL018_TRIAL ? "G018 DENEME + R077" : BG_SCROLL_TEST ? "R077: ARKA PLAN KAYAR" : NO_IMAGE_CLIP ? "R076: GORSEL KIRPMA YOK + SYNC PROPS" : ROUNDED_CLIP_OFF ? "R071-A: KOSE KIRPMA YOK" : FRAME_DIAG ? "R068-DIAG" : "R067-B: SAYAC KAPALI";
 const DIAG_MAX_EXAMPLES = 6;
 const HOUSE_AB_FROZEN = false as boolean;
 // REVIZYON-066 experiment (one variable): expo-linear-gradient's iOS layer
@@ -656,6 +659,12 @@ const SOLE_CENTER_OFFSET = ((SOLE_LEFT + SOLE_RIGHT) / 2 - 0.5) * SOLE_BODY_WIDT
 const SPRITE_SCALE = ((SOLE_RIGHT - SOLE_LEFT) * SOLE_BODY_WIDTH) / POSE_FEET_SPAN_PX;
 // GAZ trial: puffs leave from the hips, a little behind the body.
 const FART_CHAR_H = CHARGE_POSES[0].h * SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL;
+// EDITOR-DUZELTME-2: şarj çubuğu ölçüleri (dünya birimi; yalnız çizim).
+const SARJ_CUBUK_ON = false as boolean;
+const SARJ_W = 36;
+const SARJ_H = Math.round(FART_CHAR_H * 0.9);
+const SARJ_KONTUR = 7;
+const SARJ_DX = 92;
 // KALKIŞTA SİLKELENME: 8 kar tanesi, dünya biriminde (amca boyuna göre), ~0,8 sn yerçekimiyle düşer.
 const SHED_FLAKES = Array.from({ length: 8 }, (_, i) => {
   const h = (n: number) => ((Math.sin(i * 31.7 + n * 17.3) * 7919.3) % 1 + 1) % 1;
@@ -711,7 +720,7 @@ function HanimBanner({ text, top, onClose }: { text: string; top: number; onClos
         </View>
         <View style={{ flex: 1 }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-            <Text style={{ fontSize: 15, fontWeight: "700", color: "#111" }}>Hanım ❤️</Text>
+            <Text style={{ fontSize: 15, fontWeight: "700", color: "#111" }}>Hanım 💕</Text>
             <Text style={{ fontSize: 13, color: "#8a8a8e" }}>şimdi</Text>
           </View>
           <Text style={{ fontSize: 15, color: "#1c1c1e", marginTop: 1 }}>{text}</Text>
@@ -783,6 +792,11 @@ const PC_STICKER = {
   rec: require("@/assets/characters/charge-100-r12-ifade.png"),
   mid: require("@/assets/characters/charge-050-r12-ifade.png"),
   low: require("@/assets/characters/charge-000-r12.png"),
+};
+const PC_STICKER_YAGMUR = {
+  rec: { src: RAIN_POSE_SOURCES[8], h: 892 },
+  mid: { src: RAIN_POSE_SOURCES[4], h: 1005 },
+  low: { src: RAIN_POSE_SOURCES[0], h: 1103 },
 };
 const PC_STAMP = require("@/assets/postcards/kartpostal-galata.jpg");
 const PC_HAND = Platform.OS === "ios" ? "Noteworthy-Bold" : undefined;
@@ -1120,6 +1134,20 @@ export default function Game() {
   const [landingSub, setLandingSub] = useState("");
   const [quip, setQuip] = useState(GAME_OVER_LINE);
   const [goInfo, setGoInfo] = useState({ prevBest: 0, newRecord: false });
+  // EDITOR-DUZELTME (2026-12-03): menü kartı Amca'nın kafasını örtmesin (kart ölçülür, gerekirse yukarıdan küçülür).
+  const [menuKart, setMenuKart] = useState<{ y: number; h: number } | null>(null);
+  const [menuAmcaUst, setMenuAmcaUst] = useState<number | null>(null);
+  // Düşüş geri bildirimi ("Az bastın!" / "Fazla bastın!") ve bitiş kartının kısa beklemesi (yalnız arayüz).
+  const [fallMsg, setFallMsg] = useState<{ text: string; x: number; k: number } | null>(null);
+  const [goBekle, setGoBekle] = useState(false);
+  const goBekleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Bitiş kartı çıkartması: koşuda yağmur kıyafeti (kasket + mont) giyildiyse aynı kıyafetli poz.
+  const [goYagmur, setGoYagmur] = useState(false);
+  // Hava satırı koşunun ilk inişinden sonra gelir (ilk anda yalnız "Basılı tut" ipucu).
+  const havaBekliyorRef = useRef(false);
+  const announceDayRef = useRef<() => void>(() => {});
+  // Kurukafa tanıtımı: oyuncu başına bir kez (kalıcı).
+  const kurukafaTanitRef = useRef(true);
   // OYNANIS-2026-11-26 ilk paket: hataya göre ipucu (ilk IPUCU_MAX oyun sonunda) + hızlı yeniden başlama.
   const [ipucu, setIpucu] = useState<string | null>(null);
   const ipucuSayRef = useRef(0);
@@ -1130,6 +1158,7 @@ export default function Game() {
   const ohbeSayRef = useRef(0);
   const rekorKutlandiRef = useRef(false);
   useEffect(() => { storage.getItem<number>(IPUCU_KEY, 0).then((n) => { ipucuSayRef.current = Number(n) || 0; }); }, []);
+  useEffect(() => { storage.getItem<number>(KURUKAFA_TANIT_KEY, 0).then((n) => { kurukafaTanitRef.current = Number(n) > 0; }); }, []);
   // AMCANIN SESİ + LAKAP (2026-11-20)
   const runStatsRef = useRef(newRunStats());
   const [thought, setThought] = useState<{ k: number; text: string } | null>(null);
@@ -1343,8 +1372,37 @@ export default function Game() {
   const [catBook, setCatBook] = useState(false);
   useEffect(() => {
     if (!MAHALLE_ON) return;
-    storage.getItem<string>(KEDI_DEFTER_KEY, "").then((raw) => { catsRef.current = raw ? raw.split(",").filter(Boolean) : []; setCats(catsRef.current); });
+    storage.getItem<string>(KEDI_DEFTER_KEY, "").then((raw) => {
+      catsRef.current = raw ? raw.split(",").filter(Boolean) : []; setCats(catsRef.current);
+      ILK_KEDI.value = catsRef.current.length === 0 && !raceRef.current ? 1 : 0; // 5. kulede ilk kedi
+    });
   }, []);
+  // GÜNLÜK DURAK HEDEFİ (2026-12-03): tarih başına bir hedef durak; ilk varışta kutlama, menüde "tamam".
+  const [gununHedefi, setGununHedefi] = useState<GununHedefi | null>(null);
+  const gununHedefiRef = useRef<GununHedefi | null>(null);
+  const ara5Ref = useRef(false); // bu koşuda 5. kule ara durak bandı gösterildi mi
+  useEffect(() => {
+    if (!DURAK_SEFER || !menuOpen) return;
+    const key = todayKey();
+    if (gununHedefiRef.current?.date === key) return;
+    let alive = true;
+    (async () => {
+      const raw = await storage.getItem<string>(GUNUN_HEDEFI_KEY, "");
+      let g: GununHedefi | null = null;
+      try { const d = raw ? (JSON.parse(raw) as GununHedefi) : null; if (d && d.date === key && d.stop > 0) g = d; } catch {}
+      if (!g) {
+        const far = await storage.getItem<number>(FARTHEST_TOWER_KEY, 0);
+        const bst = await storage.getItem<number>(BEST_SCORE_KEY, 0);
+        const rekor = Math.max(Number(far) || 0, Number(bst) || 0);
+        g = { date: key, stop: gununHedefDuragi(rekor, key), done: false };
+        storage.setItem(GUNUN_HEDEFI_KEY, JSON.stringify(g));
+      }
+      if (!alive) return;
+      gununHedefiRef.current = g;
+      setGununHedefi(g);
+    })();
+    return () => { alive = false; };
+  }, [menuOpen]);
   // AMCAYA ÇAY ISMARLA (2026-11-25): sahip olunan çaylar (önce yerel önbellek, sonra Apple'ın kayıtları).
   const [cayOwned, setCayOwnedState] = useState<string[]>([]);
   const cayOwnedRef = useRef<string[]>([]);
@@ -1445,6 +1503,15 @@ export default function Game() {
     if (toastTimer.current) clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 2600);
   }, []);
+  // EDITOR-DUZELTME-2: kural bildirimleri (sis, kurukafa, dar/geniş kuleler) üst-ortada büyük başlık bandı, ~2 sn.
+  // Yalnız görünüş; oyun durmaz, dokunuşları almaz.
+  const [kuralBant, setKuralBant] = useState<{ baslik: string; alt: string; k: number } | null>(null);
+  const kuralTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showKural = useCallback((baslik: string, alt: string) => {
+    setKuralBant({ baslik, alt, k: Date.now() });
+    if (kuralTimer.current) clearTimeout(kuralTimer.current);
+    kuralTimer.current = setTimeout(() => setKuralBant(null), 2100);
+  }, []);
   // TUTTUM!: kedi amcayı tuttu (UI iş parçacığından çağrılır).
   const kediKurtardi = useCallback(() => {
     kediUykuSayRef.current = 0;
@@ -1454,7 +1521,7 @@ export default function Game() {
   }, [showToast, showThought]);
   useEffect(() => {
     if (!OYUN_SONU_TEST) return;
-    if (gameOver) { const t = setTimeout(() => showToast("⚔️ Uzun deneme bildirimi: Arkadaşın Mehmet Ali Kadıköylüoğlu senin 48 puanını oynadı ve 52 yaptı, seni geçti! Bu metin bilerek çok uzun yazıldı; iki satırdan sonrası üç nokta ile kısalmalı ve kart ile çakışmamalı."), 900); return () => clearTimeout(t); }
+    if (gameOver) { const t = setTimeout(() => showToast("Uzun deneme bildirimi: Arkadaşın Mehmet Ali Kadıköylüoğlu senin 48 puanını oynadı ve 52 yaptı, seni geçti! Bu metin bilerek çok uzun yazıldı; iki satırdan sonrası üç nokta ile kısalmalı ve kart ile çakışmamalı."), 900); return () => clearTimeout(t); }
     if (!menuOpen) { const t = setTimeout(() => showToast("🐈 Tekir ile tanıştın! Kedi defteri: 3"), 700); return () => clearTimeout(t); }
   }, [gameOver, menuOpen, showToast]);
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1725,6 +1792,12 @@ export default function Game() {
   const bgVariant: keyof typeof BG_VARIANTS | null = !ISTANBUL_ON ? null : roofWx === "kar" ? "kar" : season === "kis" ? "kis" : roofWx === "yagmur" ? "yagmur" : season === "sonbahar" ? "sonbahar" : null;
   // Gece (gerçek saat ya da gece durakları): skor koyu gökte okunsun diye açık renk.
   const nightHud = ISTANBUL_ON && (isNightNow || (DURAK_SEFER && stopsPassed(lastTowerRef.current) >= NIGHT_STOP));
+  // Sisli bölüm (fener): skor ve rekor satırı kararmada okunsun diye açık renk (yalnız görünüş).
+  const menuKartOlcek = menuKart && menuAmcaUst != null && menuKart.y + menuKart.h > menuAmcaUst - 8
+    ? Math.max(0.72, (menuAmcaUst - 8 - menuKart.y) / menuKart.h) : 1;
+  const fogHud = FENER_ON && !raceOn && fenerAktif(lastTowerRef.current);
+  // Koşuda önceki rekor geçilince alt satır etiketi (rekorun kaydı oyun sonunda, değişmedi).
+  const yeniRekorHud = FAZ1_UI && !raceOn && best > 0 && score > best;
   // Günün ilk koşusunda bir satır İstanbul havası; pil azsa (oturumda bir kez) amcanın şarj şakası öncelikli.
   const announceDay = useCallback(async () => {
     if (!ISTANBUL_ON) return;
@@ -1739,6 +1812,13 @@ export default function Game() {
     if (!shownWeather?.test) storage.setItem(WEATHER_TOAST_KEY, today);
     showToast(weatherLine(w, isNightNow, moon.full));
   }, [batteryMood, shownWeather, isNightNow, moon.full, showToast]);
+  announceDayRef.current = announceDay;
+  // Menüde Amca'nın (kasket payıyla) ekrandaki üst kenarı; kart bunun üstünde kalmalı.
+  useEffect(() => {
+    if (!menuOpen || !assetsReady) return;
+    const t = setTimeout(() => setMenuAmcaUst((py.value + PH / 2 - FART_CHAR_H * 1.12 - camYR.value) * CONFIG.cameraZoom), 80);
+    return () => clearTimeout(t);
+  }, [menuOpen, assetsReady, W, H]);
   const overT = useSharedValue(-1); // patlama eşiği ilerlemesi (-1 = pencere yok)
   const dirty = useSharedValue(0); // 1 = amca bu tur lekeli
   // PİJAMA ANI (2026-11-16): gece başlarken çatı kapısı + gece külahı/terlik.
@@ -1888,11 +1968,11 @@ export default function Game() {
     });
     const offIn = GameCenter.onChallenge("onChallenge", (c) => {
       setIncoming((list) => (list.some((x) => x.matchID === c.matchID) ? list : [...list, c]));
-      showToast(c.race ? `🏁 ${c.from || "Bir arkadaşın"} sana 2 dakikalık meydan okudu: ${c.score}. kule` : `⚔️ ${c.from || "Bir arkadaşın"} sana meydan okudu: ${c.score} puan`);
+      showToast(c.race ? `🏁 ${c.from || "Bir arkadaşın"} sana 2 dakikalık meydan okudu: ${c.score}. kule` : `${c.from || "Bir arkadaşın"} sana meydan okudu: ${c.score} puan`);
     });
     const offRes = GameCenter.onChallenge("onChallengeResult", (c) => {
       setFriendResults((list) => (list.some((x) => x.matchID === c.matchID) ? list : [...list, c]));
-      showToast(c.race ? `🏁 ${c.replier || "Arkadaşın"} meydan okumanı oynadı: ${c.reply ?? 0}. kule` : `⚔️ ${c.replier || "Arkadaşın"} meydan okumanı oynadı: ${c.reply ?? 0} puan`);
+      showToast(c.race ? `🏁 ${c.replier || "Arkadaşın"} meydan okumanı oynadı: ${c.reply ?? 0}. kule` : `${c.replier || "Arkadaşın"} meydan okumanı oynadı: ${c.reply ?? 0} puan`);
     });
     return () => {
       alive = false;
@@ -2163,7 +2243,7 @@ export default function Game() {
           arrivalTimer.current = setTimeout(() => setArrivalCard(null), 1600);
         }
         const sub = arrived
-          ? `${arrived.arrive} ${finale ? "⛴️" : "🌉"}${card}`
+          ? `${arrived.arrive} ${finale ? "🚢" : "🌉"}${card}`
           : foot
             ? `Sıradaki: ${foot.name} 🌉${card}`
             : `${after > FINAL_STOP ? "🌙 " : ""}${stopTowerId(after)}. kule${card}`;
@@ -2180,6 +2260,24 @@ export default function Game() {
         // İSKELE ANI konfetisi artık yalnız finalde (kilim renkleri).
         if (finale && !raceRef.current) setPierFx(landedId); // yarışta konfeti yok
         skyStep.value = withTiming(Math.max(skyStepForStops(after), realSkyRef.current), { duration: 900 });
+        // GÜNLÜK DURAK HEDEFİ: hedef durağa ilk varış (yalnız tek kişilik serbest koşu; puan yok).
+        const gh = gununHedefiRef.current;
+        if (gh && !gh.done && gh.date === todayKey() && !raceRef.current && modeRef.current === "free" && TEST_START_TOWER === 0 && before < gh.stop && after >= gh.stop) {
+          const g2 = { ...gh, done: true };
+          gununHedefiRef.current = g2;
+          setGununHedefi(g2);
+          storage.setItem(GUNUN_HEDEFI_KEY, JSON.stringify(g2));
+          setTimeout(() => showToast(`🎯 Günün hedefi tamam! ${stopName(gh.stop)}`), 700);
+        }
+      } else if (!raceRef.current && !ara5Ref.current && after === 0 && landedId >= ILK_KEDI_KULE && landedId - towersCrossed < ILK_KEDI_KULE) {
+        // 5. KULEDE ARA ÖDÜL: koşu başına bir kez küçük "ara durak" bandı (puan yok).
+        ara5Ref.current = true;
+        const kalan = FIRST_STOP - landedId;
+        setStopBanner({ key: landedId, title: "Mahalle girişi", sub: `${landedId}. kule · ${stopName(1)}'e ${kalan} kule` });
+        durakKonustu = true;
+        if (stopTimer.current) clearTimeout(stopTimer.current);
+        stopTimer.current = setTimeout(() => setStopBanner(null), 1400);
+        if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       }
     }
     if (BAGAJ_ON && !bagajRef.current && !raceRef.current && !challengeRef.current) {
@@ -2232,7 +2330,7 @@ export default function Game() {
             kediUyku.value = 0;
             kediBorcRef.current = true;
             sicra(hedef, 300);
-            setTimeout(() => showToast("🐈 Tekir uyandı! Onun çatısına in, kurtarış hakkın geri gelsin."), 300);
+            setTimeout(() => showToast("🐈 Tekir uyandı! Çatısına in, hakkın dönsün."), 300);
           }
         }
       } else if (kediBorcRef.current) {
@@ -2282,7 +2380,23 @@ export default function Game() {
     if (SFX_ON && towersCrossed > 1) playSfx("multi");
     if (SFX_ON) mahalleSes({ tur: "inis", perfect, ratio, towersCrossed });
     if (FENER_ON && !raceRef.current && (FENER_TEST ? landedId === 1 : landedId - towersCrossed < FENER_BAS && landedId >= FENER_BAS)) {
-      showToast(FENER_MESAJ);
+      showKural(FENER_BASLIK, FENER_ALT);
+    }
+    // EDITOR-DUZELTME: kurukafa ilk kez önde görününce tek satırlık tanıtım (oyuncu başına bir kez).
+    let tanitildi = false;
+    if (KURUKAFA_ON && !raceRef.current && !kurukafaTanitRef.current && effectLeft.value <= 0) {
+      const ileri = platforms.value.some((q: any) => q.skull && q.id > landedId && q.id <= landedId + 2);
+      if (ileri) {
+        kurukafaTanitRef.current = true;
+        tanitildi = true;
+        storage.setItem(KURUKAFA_TANIT_KEY, 1);
+        setTimeout(() => showKural("Tavla zarı!", "Değersen kuleler büyür ya da küçülür."), 450);
+      }
+    }
+    // Hava satırı ilk inişten sonra (aynı anda tanıtım varsa bir sonraki inişe kalır).
+    if (havaBekliyorRef.current && !tanitildi) {
+      havaBekliyorRef.current = false;
+      setTimeout(() => announceDayRef.current(), 600);
     }
     if (BEDEN_ON) {
       // İniş başına tek karar (öncelik: 3+ kule > kıl payı > kusursuz); çoğu inişte tepki yok.
@@ -2361,14 +2475,11 @@ export default function Game() {
   const [skullHud, setSkullHud] = useState<{ k: number; left: number } | null>(null);
   const onSkull = useCallback((k: number, left: number) => {
     setSkullHud({ k, left });
-    setLandingLabel("💀 Kurukafa!");
-    setLandingSub(`Kuleler %${Math.round(Math.abs(k - 1) * 100)} ${k > 1 ? "büyüdü 😀" : "küçüldü 😬"} · ${left} zıplama`);
-    setPerfectVisible(true);
-    if (perfectTimer.current) clearTimeout(perfectTimer.current);
-    perfectTimer.current = setTimeout(() => setPerfectVisible(false), 1300);
+    // EDITOR-DUZELTME-2: küçük iniş yazısı yerine büyük kural bandı.
+    showKural(k > 1 ? "Geniş kuleler!" : "Dar kuleler!", `${left} zıplama boyunca`);
     if (SFX_ON) playSfx("record");
     if (Platform.OS !== "web") Haptics.notificationAsync(k > 1 ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
-  }, []);
+  }, [showKural]);
   const onSkullTick = useCallback((k: number, left: number) => {
     setSkullHud(left > 0 ? { k, left } : null);
   }, []);
@@ -2497,6 +2608,23 @@ export default function Game() {
         }
       }
     }
+    // EDITOR-DUZELTME: düşüş geri bildirimi. Mevcut sonuçtan okunur (ipucu ile aynı ölçüt); fizik/iniş değişmez.
+    // Amcanın yakınında ~0,9 sn "Az bastın!" / "Fazla bastın!", bitiş kartı 0,6 sn sonra gelir.
+    if (FAZ1_UI) {
+      const lt = lastTowerRef.current;
+      const nx = platforms.value.find((q: any) => q.id === lt + 1);
+      const ilerisiVar = platforms.value.some((q: any) => q.id > lt + 1);
+      const tur = sonPatladiRef.current ? "uzun" : nx ? (px.value < nx.x + nx.width / 2 ? "kisa" : "uzun") : ilerisiVar ? "uzun" : null;
+      setGoYagmur(YAGMUR_ON && rainWear.value === 1 && pajama.value === 0);
+      if (goBekleTimer.current) clearTimeout(goBekleTimer.current);
+      if (tur) {
+        const sx = (px.value + SOLE_CENTER_OFFSET - camXR.value) * CONFIG.cameraZoom;
+        setFallMsg({ text: tur === "kisa" ? "Az bastın!" : "Fazla bastın!", x: sx, k: Date.now() });
+        setGoBekle(true);
+        goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, 600);
+        setTimeout(() => setFallMsg(null), 900);
+      } else setGoBekle(false);
+    }
     goAtRef.current = Date.now();
     setGameOver(true);
     // Free-mode runs only: the daily map is a different course every day.
@@ -2560,6 +2688,8 @@ export default function Game() {
       setTimeout(() => rehberYerlesRef.current(), 400);
     }
     SAKIN_TOHUM.value = (Math.random() * 2147483647) | 0; // her oyunda başka sakinler (CESIT-SAKIN 14:03 videosu)
+    ILK_KEDI.value = MAHALLE_ON && catsRef.current.length === 0 && !raceRef.current ? 1 : 0; // 5. kulede ara ödül: ilk kedi
+    ara5Ref.current = false;
     kGone.value = [];
     cancelAnimation(tepki);
     tepki.value = 0;
@@ -2607,6 +2737,9 @@ export default function Game() {
     setScore(0);
     setLastJump(null);
     setGameOver(false);
+    if (goBekleTimer.current) clearTimeout(goBekleTimer.current);
+    setGoBekle(false);
+    setFallMsg(null);
     setMenuOpen(false);
     setPerfectVisible(false);
     if (MARTI_ON) martiIzin.value = (YARIS_ON && raceRef.current && !raceRef.current.ended) || (MEYDAN_ON && challengeRef.current) ? 0 : 1;
@@ -3238,7 +3371,7 @@ export default function Game() {
       ? await GameCenter.challengePlayer(f.id, rr.seed, rr.me.far, gcNameRef.current, rr.race)
       : await GameCenter.challengePlayer(f.id, seedRef.current, scoreRef.current, gcNameRef.current);
     setSendingTo(null);
-    if (r.status === "sent") { setFriendSheet(false); showToast(rr ? `🏁 ${f.alias || f.name} kişisine meydan okundu!` : `⚔️ ${f.alias || f.name} kişisine meydan okundu!`); }
+    if (r.status === "sent") { setFriendSheet(false); showToast(rr ? `🏁 ${f.alias || f.name} kişisine meydan okundu!` : `${f.alias || f.name} kişisine meydan okundu!`); }
     else showToast("Gönderilemedi: " + (r.message ?? ""));
   }, [showToast, sheetMode, raceResult]);
 
@@ -3246,7 +3379,7 @@ export default function Game() {
   // Meydan oku: 2 dakikalık sefer başlar; bitince "Arkadaşına gönder" ile arkadaş senin hayaletinle yarışır.
   const startMeydan = useCallback(() => {
     startRace({});
-    showToast("⚔️ Meydan okuma: 2 dakikada en uzak kuleye git, sonra arkadaşına gönder!");
+    showToast("Meydan okuma: 2 dakikada en uzak kuleye git, sonra arkadaşına gönder!");
   }, [startRace, showToast]);
 
   const leaveChallenge = useCallback(() => {
@@ -4504,6 +4637,12 @@ export default function Game() {
   // KAPALIÇARŞI arka planı: güzergâh boyunca ilerleme (0 → 1) — uzak katman yavaş, şerit tam yolculuk (tekrarsız).
   const CU_H = Math.round(H * 0.74), CU_W = Math.round((CU_H * 2172) / 724);
   const CS_H = Math.round(H * 0.56), CS_W = Math.round((CS_H * 2172) / 724);
+  // EDITOR-DUZELTME (2026-12-03): serit.png'nin sağ kenarındaki ~108 px sütun şeffaf (2064. sütundan sonra binalar biter).
+  // Ayna döşemede iki şeffaf kenar yan yana gelip kuleler arasında düz açık mavi bir boşluk bırakıyordu (oyun-10/11).
+  // Döşeme adımı yalnız opak genişlik (CS_STEP); görsel aynı ölçekte, şeffaf kenar kırpılır.
+  const CS_STEP = Math.round((CS_H * 2064) / 724);
+  // EDITOR-DUZELTME-2: şerit %7 aşağı (bina kulelerin arkasına daha çok gömülür; alt kenarı ekran dışı).
+  const KC_SERIT_IN = Math.round(CS_H * 0.07);
   // R062 kuralı: SharedValue'lar güncelleyicinin kendi kapanışında okunmalı (iç fonksiyonda okununca eşleyici donar).
   const carsiIlerle = (cx: number, a: number, b: number) => {
     "worklet";
@@ -4519,7 +4658,7 @@ export default function Game() {
     return -off;
   };
   const kcUzakStyle = useAnimatedStyle(() => ({ transform: [{ translateX: kcKay(camXR.value, BG_SCROLL_RATIO * 0.35, CU_W) }] }));
-  const kcSeritStyle = useAnimatedStyle(() => ({ transform: [{ translateX: kcKay(camXR.value, BG_SCROLL_RATIO, CS_W) }] }));
+  const kcSeritStyle = useAnimatedStyle(() => ({ transform: [{ translateX: kcKay(camXR.value, BG_SCROLL_RATIO, CS_STEP) }] }));
   const carsiBgStyle = useAnimatedStyle(() => ({ opacity: carsiAktif.value }));
   const carsiUzakStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -carsiIlerle(camXR.value, segX0.value, segX1.value) * (CU_W - W) * 0.35 }] }));
   const carsiSeritStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -carsiIlerle(camXR.value, segX0.value, segX1.value) * (CS_W - W) }] }));
@@ -4550,6 +4689,18 @@ export default function Game() {
       opacity: op,
       transform: [{ translateX: cx - FENER_BOY / 2 }, { translateY: cy - FENER_BOY / 2 }, { scale: fenerS.value }],
     };
+  });
+  // EDITOR-DUZELTME-2: ŞARJ ÇUBUĞU. Basılı tutarken Amca'nın solunda kalın, konturlu dikey dolum çubuğu.
+  // Yalnız çizim: charge.value okunur, şarj hesabı/zıplama değişmez. Dünya birimi (kamera 0,40 → ekranda ~14×85 pt).
+  const sarjStyle = useAnimatedStyle(() => {
+    if (!SARJ_CUBUK_ON || phase.value !== PHASE.CHARGING) return { opacity: 0, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+    const fx = px.value + HAREKET_FEET_DX;
+    const fy = py.value + PH / 2;
+    return { opacity: 1, transform: [{ translateX: fx - SARJ_DX - SARJ_W }, { translateY: fy - SARJ_H - 8 }] };
+  });
+  const sarjDolStyle = useAnimatedStyle(() => {
+    const c = Math.max(0, Math.min(1, charge.value));
+    return { height: (SARJ_H - 2 * SARJ_KONTUR) * c, backgroundColor: c > 0.85 ? "#ff3b1f" : c > 0.5 ? "#f07a2a" : "#f2b33a" };
   });
   const charOpStyle = useAnimatedStyle(() => {
     if (!HAREKET_ON) return { opacity: charOp.value };
@@ -4777,13 +4928,17 @@ export default function Game() {
               </View>
             ))}
           </Animated.View>
-          <Animated.View style={[{ position: "absolute", left: 0, top: H - CS_H, width: CS_W * 3, height: CS_H }, kcSeritStyle]}>
+          <Animated.View style={[{ position: "absolute", left: 0, top: H - CS_H + KC_SERIT_IN, width: CS_STEP * 3, height: CS_H }, kcSeritStyle]}>
             {[0, 1, 2].map((k) => (
-              <View key={`kc-serit-${k}`} style={{ position: "absolute", left: k * CS_W, top: 0, width: CS_W, height: CS_H, transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
-                <Image source={CARSI_SERIT} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
+              <View key={`kc-serit-${k}`} style={{ position: "absolute", left: k * CS_STEP, top: 0, width: CS_STEP, height: CS_H, overflow: "hidden", transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
+                <Image source={CARSI_SERIT} style={{ position: "absolute", left: 0, top: 0, width: CS_W, height: CS_H }} resizeMode="stretch" fadeDuration={0} />
               </View>
             ))}
           </Animated.View>
+          {/* EDITOR-DUZELTME-2 (oyun-11/12/13): yakın, büyük pencereli çarşı binası kulelerin önündeymiş gibi okunuyordu.
+              Şerit üstüne ekran sabit mavi atmosfer örtüsü (uzaklık hissi); kamera/paralaks hızı aynı. */}
+          <LinearGradient pointerEvents="none" colors={["rgba(156,195,230,0)", "rgba(156,195,230,0.46)", "rgba(150,188,224,0.40)"]} locations={[0.12, 0.38, 1]}
+            style={{ position: "absolute", left: 0, top: H - CS_H + KC_SERIT_IN, width: W, height: CS_H - KC_SERIT_IN }} />
         </View>
       )}
       {!KC_ARKA_ON && !USE_FIXED_PANEL_COURSE && !POPUP && BG_SCROLL_TEST && (
@@ -5281,7 +5436,7 @@ export default function Game() {
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: SKULL_BADGE_W, height: SKULL_BADGE_H, alignItems: "center", justifyContent: "center" }, skullBadgeStyle]}>
             {skullHud && (
               <View style={[styles.skullBadge, skullHud.k > 1 ? styles.skullChipUp : styles.skullChipDown]}>
-                <Text style={styles.skullBadgeText}>{skullHud.k > 1 ? "⬅️➡️" : "➡️⬅️"} {skullHud.left}</Text>
+                <Text style={styles.skullBadgeText}>{skullHud.k > 1 ? "↔" : "→←"} {skullHud.left}</Text>
               </View>
             )}
           </Animated.View>
@@ -5398,6 +5553,14 @@ export default function Game() {
             <Image source={FENER_KAYNAK} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
           </Animated.View>
         )}
+        {/* EDITOR-DUZELTME-2: şarj çubuğu sisin üstünde (sisli bölümde de görünür). */}
+        {SARJ_CUBUK_ON && (
+          <Animated.View pointerEvents="none" testID="sarj-cubugu"
+            style={[{ position: "absolute", left: 0, top: 0, width: SARJ_W, height: SARJ_H, borderRadius: SARJ_W / 2, borderWidth: SARJ_KONTUR,
+              borderColor: "#fff8ec", backgroundColor: "rgba(30,20,14,0.55)", overflow: "hidden", justifyContent: "flex-end" }, sarjStyle]}>
+            <Animated.View style={[{ width: "100%" }, sarjDolStyle]} />
+          </Animated.View>
+        )}
 
       </Animated.View>
 
@@ -5464,20 +5627,20 @@ export default function Game() {
       )}
       {MARTI_ON && <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: W, height: H, backgroundColor: "#fffaf0" }, flasStyle]} />}
       {CANLI_ON && raceOn && <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: W, height: H, backgroundColor: "#141b2e" }, canliPerdeStil]} />}
-      {/* Score HUD */}
+      {/* Score HUD (EDITOR-DUZELTME: sisli bölümde açık renk + koyu gölge; rekor geçilince "YENİ REKOR!") */}
       {!gameOver && assetsReady && !menuOpen && !raceResult && <View style={[styles.hud, { top: insets.top + 24 }]} onLayout={(e) => { const l = e.nativeEvent.layout; setHudBottom(l.y + l.height); }}>
-        <Text style={[styles.scoreText, (POPUP || nightHud) && styles.puScoreText, raceOn && raceRef.current?.canli ? { opacity: 0 } : null]} testID="score-value">
+        <Text style={[styles.scoreText, (POPUP || nightHud || fogHud) && styles.puScoreText, fogHud && styles.fogHudShadow, raceOn && raceRef.current?.canli ? { opacity: 0 } : null]} testID="score-value">
           {score}
         </Text>
-        <Text style={[styles.bestText, (POPUP || nightHud) && styles.puBestText]} testID="best-value">
-          {FAZ1_UI ? (mode === "daily" ? "GÜNÜN REKORU" : "REKOR") : "BEST"} {best}
+        <Text style={[styles.bestText, (POPUP || nightHud || fogHud) && styles.puBestText, fogHud && styles.fogHudShadow, yeniRekorHud && styles.newRecordHud]} testID="best-value">
+          {yeniRekorHud ? "YENİ REKOR!" : `${FAZ1_UI ? (mode === "daily" ? "GÜNÜN REKORU" : "REKOR") : "BEST"} ${best}`}
         </Text>
-        {MEYDAN_ON && (challenge || OYUN_SONU_TEST) && <Text style={styles.challengeChip}>⚔️ Hedef {challenge?.target ?? 99}</Text>}
-        {OYUN_SONU_TEST && <Text style={[styles.skullChip, styles.skullChipUp]}>💀 GENİŞ kuleler %20 · 5 zıplama</Text>}
+        {MEYDAN_ON && (challenge || OYUN_SONU_TEST) && <Text style={styles.challengeChip}>Hedef {challenge?.target ?? 99}</Text>}
+        {OYUN_SONU_TEST && <Text style={[styles.skullChip, styles.skullChipUp]}>🎲 GENİŞ kuleler %20 · 5 zıplama</Text>}
         {OYUN_SONU_TEST && <Text style={styles.dailyChip}>📅 Günün haritası · 23 Kasım</Text>}
         {KURUKAFA_ON && skullHud && (
           <Text style={[styles.skullChip, skullHud.k > 1 ? styles.skullChipUp : styles.skullChipDown]} testID="skull-hud">
-            💀 {skullHud.k > 1 ? "GENİŞ kuleler" : "DAR kuleler"} %{Math.round(Math.abs(skullHud.k - 1) * 100)} · {skullHud.left} zıplama
+            🎲 {skullHud.k > 1 ? "Geniş kuleler!" : "Dar kuleler!"} {skullHud.left} zıplama
           </Text>
         )}
         {DAILY_MAP && mode === "daily" && score > 0 && <Text style={styles.dailyChip}>📅 Günün haritası · {todayLabel()}</Text>}
@@ -5547,6 +5710,15 @@ export default function Game() {
           </View>
         </Animated.View>
       )}
+      {kuralBant && !gameOver && !menuOpen && (
+        <Animated.View key={`kural-${kuralBant.k}`} entering={FadeInDown.duration(220)} exiting={FadeOut.duration(320)} pointerEvents="none"
+          style={[styles.kuralWrap, { top: hudBottom != null ? Math.max(insets.top + 64, hudBottom + 10) : insets.top + 150 }]} testID="kural-bandi">
+          <View style={styles.kuralBox}>
+            <Text style={styles.kuralBaslik} numberOfLines={1} adjustsFontSizeToFit>{kuralBant.baslik}</Text>
+            <Text style={styles.kuralAlt} numberOfLines={1} adjustsFontSizeToFit>{kuralBant.alt}</Text>
+          </View>
+        </Animated.View>
+      )}
       {toast && (
         <Animated.View entering={FadeIn.duration(200)} exiting={FadeOut.duration(300)} pointerEvents="none"
           style={[styles.toastWrap,
@@ -5607,7 +5779,14 @@ export default function Game() {
       )}
 
       {/* Game Over — KARTPOSTAL (2026-11-16) */}
-      {gameOver && FAZ1_UI && (
+      {/* EDITOR-DUZELTME: düşüş geri bildirimi (yalnız yazı; kart bundan sonra gelir) */}
+      {fallMsg && gameOver && (
+        <Animated.View key={`dusus-${fallMsg.k}`} entering={FadeIn.duration(140)} exiting={FadeOut.duration(220)} pointerEvents="none"
+          style={[styles.fallMsgWrap, { left: Math.max(12, Math.min(W - 192, fallMsg.x - 90)), top: H * 0.62 }]}>
+          <Text style={styles.fallMsgText}>{fallMsg.text}</Text>
+        </Animated.View>
+      )}
+      {gameOver && FAZ1_UI && !goBekle && (
         <Pressable style={[styles.overlay, styles.goOverlay, { paddingTop: insets.top + 70 }]} testID="game-over-overlay"
           onPress={() => { if (Date.now() - goAtRef.current >= HIZLI_TEKRAR_MS) restart(); }}>
           <Animated.View entering={FadeInDown.duration(250)} onStartShouldSetResponder={() => true} style={[styles.pcWrap, styles.goWrap, { maxHeight: Math.min(H - (insets.top + 70) - insets.bottom - 86, 0.6 * H) }]}
@@ -5625,12 +5804,12 @@ export default function Game() {
                 <Text style={[styles.pcBest, styles.goSmBest]} testID="final-best">
                   {goInfo.newRecord
                     ? `Önceki rekor ${goInfo.prevBest}`
-                    : `Rekor ${best}${best - score > 0 ? ` · ${best - score} puan kaldı` : best === score && score > 0 ? " · rekora eşitledin" : ""}`}
+                    : best - score > 0 ? `Rekora ${best - score} kule kaldı · Rekor ${best}` : `Rekor ${best}${best === score && score > 0 ? " · rekora eşitledin" : ""}`}
                 </Text>
             {MEYDAN_ON && challenge ? (
               <View style={[styles.goInfoPill, score > challenge.target ? styles.challengeWin : styles.challengeLose]} testID="challenge-result">
                 <Text style={styles.goInfoMain}>
-                  {score > challenge.target ? `⚔️ Geçtin! ${score} > ${challenge.target} 🎉` : score === challenge.target ? `⚔️ Berabere: ${score}` : `⚔️ Hedef ${challenge.target} · ${challenge.target - score} puan eksik`}
+                  {score > challenge.target ? `Geçtin! ${score} > ${challenge.target} 🎉` : score === challenge.target ? `Berabere: ${score}` : `Hedef ${challenge.target} · ${challenge.target - score} kule eksik`}
                 </Text>
               </View>
             ) : DURAK_SEFER ? (
@@ -5667,7 +5846,7 @@ export default function Game() {
             ) : null}
             {MEYDAN_ON && incoming.length > 0 && (
               <Pressable style={({ pressed }) => [styles.friendPill, pressed && styles.playBtnPressed]} onPress={() => playIncoming(incoming[0])} testID="incoming-challenge">
-                <Text style={styles.friendPillText}>{incoming[0].race ? `🏁 ${incoming[0].from || "Bir arkadaşın"} sana 2 dakikalık meydan okudu: ${incoming[0].score}. kule` : `⚔️ ${incoming[0].from || "Bir arkadaşın"} sana meydan okudu: ${incoming[0].score} puan`}</Text>
+                <Text style={styles.friendPillText}>{incoming[0].race ? `🏁 ${incoming[0].from || "Bir arkadaşın"} sana 2 dakikalık meydan okudu: ${incoming[0].score}. kule` : `${incoming[0].from || "Bir arkadaşın"} sana meydan okudu: ${incoming[0].score} puan`}</Text>
                 <Text style={styles.friendPillGo}>Oyna ›</Text>
               </Pressable>
             )}
@@ -5680,7 +5859,7 @@ export default function Game() {
                 <Text style={styles.goInfoMain}>
                   {friendResults[0].race
                     ? `🏁 ${friendResults[0].replier || "Arkadaşın"} meydan okumanı oynadı: ${friendResults[0].reply ?? 0}. kule (sen ${friendResults[0].score}) — ${raceOutcome(friendResults[0]) < 0 ? "seni geçti!" : raceOutcome(friendResults[0]) === 0 ? "berabere" : "geçemedi 🎉"}`
-                    : `⚔️ ${friendResults[0].replier || "Arkadaşın"} senin ${friendResults[0].score} puanını oynadı: ${friendResults[0].reply ?? 0} — ${(friendResults[0].reply ?? 0) > friendResults[0].score ? "seni geçti!" : (friendResults[0].reply ?? 0) === friendResults[0].score ? "berabere" : "geçemedi 🎉"}`}
+                    : `${friendResults[0].replier || "Arkadaşın"} senin ${friendResults[0].score} puanını oynadı: ${friendResults[0].reply ?? 0} — ${(friendResults[0].reply ?? 0) > friendResults[0].score ? "seni geçti!" : (friendResults[0].reply ?? 0) === friendResults[0].score ? "berabere" : "geçemedi 🎉"}`}
                 </Text>
                 <Text style={styles.goInfoNew}>tamam ✓</Text>
               </Pressable>
@@ -5748,11 +5927,23 @@ export default function Game() {
             </View>
             {/* Amcanın ifadeli kafası, çıkartma */}
             <View pointerEvents="none" style={[styles.pcSticker, styles.goSticker]}>
-              <CachedImage
-                source={goInfo.newRecord ? PC_STICKER.rec : score === 0 || score < best * 0.3 ? PC_STICKER.low : PC_STICKER.mid}
-                contentFit="fill"
-                style={{ position: "absolute", width: 84, height: 84 * 1103 / 516, left: -7, top: -5 }}
-              />
+              {(() => {
+                const sev = goInfo.newRecord ? "rec" : score === 0 || score < best * 0.3 ? "low" : "mid";
+                if (!goYagmur) return (
+                  <CachedImage source={PC_STICKER[sev]} contentFit="fill"
+                    style={{ position: "absolute", width: 84, height: 84 * 1103 / 516, left: -7, top: -5 }} />
+                );
+                // EDITOR-DUZELTME: koşudaki yağmur kıyafeti (kasket + mont) ile aynı Amca; mevcut poz + kasket görselleri.
+                const p = PC_STICKER_YAGMUR[sev];
+                const k = 84 / 516;
+                return (
+                  <>
+                    <CachedImage source={p.src} contentFit="fill" style={{ position: "absolute", width: 84, height: 84 * p.h / 516, left: -7, top: -5 }} />
+                    <CachedImage source={RAIN_CAP_SOURCE} contentFit="fill"
+                      style={{ position: "absolute", left: -7 + RAIN_CAP_BOX.x * k, top: -5 + RAIN_CAP_BOX.y * k, width: RAIN_CAP_BOX.w * k, height: RAIN_CAP_BOX.h * k }} />
+                  </>
+                );
+              })()}
             </View>
             {goInfo.newRecord && <Postmark delay={countUpMs(score)} styles={styles} small />}
             </View>
@@ -5784,7 +5975,7 @@ export default function Game() {
         <HanimBanner text={hanim} top={insets.top + 6} onClose={() => { if (hanimTimer.current) clearTimeout(hanimTimer.current); setHanim(null); }} />
       )}
       {MENU_ON && menuOpen && assetsReady && !gameOver && (
-        <View style={[styles.menuOverlay, { paddingTop: insets.top + 46 }]} testID="start-menu">
+        <View style={[styles.menuOverlay, { paddingTop: insets.top + (H < 760 ? 22 : 38) }]} testID="start-menu">
           {/* TASARIM 2026-11-16: başlık gökyüzünde, kart küçük; amca ve kuleler aşağıda görünür kalır. */}
           <Text style={styles.menuTitle} onPress={OZEL_GUN_TEST_TAP ? () => { setEventTest((v) => (v + 1 >= OZEL_GUN_TEST_ORDER.length ? -1 : v + 1)); setEventDay(todaysEvent()); } : undefined} suppressHighlighting>BYZANTION</Text>
           {curEvent ? null : <Text style={styles.menuSub}>Amcayla İstanbul çatılarında</Text>}
@@ -5795,7 +5986,9 @@ export default function Game() {
             </Animated.View>
           )}
           {/* KARTPOSTAL MENÜ (2026-11-16): oyun sonuyla aynı dil — hava postası şeridi, pul, bilet "Oyna". */}
-          <Animated.View style={styles.pcWrap}>
+          {/* EDITOR-DUZELTME: kart Amca'nın üstüne binerse üst kenarından küçülür (en az %72); Amca tamamen görünür. */}
+          <Animated.View style={[styles.pcWrap, menuKartOlcek < 1 && { transform: [{ scale: menuKartOlcek }], transformOrigin: "top" }]}
+            onLayout={(e) => { const l = e.nativeEvent.layout; setMenuKart({ y: l.y, h: l.height }); }}>
             <View style={styles.pcTiltR}>
               <View style={styles.pcCard}>
                 <View style={styles.pcAirmail}>
@@ -5803,8 +5996,20 @@ export default function Game() {
                 </View>
                 <View style={[styles.pcInner, { paddingTop: 10, paddingBottom: 8 }]}>
                   <Text style={[styles.pcHand, styles.pcMenuNote]} numberOfLines={1} adjustsFontSizeToFit>Sevgili amca, bugün hangi durağa?</Text>
-                  <View style={styles.pcMenuRow}>
-                  {best > 0 && <Text style={[styles.pcBest, { marginBottom: 0, fontSize: 17 }]}>Rekor {best}</Text>}
+                  {/* EDITOR-DUZELTME-2: rekor ve hava ayrı satırlarda; hava yazısı okunur boyutta. */}
+                  {best > 0 && (
+                    <View style={styles.pcMenuRow}>
+                      <Text style={[styles.pcBest, { marginBottom: 0, fontSize: 17 }]}>Rekor {best}</Text>
+                    </View>
+                  )}
+                  {DURAK_SEFER && mode === "free" && gununHedefi && gununHedefi.date === todayKey() && (
+                    <View style={styles.pcMenuRow}>
+                      <Text style={[styles.pcBest, { marginBottom: 0, fontSize: 15 }]} numberOfLines={1} adjustsFontSizeToFit testID="menu-gunun-hedefi">
+                        {gununHedefi.done ? "Bugünün hedefi tamam ✓" : `Bugünün hedefi: ${stopName(gununHedefi.stop)}`}
+                      </Text>
+                    </View>
+                  )}
+                  <View style={[styles.pcMenuRow, styles.pcWeatherLine]}>
                   {ISTANBUL_ON && (
                     <Pressable
                       testID="menu-weather"
@@ -5817,7 +6022,7 @@ export default function Game() {
                       <Ico name={shownWeather?.kind === "yagmur" ? "cloud.rain.fill" : shownWeather?.kind === "kar" ? "cloud.snow.fill" : shownWeather?.kind === "sis" ? "cloud.fog.fill"
                         : shownWeather?.wind ? "wind" : shownWeather?.kind === "bulutlu" ? "cloud.fill" : isNightNow ? (moon.full ? "moon.stars.fill" : "moon.fill") : "sun.max.fill"} size={16} color="#1f4e79" />
                       <Text style={styles.pcWeatherText} numberOfLines={1} adjustsFontSizeToFit>
-                        {shownWeather ? weatherStamp(shownWeather, TR_MONTHS_TITLE) : "İstanbul"}{isNightNow && moon.full ? ", Dolunay" : ""}{testEntry?.season ? `, ${SEASON_NAME[testEntry.season]}` : ""}{shownWeather?.test || sceneTest ? " (deneme)" : ""}
+                        {shownWeather ? weatherStamp(shownWeather, TR_MONTHS_TITLE) : "İstanbul"}{isNightNow && moon.full ? ", dolunay" : ""}{testEntry?.season ? `, ${trKucuk(SEASON_NAME[testEntry.season])}` : ""}{shownWeather?.test || sceneTest ? " (deneme)" : ""}
                       </Text>
                     </Pressable>
                   )}
@@ -5833,7 +6038,7 @@ export default function Game() {
                       <Text style={styles.friendPillGo}>Oyna ›</Text>
                     </Pressable>
                   )}
-                  <Pressable testID="menu-play" style={({ pressed }) => [styles.trPlayBtn, styles.iconBtn, styles.pcTicket, { marginTop: 8 }, pressed && styles.playBtnPressed]} onPress={() => { setMenuOpen(false); announceDay(); setTimeout(() => rehberYerlesRef.current(), 300); }}>
+                  <Pressable testID="menu-play" style={({ pressed }) => [styles.trPlayBtn, styles.iconBtn, styles.pcTicket, { marginTop: 8 }, pressed && styles.playBtnPressed]} onPress={() => { setMenuOpen(false); havaBekliyorRef.current = true; setTimeout(() => rehberYerlesRef.current(), 300); }}>
                     <View pointerEvents="none" style={[styles.pcNotch, { left: -9 }]} /><View pointerEvents="none" style={[styles.pcNotch, { right: -9 }]} />
                     <Ico name="play.fill" size={20} color="#fff8ec" />
                     <Text style={styles.playBtnText}>Oyna</Text>
@@ -7342,6 +7547,11 @@ const useStyles = makeStyles((colors) => ({
   hintText: { fontSize: 14, fontWeight: "600", color: colors.muted },
   // POPUP-002: the paper sky is dark blue, so the Popup HUD is light text with a
   // firm dark shadow (same size/position); the hint sits on a small dark pill.
+  fogHudShadow: { textShadowColor: "rgba(0,0,0,0.95)", textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 6 },
+  newRecordHud: { color: "#ffd25e", textShadowColor: "rgba(42,27,18,0.85)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3, fontWeight: "900" },
+  fallMsgWrap: { position: "absolute", width: 180, alignItems: "center", zIndex: 90 },
+  fallMsgText: { backgroundColor: "rgba(32,20,12,0.86)", color: "#fff8ec", fontSize: 22, fontWeight: "900", paddingHorizontal: 16, paddingVertical: 8,
+    borderRadius: 999, overflow: "hidden", textAlign: "center" },
   puScoreText: { color: "#ffffff", textShadowColor: "rgba(16,24,40,0.85)", textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 },
   puBestText: { color: "#ffffff", textShadowColor: "rgba(16,24,40,0.9)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
   puHintText: { color: "#ffffff", backgroundColor: "rgba(20,28,44,0.62)", paddingHorizontal: 12, paddingVertical: 5, borderRadius: 12, overflow: "hidden" },
@@ -7416,8 +7626,11 @@ const useStyles = makeStyles((colors) => ({
   modeBtn: { width: "100%", marginTop: 10, borderRadius: 16, paddingVertical: 12, alignItems: "center", borderWidth: 2, borderColor: "#c0472b", backgroundColor: "#fff8ec" },
   modeBtnText: { color: "#c0472b", fontSize: 16, fontWeight: "800" },
   stopBannerWrap: { position: "absolute", left: 0, right: 0, alignItems: "center", zIndex: 40 },
-  stopSign: { backgroundColor: "#1f4e79", borderRadius: 10, borderWidth: 3, borderColor: "#f4ead8", paddingHorizontal: 18, paddingVertical: 7 },
-  stopTitle: { color: "#fff", fontSize: 24, fontWeight: "900", letterSpacing: 0.5, textAlign: "center" },
+  // EDITOR-DUZELTME: durak bandı daha koyu, dolu zemin + gölgeli net yazı (yağmur/gökte okunur).
+  stopSign: { backgroundColor: "#13314f", borderRadius: 10, borderWidth: 3, borderColor: "#f4ead8", paddingHorizontal: 18, paddingVertical: 7,
+    shadowColor: "#000", shadowOpacity: 0.4, shadowRadius: 8, shadowOffset: { width: 0, height: 3 } },
+  stopTitle: { color: "#fffaf0", fontSize: 24, fontWeight: "900", letterSpacing: 0.5, textAlign: "center",
+    textShadowColor: "rgba(0,0,0,0.55)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
   stopSignPier: { backgroundColor: "#e2a33a", borderColor: "#2a1b12", paddingHorizontal: 22, paddingVertical: 9 },
   stopTitlePier: { color: "#2a1b12", fontSize: 28 },
   stopSignSubPier: { color: "#2a1b12" },
@@ -7432,7 +7645,8 @@ const useStyles = makeStyles((colors) => ({
   friendName: { flex: 1, fontSize: 16, fontWeight: "800", color: "#2a1b12" },
   pcWrap: { width: "86%", maxWidth: 370 },
   // OYUN SONU küçük kart (2026-11-23, Claudex planı; menü kartı pc* stillerini aynen kullanır)
-  goOverlay: { justifyContent: "flex-start", backgroundColor: "rgba(20,48,58,0.22)" },
+  // EDITOR-DUZELTME-2: zIndex 32 -> yağış katmanı (PrecipLayer, 30) kartların arkasında kalır.
+  goOverlay: { justifyContent: "flex-start", backgroundColor: "rgba(20,48,58,0.22)", zIndex: 32 },
   goWrap: { width: "76%", maxWidth: 330 },
   goShrink: { flexShrink: 1 },
   goScroll: { flexGrow: 0 },
@@ -7457,7 +7671,8 @@ const useStyles = makeStyles((colors) => ({
   pcMenuRow: { flexDirection: "row", alignItems: "center", alignSelf: "stretch", marginRight: 56, gap: 12, marginBottom: 2 },
   pcWeatherRow: { flexDirection: "row", alignItems: "center", flexShrink: 1, gap: 5 },
   pcWeatherAttr: { fontSize: 10, fontWeight: "600", color: "#7a5a44", textDecorationLine: "underline" },
-  pcWeatherText: { flexShrink: 1, fontFamily: "Noteworthy-Bold", fontSize: 15, color: "#1f4e79" },
+  pcWeatherText: { flexShrink: 1, fontFamily: "Noteworthy-Bold", fontSize: 17, color: "#1f4e79" },
+  pcWeatherLine: { marginTop: 2, gap: 8 },
   amcaBubble: { flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 30, paddingVertical: 18, borderRadius: 40, backgroundColor: "#fff8ec", borderWidth: 5, borderColor: "#6e4632" },
   amcaBubbleText: { fontSize: 40, fontWeight: "800", color: "#4a2c1c", flexShrink: 1 },
   pcMenuNote: { fontSize: 18, alignSelf: "stretch", marginRight: 56, textAlign: "left", marginBottom: 2 },
@@ -7484,14 +7699,15 @@ const useStyles = makeStyles((colors) => ({
   pcIconBtn: { alignItems: "center" },
   pcIconCircle: { width: 54, height: 54, borderRadius: 27, backgroundColor: "#fff", borderWidth: 2, borderColor: "#e6cdb0", alignItems: "center", justifyContent: "center" },
   pcIconCircleSm: { width: 46, height: 46, borderRadius: 23 },
-  pcIconLabel: { marginTop: 4, fontSize: 11.5, fontWeight: "800", color: "#6e4632" },
+  // EDITOR-DUZELTME-2: 11,5 -> 13,5 (Kartpostal/Kediler sayaçları okunur).
+  pcIconLabel: { marginTop: 4, fontSize: 13.5, fontWeight: "800", color: "#6e4632" },
   pcStamp: { position: "absolute", right: 18, top: 22, width: 54, height: 64, borderWidth: 4, borderColor: "#fff", borderRadius: 2, transform: [{ rotate: "6deg" }], shadowColor: "#000", shadowOpacity: 0.25, shadowRadius: 3, shadowOffset: { width: 0, height: 2 }, backgroundColor: "#fff" },
   pcSticker: { position: "absolute", left: -18, top: -26, width: 84, height: 84, borderRadius: 42, overflow: "hidden", borderWidth: 3, borderColor: "#fff", backgroundColor: "#f3d9b0", transform: [{ rotate: "-8deg" }] },
   pcPostmark: { position: "absolute", right: 2, top: 96, width: 106, height: 106, borderRadius: 53, borderWidth: 3, borderColor: "rgba(140,30,70,0.9)", alignItems: "center", justifyContent: "center" },
   pcPostmarkInner: { width: 90, height: 90, borderRadius: 45, paddingHorizontal: 8, borderWidth: 1.5, borderColor: "rgba(140,30,70,0.9)", alignItems: "center", justifyContent: "center" },
   pcPostmarkBig: { fontFamily: PC_TYPE, fontSize: 14, color: "rgba(140,30,70,0.95)", marginVertical: 2 },
   pcPostmarkSmall: { fontFamily: PC_TYPE, fontSize: 8, color: "rgba(140,30,70,0.95)", letterSpacing: 1 },
-  menuOverlay: { ...absoluteFill(), alignItems: "center", backgroundColor: "rgba(20,48,58,0.12)" },
+  menuOverlay: { ...absoluteFill(), alignItems: "center", backgroundColor: "rgba(20,48,58,0.12)", zIndex: 32 },
   menuTitle: { fontSize: 42, fontWeight: "900", color: "#fff8ec", letterSpacing: 3, textShadowColor: "rgba(42,27,18,0.65)", textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 8 },
   eventPill: { backgroundColor: "rgba(192,71,43,0.92)", paddingHorizontal: 14, paddingVertical: 4, borderRadius: 14, marginTop: 0, marginBottom: 6, maxWidth: "92%", transform: [{ rotate: "-2deg" }] },
   eventPillText: { color: "#fff8ec", fontWeight: "900", fontSize: 15 },
@@ -7518,6 +7734,13 @@ const useStyles = makeStyles((colors) => ({
   friendPillGo: { marginLeft: 8, fontSize: 15, fontWeight: "900", color: "#ffd66b" },
   lakapLine: { marginTop: 2, fontFamily: PC_HAND, fontSize: 18, color: "#a8432a", textAlign: "center" },
   toastWrap: { position: "absolute", left: 16, right: 16, alignItems: "center", zIndex: 95 },
+  // EDITOR-DUZELTME-2: kural bandı (büyük başlık + tek satır açıklama).
+  kuralWrap: { position: "absolute", left: 18, right: 18, alignItems: "center", zIndex: 96 },
+  kuralBox: { backgroundColor: "rgba(26,18,46,0.92)", borderRadius: 18, borderWidth: 2, borderColor: "rgba(255,248,236,0.85)", paddingHorizontal: 22, paddingVertical: 12, alignItems: "center",
+    shadowColor: "#000", shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
+  kuralBaslik: { color: "#ffd25e", fontSize: 32, fontWeight: "900", letterSpacing: 0.5, textAlign: "center",
+    textShadowColor: "rgba(0,0,0,0.6)", textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 },
+  kuralAlt: { marginTop: 2, color: "#fff8ec", fontSize: 18, fontWeight: "800", textAlign: "center" },
   toastText: { backgroundColor: "rgba(30,20,60,0.92)", color: "#fff", fontSize: 15, fontWeight: "800", paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14, overflow: "hidden", textAlign: "center" },
   goInfoPill: { width: "100%", marginTop: 10, borderRadius: 12, paddingVertical: 7, paddingHorizontal: 10, alignItems: "center", backgroundColor: "rgba(192,71,43,0.08)" },
   goInfoMain: { fontSize: 14, fontWeight: "800", color: "#2a1b12", textAlign: "center" },

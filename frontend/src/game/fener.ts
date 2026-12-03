@@ -14,9 +14,16 @@ export const FENER_BOY = 8000;
 /** Işık ölçeği: şarjsız 0,45 (açık ~50 pt, sonraki kule silik), tam şarj 1,8 (açık ~200 pt, geçiş ~575 pt).
  *  Simülatör denemesi: 2,6'da ekranın tamamı aydınlanıyordu, ikilem kayboluyordu. */
 export const FENER_MIN = 0.45;
+// EDITOR-DUZELTME-2 (2026-12-03): 1,8'de uçuş boyunca ekranın çoğu açık kalıyor, sis "alacakaranlık" gibi
+// yalnız üstte okunuyordu. Tam şarjda açık ~130 pt, sis ~340 pt'de tam; kuleler halka dışında kaybolur.
+// Sis görselinin en koyu yeri %90 opak: bir sonraki çatının kenarı çok hafif seçilir.
 export const FENER_MAX = 1.8;
 export const FENER_KAYNAK = require("@/assets/environment/fener-sis.png");
-export const FENER_MESAJ = "🌫️ Sis bastı! Basılı tut: amcanın yüzü kızarsın, yol aydınlansın.";
+// EDITOR-DUZELTME (2026-12-03): kural bildirimleri ≤6 kelime.
+// EDITOR-DUZELTME-2: emoji (🌫️) iPhone'da boş kare çiziliyordu; kaldırıldı. Kural bandı başlık + alt satır.
+export const FENER_BASLIK = "Sis bastı!";
+export const FENER_ALT = "Basılı tut, yol aydınlansın.";
+export const FENER_MESAJ = `${FENER_BASLIK} ${FENER_ALT}`;
 
 export function fenerAktif(id: number) {
   "worklet";

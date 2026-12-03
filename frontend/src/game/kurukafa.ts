@@ -11,7 +11,7 @@ import { isStopTower } from "./stops";
 
 // Görsel: Kıvılcım (1 çağrı), kullanıcı kabulü 2026-11-16 ("Evet, kabul"; gece külahlı hâli).
 export const KURUKAFA_ON = true as boolean;
-export const SKULL_SOURCE = require("@/assets/environment/kurukafa/kurukafa.png");
+export const SKULL_SOURCE = require("@/assets/environment/kurukafa/zar.png"); // EDITOR-INCELEME 2026-12-03: kullanıcı kabulü, kurukafa yerine tavla zarı
 
 // 2026-11-16 kullanıcı: "random olsun" -> çıkış yeri, yükseklik, etki oranı ve süre rastgele.
 export const SKULL_SCALE_MIN = 0.1; // etki oranı %10..%30 arası rastgele (büyüme ya da küçülme)
