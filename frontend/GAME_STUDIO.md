@@ -2324,3 +2324,11 @@ TESLIM_HAZIR: EDITOR-TUR4-DUZELTME — bayrak çakışması, geçme anı, tek re
 TESLIM_HAZIR: TESTFLIGHT-22 — build 22 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
 
 TESLIM_HAZIR: TESTFLIGHT-22-ARKADASLAR — build 22 Arkadaşlar grubuna eklendi (2026-12-04, durum Testing, bildirim açık); bekleyen karar yok.
+
+## SİS DÜZELTMESİ — 2026-12-04
+Kullanıcı: "sis etabını düzeltelim" (editör tur 4: sis uzun/karanlık, sonraki çatı zor seçiliyor, 3/4).
+- Sis 6 kule → 4 kule (17–20; FENER_SON 23 → 21).
+- Sis koyuluğu: katman opaklığı × 0,83 (en koyu yer %90 → ~%75).
+- Sıradaki çatının iniş kenarında sisin üstünde ince sıcak ışık çizgisi (SIS_KENAR_ON; uçuşta gizli, yalnız çizim).
+- Fizik, kamera, çarpışma, puan, kule üretimi değişmedi. Kanıt: ai_review_evidence/SIS-DUZELTME-2026-12-04/sis-sonra-kenar-cizgisi.jpg (simülatör, FENER_TEST ile ilk kulelerde; test bayrağı geri alındı). Cihazda denenmedi.
+TESLIM_HAZIR: SIS-DUZELTME — sis 4 kule, daha açık, sonraki çatı kenarı ışıklı; bekleyen: TestFlight build 23 kararı.

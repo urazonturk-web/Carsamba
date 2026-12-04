@@ -8,7 +8,13 @@ export const FENER_ON = true as boolean;
 export const FENER_TEST = false as boolean;
 /** Sisli bölüm: bu kule kimlikleri arasında (Harem 15. kule; 17'ye inince başlar, 23'e inince dağılır). */
 export const FENER_BAS = 17;
-export const FENER_SON = 23;
+// SIS-DUZELTME (2026-12-04, kullanıcı: "sis etabını düzeltelim"; editör tur 4: sis uzun/karanlık, 3/4):
+// 6 kule → 4 kule (17–20). Eski: FENER_SON = 23.
+export const FENER_SON = 21;
+/** Sis katmanının toplam opaklık çarpanı: görselin en koyu yeri %90 → ~%75. */
+export const FENER_OPAK = 0.83;
+/** Sıradaki çatının kenarında sisin üstünde ince sıcak ışık çizgisi (yalnız çizim). */
+export const SIS_KENAR_ON = true as boolean;
 /** Sis görselinin dünya birimi kenar uzunluğu (kamera 0,40 → ~3200 pt). Açık delik yarıçapı ≈ %3,5. */
 export const FENER_BOY = 8000;
 /** Işık ölçeği: şarjsız 0,45 (açık ~50 pt, sonraki kule silik), tam şarj 1,8 (açık ~200 pt, geçiş ~575 pt).

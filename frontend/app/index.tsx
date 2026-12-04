@@ -65,7 +65,7 @@ import { ARA_KARE_ON, SAYFA_ON, GOVDE_ACI, TELAFI_MAX, TELAFI_SONUM, YUZ_DX, YUZ
 import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_DALGA, SUZUL_NEFES, SUZUL_HZ } from "../src/game/hareket";
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
-import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, fenerAktif } from "../src/game/fener";
+import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, FENER_OPAK, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, HIZLI_TEKRAR_MS } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
 import { jumpVelocity, advanceFlight } from "../src/game/jump";
@@ -295,6 +295,8 @@ const KONTUR_PARILTI = true as boolean;
 // 2026-11-11 user: glow only on the NEXT tower is meaningless for 2+ tower
 // jumps; removed (a charge-predicted glow would be an aim assist). Kept off.
 const HEDEF_PARILTI = false as boolean;
+/** SIS-DUZELTME: sisli bölümde sıradaki çatı kenarı çizgisinin kalınlığı (dünya birimi; kamera 0,40 → ~4 pt). */
+const SIS_KENAR_H = 10;
 const HOUSE_EDGE_W = KONTUR_PARILTI ? 3 : 1.8;
 const HOUSE_EDGE_COLOR = KONTUR_PARILTI ? "#2a1b12" : "#3a281c";
 const HOUSE_SHADE_A = KONTUR_PARILTI ? 0.4 : 0.3;
@@ -4823,9 +4825,16 @@ export default function Game() {
     const cx = px.value + HAREKET_FEET_DX;
     const cy = py.value + PH / 2 - FART_CHAR_H * 0.75;
     return {
-      opacity: op,
+      opacity: op * FENER_OPAK,
       transform: [{ translateX: cx - FENER_BOY / 2 }, { translateY: cy - FENER_BOY / 2 }, { scale: fenerS.value }],
     };
+  });
+  // SIS-DUZELTME: sıradaki çatının üst kenarı sisin üstünde ince sıcak çizgiyle seçilir (yalnız çizim).
+  const sisKenarStyle = useAnimatedStyle(() => {
+    const op = fenerOp.value;
+    const t = SIS_KENAR_ON && op > 0.02 && phase.value !== PHASE.AIRBORNE ? platformById(platforms.value, standingPlatformId.value + 1) : null;
+    if (!t) return { opacity: 0, width: 1, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
+    return { opacity: op * 0.85, width: t.width, transform: [{ translateX: t.x }, { translateY: t.topY - SIS_KENAR_H / 2 }] };
   });
   // EDITOR-DUZELTME-2: ŞARJ ÇUBUĞU. Basılı tutarken Amca'nın solunda kalın, konturlu dikey dolum çubuğu.
   // Yalnız çizim: charge.value okunur, şarj hesabı/zıplama değişmez. Dünya birimi (kamera 0,40 → ekranda ~14×85 pt).
@@ -5692,6 +5701,10 @@ export default function Game() {
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: FENER_BOY, height: FENER_BOY }, fenerStyle]}>
             <Image source={FENER_KAYNAK} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
           </Animated.View>
+        )}
+        {FENER_ON && SIS_KENAR_ON && (
+          <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, height: SIS_KENAR_H, borderRadius: SIS_KENAR_H / 2,
+            backgroundColor: "#ffc56b", shadowColor: "#ffb347", shadowOpacity: 0.9, shadowRadius: 14, shadowOffset: { width: 0, height: 0 } }, sisKenarStyle]} />
         )}
         {/* EDITOR-DUZELTME-2: şarj çubuğu sisin üstünde (sisli bölümde de görünür). */}
         {SARJ_CUBUK_ON && (
