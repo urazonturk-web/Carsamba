@@ -59,3 +59,25 @@ Tekrar eden bulgular:
 - Portre ile oyundaki Amca farklı çizim; zar düz vektör (görsel).
 Öneriler: arkadaşı geçince oyun içinde "Ayşe'yi geçtin!" anı + devrilen bayrak (oynanış); menüde "Bu hafta 4.'sün · Ali'ye 3 kule" (oynanış); paylaş kartında kartpostal + arkadaşı geçme satırı (mağaza); gün batımı/gece ışığı (görsel).
 TESLIM_HAZIR: EDITOR-INCELEME-TUR4 — build 21 puanları ve bulgular RAPOR.md'de; ortalama 7,45, 8,5 hedefi için düzeltme paketi kullanıcı kararı bekliyor.
+
+## Tur 5 — 2026-12-04 (build 23: sis 4 kule + kenar çizgisi, arkadaşı geçme anı, tek rekor, yeni ipucu)
+Yöntem aynı (otomatik pilot kareleri, ~6 sn arayla 36. kuleye kadar; kısa koşu bilerek 2. kulede düşer; arkadaş bayrakları TEST verisi). Codex bu turda yok: `codex` komutu bu Mac'te artık kurulu değil. Üç Claude editörü (Opus) puanladı.
+
+| Editör | Tur 1 | Tur 2 | Tur 3 | Tur 4 | Tur 5 |
+|---|---|---|---|---|---|
+| Codex | 7 | 7,2 | 7,3 | 7,2 | — |
+| Görsel | 6,5 | 6,5 | 7,5 | 7,5 | 7,5 |
+| Oynanış | 6,5 | 6,5 | 6,5 | 7,4 | 7 |
+| Mağaza | 6,5 | 7 | 6 | 7,7 | 7 |
+| Ortalama | 6,6 | 6,8 | 6,8 | 7,45 | 7,2 |
+
+Karar: 3/3 "şu düzeltmelerle sunulabilir".
+Düzelmiş kabul edilenler: sis (kısa, sarı kenar çizgisi okunuyor), bayrak okunurluğu, "Can'ı geçtin!" bandı, tek YENİ REKOR, bitiş ipucu.
+Tekrar eden bulgular:
+- Zar sayacı çelişiyor: aynı karede üst şerit "6 zıplama", bant "7 zıplama boyunca", baş üstü "↔ 6" (3/3). Kanıt: tur5-zar-sayac.jpg.
+- Geçilen (yarıya inmiş gri) arkadaş bayrağı Amca'nın/kedinin arkasında kalıyor (2/3).
+- Portre / bitiş kartı avatarı / oyun içi Amca farklı çizim (görsel).
+- "Geniş kuleler" farkı gözle seçilmiyor; 20. kuleden sonra zorluk artmıyor (oynanış; kule üretimi değişikliği kullanıcı onayı ister).
+- Durak anı (15 Harem, 30 Üsküdar) karelerde yakalanmadı; mağaza için en güçlü an (mağaza). Kayıt aralığından olabilir, doğrulanmadı.
+Öneriler: durakta tam ekran kartpostal + Paylaş (mağaza); tam ortaya iniş serisi (oynanış).
+TESLIM_HAZIR: EDITOR-INCELEME-TUR5 — build 23 puanları RAPOR.md'de (ortalama 7,2; Codex yok); düzeltme paketi kullanıcı kararı bekliyor.
