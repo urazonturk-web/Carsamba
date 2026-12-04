@@ -2338,3 +2338,10 @@ Build 23 (sis düzeltmesi: 4 kule, daha açık, sonraki çatı kenarı ışıkl�
 TESLIM_HAZIR: TESTFLIGHT-23 — build 23 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
 
 TESLIM_HAZIR: TESTFLIGHT-23-ARKADASLAR — build 23 Arkadaşlar grubuna eklendi (2026-12-04, durum Testing, bildirim açık); bekleyen karar yok.
+
+## EDİTÖR TUR 5 DÜZELTMELERİ — 2026-12-04
+Kullanıcı: "Evet, düzelt" (tur 5 ortak bulguları).
+- Zar sayacı tek yerde: bant "Geniş/Dar kuleler!" + "Sayaç Amca'nın başında" (sayı yok; eskiden "7 zıplama boyunca" derken sayaç 6'ya düşüyordu); skorun altındaki zar şeridi kapalı (ZAR_SERIT_ON=false). Sayı yalnız baş üstü rozette.
+- Geçilen arkadaşın yarıya inen gri bayrağı ~1,6 sn görünür, sonra direğiyle söner (Amca/kedi arkasında yarım kalmıyor); yeni koşuda geri gelir.
+- Kanıt: ai_review_evidence/EDITOR-INCELEME-2026-12-03/tur5-duzeltme-bayrak-sondu.jpg (simülatör, otomatik pilot + TEST arkadaşları; bayraklar geri alındı). Zar bu kayıtta alınmadı; bant metni paket içinde doğrulandı. Cihazda denenmedi.
+TESLIM_HAZIR: EDITOR-TUR5-DUZELTME — zar sayacı tek, geçilen bayrak söner; bekleyen: TestFlight build 24 kararı.

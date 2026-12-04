@@ -131,6 +131,8 @@ const HAFTALIK_ON = true as boolean; // App Store Connect: "Bu Hafta" (byzantion
 // bitiş kartında "X'i geçtin! / Y'ye N kule kaldı". Yalnız serbest koşu (günün haritası ve yarış hariç).
 const ARKADAS_BAYRAK_ON = true as boolean;
 const ARKADAS_BAYRAK_MAX = 3;
+/** EDITOR-INCELEME TUR 5: skorun altındaki zar şeridi kapalı (aynı sayı baş üstü rozette). */
+const ZAR_SERIT_ON = false as boolean;
 /** Simülatörde Game Center arkadaşı olmaz: yalnız kanıt kaydı için sahte rakipler. Yayında false. */
 const ARKADAS_TEST = false as boolean;
 type Rakip = { ad: string; score: number; tower: number };
@@ -169,11 +171,18 @@ function RakipBayrak({ i, ids, devrik, px, platforms, label, lift, styles }: { i
     transform: [{ translateY: withTiming(devrik.value[i] ? h - 30 : 0, { duration: 500 }) }],
     backgroundColor: devrik.value[i] ? "#7d8792" : "#1f4e79",
   }));
+  // EDITOR-INCELEME TUR 5 (2/3): yarıya inen gri bayrak Amca'nın/kedinin arkasında yarım kalıyordu.
+  // İnme anı görünür (~1,6 sn), sonra bayrak direğiyle birlikte söner. Yeni koşuda geri gelir.
+  const devGiz = useAnimatedStyle(() => ({
+    opacity: devrik.value[i] ? withDelay(1600, withTiming(0, { duration: 600 })) : 1,
+  }));
   if (!label) return null;
   return (
     <Animated.View pointerEvents="none" style={[styles.burst, st]}>
-      <View style={[styles.flagPole, { height: h }]} />
-      <Animated.View style={[styles.flagCloth, styles.rakipCloth, { width: 20 + label.length * 10.5 }, dev]}><Text style={[styles.flagText, styles.rakipText]} numberOfLines={1}>{label}</Text></Animated.View>
+      <Animated.View style={[styles.burst, devGiz]}>
+        <View style={[styles.flagPole, { height: h }]} />
+        <Animated.View style={[styles.flagCloth, styles.rakipCloth, { width: 20 + label.length * 10.5 }, dev]}><Text style={[styles.flagText, styles.rakipText]} numberOfLines={1}>{label}</Text></Animated.View>
+      </Animated.View>
     </Animated.View>
   );
 }
@@ -2599,7 +2608,9 @@ export default function Game() {
   const onSkull = useCallback((k: number, left: number) => {
     setSkullHud({ k, left });
     // EDITOR-DUZELTME-2: küçük iniş yazısı yerine büyük kural bandı.
-    showKural(k > 1 ? "Geniş kuleler!" : "Dar kuleler!", `${left} zıplama boyunca`);
+    // EDITOR-INCELEME TUR 5 (3/3): bant "7 zıplama boyunca" derken ilk inişte sayaç 6'ya düşüyor, üst şerit ve
+    // baş üstü rozet de aynı sayıyı tekrar ediyordu. Bantta sayı yok; tek sayaç Amca'nın başındaki rozet.
+    showKural(k > 1 ? "Geniş kuleler!" : "Dar kuleler!", "Sayaç Amca'nın başında");
     if (SFX_ON) playSfx("record");
     if (Platform.OS !== "web") Haptics.notificationAsync(k > 1 ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
   }, [showKural]);
@@ -5791,7 +5802,7 @@ export default function Game() {
         {MEYDAN_ON && (challenge || OYUN_SONU_TEST) && <Text style={styles.challengeChip}>Hedef {challenge?.target ?? 99}</Text>}
         {OYUN_SONU_TEST && <Text style={[styles.skullChip, styles.skullChipUp]}>🎲 GENİŞ kuleler %20 · 5 zıplama</Text>}
         {OYUN_SONU_TEST && <Text style={styles.dailyChip}>📅 Günün haritası · 23 Kasım</Text>}
-        {KURUKAFA_ON && skullHud && (
+        {KURUKAFA_ON && ZAR_SERIT_ON && skullHud && (
           <Text style={[styles.skullChip, skullHud.k > 1 ? styles.skullChipUp : styles.skullChipDown]} testID="skull-hud">
             🎲 {skullHud.k > 1 ? "Geniş kuleler!" : "Dar kuleler!"} {skullHud.left} zıplama
           </Text>
