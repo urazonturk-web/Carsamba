@@ -81,3 +81,24 @@ Tekrar eden bulgular:
 - Durak anı (15 Harem, 30 Üsküdar) karelerde yakalanmadı; mağaza için en güçlü an (mağaza). Kayıt aralığından olabilir, doğrulanmadı.
 Öneriler: durakta tam ekran kartpostal + Paylaş (mağaza); tam ortaya iniş serisi (oynanış).
 TESLIM_HAZIR: EDITOR-INCELEME-TUR5 — build 23 puanları RAPOR.md'de (ortalama 7,2; Codex yok); düzeltme paketi kullanıcı kararı bekliyor.
+
+## Tur 6 — 2026-12-04 (build 24: tek zar sayacı, geçilen bayrak söner)
+Yöntem aynı; uzun koşu ~39. kuleye kadar (paket 6 sn arayla, ayrıca 3 sn aralıklı mozaik: tur6-uzun-mozaik-3sn.jpg). Codex yok (`codex` kurulu değil). Otomatik pilot zara değmedi, zar sayacı karelerde görülmedi.
+
+| Editör | Tur 1 | Tur 2 | Tur 3 | Tur 4 | Tur 5 | Tur 6 |
+|---|---|---|---|---|---|---|
+| Codex | 7 | 7,2 | 7,3 | 7,2 | — | — |
+| Görsel | 6,5 | 6,5 | 7,5 | 7,5 | 7,5 | 7 |
+| Oynanış | 6,5 | 6,5 | 6,5 | 7,4 | 7 | 7 |
+| Mağaza | 6,5 | 7 | 6 | 7,7 | 7 | 7 |
+| Ortalama | 6,6 | 6,8 | 6,8 | 7,45 | 7,2 | 7,0 |
+
+Karar: 3/3 "şu düzeltmelerle sunulabilir".
+Bulgular ve doğrulama:
+- "Fazla bastın!" / "Az bastın!" düşüş uyarısı gri zeminde okunmuyor (3/3) — GERÇEK (tur6-dusus-uyarisi.jpg).
+- Arkadaş bayrağı yeri ile etiketi uyuşmuyor ("Can · 22" bayrağı 20. kulede, "Can'ı geçtin!" 23'te) (2/3) — TEST VERİSİ kaynaklı: ARKADAS_TEST'te Can skor 22 / kule 20, Ali 14 / 13 bilerek farklı girilmiş; gerçekte skor = kule sayısı. Ama Amca yakınken %25'e soluklaşan bayrak hâlâ dizinin arkasında görünüyor (3/3 değindi) — GERÇEK.
+- 30. kulede Üsküdar durağı görünmedi (2/3) — KAYIT ARALIĞI: 3 sn mozaikte "Üsküdar · Kız Kulesi" bandı 30. kulede var.
+- 39 kuleden sonra bitiş kartında "Rekor 2" (oynanış) — KAYIT: uzun koşu oyun sonuna gelmeden kesildi, rekor yazılmadı.
+- Amca'nın üç farklı çizimi (portre, bitiş avatarı, oyun içi) (görsel, tur 5'ten beri).
+- 21–39 arası tekdüze (3/3); öneri: durak sonrası arka plan değişimi (görsel + mağaza), ikinci kısa kural bölümü (oynanış). Zorluk/kural değişikliği kullanıcı onayı ister.
+TESLIM_HAZIR: EDITOR-INCELEME-TUR6 — build 24 puanları RAPOR.md'de (ortalama 7,0; Codex yok); düzeltme kararı kullanıcıda.
