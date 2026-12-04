@@ -2332,3 +2332,7 @@ Kullanıcı: "sis etabını düzeltelim" (editör tur 4: sis uzun/karanlık, son
 - Sıradaki çatının iniş kenarında sisin üstünde ince sıcak ışık çizgisi (SIS_KENAR_ON; uçuşta gizli, yalnız çizim).
 - Fizik, kamera, çarpışma, puan, kule üretimi değişmedi. Kanıt: ai_review_evidence/SIS-DUZELTME-2026-12-04/sis-sonra-kenar-cizgisi.jpg (simülatör, FENER_TEST ile ilk kulelerde; test bayrağı geri alındı). Cihazda denenmedi.
 TESLIM_HAZIR: SIS-DUZELTME — sis 4 kule, daha açık, sonraki çatı kenarı ışıklı; bekleyen: TestFlight build 23 kararı.
+
+## TESTFLIGHT-23 — 2026-12-04
+Build 23 (sis düzeltmesi: 4 kule, daha açık, sonraki çatı kenarı ışıklı) yüklendi ve işlendi; Ekip grubunda "Ready to Submit". Paket doğrulaması: arşivdeki main.jsbundle içinde sis kenar rengi (#ffc56b) var.
+TESLIM_HAZIR: TESTFLIGHT-23 — build 23 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
