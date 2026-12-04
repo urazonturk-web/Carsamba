@@ -2345,3 +2345,7 @@ Kullanıcı: "Evet, düzelt" (tur 5 ortak bulguları).
 - Geçilen arkadaşın yarıya inen gri bayrağı ~1,6 sn görünür, sonra direğiyle söner (Amca/kedi arkasında yarım kalmıyor); yeni koşuda geri gelir.
 - Kanıt: ai_review_evidence/EDITOR-INCELEME-2026-12-03/tur5-duzeltme-bayrak-sondu.jpg (simülatör, otomatik pilot + TEST arkadaşları; bayraklar geri alındı). Zar bu kayıtta alınmadı; bant metni paket içinde doğrulandı. Cihazda denenmedi.
 TESLIM_HAZIR: EDITOR-TUR5-DUZELTME — zar sayacı tek, geçilen bayrak söner; bekleyen: TestFlight build 24 kararı.
+
+## TESTFLIGHT-24 — 2026-12-04
+Build 24 (tur 5 düzeltmeleri: tek zar sayacı, geçilen bayrak söner) yüklendi ve işlendi; Ekip grubunda "Ready to Submit". Paket doğrulaması: arşivdeki Hermes paketinde "Sayaç Amca'nın başında" var, "zıplama boyunca" yok.
+TESLIM_HAZIR: TESTFLIGHT-24 — build 24 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
