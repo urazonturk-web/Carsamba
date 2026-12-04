@@ -2349,3 +2349,5 @@ TESLIM_HAZIR: EDITOR-TUR5-DUZELTME — zar sayacı tek, geçilen bayrak söner; 
 ## TESTFLIGHT-24 — 2026-12-04
 Build 24 (tur 5 düzeltmeleri: tek zar sayacı, geçilen bayrak söner) yüklendi ve işlendi; Ekip grubunda "Ready to Submit". Paket doğrulaması: arşivdeki Hermes paketinde "Sayaç Amca'nın başında" var, "zıplama boyunca" yok.
 TESLIM_HAZIR: TESTFLIGHT-24 — build 24 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
+
+TESLIM_HAZIR: TESTFLIGHT-24-ARKADASLAR — build 24 Arkadaşlar grubuna eklendi (2026-12-04, durum Testing, bildirim açık); bekleyen karar yok.
