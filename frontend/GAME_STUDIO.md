@@ -2336,3 +2336,5 @@ TESLIM_HAZIR: SIS-DUZELTME — sis 4 kule, daha açık, sonraki çatı kenarı �
 ## TESTFLIGHT-23 — 2026-12-04
 Build 23 (sis düzeltmesi: 4 kule, daha açık, sonraki çatı kenarı ışıklı) yüklendi ve işlendi; Ekip grubunda "Ready to Submit". Paket doğrulaması: arşivdeki main.jsbundle içinde sis kenar rengi (#ffc56b) var.
 TESLIM_HAZIR: TESTFLIGHT-23 — build 23 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
+
+TESLIM_HAZIR: TESTFLIGHT-23-ARKADASLAR — build 23 Arkadaşlar grubuna eklendi (2026-12-04, durum Testing, bildirim açık); bekleyen karar yok.
