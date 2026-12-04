@@ -2322,3 +2322,5 @@ TESLIM_HAZIR: TESTFLIGHT-21 — build 21 Ekip'te; bekleyen: Arkadaşlar grubuna 
 TESLIM_HAZIR: EDITOR-TUR4-DUZELTME — bayrak çakışması, geçme anı, tek rekor kutlaması, ipucu metni; bekleyen: build 22 ve sis kararı.
 - 2026-12-03: TestFlight build 22 yüklendi (editör tur 4 düzeltmeleri). Ekip grubunda hazır; Arkadaşlar grubuna eklenmedi (kullanıcı onayı bekliyor).
 TESLIM_HAZIR: TESTFLIGHT-22 — build 22 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
+
+TESLIM_HAZIR: TESTFLIGHT-22-ARKADASLAR — build 22 Arkadaşlar grubuna eklendi (2026-12-04, durum Testing, bildirim açık); bekleyen karar yok.
