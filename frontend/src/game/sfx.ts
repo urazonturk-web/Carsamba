@@ -6,7 +6,7 @@
 import { createAudioPlayer, setAudioModeAsync, setIsAudioActiveAsync, type AudioPlayer } from "expo-audio";
 
 export const SFX_ON = true as boolean;
-export const TAM_SES_ON = true as boolean; // tam isabet ses merdiveni (prototip 2026-12-05)
+export const TAM_SES_ON = false as boolean; // tam isabet ses merdiveni (prototip 2026-12-05; ting ve v2 adayları A-B-C kullanıcı tarafından reddedildi)
 const TAM_NOTALAR = ["tam_1", "tam_2", "tam_3", "tam_4", "tam_5", "tam_6", "tam_7", "tam_8"] as const;
 export const MAHALLE_SES_YUKLE = false as boolean; // mahalle seslerinin oynatıcıları (MAHALLE_SES_ON ile birlikte açılır)
 
@@ -83,6 +83,7 @@ export function initSfx() {
   for (const k of Object.keys(SOURCES) as SfxName[]) {
     // Mahalle sesleri kapalıyken oynatıcıları hiç oluşturulmaz (kullanıcı takılma hissetti; 14 ek oynatıcı yüklenmesin).
     if (k.startsWith("m_") && !MAHALLE_SES_YUKLE) continue;
+    if (k.startsWith("tam_") && !TAM_SES_ON) continue; // kapalıyken 8 ek oynatıcı yüklenmesin
     const list: AudioPlayer[] = [];
     for (let i = 0; i < (k === "charge" || k.startsWith("tam_") ? 1 : POOL); i++) {
       try {
