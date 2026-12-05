@@ -52,7 +52,7 @@ import { POSTCARDS, POSTCARDS_KEY, POSTCARDS_ON, parseUnlocked } from "../src/ga
 import { DAILY_KEY, DAILY_MAP, dailySeed, todayKey, todayLabel, type DailyRecord } from "../src/game/daily";
 import { DURAK_SEFER, nextStopLine, reachedLine, stopName, stopTowerId, stopsPassed, NIGHT_STOP, FINAL_STOP, bridgeAt, bridgeFromFoot, bridgeArrivingAt, skyStepForStops, FIRST_STOP, GUNUN_HEDEFI_KEY, gununHedefDuragi, type GununHedefi } from "../src/game/stops";
 const START_SKY = DURAK_SEFER ? skyStepForStops(stopsPassed(TEST_START_TOWER)) : 0;
-import { SFX_ON, initSfx, playFart, playSfx, setSfxMuted, stopFart, stopSfx } from "../src/game/sfx";
+import { SFX_ON, initSfx, playFart, playSfx, playTam, setSfxMuted, stopFart, stopSfx } from "../src/game/sfx";
 import { GAME_OVER_LINE, QUIP_ON, multiJumpShout, pickQuip, quipContext } from "../src/game/copy";
 import { mahalleSes } from "../src/game/mahalleSes";
 import { KARGA_ON, KARGA_TUNEMIS, KARGA_BAKIS, KARGA_YEM, KARGA_HAVALANMA, KARGA_FOOT_Y, KARGA_BOX_K, KARGA_MAX_Y, kargaSayisi, kargaTunek, kargaTunekAny, kargaBekle, kargaHedefTuru, kargaRngYap, kargaUcus, KARGA_TEST, KARGA_HAVUZ, KARGA_UCUS_MS } from "../src/game/karga";
@@ -1223,6 +1223,7 @@ export default function Game() {
   const sonPatladiRef = useRef(false);
   // HAREKET PAKET A: koşu içi tepki sayaçları
   const kusursuzSeriRef = useRef(0);
+  const tamSeriRef = useRef(0); // tam isabet ses merdiveni
   const ohbeSayRef = useRef(0);
   const rekorKutlandiRef = useRef(false);
   useEffect(() => { storage.getItem<number>(IPUCU_KEY, 0).then((n) => { ipucuSayRef.current = Number(n) || 0; }); }, []);
@@ -2574,6 +2575,9 @@ export default function Game() {
         }
       }
     }
+    // TAM İSABET MERDİVENİ: art arda tam isabetler bir nota yükselir, ıska sayacı sıfırlar (yalnız ses).
+    tamSeriRef.current = perfect > 0 ? tamSeriRef.current + 1 : 0;
+    if (SFX_ON && perfect > 0) playTam(tamSeriRef.current);
     if (perfect && !(HAREKET_ON && durakKonustu) && Platform.OS !== "web") { // HAREKET: inişte tek titreşim
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     }
@@ -2853,6 +2857,7 @@ export default function Game() {
     SAKIN_TOHUM.value = (Math.random() * 2147483647) | 0; // her oyunda başka sakinler (CESIT-SAKIN 14:03 videosu)
     ILK_KEDI.value = MAHALLE_ON && catsRef.current.length === 0 && !raceRef.current ? 1 : 0; // 5. kulede ara ödül: ilk kedi
     ara5Ref.current = false;
+    tamSeriRef.current = 0; // tam isabet ses merdiveni her oyunda baştan
     kGone.value = [];
     cancelAnimation(tepki);
     tepki.value = 0;

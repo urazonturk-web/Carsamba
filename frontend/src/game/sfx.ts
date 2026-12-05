@@ -6,6 +6,8 @@
 import { createAudioPlayer, setAudioModeAsync, setIsAudioActiveAsync, type AudioPlayer } from "expo-audio";
 
 export const SFX_ON = true as boolean;
+export const TAM_SES_ON = true as boolean; // tam isabet ses merdiveni (prototip 2026-12-05)
+const TAM_NOTALAR = ["tam_1", "tam_2", "tam_3", "tam_4", "tam_5", "tam_6", "tam_7", "tam_8"] as const;
 export const MAHALLE_SES_YUKLE = false as boolean; // mahalle seslerinin oynatıcıları (MAHALLE_SES_ON ile birlikte açılır)
 
 const SOURCES = {
@@ -16,6 +18,16 @@ const SOURCES = {
   fall: require("@/assets/sounds/fall.wav"),
   // TERLİK ÇARPMA (2026-12-05, kullanıcı: "çarpma anına ses ekleyelim"): kodla sentez, terlik şaplağı + cam çatlağı.
   terlik: require("@/assets/sounds/terlik-carpma.wav"),
+  // TAM İSABET MERDİVENİ (2026-12-05, ses araştırması raporu öneri 1): çay bardağı "ting", G majör pentatonik
+  // 8 basamak. Art arda her tam isabette bir basamak yükselir, seri bozulunca başa döner, 8'de tavan.
+  tam_1: require("@/assets/sounds/tam/tam-1.wav"),
+  tam_2: require("@/assets/sounds/tam/tam-2.wav"),
+  tam_3: require("@/assets/sounds/tam/tam-3.wav"),
+  tam_4: require("@/assets/sounds/tam/tam-4.wav"),
+  tam_5: require("@/assets/sounds/tam/tam-5.wav"),
+  tam_6: require("@/assets/sounds/tam/tam-6.wav"),
+  tam_7: require("@/assets/sounds/tam/tam-7.wav"),
+  tam_8: require("@/assets/sounds/tam/tam-8.wav"),
   // İstanbul anlık olayı: uzaktan vapur düdüğü (aynı kayıt, çok kısık).
   horn_far: require("@/assets/sounds/record.wav"),
   // GAZ trial (2026-11-11): fart variants, short / medium / long. Since v3
@@ -42,7 +54,8 @@ const SOURCES = {
 export type SfxName = keyof typeof SOURCES;
 
 const VOLUME: Record<SfxName, number> = {
-  charge: 0.35, land: 0.7, multi: 0.6, record: 0.55, fall: 0.45, terlik: 0.7, horn_far: 0.14,
+  charge: 0.35, land: 0.7, multi: 0.6, record: 0.55, fall: 0.45, terlik: 0.7,
+  tam_1: 0.5, tam_2: 0.5, tam_3: 0.5, tam_4: 0.5, tam_5: 0.5, tam_6: 0.5, tam_7: 0.5, tam_8: 0.5, horn_far: 0.14,
   fart_s1: 0.55, fart_s2: 0.55, fart_m1: 0.55, fart_m2: 0.55, fart_l1: 0.6, fart_l2: 0.6,
   m_islik: 0.35, m_alkis: 0.35, m_panjur: 0.4, m_karga1: 0.3, m_karga2: 0.3, m_iiih: 0.35, m_hooyt: 0.3,
 };
@@ -71,7 +84,7 @@ export function initSfx() {
     // Mahalle sesleri kapalıyken oynatıcıları hiç oluşturulmaz (kullanıcı takılma hissetti; 14 ek oynatıcı yüklenmesin).
     if (k.startsWith("m_") && !MAHALLE_SES_YUKLE) continue;
     const list: AudioPlayer[] = [];
-    for (let i = 0; i < (k === "charge" ? 1 : POOL); i++) {
+    for (let i = 0; i < (k === "charge" || k.startsWith("tam_") ? 1 : POOL); i++) {
       try {
         const p = createAudioPlayer(SOURCES[k], { keepAudioSessionActive: true });
         p.volume = VOLUME[k];
@@ -132,4 +145,10 @@ export function playFart(charge: number) {
 
 export function stopFart() {
   for (const n of FARTS) stopSfx(n);
+}
+
+/** Tam isabet merdiveni: seri = art arda kaçıncı tam isabet (1'den başlar). 8'den sonra tavanda kalır. */
+export function playTam(seri: number) {
+  if (!TAM_SES_ON || seri < 1) return;
+  playSfx(TAM_NOTALAR[Math.min(seri, TAM_NOTALAR.length) - 1]);
 }

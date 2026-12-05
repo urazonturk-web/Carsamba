@@ -3640,3 +3640,19 @@ Asset teslimi:
 EVIDENCE: `ai_review_evidence/TERLIK-SES-2026-12-05/` — terlik-carpma.wav, uretim/terlik_ses.py, sim-terlik-ses-kesit.mp4 (sessiz, çarpma ≈ 2,55. sn), onizleme-sesli.mp4, kareler.jpg. Çarpma anı videoda beyaz parlamanın parlaklık sıçramasıyla bulundu (kayıtta 24,07 sn).
 
 OPEN_ISSUES: Ses beğenisi kullanıcıda. Telefonda düzey ve titreşimle uyum denenmedi.
+
+## TAM-ISABET-SES merdiveni (prototip) — 2026-12-05
+
+TASK: Kullanıcı: "Evet, prototip yap" (ses araştırması raporu, öneri 1). Tam isabette çay bardağı "ting"i; art arda her tam isabette bir basamak yükselir, normal iniş seriyi sıfırlar, 8. basamakta tavan.
+
+CHANGED:
+- `src/game/sfx.ts`: `TAM_SES_ON` bayrağı, `tam_1..tam_8` sesleri (düzey 0.5, birer oynatıcı: 8 ek oynatıcı), `playTam(seri)`.
+- `app/index.tsx`: `onLanding` içinde `tamSeriRef` (yalnız yeni kuleye inişte çağrılır; aynı kulede küçük sekme seriyi bozmaz), yeni oyunda sıfırlanır. Puan/kule/fizik değişmedi; yalnız ses.
+
+Asset teslimi:
+1. **Dosya** — `assets/sounds/tam/tam-1..8.wav`, kodla sentez (`ai_review_evidence/TAM-ISABET-SES-2026-12-05/uretim/tam_ses.py`), lisans yok.
+2. **Ölçü/pivot** — her biri 0,5 sn, mono 44,1 kHz 16 bit, tepe −2 dBFS. Notalar G majör pentatonik G5–B6 (784–1976 Hz). Vuruş 0. ms'de.
+3. **Katman** — Her inişteki "tak" (UI iş parçacığından) ile aynı anda, onun üstüne biner; tam isabetin hafif titreşimiyle eşzamanlı.
+4. **Risk** — Telefonda dinlenmedi. Simülatörde yalnız paketin açıldığı ve oyunun çalıştığı görüldü (ses duyulamıyor). `tam-merdiven-ornek.m4a` oyun dosyalarından kurulmuş bir dinleme örneğidir, cihaz kaydı değildir. 8 ek oynatıcı açılış yükünü biraz artırır.
+
+EVIDENCE: `ai_review_evidence/TAM-ISABET-SES-2026-12-05/` — uretim/tam_ses.py, tam-merdiven-ornek.m4a.
