@@ -16,3 +16,6 @@ export const IPUCU_METIN: Record<IpucuTur, readonly string[]> = {
 export const IPUCU_KISA: Record<IpucuTur, string> = { kisa: "Az bastın.", uzun: "Fazla bastın.", patladi: "Çok beklettin." };
 /** Hızlı yeniden başlama: kart açıldıktan bu kadar sonra boş yere dokunmak "Bir daha" sayılır. */
 export const HIZLI_TEKRAR_MS = 400;
+/** 2026-12-05 kullanıcı: "yazıyı kaldır" — düşüşte "Az bastın!/Fazla bastın!" balonu ve kartta kalan kısa neden satırı kapalı.
+ *  (İlk IPUCU_MAX oyundaki öğretici "evlat" ipuçları bundan etkilenmez.) */
+export const DUSUS_YAZI_ON = false as boolean;

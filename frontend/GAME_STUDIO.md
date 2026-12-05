@@ -2368,3 +2368,5 @@ TESLIM_HAZIR: TESTFLIGHT-25-ISLENDI — build 25 App Store Connect'te işlendi, 
 TESLIM_HAZIR: TESTFLIGHT-25-ARKADASLAR — build 25 Arkadaşlar grubuna eklendi (2026-12-05, durum Testing, bildirim açık, 9 davet); bekleyen karar yok.
 
 TESLIM_HAZIR: DUSUS-MIZAH-2026-12-05 — "Az/Fazla bastın" yerine 3 editörün absürt cümleleri ve görsel terlik şakası (ai_review_evidence/TERLIK-SAKA-2026-12-05) denendi, ikisi de reddedildi; kod geri alındı, oyunda eski yazı duruyor. Bekleyen: kullanıcının mizah örneği.
+
+TESLIM_HAZIR: DUSUS-YAZISIZ — kullanıcı: "yazıyı kaldır". Düşüşteki "Az bastın!/Fazla bastın!" balonu ve kartta kalan kısa neden satırı kapalı (ipucu.ts DUSUS_YAZI_ON=false); ilk 5 oyunun öğretici ipuçları duruyor. Simülatörde doğrulandı (ai_review_evidence/DUSUS-YAZISIZ-2026-12-05), telefonda denenmedi.
