@@ -17,24 +17,34 @@ const TERLIK_IMG = require("../../assets/terlik/terlik.png");
 const CATLAK_IMG = require("../../assets/terlik/catlak-cam.png");
 const BOY = 130; // terliğin çizim boyu (nokta); uçuşta 0.12x → 4.2x ölçeklenir
 const ORAN = 434 / 600;
-const CAT_MX = 0.489, CAT_MY = 0.39;
+// EDİTÖR İNCELEMESİ (2026-12-05, kullanıcı: "çarptığı yer ile çatlak arasında tutarsızlık"): 3 editör ortak bulgu —
+// çatlak terliğin ARKASINDA çiziliyordu ve terlik 4,2x büyüyüp merkezi örtüyordu. Düzeltme: çatlak önde (cam bize
+// daha yakın), son ölçek ~2,5x, dönüş çarpmadan önce oturur, sarsıntı terlik+cam ortak, kısa ezilme, camdan sıyrılarak düşer.
+const CAT_MX = 0.489, CAT_MY = 0.383; // ölçülen kırılma merkezi (alfa/parlaklık taraması)
+const HIT_STOP_MS = 120; // çarpmada terlik camda kısa durur
+const SIYRIL_MS = 160; // camda yapışık yavaş kayma
 
 export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: number }) {
   const t = useSharedValue(0); // 0..1 uçuş
   const cat = useSharedValue(0); // çatlak görünürlüğü
-  const sars = useSharedValue(0); // çarpma sarsıntısı
-  const dus = useSharedValue(0); // çarptıktan sonra kayıp düşme
+  const sars = useSharedValue(0); // çarpma sarsıntısı (terlik + cam birlikte)
+  const ez = useSharedValue(0); // çarpma ezilmesi 0..1..0
+  const dus = useSharedValue(0); // çarptıktan sonra camdan sıyrılıp düşme
   const flas = useSharedValue(0); // çarpma anı beyaz parlama
   const cx = W * CAT_MX, cy = H * CAT_MY;
 
   useEffect(() => {
     t.value = withTiming(1, { duration: TERLIK_UCUS_MS, easing: Easing.in(Easing.quad) });
     // Kart açılınca çatlak solar (kartın yazısı okunsun), ama cam kırık kalır.
-    cat.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 40 }), withDelay(TERLIK_KART_MS - TERLIK_UCUS_MS - 40, withTiming(0.65, { duration: 300 }))));
-    flas.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(0.55, { duration: 30 }), withTiming(0, { duration: 220 })));
+    cat.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 30 }), withDelay(TERLIK_KART_MS - TERLIK_UCUS_MS - 30, withTiming(0.65, { duration: 300 }))));
+    flas.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(0.5, { duration: 30 }), withTiming(0, { duration: 200 })));
     sars.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 40 }), withTiming(-0.7, { duration: 60 }), withTiming(0.4, { duration: 60 }), withTiming(0, { duration: 80 })));
-    dus.value = withDelay(TERLIK_UCUS_MS + 260, withTiming(1, { duration: 650, easing: Easing.in(Easing.quad) }));
-  }, [t, cat, sars, dus, flas]);
+    ez.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 35 }), withTiming(0, { duration: 90, easing: Easing.out(Easing.quad) })));
+    dus.value = withDelay(TERLIK_UCUS_MS + HIT_STOP_MS, withSequence(
+      withTiming(0.03, { duration: SIYRIL_MS, easing: Easing.linear }),
+      withTiming(1, { duration: 620, easing: Easing.in(Easing.quad) }),
+    ));
+  }, [t, cat, sars, ez, dus, flas]);
 
   const terlikStil = useAnimatedStyle(() => {
     const u = t.value;
@@ -42,31 +52,36 @@ export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: n
     // Önce yukarı kavis, sonra ekrana (bize) doğru büyüyerek merkeze.
     const x = x0 + (cx - x0) * u;
     const y = y0 + (cy - y0) * u - Math.sin(u * Math.PI) * H * 0.18;
-    const sc = 0.12 + 4.1 * u * u;
-    const rot = 540 * (1 - u) + 14;
+    const sc = 0.12 + 2.4 * u * u;
+    const rot = 540 * (1 - u) * (1 - u) + 14; // dönüş çarpmadan önce oturur, taban cama düz değer
     const d = dus.value;
+    const e = ez.value;
     return {
-      opacity: 1 - d * d,
       transform: [
         { translateX: x - (BOY * ORAN) / 2 },
-        { translateY: y - BOY / 2 + d * H * 0.9 },
-        { rotate: `${rot + d * 40}deg` },
-        { scale: sc * (1 - d * 0.15) },
+        { translateY: y - BOY / 2 + d * H * 1.05 },
+        { rotate: `${rot + d * 8}deg` },
+        { scaleX: sc * (1 + 0.08 * e) },
+        { scaleY: sc * (1 - 0.08 * e) },
       ],
     };
   });
   const flasStil = useAnimatedStyle(() => ({ opacity: flas.value }));
-  const catlakStil = useAnimatedStyle(() => ({ opacity: cat.value, transform: [{ translateX: sars.value * 10 }, { translateY: sars.value * -6 }] }));
+  const sarsStil = useAnimatedStyle(() => ({ transform: [{ translateX: sars.value * 10 }, { translateY: sars.value * -6 }] }));
+  const catlakStil = useAnimatedStyle(() => ({ opacity: cat.value }));
 
+  // Katman sırası: terlik (camın arkasında) → çatlak (camın üstünde) → beyaz parlama. Sarsıntı ikisine birlikte.
   return (
     <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, width: W, height: H, zIndex: 95 }}>
-      <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, catlakStil]}>
-        <Image source={CATLAK_IMG} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} resizeMode="stretch" fadeDuration={0} />
+      <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, sarsStil]}>
+        <Animated.View style={[{ position: "absolute", left: 0, top: 0 }, terlikStil]}>
+          <Image source={TERLIK_IMG} style={{ width: BOY * ORAN, height: BOY }} resizeMode="contain" fadeDuration={0} />
+        </Animated.View>
+        <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, catlakStil]}>
+          <Image source={CATLAK_IMG} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} resizeMode="stretch" fadeDuration={0} />
+        </Animated.View>
       </Animated.View>
       <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H, backgroundColor: "#fff" }, flasStil]} />
-      <Animated.View style={[{ position: "absolute", left: 0, top: 0 }, terlikStil]}>
-        <Image source={TERLIK_IMG} style={{ width: BOY * ORAN, height: BOY }} resizeMode="contain" fadeDuration={0} />
-      </Animated.View>
     </View>
   );
 }

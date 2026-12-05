@@ -3611,3 +3611,14 @@ Kullanıcı: düşüşte amca terliği ekrana fırlatsın, yaklaştıkça büyü
 `ai_review_evidence/TERLIK-FIRLAT-2026-12-05/terlik-firlat-gorsel.mp4`, `-yavas.mp4`, `kareler-gorsel.jpg`, `maket-terlik-catlak.jpg`.
 ### OPEN_ISSUES
 Ses yok (çarpma sesi istenirse ayrı). Kodla çizilmiş ilk sürümün videoları (`terlik-firlat.mp4`) yalnız karşılaştırma için.
+
+## TERLIK-FIRLAT çarpma tutarlılığı — 2026-12-05
+### TASK
+Kullanıcı: "terliğin çarptığı yer ile çatlağın oluştuğu yer arasında bir tutarsızlık görüyorum diğer editörlerle değerlendirin" → "Evet, düzelt".
+### EVIDENCE (3 bağımsız editör: görsel, oyun hissi, teknik ölçüm)
+- Ölçüm: terlik merkezi ile kırılma merkezi arasında koordinat farkı <20 pt (kod doğru). Kırılma merkezi catlak-cam.png içinde x %48,9, y %38,3.
+- Asıl neden (3/3): çatlak katmanı terliğin ARKASINDA çiziliyordu; terlik 4,2x büyüyüp merkezi örtüyor, merkez ancak terlik kayınca üst kenarında görünüyordu.
+- Ek (3/3): sarsıntı yalnız camdaydı, terlik 260 ms donuk bekliyordu, çarpmada hâlâ dönüyordu, düşerken 40° dönüp soluyordu.
+### CHANGED
+`src/game/TerlikFirlat.tsx`: sıra terlik → çatlak → parlama; son ölçek 2,5x; dönüş (1-u)² ile çarpmadan önce oturur; sarsıntı ortak kapsayıcıda; 35+90 ms ezilme; 120 ms durma + 160 ms yapışık kayma + yerçekimiyle düşüş (+8°, opaklık 1); CAT_MY 0,383.
+Kanıt: `ai_review_evidence/TERLIK-FIRLAT-2026-12-05/once-carpma-kareler.jpg`, `duzeltme-carpma-kareler.jpg`, `duzeltme-carpma*.mp4`. Simülatör; telefonda denenmedi.
