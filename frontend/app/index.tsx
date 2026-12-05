@@ -2777,7 +2777,7 @@ export default function Game() {
         if (DUSUS_YAZI_ON) setFallMsg({ text: tur === "kisa" ? "Az bastın!" : "Fazla bastın!", x: sx, k: Date.now() });
         if (TERLIK_FIRLAT_ON) {
           setTerlik({ x: Math.max(30, Math.min(W - 30, sx)), k: Date.now() });
-          if (Platform.OS !== "web") setTimeout(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}), TERLIK_UCUS_MS);
+          setTimeout(() => { if (SFX_ON) playSfx("terlik"); if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}); }, TERLIK_UCUS_MS);
         }
         setGoBekle(true);
         goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, TERLIK_FIRLAT_ON ? TERLIK_KART_MS : 600);

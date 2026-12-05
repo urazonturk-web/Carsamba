@@ -14,6 +14,8 @@ const SOURCES = {
   multi: require("@/assets/sounds/multi.wav"),
   record: require("@/assets/sounds/record.wav"),
   fall: require("@/assets/sounds/fall.wav"),
+  // TERLİK ÇARPMA (2026-12-05, kullanıcı: "çarpma anına ses ekleyelim"): kodla sentez, terlik şaplağı + cam çatlağı.
+  terlik: require("@/assets/sounds/terlik-carpma.wav"),
   // İstanbul anlık olayı: uzaktan vapur düdüğü (aynı kayıt, çok kısık).
   horn_far: require("@/assets/sounds/record.wav"),
   // GAZ trial (2026-11-11): fart variants, short / medium / long. Since v3
@@ -40,7 +42,7 @@ const SOURCES = {
 export type SfxName = keyof typeof SOURCES;
 
 const VOLUME: Record<SfxName, number> = {
-  charge: 0.35, land: 0.7, multi: 0.6, record: 0.55, fall: 0.45, horn_far: 0.14,
+  charge: 0.35, land: 0.7, multi: 0.6, record: 0.55, fall: 0.45, terlik: 0.7, horn_far: 0.14,
   fart_s1: 0.55, fart_s2: 0.55, fart_m1: 0.55, fart_m2: 0.55, fart_l1: 0.6, fart_l2: 0.6,
   m_islik: 0.35, m_alkis: 0.35, m_panjur: 0.4, m_karga1: 0.3, m_karga2: 0.3, m_iiih: 0.35, m_hooyt: 0.3,
 };

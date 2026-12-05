@@ -3622,3 +3622,21 @@ Kullanıcı: "terliğin çarptığı yer ile çatlağın oluştuğu yer arasınd
 ### CHANGED
 `src/game/TerlikFirlat.tsx`: sıra terlik → çatlak → parlama; son ölçek 2,5x; dönüş (1-u)² ile çarpmadan önce oturur; sarsıntı ortak kapsayıcıda; 35+90 ms ezilme; 120 ms durma + 160 ms yapışık kayma + yerçekimiyle düşüş (+8°, opaklık 1); CAT_MY 0,383.
 Kanıt: `ai_review_evidence/TERLIK-FIRLAT-2026-12-05/once-carpma-kareler.jpg`, `duzeltme-carpma-kareler.jpg`, `duzeltme-carpma*.mp4`. Simülatör; telefonda denenmedi.
+
+## TERLIK-SES çarpma sesi — 2026-12-05
+
+TASK: Kullanıcı: "çarpma anına ses ekleyelim". Terlik cama çarptığında (TERLIK_UCUS_MS = 720 ms) ses çalar, titreşimle aynı anda.
+
+CHANGED:
+- `src/game/sfx.ts`: yeni `terlik` sesi, düzey 0.7 (mevcut `fall` 0.45, `land` 0.7).
+- `app/index.tsx`: çarpma zamanlayıcısında `playSfx("terlik")` + mevcut ağır titreşim. Sessiz düğmesi (`setSfxMuted`) ve `SFX_ON` geçerli.
+
+Asset teslimi:
+1. **Dosya** — `assets/sounds/terlik-carpma.wav`. Kodla sentezlendi (`ai_review_evidence/TERLIK-SES-2026-12-05/uretim/terlik_ses.py`, tohum 11). İndirme yok, lisans yok. Katmanlar: lastik terlik şaplağı (140/310 Hz tok gövde + kısa gürültü), cam çatlağı (keskin yüksek tık + 14 çatırtı kıvılcımı), 6 cam kırıntısı çınlaması (3,2–7,4 kHz).
+2. **Ölçü/pivot** — 0,95 sn, mono, 44,1 kHz, 16 bit; tepe −2 dBFS (oyun içinde ×0,7). Vuruş 0. ms'de, yani çalma anı = görsel çarpma anı.
+3. **Katman** — Ses havuzu (POOL=2) içinde; `fall` sesi oyun sonunda çalar, terlik sesi 720 ms sonra üstüne gelir. Önizlemede karışım tepe −5,2 dB, kırpma yok.
+4. **Risk** — Telefonda dinlenmedi. Simülatör kaydı ses almıyor: `onizleme-sesli.mp4` simülatör görüntüsünün üstüne sesler oyundaki zamanlama (düşüş 0, terlik +720 ms) ve düzeylerle sonradan konmuş bir önizlemedir, cihaz kaydı değildir. Yarış modunda (erken dönüş) terlik yok, ses de yok.
+
+EVIDENCE: `ai_review_evidence/TERLIK-SES-2026-12-05/` — terlik-carpma.wav, uretim/terlik_ses.py, sim-terlik-ses-kesit.mp4 (sessiz, çarpma ≈ 2,55. sn), onizleme-sesli.mp4, kareler.jpg. Çarpma anı videoda beyaz parlamanın parlaklık sıçramasıyla bulundu (kayıtta 24,07 sn).
+
+OPEN_ISSUES: Ses beğenisi kullanıcıda. Telefonda düzey ve titreşimle uyum denenmedi.
