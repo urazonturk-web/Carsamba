@@ -12,5 +12,7 @@ export const IPUCU_METIN: Record<IpucuTur, readonly string[]> = {
   uzun: ["Fazla bastın evlat, biraz erken bırak.", "Kuleyi aştın evlat, daha kısa bas."],
   patladi: ["Bırak artık evlat, eşofman dayanmıyor!", "Çok bekletme evlat, gaz birikiyor!"],
 };
+/** EDITOR-INCELEME TUR 6: ilk IPUCU_MAX oyundan sonra kartta kalan kısa neden satırı. */
+export const IPUCU_KISA: Record<IpucuTur, string> = { kisa: "Az bastın.", uzun: "Fazla bastın.", patladi: "Çok beklettin." };
 /** Hızlı yeniden başlama: kart açıldıktan bu kadar sonra boş yere dokunmak "Bir daha" sayılır. */
 export const HIZLI_TEKRAR_MS = 400;

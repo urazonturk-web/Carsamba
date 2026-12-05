@@ -2351,3 +2351,11 @@ Build 24 (tur 5 düzeltmeleri: tek zar sayacı, geçilen bayrak söner) yüklend
 TESLIM_HAZIR: TESTFLIGHT-24 — build 24 Ekip'te; bekleyen: Arkadaşlar grubuna ekleme onayı.
 
 TESLIM_HAZIR: TESTFLIGHT-24-ARKADASLAR — build 24 Arkadaşlar grubuna eklendi (2026-12-04, durum Testing, bildirim açık); bekleyen karar yok.
+
+## EDİTÖR TUR 6 DÜZELTMELERİ — 2026-12-05
+Kullanıcı: "Evet, düzelt" (tur 6 gerçek bulguları).
+- Düşüş uyarısı ("Az bastın!" / "Fazla bastın!") 0,9 sn yerine ~1,6 sn ekranda kalıyor (koyu zemin, açık yazı zaten vardı; kare sönerken yakalanıyordu).
+- İlk 5 oyundan sonra da bitiş kartında kısa neden satırı: "Az bastın." / "Fazla bastın." / "Çok beklettin." (IPUCU_KISA).
+- Amca bir arkadaşın kulesindeyken o bayrak %25 yerine tamamen gizli (dizinin arkasında gri leke kalmıyor).
+- Kanıt: ai_review_evidence/EDITOR-INCELEME-2026-12-03/tur6-duzeltme-dusus-uyarisi.jpg, tur6-duzeltme-bayrak-gizli.jpg (simülatör, otomatik pilot + TEST arkadaşları; bayraklar geri alındı). Cihazda denenmedi.
+TESLIM_HAZIR: EDITOR-TUR6-DUZELTME — düşüş uyarısı uzun kalıyor, kartta kısa neden satırı, yakın bayrak gizli; bekleyen: TestFlight build 25 kararı.

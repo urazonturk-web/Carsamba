@@ -66,7 +66,7 @@ import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_D
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, FENER_OPAK, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
-import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, HIZLI_TEKRAR_MS } from "../src/game/ipucu";
+import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, IPUCU_KISA, HIZLI_TEKRAR_MS } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
 import { jumpVelocity, advanceFlight } from "../src/game/jump";
 import { findFootLanding } from "../src/game/landing";
@@ -161,7 +161,8 @@ function RakipBayrak({ i, ids, devrik, px, platforms, label, lift, styles }: { i
     const yakin = px.value > f.x - 70 && px.value < f.x + f.width + 30;
     const dev = devrik.value[i] ? 1 : 0;
     return {
-      opacity: withTiming(yakin ? 0.25 : dev ? 0.6 : 1, { duration: 220 }),
+      // EDITOR-INCELEME TUR 6: %25'te Amca'nın dizinin arkasında gri leke gibi kalıyordu; yakınken tamamen gizli.
+      opacity: withTiming(yakin ? 0 : dev ? 0.6 : 1, { duration: 220 }),
       transform: [{ translateX: f.x + 6 }, { translateY: f.topY - 60 - lift }],
     };
   });
@@ -2737,6 +2738,13 @@ export default function Game() {
         const t = tur ? IPUCU_METIN[tur][ipucuSayRef.current % IPUCU_METIN[tur].length] : null;
         setIpucu(t);
         if (t) { ipucuSayRef.current += 1; storage.setItem(IPUCU_KEY, ipucuSayRef.current); }
+      } else if (IPUCU_ON && !challengeRef.current) {
+        // EDITOR-INCELEME TUR 6: ilk 5 oyundan sonra da düşüşün nedeni kartta kısa satır olarak kalır.
+        const lt = lastTowerRef.current;
+        const nx = platforms.value.find((q: any) => q.id === lt + 1);
+        const ilerisiVar = platforms.value.some((q: any) => q.id > lt + 1);
+        const tur = sonPatladiRef.current ? "patladi" : nx ? (px.value < nx.x + nx.width / 2 ? "kisa" : "uzun") : ilerisiVar ? "uzun" : null;
+        setIpucu(tur ? IPUCU_KISA[tur] : null);
       } else setIpucu(null);
       if (HANIM_ON && !raceRef.current && !challengeRef.current) {
         const tr = new Date(Date.now() + 3 * 3600 * 1000);
@@ -2767,7 +2775,8 @@ export default function Game() {
         setFallMsg({ text: tur === "kisa" ? "Az bastın!" : "Fazla bastın!", x: sx, k: Date.now() });
         setGoBekle(true);
         goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, 600);
-        setTimeout(() => setFallMsg(null), 900);
+        // EDITOR-INCELEME TUR 6 (3/3): 0,9 sn'de kayboluyordu, kare tam sönerken yakalanıyordu. ~1,6 sn kalır.
+        setTimeout(() => setFallMsg(null), 1600);
       } else setGoBekle(false);
     }
     goAtRef.current = Date.now();
