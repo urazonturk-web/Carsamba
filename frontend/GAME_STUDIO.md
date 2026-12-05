@@ -2386,3 +2386,4 @@ TESLIM_HAZIR: SES-ARASTIRMASI — 4 editör araştırması + rapor: reports/Oyun
 TESLIM_HAZIR: TAM-ISABET-SES — tam isabet ses merdiveni prototipi (çay bardağı ting, 8 basamak, TAM_SES_ON), dinleme örneği ai_review_evidence/TAM-ISABET-SES-2026-12-05/tam-merdiven-ornek.m4a; bekleyen karar: sesin beğenilmesi, ardından build 27 (terlik sesiyle birlikte).
 
 TESLIM_HAZIR: TAM-ISABET-SES-RED — ting ve v2 adayları (tavla pulu, zar, amca Hah) reddedildi; TAM_SES_ON=false, oynatıcılar yüklenmiyor; adaylar ai_review_evidence/TAM-ISABET-SES-2026-12-05/v2; bekleyen: kullanıcının sevdiği ses örneği.
+TESLIM_HAZIR: SES-ORNEK-OYUNLAR — "Sesiyle bağlayan oyunlar" raporu (reports/Sesiyle bağlayan oyunlar.md, notlar research_notes/Sesiyle bağlayan oyunlar/); SAO 18 aday reddedildi, kullanıcı kulak testi bekleniyor.
