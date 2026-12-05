@@ -2366,3 +2366,5 @@ TESLIM_HAZIR: TESTFLIGHT-25 — build 25 yüklendi; bekleyen: ASC girişiyle iş
 TESLIM_HAZIR: TESTFLIGHT-25-ISLENDI — build 25 App Store Connect'te işlendi, Ekip grubunda "Ready to Submit"; bekleyen: Arkadaşlar grubuna ekleme onayı.
 
 TESLIM_HAZIR: TESTFLIGHT-25-ARKADASLAR — build 25 Arkadaşlar grubuna eklendi (2026-12-05, durum Testing, bildirim açık, 9 davet); bekleyen karar yok.
+
+TESLIM_HAZIR: DUSUS-MIZAH-2026-12-05 — "Az/Fazla bastın" yerine 3 editörün absürt cümleleri ve görsel terlik şakası (ai_review_evidence/TERLIK-SAKA-2026-12-05) denendi, ikisi de reddedildi; kod geri alındı, oyunda eski yazı duruyor. Bekleyen: kullanıcının mizah örneği.
