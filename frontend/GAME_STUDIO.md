@@ -2374,3 +2374,5 @@ TESLIM_HAZIR: DUSUS-YAZISIZ — kullanıcı: "yazıyı kaldır". Düşüşteki "
 TESLIM_HAZIR: TERLIK-FIRLAT — düşüşte amca terliği ekrana fırlatır, büyüyerek gelir, camı çatlatır (Kıvılcım görselleri: assets/terlik, kullanıcı kabulü "Terlik + B (yoğun)"); simülatörde doğrulandı, telefonda denenmedi; kanıt ai_review_evidence/TERLIK-FIRLAT-2026-12-05.
 
 TESLIM_HAZIR: TERLIK-CARPMA-DUZELTME — 3 editör incelemesiyle çatlak terliğin önüne alındı, ölçek/dönüş/sarsıntı/düşüş düzeltildi; kırık artık tabanın ortasında oluşuyor (ai_review_evidence/TERLIK-FIRLAT-2026-12-05/duzeltme-*); telefonda denenmedi.
+
+TESLIM_HAZIR: TESTFLIGHT-26 — build 26 yüklendi (2026-12-05 13:45, App Store Connect: Processing): düşüş yazısı yok, terlik ekrana fırlar ve camı çatlatır (çarpma düzeltmesi dahil). Paket doğrulandı: CFBundleVersion 26, assets/terlik/terlik.png ve catlak-cam.png pakette, test bayrakları kapalı. Bekleyen karar: Arkadaşlar grubuna ekleme.
