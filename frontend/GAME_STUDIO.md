@@ -2376,3 +2376,5 @@ TESLIM_HAZIR: TERLIK-FIRLAT — düşüşte amca terliği ekrana fırlatır, bü
 TESLIM_HAZIR: TERLIK-CARPMA-DUZELTME — 3 editör incelemesiyle çatlak terliğin önüne alındı, ölçek/dönüş/sarsıntı/düşüş düzeltildi; kırık artık tabanın ortasında oluşuyor (ai_review_evidence/TERLIK-FIRLAT-2026-12-05/duzeltme-*); telefonda denenmedi.
 
 TESLIM_HAZIR: TESTFLIGHT-26 — build 26 yüklendi (2026-12-05 13:45, App Store Connect: Processing): düşüş yazısı yok, terlik ekrana fırlar ve camı çatlatır (çarpma düzeltmesi dahil). Paket doğrulandı: CFBundleVersion 26, assets/terlik/terlik.png ve catlak-cam.png pakette, test bayrakları kapalı. Bekleyen karar: Arkadaşlar grubuna ekleme.
+
+TESLIM_HAZIR: TESTFLIGHT-26-ARKADASLAR — build 26 kullanıcı onayıyla ("Evet, ekle", 2026-12-05) Arkadaşlar grubuna (8 testçi) eklendi, testçi notu: terlik fırlatma ve çatlak cam; App Store Connect satırı doğrulandı.
