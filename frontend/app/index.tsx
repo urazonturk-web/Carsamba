@@ -66,6 +66,7 @@ import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_D
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, FENER_OPAK, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
+import { TerlikFirlat, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS } from "../src/game/TerlikFirlat";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, IPUCU_KISA, HIZLI_TEKRAR_MS, DUSUS_YAZI_ON } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
 import { jumpVelocity, advanceFlight } from "../src/game/jump";
@@ -1205,6 +1206,7 @@ export default function Game() {
   const [menuAmcaUst, setMenuAmcaUst] = useState<number | null>(null);
   // Düşüş geri bildirimi ("Az bastın!" / "Fazla bastın!") ve bitiş kartının kısa beklemesi (yalnız arayüz).
   const [fallMsg, setFallMsg] = useState<{ text: string; x: number; k: number } | null>(null);
+  const [terlik, setTerlik] = useState<{ x: number; k: number } | null>(null);
   const [goBekle, setGoBekle] = useState(false);
   const goBekleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Bitiş kartı çıkartması: koşuda yağmur kıyafeti (kasket + mont) giyildiyse aynı kıyafetli poz.
@@ -2773,8 +2775,12 @@ export default function Game() {
       if (tur) {
         const sx = (px.value + SOLE_CENTER_OFFSET - camXR.value) * CONFIG.cameraZoom;
         if (DUSUS_YAZI_ON) setFallMsg({ text: tur === "kisa" ? "Az bastın!" : "Fazla bastın!", x: sx, k: Date.now() });
+        if (TERLIK_FIRLAT_ON) {
+          setTerlik({ x: Math.max(30, Math.min(W - 30, sx)), k: Date.now() });
+          if (Platform.OS !== "web") setTimeout(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}), TERLIK_UCUS_MS);
+        }
         setGoBekle(true);
-        goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, 600);
+        goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, TERLIK_FIRLAT_ON ? TERLIK_KART_MS : 600);
         // EDITOR-INCELEME TUR 6 (3/3): 0,9 sn'de kayboluyordu, kare tam sönerken yakalanıyordu. ~1,6 sn kalır.
         setTimeout(() => setFallMsg(null), 1600);
       } else setGoBekle(false);
@@ -5953,6 +5959,7 @@ export default function Game() {
 
       {/* Game Over — KARTPOSTAL (2026-11-16) */}
       {/* EDITOR-DUZELTME: düşüş geri bildirimi (yalnız yazı; kart bundan sonra gelir) */}
+      {TERLIK_FIRLAT_ON && terlik && gameOver && <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} />}
       {fallMsg && gameOver && (
         <Animated.View key={`dusus-${fallMsg.k}`} entering={FadeIn.duration(140)} exiting={FadeOut.duration(220)} pointerEvents="none"
           style={[styles.fallMsgWrap, { left: Math.max(12, Math.min(W - 192, fallMsg.x - 90)), top: H * 0.62 }]}>

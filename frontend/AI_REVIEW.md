@@ -3597,3 +3597,17 @@ EVIDENCE:
 4) Simülatör (Release, iPhone 17, hava test döngüsü "yağmur", geçici otomatik pilot): sim-yagmur.mp4, sim-yagmur-ziplama.jpg (10,50–11,85 sn, 20 fps). İtiş → yükseliş → süzülme → düşüş → uzanma kareleri yağmurluk ve kasketle akıyor. Geçici bayraklar (REHBER_OTO, weatherTest başlangıcı) kayıttan sonra geri alındı. tsc'de yalnız önceden var olan theme.ts hataları var.
 RISK: 6 yeni görsel (~5 MB) eklendi. Çömelme karesi (6) kayıt kırpımında görünmedi. Telefonda denenmedi.
 OPEN_ISSUES: Kış, pijama ve şapkalı günlerde uçuş karesi yok; bu sonraki iş.
+
+## TERLIK-FIRLAT görsel entegrasyonu — 2026-12-05
+### TASK
+Kullanıcı: düşüşte amca terliği ekrana fırlatsın, yaklaştıkça büyüsün, sonunda ekranı çatlatsın; kodla çizilen hâl "olmamış", Kıvılcım görselleri onaylandı ("Terlik + B (yoğun)").
+### CHANGED
+- `src/game/TerlikFirlat.tsx` (yeni), `app/index.tsx` (oyun sonu tetikleme, kart 1,7 sn bekler, çarpmada ağır titreşim).
+- **Dosya:** Kıvılcım çıktıları `~/.codex/generated_images/01a085ea…/exec-be50dd9a…png` (terlik) ve `exec-bed626fc…png` (çatlak, 1. deneme = "B yoğun") → `ai_review_evidence/TERLIK-FIRLAT-2026-12-05/kivilcim/` → `assets/terlik/terlik.png`, `assets/terlik/catlak-cam.png`.
+- **Ölçü/pivot:** terlik alfa kutusuna kırpılıp 434x600'e indirildi, pivot görsel merkezi. Çatlak 798x1972, alfa<30 kenar kalıntısı sıfırlandı; çarpma merkezi alfa yoğunluk taramasıyla x %48,9, y %39 bulundu; ekrana `stretch` ile serilir (en-boy oranı ekrandan ~%13 dar, çatlakta fark edilmiyor).
+- **Katman:** ekran katmanı, oyun dünyasının üstünde (zIndex 95): çatlak → beyaz parlama → terlik. Bitiş kartı çatlağın altında kalır; kart açılınca çatlak %65 opaklığa iner.
+- **Risk:** yalnız simülatörde görüldü, telefonda denenmedi. Çatlak PNG ~600 KB, terlik ~430 KB (bellek/ilk yükleme). Hedef dışı: fizik, kamera, puan, çarpışma dokunulmadı.
+### EVIDENCE
+`ai_review_evidence/TERLIK-FIRLAT-2026-12-05/terlik-firlat-gorsel.mp4`, `-yavas.mp4`, `kareler-gorsel.jpg`, `maket-terlik-catlak.jpg`.
+### OPEN_ISSUES
+Ses yok (çarpma sesi istenirse ayrı). Kodla çizilmiş ilk sürümün videoları (`terlik-firlat.mp4`) yalnız karşılaştırma için.
