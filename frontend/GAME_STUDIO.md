@@ -2359,3 +2359,7 @@ Kullanıcı: "Evet, düzelt" (tur 6 gerçek bulguları).
 - Amca bir arkadaşın kulesindeyken o bayrak %25 yerine tamamen gizli (dizinin arkasında gri leke kalmıyor).
 - Kanıt: ai_review_evidence/EDITOR-INCELEME-2026-12-03/tur6-duzeltme-dusus-uyarisi.jpg, tur6-duzeltme-bayrak-gizli.jpg (simülatör, otomatik pilot + TEST arkadaşları; bayraklar geri alındı). Cihazda denenmedi.
 TESLIM_HAZIR: EDITOR-TUR6-DUZELTME — düşüş uyarısı uzun kalıyor, kartta kısa neden satırı, yakın bayrak gizli; bekleyen: TestFlight build 25 kararı.
+
+## TESTFLIGHT-25 — 2026-12-05
+Build 25 (tur 6 düzeltmeleri: düşüş uyarısı uzun kalır, kartta kısa neden satırı, yakın bayrak gizli) arşivlendi ve yüklendi (EXPORT SUCCEEDED). Paket doğrulaması: arşivdeki Hermes paketinde "Çok beklettin." ve "Sayaç Amca'nın başında" var. App Store Connect oturumu kapalı olduğu için işlenme durumu henüz görülmedi.
+TESLIM_HAZIR: TESTFLIGHT-25 — build 25 yüklendi; bekleyen: ASC girişiyle işlenme kontrolü ve Arkadaşlar grubuna ekleme onayı.
