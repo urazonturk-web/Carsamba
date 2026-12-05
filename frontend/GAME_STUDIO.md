@@ -2380,3 +2380,5 @@ TESLIM_HAZIR: TESTFLIGHT-26 — build 26 yüklendi (2026-12-05 13:45, App Store 
 TESLIM_HAZIR: TESTFLIGHT-26-ARKADASLAR — build 26 kullanıcı onayıyla ("Evet, ekle", 2026-12-05) Arkadaşlar grubuna (8 testçi) eklendi, testçi notu: terlik fırlatma ve çatlak cam; App Store Connect satırı doğrulandı.
 
 TESLIM_HAZIR: TERLIK-SES — terlik cama çarpınca şaplak + cam çatırtısı sesi (kodla sentez, assets/sounds/terlik-carpma.wav), titreşimle aynı anda; önizleme ai_review_evidence/TERLIK-SES-2026-12-05/onizleme-sesli.mp4; bekleyen karar: sesin beğenilmesi, ardından build 27.
+
+TESLIM_HAZIR: SES-ARASTIRMASI — 4 editör araştırması + rapor: reports/Oyunda tekrar duyulmak istenen sesler.md (notlar research_notes/Oyunda tekrar duyulmak istenen sesler/); bekleyen karar: tam isabet ses merdiveni prototipi.
