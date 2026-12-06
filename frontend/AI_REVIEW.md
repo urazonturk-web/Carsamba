@@ -3665,3 +3665,6 @@ CHANGED: `src/game/sfx.ts` (TAM_SES_ON = true, tam_* ses düzeyi 0.5 → 0.7, a�
 - **Katman:** `app/index.tsx` iniş anında `playTam(tamSeriRef.current)` çağırır (perfect > 0); "tak" (land, 0.7) ile aynı anda tetiklenir, 80 ms ön gecikme sayesinde tak'ın üstüne biner. Her tam_* için tek oynatıcı (havuz yok). Seri ıskada sıfırlanır.
 - **Risk:** Cihazda/simülatörde dinlenmedi; doğrulama yalnız ffmpeg ile oyun karışımının çevrimdışı çıktısı (`a3-seri/oyundaki-seri.mp3`). Hızlı art arda tam isabette aynı basamak (6–8) tek oynatıcıda yeniden başlar; 1,1 sn'den kısa aralıkta önceki ses kesilebilir. tsc: değişiklik yeni hata eklemedi (theme.ts'teki 4 hata önceden var).
 EVIDENCE: Gemini 1. tur (28 ses) ve 2. tur (7 finalist, A3 kazanan) değerlendirmeleri; dinleme sayfası https://claude.ai/artifact/7rZnpTnaMrFhRYUemBJhfb
+
+## TESTFLIGHT-27 — 2026-12-06
+Build 27 (A3 tam isabet ses serisi açık) arşivlendi, yüklendi (EXPORT SUCCEEDED) ve kullanıcı onayıyla Arkadaşlar grubuna eklendi (durum: Testing). Paket doğrulaması: arşivdeki assets/sounds/tam/tam-1.wav SHA-256 öneki depodaki yeni dosyayla aynı (19ed3794addffa9b). Cihazda dinlenmedi.

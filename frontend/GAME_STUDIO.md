@@ -2388,3 +2388,4 @@ TESLIM_HAZIR: TAM-ISABET-SES — tam isabet ses merdiveni prototipi (çay barda�
 TESLIM_HAZIR: TAM-ISABET-SES-RED — ting ve v2 adayları (tavla pulu, zar, amca Hah) reddedildi; TAM_SES_ON=false, oynatıcılar yüklenmiyor; adaylar ai_review_evidence/TAM-ISABET-SES-2026-12-05/v2; bekleyen: kullanıcının sevdiği ses örneği.
 TESLIM_HAZIR: SES-ORNEK-OYUNLAR — "Sesiyle bağlayan oyunlar" raporu (reports/Sesiyle bağlayan oyunlar.md, notlar research_notes/Sesiyle bağlayan oyunlar/); SAO 18 aday reddedildi, kullanıcı kulak testi bekleniyor.
 TESLIM_HAZIR: TAM-ISABET-SES — ElevenLabs A3 (iki yükselen nota) tam isabet serisi oyuna bağlandı (sfx.ts TAM_SES_ON, assets/sounds/tam); cihazda kullanıcı dinlemesi bekleniyor.
+TESLIM_HAZIR: TESTFLIGHT-27 — A3 tam isabet sesiyle build 27 Arkadaşlar grubunda (Testing); kullanıcının telefonda dinlemesi bekleniyor.
