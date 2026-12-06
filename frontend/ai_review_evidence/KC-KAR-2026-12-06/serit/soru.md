@@ -1,0 +1,8 @@
+Kıvılcım için — KC-KAR-SERIT (Byzantion, Kapalıçarşı çatı şeridi, karlı sürüm).
+Kullanıcı onayı (2026-12-06): "Önce karlı (2 çağrı)" — bu klasör için TAM 1 görsel üretim çağrısı (düzenleme). Yeniden deneme ya da varyasyon YAPMA; sorun çıkarsa dur ve tek satırla bildir. Kurallar: insan, yazı, tabela, logo, cami, minare, dini sembol yok; film/karakter adı yok. Oyun koduna dokunma; kullanıcı kabul etmeden oyuna girmez. Ekli ref-kar.jpg oyunun kabul edilmiş karlı Boğaz arka planıdır: kar örtüsü, gri-soğuk gökyüzü ve ton için ona benzet.
+Kaynak: ekli kaynak-serit.png (2172×724, çatı hattının üstü ŞEFFAF). Bunun KARLI sürümünü üret: AYNI çatı hattı ve silüet (tonozlar, bedesten kubbeleri, han, bacalar aynı yerde ve aynı ölçüde; oyunda kaynakla üst üste geçiş yapılacak, kayma olmamalı). Değişenler: tonozların, kubbelerin, parapetlerin ve bacaların üstünde kalın kar, saçaklarda küçük buz sarkıtları, soğuk gri-mavi gölgeler; sıcak ikindi ışığı yerine kapalı kış ışığı. Çatı hattının üstü yine ŞEFFAF kalsın. Çıktı aynı oranda (mümkünse 2172×724). Bu klasöre kar-serit.png adıyla KAYDET.
+
+İstem (İngilizce, olduğu gibi kullan):
+Edit the attached painting kaynak-serit.png into a snowy winter version. Keep the exact same roofline silhouette, vaults, domes, chimneys and buildings in the same places and sizes. Add thick fresh snow on vaults, domes, parapets and chimney tops, small icicles on eaves, cold blue-grey shadows and overcast winter light. Keep the background above the roofline fully transparent. Same painterly style. No mosques, no minarets, no religious symbols, no people, no text.
+
+Bitince tek satır: dosya adı, boyut, şeffaflık var mı, sorun var mı.

@@ -3678,3 +3678,10 @@ TASK: Gemini ve GPT'nin ortak önerisi; kullanıcı "A tık" seçti.
 
 ## TESTFLIGHT-28 — 2026-12-06
 Build 28 (tam isabet sesine A tahta tık) arşivlendi ve yüklendi (EXPORT SUCCEEDED). Paket doğrulaması: arşivdeki tam-1.wav SHA-256 öneki depodakiyle aynı (0d3baeef14b24cc2). Kullanıcı onayıyla Arkadaşlar grubuna eklendi (durum: Testing). Cihazda dinlenmedi.
+
+## KC-KAR — Kapalıçarşı karlı arka plan — 2026-12-06
+Kullanıcı: "Önce karlı (2 çağrı)" → "Kabul, bağla". Kıvılcım (gpt-6.2-sol, high) 2 düzenleme çağrısı; kaynak: mevcut uzak.jpg / serit.png, ton referansı: mevsim/master-kar.jpg.
+1) Dosya: ai_review_evidence/KC-KAR-2026-12-06/{uzak/kar-uzak.png, serit/kar-serit.png} → assets/environment/carsi/uzak-kar.jpg (JPEG q86, 265 KB) ve serit-kar.png (alfa < 10 sıfırlandı, 2,1 MB).
+2) Ölçü/pivot: ikisi de 2172×724, kaynakla aynı; çizim yeni yerleşimi aynı kutuya oturur (ayna döşeme aynı). Kaynakla birebir hizalı değil: Galata ~20 px sola kaymış, şeritte kedi ve kuşlar yok, silüet biraz farklı.
+3) Katman: KC_VARIANTS tablosu (app/index.tsx); kcVariant = bgVariant'tan (boğaz arka planıyla aynı seçim: kar yağıyorsa kar). Uzak: her döşemede asıl görselin üstüne CachedImage, 700 ms geçiş. Şerit: asıl şerit opaklığı 0, karlı şerit anında (silüet farkı üst üste binmesin diye). Mavi atmosfer örtüsü ve hava katmanı üstte aynı.
+4) Risk: telefonda denenmedi (yalnız simülatör Release derlemesi, menüdeki kar denemesi: simulator-kar.png). Karsız kış, sonbahar, yağmur sürümleri yok, o hâllerde asıl görsel kalır. Şerit PNG 2,1 MB, paket büyüdü.

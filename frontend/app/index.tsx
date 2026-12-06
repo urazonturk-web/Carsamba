@@ -564,6 +564,12 @@ const BG_LOW_SIL_H = 748;
 // KAPALIÇARŞI (2026-11-27, kullanıcı "Evet, bağla"; Kıvılcım 3 çağrı, ai_review_evidence/KAPALICARSI-2026-11-27/).
 const CARSI_UZAK = require("@/assets/environment/carsi/uzak.jpg"); // 2172×724
 const CARSI_SERIT = require("@/assets/environment/carsi/serit.png"); // 2172×724, şeffaf üst
+// KC-KAR (2026-12-06, kullanıcı "Kabul, bağla"; Kıvılcım 2 çağrı, ai_review_evidence/KC-KAR-2026-12-06/).
+// Arka plan mevsim kuralı: Kapalıçarşı katmanlarının hava/mevsim sürümleri. Seçim bgVariant ile (boğaz arka planıyla aynı).
+// Sürümü olmayan hâlde asıl görsel kalır; kış, sonbahar, yağmur sürümleri sırada.
+const KC_VARIANTS: Partial<Record<"kar" | "kis" | "sonbahar" | "yagmur", { uzak: number; serit: number }>> = {
+  kar: { uzak: require("@/assets/environment/carsi/uzak-kar.jpg"), serit: require("@/assets/environment/carsi/serit-kar.png") },
+};
 // Parçalar: yürünen satır (ust) ve o satırdaki opak aralık (x0..x1) parcalar.json'dan; kubbe omzu (64), geçit ızgarası (110), ışıklık camı (8).
 const CARSI_PARCA = [
   { src: require("@/assets/environment/carsi/parca-tonoz.png"), w: 479, h: 184, ust: 3, x0: 43, x1: 452 },
@@ -580,7 +586,7 @@ const PRELOAD_MODULES: number[] = [
   ...(PIJAMA_ON ? [HAT_SOURCE, SLIPPER_SOURCE, DOOR_CLOSED_SOURCE, DOOR_OPEN_SOURCE] : []),
   ...(KIS_ON ? [WINTER_HAT_SOURCE, WINTER_SCARF_SOURCE] : []),
   ...(KURUKAFA_ON ? [SKULL_SOURCE] : []),
-  ...(KC_ARKA_ON ? [CARSI_UZAK, CARSI_SERIT] : []),
+  ...(KC_ARKA_ON ? [CARSI_UZAK, CARSI_SERIT, ...Object.values(KC_VARIANTS).flatMap((v) => [v.uzak, v.serit])] : []),
   ...(MARTI_ON && BOLUM_TEMA === "carsi" ? [CARSI_UZAK, CARSI_SERIT, ...CARSI_PARCA.map((q) => q.src)] : []),
 ];
 (async () => {
@@ -1863,6 +1869,7 @@ export default function Game() {
   // Kış yağmurunda yaz bitkisi olmasın: yağmur + kış -> kış cephesi (zaten çamaşırsız).
   const cepheHal: CepheHal = !ISTANBUL_ON ? null : roofWx === "kar" ? "kar" : roofWx === "yagmur" ? (season === "kis" ? "kis" : "yagmur") : season === "kis" ? "kis" : season === "sonbahar" ? "sonbahar" : null;
   const bgVariant: keyof typeof BG_VARIANTS | null = !ISTANBUL_ON ? null : roofWx === "kar" ? "kar" : season === "kis" ? "kis" : roofWx === "yagmur" ? "yagmur" : season === "sonbahar" ? "sonbahar" : null;
+  const kcVariant = KC_ARKA_ON && bgVariant ? KC_VARIANTS[bgVariant] ?? null : null;
   // Gece (gerçek saat ya da gece durakları): skor koyu gökte okunsun diye açık renk.
   const nightHud = ISTANBUL_ON && (isNightNow || (DURAK_SEFER && stopsPassed(lastTowerRef.current) >= NIGHT_STOP));
   // Sisli bölüm (fener): skor ve rekor satırı kararmada okunsun diye açık renk (yalnız görünüş).
@@ -5102,13 +5109,21 @@ export default function Game() {
                 <Image source={CARSI_UZAK} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0}
                   onLoadStart={k === 0 ? () => markArtStarted("background") : undefined}
                   onLoad={k === 0 ? () => markArtLoaded("background") : undefined} onError={k === 0 ? failArt : undefined} />
+                {kcVariant && (
+                  <CachedImage source={kcVariant.uzak} cachePolicy="memory-disk" transition={700} contentFit="fill"
+                    style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }} />
+                )}
               </View>
             ))}
           </Animated.View>
           <Animated.View style={[{ position: "absolute", left: 0, top: H - CS_H + KC_SERIT_IN, width: CS_STEP * 3, height: CS_H }, kcSeritStyle]}>
             {[0, 1, 2].map((k) => (
               <View key={`kc-serit-${k}`} style={{ position: "absolute", left: k * CS_STEP, top: 0, width: CS_STEP, height: CS_H, overflow: "hidden", transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
-                <Image source={CARSI_SERIT} style={{ position: "absolute", left: 0, top: 0, width: CS_W, height: CS_H }} resizeMode="stretch" fadeDuration={0} />
+                <Image source={CARSI_SERIT} style={{ position: "absolute", left: 0, top: 0, width: CS_W, height: CS_H, opacity: kcVariant ? 0 : 1 }} resizeMode="stretch" fadeDuration={0} />
+                {kcVariant && (
+                  <CachedImage source={kcVariant.serit} cachePolicy="memory-disk" transition={0} contentFit="fill"
+                    style={{ position: "absolute", left: 0, top: 0, width: CS_W, height: CS_H }} />
+                )}
               </View>
             ))}
           </Animated.View>
