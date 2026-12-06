@@ -3677,4 +3677,4 @@ TASK: Gemini ve GPT'nin ortak önerisi; kullanıcı "A tık" seçti.
 - **Risk:** Cihazda dinlenmedi; yalnız çevrimdışı karışım (`a3-tik/seri-sentez.mp3`). Karşılaştırma sayfası: https://claude.ai/artifact/Txqp5jwZuXmVubhCkceN7a. GPT ölçümü: telefonda ödül sesinin tak'a göre gecikmesi 60–220 ms oynuyor (dosyalarda sabit 80 ms; oynatıcı başlatma gecikmesi olabilir, doğrulanmadı).
 
 ## TESTFLIGHT-28 — 2026-12-06
-Build 28 (tam isabet sesine A tahta tık) arşivlendi ve yüklendi (EXPORT SUCCEEDED). Paket doğrulaması: arşivdeki tam-1.wav SHA-256 öneki depodakiyle aynı (0d3baeef14b24cc2). Arkadaşlar grubuna eklenmedi (kullanıcı onayı bekleniyor). Cihazda dinlenmedi.
+Build 28 (tam isabet sesine A tahta tık) arşivlendi ve yüklendi (EXPORT SUCCEEDED). Paket doğrulaması: arşivdeki tam-1.wav SHA-256 öneki depodakiyle aynı (0d3baeef14b24cc2). Kullanıcı onayıyla Arkadaşlar grubuna eklendi (durum: Testing). Cihazda dinlenmedi.
