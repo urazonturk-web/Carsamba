@@ -3692,3 +3692,6 @@ Kullanıcı: "Evet, 6 çağrı" → "Kabul, bağla". Kıvılcım (gpt-6.2-sol, h
 2) Ölçü/pivot: hepsi 2172×724, kaynakla aynı kutu; kaynakla birebir hizalı değil (katman tümüyle değiştiği için oyunda görünmez).
 3) Katman: KC_VARIANTS'a 3 satır; seçim bgVariant (kar > kış mevsimi > yağmur > sonbahar), karlı sürümle aynı çizim yolu.
 4) Risk: telefonda denenmedi. Simülatörde gerçek hava (5°, yağmurlu → kış) ile karsız kış ve menüden sonbahar denemesi görüldü (simulator-kis.png, simulator-sonbahar.png). Yağmur sürümü simülatörde görülmedi: deneme döngüsü sıcaklığı gerçekten aldığı için (5° → kış) yağmur denemesi de kış sürümünü seçiyor; yağmur sürümü yalnız kış dışı yağmurlu günlerde çıkar. Paket ~7 MB büyüdü (4 şerit PNG).
+
+## TESTFLIGHT-29 — 2026-12-06
+Kullanıcı: "Evet, build al". 1.0.0 (29) arşivlendi ve App Store Connect'e yüklendi (Apple işliyor). İçerik: build 28 + Kapalıçarşı arka planının kar, karsız kış, sonbahar, yağmur sürümleri. Arşiv doğrulaması: CFBundleVersion 29; .app içinde carsi/ altında 4 sürümün uzak/şerit dosyaları var; serit-yagmur.png SHA-256 öneki e29bb4ea37239926, depodakiyle aynı. Telefonda denenmedi. Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor.
