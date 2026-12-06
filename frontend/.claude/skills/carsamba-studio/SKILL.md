@@ -41,6 +41,10 @@ Doğrulama ve kabul her zaman **önce iPhone, sonra Android** sırasıyla ilerle
 
 Kullanıcı kabulü olmadan hiçbir asset seti **aktif** (gerçek render ağacına bağlı) hale getirilmez. Kullanıcı bir set için "kabul edildi" demeden onu placeholder olarak bile oyuna bağlama; mimariyi/planı hazırlamak serbesttir, asset'i bağlamak değildir.
 
+## Arka plan mevsim kuralı (kullanıcı, 2026-11-17 ve 2026-12-06)
+
+Arka plan (uzak manzara, şerit, siluet) ekleyen ya da değiştiren her iş, aynı teslimde **kar, kış (karsız), sonbahar ve yağmur** sürümlerini de içerir. Görsel onayı istenirken bu 4 sürüm birlikte sorulur. Sürümleri hazır olmayan bir arka plan oyuna bağlanmaz. "Hava çeşitlemeleri bu manzarada yok" diye not düşüp geçmek kabul değildir: kolonlar, amca ve mahalle mevsime göre değişirken arka planın yaz renginde kalması tutarsızlıktır.
+
 ## Asset teslim raporu zorunlu alanları
 
 Bir asset entegre edildiğinde `AI_REVIEW.md` girdisinde şu dört alan bulunmalı:
