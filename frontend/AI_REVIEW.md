@@ -3685,3 +3685,10 @@ Kullanıcı: "Önce karlı (2 çağrı)" → "Kabul, bağla". Kıvılcım (gpt-6
 2) Ölçü/pivot: ikisi de 2172×724, kaynakla aynı; çizim yeni yerleşimi aynı kutuya oturur (ayna döşeme aynı). Kaynakla birebir hizalı değil: Galata ~20 px sola kaymış, şeritte kedi ve kuşlar yok, silüet biraz farklı.
 3) Katman: KC_VARIANTS tablosu (app/index.tsx); kcVariant = bgVariant'tan (boğaz arka planıyla aynı seçim: kar yağıyorsa kar). Uzak: her döşemede asıl görselin üstüne CachedImage, 700 ms geçiş. Şerit: asıl şerit opaklığı 0, karlı şerit anında (silüet farkı üst üste binmesin diye). Mavi atmosfer örtüsü ve hava katmanı üstte aynı.
 4) Risk: telefonda denenmedi (yalnız simülatör Release derlemesi, menüdeki kar denemesi: simulator-kar.png). Karsız kış, sonbahar, yağmur sürümleri yok, o hâllerde asıl görsel kalır. Şerit PNG 2,1 MB, paket büyüdü.
+
+## KC-MEVSIM — Kapalıçarşı kış, sonbahar, yağmur sürümleri — 2026-12-06
+Kullanıcı: "Evet, 6 çağrı" → "Kabul, bağla". Kıvılcım (gpt-6.2-sol, high) 6 düzenleme çağrısı; kaynak: uzak.jpg / serit.png, ton referansı: mevsim/master-{kis,sonbahar,yagmur}.jpg.
+1) Dosya: ai_review_evidence/KC-MEVSIM-2026-12-06/{kis,sonbahar,yagmur}-{uzak,serit}/sonuc.png → assets/environment/carsi/uzak-{kis,sonbahar,yagmur}.jpg (q86, 238–296 KB) ve serit-{kis,sonbahar,yagmur}.png (alfa < 10 sıfırlandı, 2,1–2,2 MB).
+2) Ölçü/pivot: hepsi 2172×724, kaynakla aynı kutu; kaynakla birebir hizalı değil (katman tümüyle değiştiği için oyunda görünmez).
+3) Katman: KC_VARIANTS'a 3 satır; seçim bgVariant (kar > kış mevsimi > yağmur > sonbahar), karlı sürümle aynı çizim yolu.
+4) Risk: telefonda denenmedi. Simülatörde gerçek hava (5°, yağmurlu → kış) ile karsız kış ve menüden sonbahar denemesi görüldü (simulator-kis.png, simulator-sonbahar.png). Yağmur sürümü simülatörde görülmedi: deneme döngüsü sıcaklığı gerçekten aldığı için (5° → kış) yağmur denemesi de kış sürümünü seçiyor; yağmur sürümü yalnız kış dışı yağmurlu günlerde çıkar. Paket ~7 MB büyüdü (4 şerit PNG).

@@ -1,0 +1,486 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-serit
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a24b32-7f9e-7990-832e-0844fa88a7c5
+--------
+user
+Kıvılcım için — KC-YAGMUR-SERIT (Byzantion, Kapalıçarşı rooftop strip, YAĞMURLU sürüm).
+Kullanıcı onayı (2026-12-06): "Evet, 6 çağrı" — bu klasör için TAM 1 görsel üretim çağrısı (düzenleme). Yeniden deneme ya da varyasyon YAPMA; sorun çıkarsa dur ve tek satırla bildir. Kurallar: insan, yazı, tabela, logo, cami, minare, dini sembol yok; film/karakter adı yok. Oyun koduna dokunma.
+Ekli ref.jpg oyunun kabul edilmiş YAĞMURLU Boğaz arka planıdır: ton ve ışık için ona benzet. Kaynak: ekli kaynak-serit.png (2172×724). Çatı hattının üstü ŞEFFAF kalsın. Çıktı 2172×724. Bu klasöre sonuc.png adıyla KAYDET.
+
+İstem (İngilizce, olduğu gibi kullan):
+Edit the attached painting kaynak-serit.png into a rainy day version. Keep the exact same roofline silhouette, vaults, domes, chimneys and buildings in the same places and sizes. Keep the background above the roofline fully transparent. Change: dark overcast rain clouds, wet glossy roofs and domes with reflections, puddles on flat roof walkways, grey muted light, light rain haze; no laundry, no rugs on roofs. Same painterly style. No mosques, no minarets, no religious symbols, no people, no text.
+
+Bitince tek satır: dosya adı, boyut, şeffaflık, sorun var mı.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+ImageGen ve carsamba-studio becerilerini kullanarak tek düzenleme çağrısı yapacağım. Kaydettiğim PNG’nin boyutunu ve şeffaflığını kontrol edeceğim.
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/.codex/skills/.system/imagegen/SKILL.md /Users/bekirurazonturk/Projeler/Carsamba/frontend/.claude/skills/carsamba-studio/SKILL.md' in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-serit
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+---
+name: carsamba-studio
+description: Carsamba oyununda çalışma düzenini standardize eder — hangi görevin hangi "atölye"ye ait olduğunu, karar/kanıt kayıtlarının nereye yazılacağını ve hangi sınırların değiştirilemeyeceğini belirler. GORSEL-*, DIYALOG-*, GAME_STUDIO.md, AI_REVIEW.md ile ilgili herhangi bir Carsamba görevine başlarken, ya da hangi atölyenin sorumlu olduğu belirsizse kullan.
+---
+
+# Carsamba Studio — çalışma düzeni
+
+Bu beceri **genel bir agent paketi değildir**; yalnızca bu proje (Carsamba) için rol/kayıt/sınır tanımlarını tek yerde toplar. Yeni bir kod, asset veya davranış üretmez — mevcut çalışma biçimini standardize eder.
+
+## Dört atölye
+
+- **Atölye** — kod ve entegrasyon (fizik, oynanış, UI, asset'lerin koda bağlanması). Ana geliştirici rolü budur.
+- **Görsel** — asset üretimi (sprite, arka plan, çevre elemanları). Asset'i üretmez, üretilmiş asset'i teslim alıp **entegre eder**.
+- **Diyalog** — metin/yazı (oyun içi replikler, bildirimler, kopya metni). `src/game/copy.ts` gibi merkezi sabitlere yazılır.
+- **Antigravity** — salt-okunur QA/tanı. Kod değiştirmez; yalnız okur, ölçer, teşhis eder (örn. koordinat/render zinciri incelemesi). Bulgusu bir sonraki adımı belirler, kendisi düzeltme yapmaz.
+
+Bir görev hangi atölyeye aitse yalnız onun sınırları içinde kal; diğer atölyelerin açık görevlerine, dosyalarına veya kararlarına müdahale etme.
+
+## İki kayıt dosyası, iki farklı amaç
+
+- **`GAME_STUDIO.md`** — karar ve kapsam kaydı: hangi görsel/diyalog/tasarım kararı alındı, hangi aşamadayız, sıradaki teslim ne. `TESLIM_HAZIR:` satırları buraya yazılır (bkz. aşağıdaki kural).
+- **`AI_REVIEW.md`** — teknik kanıt kaydı: ölçüm, kod değişikliği, test sonucu, açık risk. Fizik/matematik incelemeleri için ayrıca `physics-evidence` becerisindeki yöntemi kullan (gerçek kodu çalıştır, gözlem/ölçüm/varsayım/simülasyon ayrımını koru).
+
+İkisini karıştırma: bir karar `AI_REVIEW.md`'ye, bir ölçüm/kanıt `GAME_STUDIO.md`'ye yazılmaz.
+
+## TESLIM_HAZIR satırı
+
+Bir iş **gerçekten bittiğinde** (ara ilerleme değil), `GAME_STUDIO.md`'nin SONUNA tek satır ekle:
+
+```
+TESLIM_HAZIR: <görev kimliği> — <teslimin kısa adı ve dosya/rapor konumu>; <bekleyen kullanıcı kararı varsa belirt>.
+```
+
+Bu satır koordinasyon tarafının otomatik bildirim alması içindir.
+
+## Platform sırası
+
+Doğrulama ve kabul her zaman **önce iPhone, sonra Android** sırasıyla ilerler. Android henüz doğrulanmamışsa bunu açıkça "doğrulanmadı" diye belirt; iPhone sonucunu Android için de geçerliymiş gibi sunma.
+
+## Asset entegrasyonu kuralı
+
+Kullanıcı kabulü olmadan hiçbir asset seti **aktif** (gerçek render ağacına bağlı) hale getirilmez. Kullanıcı bir set için "kabul edildi" demeden onu placeholder olarak bile oyuna bağlama; mimariyi/planı hazırlamak serbesttir, asset'i bağlamak değildir.
+
+## Arka plan mevsim kuralı (kullanıcı, 2026-11-17 ve 2026-12-06)
+
+Arka plan (uzak manzara, şerit, siluet) ekleyen ya da değiştiren her iş, aynı teslimde **kar, kış (karsız), sonbahar ve yağmur** sürümlerini de içerir. Görsel onayı istenirken bu 4 sürüm birlikte sorulur. Sürümleri hazır olmayan bir arka plan oyuna bağlanmaz. "Hava çeşitlemeleri bu manzarada yok" diye not düşüp geçmek kabul değildir: kolonlar, amca ve mahalle mevsime göre değişirken arka planın yaz renginde kalması tutarsızlıktır.
+
+## Asset teslim raporu zorunlu alanları
+
+Bir asset entegre edildiğinde `AI_REVIEW.md` girdisinde şu dört alan bulunmalı:
+1. **Dosya** — hangi PNG/kaynak, nereden kopyalandı, nereye konuldu.
+2. **Ölçü/pivot** — piksel ölçüleri, pivot/ankor noktası, hangi yöntemle (alpha taraması, JSON) belirlendiği.
+3. **Katman** — z-sırası, hangi bileşenin neyin önünde/arkasında çizildiği, karışım/geçiş yöntemi.
+4. **Risk** — bilinen sınırlama, cihazda doğrulanmamış nokta, olası yan etki.
+
+## Değişmeyen çekirdek (yeni kanıt olmadan)
+
+Şunlar bir görevin doğal kapsamı içinde bile **varsayılan olarak değişmez**; değiştirmek için ayrı, açık kullanıcı onayı ve yeni kanıt/ölçüm gerekir:
+- fizik sabitleri ve formülleri (`src/game/config.ts`, `jump.ts`, `landing.ts`)
+- collision / `footSoles`
+- procedural course üretimi (`procedural-course.ts`, `reference-course.ts`)
+- camera
+- charge → jump → landing matematiği (charge okuma, launch power hesabı, iniş tespiti)
+
+Bir görev bu dosyalardan birine dokunmayı gerektiriyor gibi görünüyorsa, önce durup kullanıcıya sor.
+
+## GORSEL-009 zorunlu kısıtları
+
+GORSEL-009 (veya onu genişleten bir görev) kapsamında:
+- Paralaks katmanları **ayrı PNG dosyaları** olarak gelir/entegre edilir (tek düzleştirilmiş görsel değil).
+- Kolon üstü **düz ve okunaklı** olmalı (karakterin iniş yaptığı yüzey net seçilebilir olmalı).
+- Kediler (veya benzer dekoratif hareketli öğeler) **çarpışma/iniş yolundan uzak** konumlandırılmalı; footSoles/iniş tespiti alanına görsel olarak bile girmemeli.
+
+## Commit/push/deploy
+
+**Commit ve push (GitHub):** kullanıcı talimatı (2026-11-23): "githubda bunun gibi işlemleri yapmak için benden onay bekleme". Doğrulanmış bir iş bitince onay beklemeden commit + push yapılır (push: GitHub Desktop; `git ls-remote origin main` ile doğrula) ve sonuç bildirilir. Yine de önce sorulur: force-push, push edilmiş geçmişi yeniden yazma, dal/etiket silme, gizli bilgi içeren dosyalar, büyük ham/üçüncü taraf içerik.
+
+**Deploy (TestFlight/App Store), para ve hesap işlemleri:** yalnızca kullanıcının o an açıkça istediği durumda; bir önceki onay sonrakine geçmez.
+
+exec
+/bin/zsh -lc "rg -n -i 'KC-YAGMUR|KC-MEVSIM|Kapalıçarşı|MEVSIM-CEPHE' /Users/bekirurazonturk/.codex/memories/MEMORY.md | head -20" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-serit
+ succeeded in 0ms:
+965:- build 12, build 13, Byzantion, Arkadaşlar, Kapalıçarşı, kış kıyafeti, pijama, yağmurluk, uçuş kareleri, 564129e, cebcb62
+1013:- Byzantion, Martı Kaptı, Çayı Dökmeden, Sarnıç, vapur jetonu, gri kutu, Ada, Arda, 8788df3, 2685c24, f0a2153, Kapalıçarşı çatıları
+1020:- After trying Martı Kaptı, the user selected “Fikir sarmadı” and asked whether the idea adds excitement; they proposed picking up an object in the air to switch suddenly to Kapalıçarşı rooftops and requested a drawing and similar creative ideas. Later, after a phone trial of the rooftop section, the user disliked it and chose “Evet, kapat”; completion of the requested disable was not observed. [Task 4] [skysight memory]
+1024:- On November 30 the user requested moving jumps across weather and outfit states and chose six flight frames each for winter clothes and nighttime pajamas. Claude reported raincoat, winter and pajama animation changes and build 12 uploaded with Kapalıçarşı scenery; mud and special-day hat remained static. Later Claude reported build 12 Testing in Arkadaşlar with notifications, but no phone test. Build 13 added mud and special-day-hat flight frames; simulator testing was reported, with winter scarf missing and a rain cap brim visible beneath the hat. Upload and Apple processing were reported; user approved adding it to Arkadaşlar, but the last visible build-selection dialog did not establish completion or phone testing. Verify App Store Connect and both phones. [Task 3] [skysight memory]
+1030:- Ada and Arda favored Çayı Dökmeden, a tea-glass landing choice that preserves jump physics and does not end the run on a spill. A later report said five of seven editors favored Martı Kaptı, with Sarnıç second; the user approved a two-day gray-box test. Proposed test: simple boxes, two slow buoys, reachability proof and phone assessment of unfair falls. Claude later reported the gray-box installed on phone and pushed as `2685c24`; simulator observed pickup, seagull transport, ship/container landings and scoring, and a script found no unreachable surface pairs in 40 ship sections. The user reported simit was hard to collect and the seagull did not pick up the character once collected. Claude subsequently reported v2 (`f0a2153`), three fixes, a larger simit and wider contact area; follow-up phone results were not observed. Moving-boat landing was not visually observed in simulator despite script reachability. Separate TestFlight 1.0.0 (7) is not evidence this prototype was uploaded. Later Kapalıçarşı art was generated and integration and phone installation reported; the user disliked the phone recording and requested disabling the section. The reported reachability test covered 2,000 surface pairs, but the section resembled the existing tower layout, fog obscured scenery, and the transition failed to convey arrival. The disable was in progress, not confirmed; inspect current code and device state. [Task 4] [skysight memory]
+1305:- MEVSIM-CEPHE-2026-11-24, shared/MEVSIM-CEPHE-preview, 12 cephe, halı desenleri, sonbahar, karsız kış
+1317:- `MEVSIM-CEPHE-2026-11-24` covers 12 snow-free winter and 12 autumn cells. Claude later reported 24 facades integrated, simulator-checked, installed on phone and pushed as `ce57b08`; larger asset performance was unmeasured. The user’s phone video then showed cat inconsistencies and a rug in snow, and they approved a 16-drawing correction. Follow-up atlas/background work and Worklet and crow tests were reported; type check, simulator verification and the requested phone build/install were not evidenced as complete. Check `frontend/ai_review_evidence/TUTARLILIK-2026-11-24/DENETIM-LISTESI.md` and current state. [Task 2] [skysight memory]
+
+exec
+/bin/zsh -lc 'ls -la && file kaynak-serit.png ref.jpg && git status --short -- .' in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-serit
+ succeeded in 0ms:
+total 5424
+drwxr-xr-x@ 6 bekirurazonturk  staff      192 Dec  6 14:52 .
+drwxr-xr-x@ 8 bekirurazonturk  staff      256 Dec  6 14:52 ..
+-rw-r--r--@ 1 bekirurazonturk  staff     2101 Dec  6 14:52 codex.log
+-rw-r--r--@ 1 bekirurazonturk  staff  2168738 Dec  6 14:52 kaynak-serit.png
+-rw-r--r--@ 1 bekirurazonturk  staff   595800 Dec  6 14:52 ref.jpg
+-rw-r--r--@ 1 bekirurazonturk  staff     1276 Dec  6 14:52 soru.md
+kaynak-serit.png: PNG image data, 2172 x 724, 8-bit/color RGBA, non-interlaced
+ref.jpg:          JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 941x1672, components 3
+?? ./
+
+exec
+/bin/zsh -lc "file /Users/bekirurazonturk/.codex/generated_images/01a24b32-7f9e-7990-832e-0844fa88a7c5/exec-0035c286-55cb-49a4-abd4-02be51eace21.png && python3 -c 'from PIL import Image; import numpy; print(\"PIL + NumPy\")'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-serit
+ succeeded in 100ms:
+/Users/bekirurazonturk/.codex/generated_images/01a24b32-7f9e-7990-832e-0844fa88a7c5/exec-0035c286-55cb-49a4-abd4-02be51eace21.png: PNG image data, 2172 x 724, 8-bit/color RGBA, non-interlaced
+PIL + NumPy
+
+exec
+/bin/zsh -lc "cp -n /Users/bekirurazonturk/.codex/generated_images/01a24b32-7f9e-7990-832e-0844fa88a7c5/exec-0035c286-55cb-49a4-abd4-02be51eace21.png sonuc.png && python3 - <<'PY'
+from PIL import Image
+import numpy as np
+
+source, result = (np.asarray(Image.open(name).getchannel(\"A\")) for name in (\"kaynak-serit.png\", \"sonuc.png\"))
+assert result.shape == (724, 2172)
+for label, alpha in ((\"source\", source), (\"result\", result)):
+    occupied = np.argwhere(alpha > 0)
+    print(label, \"transparent pixels\", np.count_nonzero(alpha == 0), \"first visible row\", occupied[:, 0].min(), \"nonzero alpha above row 200\", np.count_nonzero(alpha[:200]))
+    print(\"corner alpha\", alpha[0, 0], alpha[0, -1])
+source_shape, result_shape = source >= 128, result >= 128
+print(\"silhouette IoU\", np.count_nonzero(source_shape & result_shape) / np.count_nonzero(source_shape | result_shape))
+print(\"result pixels outside source, alpha >= 128\", np.count_nonzero(result_shape & ~source_shape))
+for label, alpha in ((\"source\", source), (\"result\", result)):
+    print(label, \"alpha bounds\", Image.fromarray(alpha).getbbox())
+PY
+file sonuc.png" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-serit
+ succeeded in 85ms:
+source transparent pixels 656004 first visible row 7 nonzero alpha above row 200 23097
+corner alpha 0 0
+result transparent pixels 665681 first visible row 19 nonzero alpha above row 200 2475
+corner alpha 0 0
+silhouette IoU 0.980635141274961
+result pixels outside source, alpha >= 128 15752
+source alpha bounds (0, 7, 2166, 724)
+result alpha bounds (0, 19, 2154, 724)
+sonuc.png: PNG image data, 2172 x 724, 8-bit/color RGBA, non-interlaced
+
+codex
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-serit/sonuc.png) · 2172×724 · RGBA · Sorun var: Çatı silueti yer yer kaymış, üst alanda az sayıda yarı saydam piksel kalmış ve kedi ile kuşlar kaybolmuş.
+tokens used
+26.340
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-serit/sonuc.png) · 2172×724 · RGBA · Sorun var: Çatı silueti yer yer kaymış, üst alanda az sayıda yarı saydam piksel kalmış ve kedi ile kuşlar kaybolmuş.

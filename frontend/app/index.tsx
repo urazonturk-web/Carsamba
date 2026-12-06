@@ -566,9 +566,12 @@ const CARSI_UZAK = require("@/assets/environment/carsi/uzak.jpg"); // 2172×724
 const CARSI_SERIT = require("@/assets/environment/carsi/serit.png"); // 2172×724, şeffaf üst
 // KC-KAR (2026-12-06, kullanıcı "Kabul, bağla"; Kıvılcım 2 çağrı, ai_review_evidence/KC-KAR-2026-12-06/).
 // Arka plan mevsim kuralı: Kapalıçarşı katmanlarının hava/mevsim sürümleri. Seçim bgVariant ile (boğaz arka planıyla aynı).
-// Sürümü olmayan hâlde asıl görsel kalır; kış, sonbahar, yağmur sürümleri sırada.
+// KC-MEVSIM (2026-12-06, "Kabul, bağla"; Kıvılcım 6 çağrı, ai_review_evidence/KC-MEVSIM-2026-12-06/): kış, sonbahar, yağmur.
 const KC_VARIANTS: Partial<Record<"kar" | "kis" | "sonbahar" | "yagmur", { uzak: number; serit: number }>> = {
   kar: { uzak: require("@/assets/environment/carsi/uzak-kar.jpg"), serit: require("@/assets/environment/carsi/serit-kar.png") },
+  kis: { uzak: require("@/assets/environment/carsi/uzak-kis.jpg"), serit: require("@/assets/environment/carsi/serit-kis.png") },
+  sonbahar: { uzak: require("@/assets/environment/carsi/uzak-sonbahar.jpg"), serit: require("@/assets/environment/carsi/serit-sonbahar.png") },
+  yagmur: { uzak: require("@/assets/environment/carsi/uzak-yagmur.jpg"), serit: require("@/assets/environment/carsi/serit-yagmur.png") },
 };
 // Parçalar: yürünen satır (ust) ve o satırdaki opak aralık (x0..x1) parcalar.json'dan; kubbe omzu (64), geçit ızgarası (110), ışıklık camı (8).
 const CARSI_PARCA = [
