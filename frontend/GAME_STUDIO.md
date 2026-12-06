@@ -2390,3 +2390,4 @@ TESLIM_HAZIR: SES-ORNEK-OYUNLAR — "Sesiyle bağlayan oyunlar" raporu (reports/
 TESLIM_HAZIR: TAM-ISABET-SES — ElevenLabs A3 (iki yükselen nota) tam isabet serisi oyuna bağlandı (sfx.ts TAM_SES_ON, assets/sounds/tam); cihazda kullanıcı dinlemesi bekleniyor.
 TESLIM_HAZIR: TESTFLIGHT-27 — A3 tam isabet sesiyle build 27 Arkadaşlar grubunda (Testing); kullanıcının telefonda dinlemesi bekleniyor.
 TESLIM_HAZIR: TAM-ISABET-TIK — tam isabet sesine kuru tahta tık eklendi (assets/sounds/tam, kullanıcı seçimi "A tık"); yeni TestFlight derlemesi için kullanıcı kararı bekleniyor.
+TESLIM_HAZIR: TESTFLIGHT-28 — tahta tıklı tam isabet sesiyle build 28 TestFlight'a yüklendi; Arkadaşlar grubuna ekleme için kullanıcı onayı bekleniyor.
