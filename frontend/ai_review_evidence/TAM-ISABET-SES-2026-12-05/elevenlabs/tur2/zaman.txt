@@ -1,0 +1,7 @@
+1) B-tahta-tik-1  0:00
+2) E-keman-1  0:05
+3) A-iki-nota-3  0:10
+4) F-tel-yildizli-1  0:15
+5) F-tel-yildizli-2  0:20
+6) F-tel-yildizli-3  0:25
+7) F-tel-yildizli-4  0:30

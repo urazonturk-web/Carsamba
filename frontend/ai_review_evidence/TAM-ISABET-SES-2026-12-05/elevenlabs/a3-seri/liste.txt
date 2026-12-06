@@ -1,0 +1,8 @@
+file 'adim_1.wav'
+file 'adim_2.wav'
+file 'adim_3.wav'
+file 'adim_4.wav'
+file 'adim_5.wav'
+file 'adim_6.wav'
+file 'adim_7.wav'
+file 'adim_8.wav'

@@ -3656,3 +3656,12 @@ Asset teslimi:
 4. **Risk** — Telefonda dinlenmedi. Simülatörde yalnız paketin açıldığı ve oyunun çalıştığı görüldü (ses duyulamıyor). `tam-merdiven-ornek.m4a` oyun dosyalarından kurulmuş bir dinleme örneğidir, cihaz kaydı değildir. 8 ek oynatıcı açılış yükünü biraz artırır.
 
 EVIDENCE: `ai_review_evidence/TAM-ISABET-SES-2026-12-05/` — uretim/tam_ses.py, tam-merdiven-ornek.m4a.
+
+## TAM-ISABET-SES A3 bağlandı — 2026-12-06
+TASK: Kullanıcının kabul ettiği tam isabet sesini ("5'e kadar, sonra sabit") oyuna bağlamak.
+CHANGED: `src/game/sfx.ts` (TAM_SES_ON = true, tam_* ses düzeyi 0.5 → 0.7, açıklama), `assets/sounds/tam/tam-1..8.wav` değiştirildi.
+- **Dosya:** ElevenLabs Sound Effects "iki yükselen pizzicato notası" 3. varyant (A3), `ai_review_evidence/TAM-ISABET-SES-2026-12-05/elevenlabs/A-iki-nota-3.mp3`. Kırpma `kisa/A-iki-nota-3.wav` → `a3-seri/a3-kisa.wav` (0,55 sn, 0,38 sn'den itibaren 0,17 sn sönüm, 180 Hz yüksek geçiren). Basamaklar `a3-seri/tam_1..8.wav` → `assets/sounds/tam/tam-1..8.wav` (80 ms ön gecikme, loudnorm −16 LUFS / TP −1,5).
+- **Ölçü/pivot:** 44,1 kHz mono 16 bit WAV, her biri ~0,63 sn (80 ms boşluk + 0,55 sn). Perde: +0/+2/+4/+5/+7 yarım ton (asetrate+atempo, süre korunur), 6–8 = +7 (Gemini 2. tur önerisi, kullanıcı seçimi). Pivot yok (ses).
+- **Katman:** `app/index.tsx` iniş anında `playTam(tamSeriRef.current)` çağırır (perfect > 0); "tak" (land, 0.7) ile aynı anda tetiklenir, 80 ms ön gecikme sayesinde tak'ın üstüne biner. Her tam_* için tek oynatıcı (havuz yok). Seri ıskada sıfırlanır.
+- **Risk:** Cihazda/simülatörde dinlenmedi; doğrulama yalnız ffmpeg ile oyun karışımının çevrimdışı çıktısı (`a3-seri/oyundaki-seri.mp3`). Hızlı art arda tam isabette aynı basamak (6–8) tek oynatıcıda yeniden başlar; 1,1 sn'den kısa aralıkta önceki ses kesilebilir. tsc: değişiklik yeni hata eklemedi (theme.ts'teki 4 hata önceden var).
+EVIDENCE: Gemini 1. tur (28 ses) ve 2. tur (7 finalist, A3 kazanan) değerlendirmeleri; dinleme sayfası https://claude.ai/artifact/7rZnpTnaMrFhRYUemBJhfb
