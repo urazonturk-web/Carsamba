@@ -2389,3 +2389,4 @@ TESLIM_HAZIR: TAM-ISABET-SES-RED — ting ve v2 adayları (tavla pulu, zar, amca
 TESLIM_HAZIR: SES-ORNEK-OYUNLAR — "Sesiyle bağlayan oyunlar" raporu (reports/Sesiyle bağlayan oyunlar.md, notlar research_notes/Sesiyle bağlayan oyunlar/); SAO 18 aday reddedildi, kullanıcı kulak testi bekleniyor.
 TESLIM_HAZIR: TAM-ISABET-SES — ElevenLabs A3 (iki yükselen nota) tam isabet serisi oyuna bağlandı (sfx.ts TAM_SES_ON, assets/sounds/tam); cihazda kullanıcı dinlemesi bekleniyor.
 TESLIM_HAZIR: TESTFLIGHT-27 — A3 tam isabet sesiyle build 27 Arkadaşlar grubunda (Testing); kullanıcının telefonda dinlemesi bekleniyor.
+TESLIM_HAZIR: TAM-ISABET-TIK — tam isabet sesine kuru tahta tık eklendi (assets/sounds/tam, kullanıcı seçimi "A tık"); yeni TestFlight derlemesi için kullanıcı kararı bekleniyor.

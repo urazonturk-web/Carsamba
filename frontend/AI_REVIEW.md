@@ -3668,3 +3668,10 @@ EVIDENCE: Gemini 1. tur (28 ses) ve 2. tur (7 finalist, A3 kazanan) değerlendir
 
 ## TESTFLIGHT-27 — 2026-12-06
 Build 27 (A3 tam isabet ses serisi açık) arşivlendi, yüklendi (EXPORT SUCCEEDED) ve kullanıcı onayıyla Arkadaşlar grubuna eklendi (durum: Testing). Paket doğrulaması: arşivdeki assets/sounds/tam/tam-1.wav SHA-256 öneki depodaki yeni dosyayla aynı (19ed3794addffa9b). Cihazda dinlenmedi.
+
+## TAM-ISABET-SES tahta tık — 2026-12-06
+TASK: Gemini ve GPT'nin ortak önerisi; kullanıcı "A tık" seçti.
+- **Dosya:** `ai_review_evidence/TAM-ISABET-SES-2026-12-05/elevenlabs/a3-tik/tik-sentez.wav` (Python ile sentez: 620/1150/2480 Hz sönümlü sinüs + 2 ms gürültü vuruşu, 60 ms). `assets/sounds/tam/tam-1..8.wav` = önceki A3 basamakları + tık (0.55 kat, 78 ms gecikme, alimiter 0.95).
+- **Ölçü/pivot:** 44,1 kHz mono 16 bit, süreler değişmedi (~0,63 sn). Pivot yok (ses).
+- **Katman:** Değişmedi; `playTam` iniş anında, "tak" (land 0.7) ile aynı anda, 80 ms içinde tık + ilk nota.
+- **Risk:** Cihazda dinlenmedi; yalnız çevrimdışı karışım (`a3-tik/seri-sentez.mp3`). Karşılaştırma sayfası: https://claude.ai/artifact/Txqp5jwZuXmVubhCkceN7a. GPT ölçümü: telefonda ödül sesinin tak'a göre gecikmesi 60–220 ms oynuyor (dosyalarda sabit 80 ms; oynatıcı başlatma gecikmesi olabilir, doğrulanmadı).

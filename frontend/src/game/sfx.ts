@@ -21,6 +21,7 @@ const SOURCES = {
   // TAM İSABET MERDİVENİ (2026-12-06, kullanıcı: "5'e kadar, sonra sabit"): ElevenLabs A3 pizzicato iki yükselen nota,
   // 0,55 sn'ye kısaltıldı, 80 ms gecikmeyle "tak"ın üstüne biner. Basamaklar +0/+2/+4/+5/+7 yarım ton, 6-8 = +7 (sabit).
   // Seri bozulunca başa döner. Kaynak: ai_review_evidence/TAM-ISABET-SES-2026-12-05/elevenlabs/a3-seri
+  // 2026-12-06 kullanıcı: "A tık" — ilk notaya kuru tahta blok tık eklendi (a3-tik/tik-sentez.wav, 0.55 kat, 78 ms).
   tam_1: require("@/assets/sounds/tam/tam-1.wav"),
   tam_2: require("@/assets/sounds/tam/tam-2.wav"),
   tam_3: require("@/assets/sounds/tam/tam-3.wav"),
