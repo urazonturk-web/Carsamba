@@ -3725,3 +3725,9 @@ Kullanıcı: "Evet, build al". 1.0.0 (29) arşivlendi ve App Store Connect'e yü
   - Sis açılıp kapanırken (yaklaşık 1–2 sn) opaklık hâlâ ara değerlerde, o sırada ekran dışı çizim sürüyor.
   - Düşüş anındaki terlik, kırık cam ve sonuç kartı takılmasına dokunulmadı.
   - tsc: yalnız önceden var olan theme.ts hataları.
+
+## TESTFLIGHT-30 — 2026-12-07
+- Arşiv: ~/Library/Developer/Xcode/Archives/byzantion-30.xcarchive. CFBundleVersion 30. fener-sis-83.png .app içinde. Yükleme "Uploaded frontend / EXPORT SUCCEEDED".
+- İçerik: build 29 + sis kasılma düzeltmesi (c7e65a8).
+- Not: hermesvm dSYM uyarısı çıktı (yalnız sembol yüklemesi); yüklemeyi engellemedi.
+- Telefonda denenmedi.
