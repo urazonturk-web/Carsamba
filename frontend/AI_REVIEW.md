@@ -3695,3 +3695,13 @@ Kullanıcı: "Evet, 6 çağrı" → "Kabul, bağla". Kıvılcım (gpt-6.2-sol, h
 
 ## TESTFLIGHT-29 — 2026-12-06
 Kullanıcı: "Evet, build al". 1.0.0 (29) arşivlendi ve App Store Connect'e yüklendi (Apple işliyor). İçerik: build 28 + Kapalıçarşı arka planının kar, karsız kış, sonbahar, yağmur sürümleri. Arşiv doğrulaması: CFBundleVersion 29; .app içinde carsi/ altında 4 sürümün uzak/şerit dosyaları var; serit-yagmur.png SHA-256 öneki e29bb4ea37239926, depodakiyle aynı. Telefonda denenmedi. Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor.
+
+## KASILMA-2026-12-07 — oyun sonuna doğru takılma (kullanıcı videosu, build 29)
+- **Kaynak:** ScreenRecording_12-07-2026 13-08-23_1.MP4 (154 sn, iPhone, 60 fps kayıt). Kanıt kareleri: ai_review_evidence/KASILMA-2026-12-07/.
+- **Ölçüm (ffprobe kare zamanları):** 0–111 sn ve 144–153 sn arası saniyede 60 kare. Düşüşler: 112 sn 50, **113 sn 32**, 114–116 sn 49–58, 119 sn 51, 124 sn 48, **139–143 sn 48–53** kare/sn.
+- **Gözlem:** 112–113 sn: "Sis bastı!" bandı, düşüş, terlik ve kırık cam, ardından sonuç kartı. 119 ve 124 sn: yeni oyunda erken düşüş, terlik ve kırık cam. 139–143 sn: ikinci "Sis bastı!" bölümü, düşüş yok; yavaşlama sisin sürdüğü 4–5 saniye boyunca devam ediyor.
+- **Varsayım (doğrulanmadı):**
+  1. Sis kenar çizgisi (SIS_KENAR_ON, app/index.tsx ~5754): shadowRadius 14 ile çiziliyor, shadowPath yok ve genişliği her karede değişiyor. Bu, iOS'ta her karede ekran dışı gölge çizimine yol açar.
+  2. Sis katmanı: 8000 pt'lik görüntü 1,8 kata kadar büyütülüp saydamlıkla çiziliyor. Yağmurla aynı anda büyük bir alanı yeniden boyuyor.
+  3. Terlik ve kırık cam: düşüşte ilk kez çizilen büyük görseller ve sonuç kartının açılması kısa bir takılmaya yol açıyor.
+- **Not:** Fizik, kamera ve kod değişmedi. Cihazda profil alınmadı.
