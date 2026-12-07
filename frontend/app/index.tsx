@@ -65,7 +65,7 @@ import { ARA_KARE_ON, SAYFA_ON, GOVDE_ACI, TELAFI_MAX, TELAFI_SONUM, YUZ_DX, YUZ
 import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_DALGA, SUZUL_NEFES, SUZUL_HZ } from "../src/game/hareket";
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
-import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, FENER_OPAK, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
+import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
 import { TerlikFirlat, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS } from "../src/game/TerlikFirlat";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, IPUCU_KISA, HIZLI_TEKRAR_MS, DUSUS_YAZI_ON } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
@@ -3958,6 +3958,8 @@ export default function Game() {
     if (FENER_ON) {
       const sis = fenerAktif(lastLandedId.value) ? 1 : 0;
       fenerOp.value += (sis - fenerOp.value) * Math.min(1, dt * 2.5);
+      // KASILMA-2026-12-07: uçlara oturt; 1'in altındaki opaklık iOS'ta her karede ekran dışı çizim açar.
+      if (fenerOp.value > 0.995) fenerOp.value = 1; else if (fenerOp.value < 0.005) fenerOp.value = 0;
       const c = phase.value === PHASE.CHARGING ? charge.value : phase.value === PHASE.AIRBORNE ? releasedCharge.value : 0;
       const hedefS = FENER_MIN + (FENER_MAX - FENER_MIN) * Math.max(0, Math.min(1, c));
       // Kızarma hızlı açılır, inince yavaş söner.
@@ -4866,7 +4868,7 @@ export default function Game() {
     const cx = px.value + HAREKET_FEET_DX;
     const cy = py.value + PH / 2 - FART_CHAR_H * 0.75;
     return {
-      opacity: op * FENER_OPAK,
+      opacity: op, // FENER_OPAK görsele gömülü (fener-sis-83.png)
       transform: [{ translateX: cx - FENER_BOY / 2 }, { translateY: cy - FENER_BOY / 2 }, { scale: fenerS.value }],
     };
   });
@@ -4875,7 +4877,7 @@ export default function Game() {
     const op = fenerOp.value;
     const t = SIS_KENAR_ON && op > 0.02 && phase.value !== PHASE.AIRBORNE ? platformById(platforms.value, standingPlatformId.value + 1) : null;
     if (!t) return { opacity: 0, width: 1, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
-    return { opacity: op * 0.85, width: t.width, transform: [{ translateX: t.x }, { translateY: t.topY - SIS_KENAR_H / 2 }] };
+    return { opacity: op, width: t.width, transform: [{ translateX: t.x }, { translateY: t.topY - SIS_KENAR_H / 2 }] };
   });
   // EDITOR-DUZELTME-2: ŞARJ ÇUBUĞU. Basılı tutarken Amca'nın solunda kalın, konturlu dikey dolum çubuğu.
   // Yalnız çizim: charge.value okunur, şarj hesabı/zıplama değişmez. Dünya birimi (kamera 0,40 → ekranda ~14×85 pt).
@@ -5752,8 +5754,13 @@ export default function Game() {
           </Animated.View>
         )}
         {FENER_ON && SIS_KENAR_ON && (
-          <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, height: SIS_KENAR_H, borderRadius: SIS_KENAR_H / 2,
-            backgroundColor: "#ffc56b", shadowColor: "#ffb347", shadowOpacity: 0.9, shadowRadius: 14, shadowOffset: { width: 0, height: 0 } }, sisKenarStyle]} />
+          // KASILMA-2026-12-07: gölge (shadowRadius 14, yolsuz, genişliği değişen) her karede ekran dışı çiziliyordu.
+          // Yerine iki saydam katmanlı sahte parıltı; 0,85 çarpanı renklere gömülü.
+          <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, height: SIS_KENAR_H }, sisKenarStyle]}>
+            <View style={{ position: "absolute", left: -14, right: -14, top: -9, bottom: -9, borderRadius: SIS_KENAR_H / 2 + 9, backgroundColor: "rgba(255,179,71,0.22)" }} />
+            <View style={{ position: "absolute", left: -6, right: -6, top: -4, bottom: -4, borderRadius: SIS_KENAR_H / 2 + 4, backgroundColor: "rgba(255,179,71,0.38)" }} />
+            <View style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, borderRadius: SIS_KENAR_H / 2, backgroundColor: "rgba(255,197,107,0.85)" }} />
+          </Animated.View>
         )}
         {/* EDITOR-DUZELTME-2: şarj çubuğu sisin üstünde (sisli bölümde de görünür). */}
         {SARJ_CUBUK_ON && (

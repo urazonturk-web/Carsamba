@@ -24,7 +24,9 @@ export const FENER_MIN = 0.45;
 // yalnız üstte okunuyordu. Tam şarjda açık ~130 pt, sis ~340 pt'de tam; kuleler halka dışında kaybolur.
 // Sis görselinin en koyu yeri %90 opak: bir sonraki çatının kenarı çok hafif seçilir.
 export const FENER_MAX = 1.8;
-export const FENER_KAYNAK = require("@/assets/environment/fener-sis.png");
+// KASILMA-2026-12-07: FENER_OPAK (0,83) PNG alfasına gömüldü (fener-sis-83.png). Görünüm aynı; katman
+// opaklığı sabit sisde tam 1 kalır ve iOS'ta her karede ekran dışı grup-opaklık geçişi açılmaz.
+export const FENER_KAYNAK = require("@/assets/environment/fener-sis-83.png");
 // EDITOR-DUZELTME (2026-12-03): kural bildirimleri ≤6 kelime.
 // EDITOR-DUZELTME-2: emoji (🌫️) iPhone'da boş kare çiziliyordu; kaldırıldı. Kural bandı başlık + alt satır.
 export const FENER_BASLIK = "Sis bastı!";

@@ -3705,3 +3705,23 @@ Kullanıcı: "Evet, build al". 1.0.0 (29) arşivlendi ve App Store Connect'e yü
   2. Sis katmanı: 8000 pt'lik görüntü 1,8 kata kadar büyütülüp saydamlıkla çiziliyor. Yağmurla aynı anda büyük bir alanı yeniden boyuyor.
   3. Terlik ve kırık cam: düşüşte ilk kez çizilen büyük görseller ve sonuç kartının açılması kısa bir takılmaya yol açıyor.
 - **Not:** Fizik, kamera ve kod değişmedi. Cihazda profil alınmadı.
+
+## KASILMA-DUZELTME-2026-12-07 — sis katmanı ve kenar ışığı hafifletildi (kullanıcı "Evet, düzelt")
+- **Dosya:**
+  - Yeni dosya assets/environment/fener-sis-83.png: fener-sis.png'nin alfası ×0,83 ile çarpıldı. 1024², 16 KB.
+  - src/game/fener.ts: FENER_KAYNAK artık yeni dosyayı gösteriyor.
+  - app/index.tsx: fenerOp, 0,995'in üstünde 1'e, 0,005'in altında 0'a oturtuluyor. fenerStyle opaklığı `op`. Sis kenarındaki shadowRadius 14 gölgesi kaldırıldı; yerine 3 iç içe yarı saydam View var (0,85 çarpanı renklerde).
+- **Ölçü/pivot:** Değişmedi. Sis 8000 pt, ışık ölçeği 0,45–1,8, kenar yüksekliği 10 pt.
+- **Katman:** Değişmedi: sis amcanın üstünde, kenar ışığı sisin üstünde, şarj çubuğu en üstte.
+- **Gerekçe (varsayım, cihazda doğrulanmadı):**
+  - iOS'ta alt katmanı olan bir görünüm 1'in altında opaklıkla çizilirse her karede ekran dışı grup çizimi açılır. Eski sis sürekli 0,83 opaklıktaydı ve ekranın tamamını kaplıyordu.
+  - Yolu tanımlanmamış gölge de her karede ekran dışı çizilir; genişliği de her karede değişiyordu.
+  - Yeni hâlde sabit sisde opaklık tam 1 ve kenar ışığında gölge yok.
+- **Simülatör:**
+  - FENER_TEST geçici olarak açıldı (ilk kulelerde sis), Release derlendi, sonra kapatıldı.
+  - Eski ve yeni sürüm görünüşü karşılaştırıldı: sis karanlığı aynı, kenar ışığı yumuşak gölge yerine katmanlı parıltı (sim-sis-eski.png, sim-sis-yeni.png).
+  - Simülatör eski sürümde de 60,0 fps verdi (6,55 sn, 394 kare). Mac ekran kartı farkı göstermiyor; **kazanç ancak telefonda ölçülebilir.**
+- **Risk:**
+  - Sis açılıp kapanırken (yaklaşık 1–2 sn) opaklık hâlâ ara değerlerde, o sırada ekran dışı çizim sürüyor.
+  - Düşüş anındaki terlik, kırık cam ve sonuç kartı takılmasına dokunulmadı.
+  - tsc: yalnız önceden var olan theme.ts hataları.

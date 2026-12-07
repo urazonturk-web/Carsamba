@@ -2398,3 +2398,4 @@ TESLIM_HAZIR: KC-MEVSIM-2026-12-06 — Kapalıçarşı karsız kış, sonbahar, 
 TESLIM_HAZIR: TESTFLIGHT-29-2026-12-06 — TestFlight 1.0.0 (29) yüklendi (Kapalıçarşı 4 mevsim/hava sürümü; arşivde dosyalar doğrulandı); Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor. Sonraki yükleme build 30.
 TESLIM_HAZIR: TESTFLIGHT-29-ARKADASLAR-2026-12-06 — build 29 Arkadaşlar grubuna eklendi (kullanıcı "Evet, ekle"); durum Testing, test notu: Kapalıçarşı arka planı mevsime göre değişiyor; cihaz denemesi kullanıcıda.
 TESLIM_HAZIR: KASILMA-2026-12-07 — video incelendi: takılma sis bölümünde (48–53 fps) ve düşüş/terlik anında (113 sn 32 fps); olası neden sis kenar gölgesi + büyük sis katmanı (doğrulanmadı); düzeltme için kullanıcı kararı bekleniyor.
+TESLIM_HAZIR: KASILMA-DUZELTME-2026-12-07 — sis opaklığı görsele gömüldü (fener-sis-83.png) + kenar ışığı gölgesiz; simülatörde görünüş aynı, fps farkı simülatörde ölçülemedi; telefonda deneme için build 30 kararı bekleniyor.
