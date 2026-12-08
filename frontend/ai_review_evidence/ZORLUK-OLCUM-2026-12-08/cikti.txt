@@ -1,0 +1,7 @@
+W=402 pt, tohum=300 (pencere: ilk 60 tohum), kule 1..75, maxChargeDuration=0.45s, DURAK_SEFER=true
+aralık | ort.boşluk | ort.|Δy| | dar% | ort.genişlik | pencere ms medyan / p10 | ulaşılamaz
+ 1-14 |        201 |       78 |    0 |           84 |     75 / 65   | 0
+15-29 |        215 |       94 |    0 |           76 |     70 / 55   | 0
+30-44 |        210 |       89 |   19 |           68 |     68 / 52   | 0
+45-59 |        203 |       85 |   25 |           66 |     68 / 52   | 0
+60-75 |        196 |       79 |   29 |           64 |     68 / 52   | 0

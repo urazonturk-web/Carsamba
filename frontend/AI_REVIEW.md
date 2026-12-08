@@ -3781,3 +3781,20 @@ CHANGED: ios/ CURRENT_PROJECT_VERSION 31→32 (2 yer), Info.plist CFBundleVersio
 EVIDENCE: archive ~/Library/Developer/Xcode/Archives/byzantion-32.xcarchive (CFBundleVersion 32), REHBER_OTO=false, DUKKAN_TEST=false; export "Uploaded frontend", EXPORT SUCCEEDED.
 OPEN_ISSUES: App Store Connect işlemesi ve Arkadaşlar grubuna ekleme ayrı onay ister. Cihazda doğrulanmadı.
 NEXT: Arkadaşlar grubuna ekleme kullanıcı isterse. Sonraki yükleme build 33.
+
+## PAKET-B-2026-12-08 — sis kenar çizgisi ve zorluk ölçümü
+TASK: Kullanıcı: "paket b den gidelim" (tur 7 öneri sunumu, Paket B: sis kuralı, terlik yeniden çizimi, gök, zorluk).
+CHANGED:
+- app/index.tsx sisKenarStyle: sıradaki çatının sarı kenar çizgisi yalnız PHASE.CHARGING'de (önce uçuş dışında hep yanıyordu). Opaklık 0/1; fizik, kamera, puan, kule üretimi değişmedi.
+- ai_review_evidence/ZORLUK-OLCUM-2026-12-08/sim_zorluk_egrisi.cjs (yeni, kod değil): gerçek config/stops/jump/landing/procedural-course export'larıyla.
+EVIDENCE:
+- Gözlem (simülatör, iPhone 17, Release, otomatik pilot; bayraklar geri alındı): 17–20 sisinde bekleyişte çizgi yok (PAKET-B-SIS-2026-12-08/sis-bekleyis-cizgisiz.jpg). Bekleyişte sıradaki çatılar yine silik seçiliyor; şarjda ışık hızla büyüyüp çevreyi açıyor. Pilotun şarjı kısa, 10 fps karede şarj anındaki çizgi yakalanmadı.
+- Simülasyon (W=402, 300 tohum, pencere ilk 60 tohum; Amca önceki kulenin ortasından zıplar varsayımı; zar kuralları hariç), cikti.txt:
+  1-14: boşluk 201, |Δy| 78, dar %0, genişlik 84, pencere medyan 75 ms (p10 65)
+  15-29: 215 / 94 / %0 / 76 / 70 (55)
+  30-44: 210 / 89 / %19 / 68 / 68 (52)
+  45-59: 203 / 85 / %25 / 66 / 68 (52)
+  60-75: 196 / 79 / %29 / 64 / 68 (52)
+  Ulaşılamayan kule 0. Sonuç: boşluk ve yükseklik farkı kule sayısıyla artmıyor (gapLate'in artışı reachableGap tavanında kırpılıyor); artış yalnız dar kule oranı ve genişlikte; iniş penceresi 30. kuleden sonra 68 ms'de sabit (DIFFICULTY_CAP_STOP=4 → 60. kulede t=1, ama pencere 30'dan sonra değişmiyor).
+OPEN_ISSUES: Sisin görüşü gerçekten kapatması daha koyu sis/küçük ışık ister; tur 4'te kullanıcı tersini istemişti (SIS-DUZELTME) — karar kullanıcıda. Zorluk değişikliği çekirdek (config/procedural-course) — kullanıcı onayı ve yeni ölçüm gerekir. Terlik yeniden çizimi Kıvılcım çağrısı onayı bekliyor. Gök değişimi SKY_TINTS renk tonu (kod), yeni görsel gerekmiyor. Cihazda doğrulanmadı.
+NEXT: Kullanıcı kararları: sis koyuluğu, zorluk seçeneği, terlik Kıvılcım istemi.

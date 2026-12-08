@@ -4877,7 +4877,9 @@ export default function Game() {
   // SIS-DUZELTME: sıradaki çatının üst kenarı sisin üstünde ince sıcak çizgiyle seçilir (yalnız çizim).
   const sisKenarStyle = useAnimatedStyle(() => {
     const op = fenerOp.value;
-    const t = SIS_KENAR_ON && op > 0.02 && phase.value !== PHASE.AIRBORNE ? platformById(platforms.value, standingPlatformId.value + 1) : null;
+    // PAKET-B SIS (2026-12-08, editör tur 7 oynanış: "sis zorlaştırmıyor, çizgi hedefi hep gösteriyor"; kullanıcı: "paket b den gidelim"):
+    // kenar çizgisi yalnız basılı tutarken (şarjda) yanar. Bekleyişte çatı sisin içinde silik seçilir (FENER_MIN ışığı aynı).
+    const t = SIS_KENAR_ON && op > 0.02 && phase.value === PHASE.CHARGING ? platformById(platforms.value, standingPlatformId.value + 1) : null;
     if (!t) return { opacity: 0, width: 1, transform: [{ translateX: -99999 }, { translateY: -99999 }] };
     return { opacity: op, width: t.width, transform: [{ translateX: t.x }, { translateY: t.topY - SIS_KENAR_H / 2 }] };
   });

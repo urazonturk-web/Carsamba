@@ -2408,3 +2408,4 @@ TESLIM_HAZIR: EDITOR-TUR7-DUZELTME-2026-12-08 — bitiş kartında çatlak kart�
 TESLIM_HAZIR: TESTFLIGHT-32-2026-12-08 — build 32 TestFlight'a yüklendi (çatlak ve Harem düzeltmesi); Arkadaşlar grubuna ekleme kullanıcı kararı bekliyor. Sonraki yükleme build 33.
 TESLIM_HAZIR: TESTFLIGHT-32-ARKADASLAR-2026-12-08 — build 32 Arkadaşlar grubunda (Testing, test notu Türkçe).
 TESLIM_HAZIR: PUAN-ONERI-SUNUMU-2026-12-08 — tur 7 bulgularından 6 öneri ve 3 paketlik sıra, sunum: https://claude.ai/artifact/KS7bLXvCBJ849igBzbj2Md; Paket A'ya başlama kararı kullanıcıda.
+TESLIM_HAZIR: PAKET-B-1-2026-12-08 — sis kenar çizgisi yalnız şarjda; zorluk ölçümü ai_review_evidence/ZORLUK-OLCUM-2026-12-08/; bekleyen kullanıcı kararları: sis koyuluğu, zorluk seçeneği, terlik Kıvılcım istemi.
