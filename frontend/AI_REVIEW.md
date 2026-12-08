@@ -3798,3 +3798,14 @@ EVIDENCE:
   Ulaşılamayan kule 0. Sonuç: boşluk ve yükseklik farkı kule sayısıyla artmıyor (gapLate'in artışı reachableGap tavanında kırpılıyor); artış yalnız dar kule oranı ve genişlikte; iniş penceresi 30. kuleden sonra 68 ms'de sabit (DIFFICULTY_CAP_STOP=4 → 60. kulede t=1, ama pencere 30'dan sonra değişmiyor).
 OPEN_ISSUES: Sisin görüşü gerçekten kapatması daha koyu sis/küçük ışık ister; tur 4'te kullanıcı tersini istemişti (SIS-DUZELTME) — karar kullanıcıda. Zorluk değişikliği çekirdek (config/procedural-course) — kullanıcı onayı ve yeni ölçüm gerekir. Terlik yeniden çizimi Kıvılcım çağrısı onayı bekliyor. Gök değişimi SKY_TINTS renk tonu (kod), yeni görsel gerekmiyor. Cihazda doğrulanmadı.
 NEXT: Kullanıcı kararları: sis koyuluğu, zorluk seçeneği, terlik Kıvılcım istemi.
+
+## PAKET-B-2 — yeni sis örneği, yağmur bulutlu kule fikirleri, yükseklik farkı ölçümü — 2026-12-08
+TASK: kullanıcı isteği: sis tamamen değişsin (yer yer, yavaş akan, canlı); yağmur bulutlu kule için editörlerle fikir yürütülsün; yükseklik farkı artsın (önce ölçüm); terlik istemi gösterilsin.
+CHANGED: oyun kodu değişmedi (app/, src/game/ dokunulmadı). Yalnız kanıt dosyaları eklendi.
+EVIDENCE:
+- ai_review_evidence/YAGMURLU-KULE-SIS-2026-12-08/: BRIF.md, codex-fikir.md, claude-oynanis.md, claude-gorsel.md, claude-magaza.md, RAPOR.md.
+- sis-ornek/yeni-sis-ornek.mp4: oyun-09 karesi üstüne kodla üretilmiş 3 katman sis. Oyuna bağlı değil; masaüstü maket, cihaz değil.
+- YUKSEKLIK-OLCUM-2026-12-08/: simülasyon sonucu (gerçek kod, CONFIG yalnız betikte geçersiz kılındı). Şimdiki ortalama |Δy| 94'ten 79'a düşüyor (tavan 250'den 210'a iniyor). D seçeneği (heightVarLate 320): 108, 116, 125, 130; ulaşılamaz kule 0; 60–75'te pencere p10 39 ms.
+- TERLIK-ISTEM-2026-12-08/ISTEM.md: Kıvılcım istemi taslağı; çağrılmadı.
+OPEN_ISSUES: Claude editörleri bekleyiş karesini göremedi (yanlış klasör). Varsayım: zar kuralları simülasyonda yok.
+NEXT: kullanıcı kararları: yağmur kulesi fikri, sis yönü ve şarj ışığı, D seçeneği, terlik için Kıvılcım çağrısı.
