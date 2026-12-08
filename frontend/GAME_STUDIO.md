@@ -2403,3 +2403,4 @@ TESLIM_HAZIR: TESTFLIGHT-30-2026-12-07 — TestFlight 1.0.0 (30) yüklendi (sis 
 TESLIM_HAZIR: TESTFLIGHT-30-ARKADASLAR-2026-12-07 — build 30 Arkadaşlar grubuna eklendi (kullanıcı "Evet, ekle"); durum Testing; test notu: sis bölümü akıcılığı; telefonda kontrol kullanıcıda.
 TESLIM_HAZIR: KASILMA-DUSUS-2026-12-08 — düşüş anı: çatlak %65 görsele gömüldü, terlik/çatlak ön yüklemede, bitiş kartı gölgesiz/kırpmasız (sahte gölge); simülatörde görünüş doğru; telefonda deneme için build 31 kararı bekleniyor.
 TESLIM_HAZIR: TESTFLIGHT-31-2026-12-08 — TestFlight 1.0.0 (31) yüklendi ve Arkadaşlar grubunda (Testing); düşüş anı + sis kasılma düzeltmeleri; telefonda kontrol kullanıcıda. Sonraki yükleme build 32.
+TESLIM_HAZIR: EDITOR-INCELEME-TUR7-2026-12-08 — build 31 puanları ai_review_evidence/EDITOR-INCELEME-2026-12-08/RAPOR.md'de (ortalama 7,6; Codex 8,0); bitiş kartı çatlak katmanı ve Harem bildirimi çakışması düzeltme kararı kullanıcıda.
