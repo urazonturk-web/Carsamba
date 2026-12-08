@@ -66,7 +66,7 @@ import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_D
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
-import { TerlikFirlat, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
+import { TerlikFirlat, TerlikCatlakIz, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, IPUCU_KISA, HIZLI_TEKRAR_MS, DUSUS_YAZI_ON } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
 import { jumpVelocity, advanceFlight } from "../src/game/jump";
@@ -2401,7 +2401,8 @@ export default function Game() {
           gununHedefiRef.current = g2;
           setGununHedefi(g2);
           storage.setItem(GUNUN_HEDEFI_KEY, JSON.stringify(g2));
-          setTimeout(() => showToast(`🎯 Günün hedefi tamam! ${stopName(gh.stop)}`), 700);
+          // EDITOR-INCELEME-TUR7 (2026-12-08): bildirim durak bandının "Harem" başlığını kapatıyordu; bant kapandıktan sonra gelir.
+          setTimeout(() => showToast(`🎯 Günün hedefi tamam! ${stopName(gh.stop)}`), (finale ? 2600 : pier || foot ? 2000 : 1400) + 250);
         }
       } else if (!raceRef.current && !ara5Ref.current && after === 0 && landedId >= ILK_KEDI_KULE && landedId - towersCrossed < ILK_KEDI_KULE) {
         // 5. KULEDE ARA ÖDÜL: koşu başına bir kez küçük "ara durak" bandı (puan yok).
@@ -5991,6 +5992,7 @@ export default function Game() {
       {/* Game Over — KARTPOSTAL (2026-11-16) */}
       {/* EDITOR-DUZELTME: düşüş geri bildirimi (yalnız yazı; kart bundan sonra gelir) */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} />}
+      {TERLIK_FIRLAT_ON && terlik && gameOver && <TerlikCatlakIz key={`terlik-iz-${terlik.k}`} W={W} H={H} />}
       {fallMsg && gameOver && (
         <Animated.View key={`dusus-${fallMsg.k}`} entering={FadeIn.duration(140)} exiting={FadeOut.duration(220)} pointerEvents="none"
           style={[styles.fallMsgWrap, { left: Math.max(12, Math.min(W - 192, fallMsg.x - 90)), top: H * 0.62 }]}>

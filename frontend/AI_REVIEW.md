@@ -3765,3 +3765,12 @@ Kullanıcı: "Evet, build al". 1.0.0 (29) arşivlendi ve App Store Connect'e yü
 - İçerik: build 30 + düşüş anı kasılma düzeltmesi (0744cb5).
 - Arkadaşlar grubuna eklendi (kullanıcı "Arkadaşlar grubuna ekle"), durum Testing.
 - Telefonda denenmedi.
+
+## EDITOR-TUR7-DUZELTME — 2026-12-08
+TASK: Tur 7 editör bulguları (kullanıcı: "Evet, düzelt"): bitiş kartında cam çatlağı kartın üstünde (4/4); Harem durağında "Günün hedefi tamam!" bildirimi durak bandını kapatıyor (3/4).
+CHANGED:
+- src/game/TerlikFirlat.tsx: kart açıkken kalan %65 çatlak (catlak-cam-65.png) ana katmandan çıkarıldı; yeni `TerlikCatlakIz` bileşeni zIndex 31'de (goOverlay 32'nin arkası), TERLIK_KART_MS'de 300 ms'de belirir. Uçuş, çarpma, tam çatlak ve parlama zIndex 95'te aynen.
+- app/index.tsx: `TerlikCatlakIz` TerlikFirlat ile aynı koşulla çiziliyor. Günün hedefi bildirimi 700 ms yerine durak bandının süresi + 250 ms sonra (Harem için 1400+250 ms; iskele/köprü 2000, final 2600).
+EVIDENCE: ai_review_evidence/EDITOR-INCELEME-2026-12-08/duzeltme/ — bitis-karti-catlak-arkada.jpg (kart temiz, çatlak kenarlarda), harem-bant.jpg (Harem bandı ve kartpostal tek başına), harem-bildirim-sonra.jpg (bildirim bant kapandıktan sonra). iPhone 17 simülatörü, Release, otomatik pilot (bayraklar kaynakta geri alındı). tsc: yalnız eski theme.ts hataları.
+OPEN_ISSUES: Cihazda doğrulanmadı. Çatlak artık skor/HUD'un (zIndex 35) da arkasında; kart açılmadan önceki uçuş/çarpma anı değişmedi. Fizik, kamera, puan değişmedi.
+NEXT: TestFlight build 32 kullanıcı isterse.

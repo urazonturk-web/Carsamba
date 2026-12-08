@@ -33,7 +33,6 @@ const SIYRIL_MS = 160; // camda yapışık yavaş kayma
 export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: number }) {
   const t = useSharedValue(0); // 0..1 uçuş
   const cat = useSharedValue(0); // çatlak görünürlüğü
-  const cat65 = useSharedValue(0); // kart açıkken %65 (görsele gömülü) çatlak
   const sars = useSharedValue(0); // çarpma sarsıntısı (terlik + cam birlikte)
   const ez = useSharedValue(0); // çarpma ezilmesi 0..1..0
   const dus = useSharedValue(0); // çarptıktan sonra camdan sıyrılıp düşme
@@ -44,7 +43,6 @@ export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: n
     t.value = withTiming(1, { duration: TERLIK_UCUS_MS, easing: Easing.in(Easing.quad) });
     // Kart açılınca çatlak solar (kartın yazısı okunsun), ama cam kırık kalır.
     cat.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 30 }), withDelay(TERLIK_KART_MS - TERLIK_UCUS_MS - 30, withTiming(0, { duration: 300 }))));
-    cat65.value = withDelay(TERLIK_KART_MS, withTiming(1, { duration: 300 }));
     flas.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(0.5, { duration: 30 }), withTiming(0, { duration: 200 })));
     sars.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 40 }), withTiming(-0.7, { duration: 60 }), withTiming(0.4, { duration: 60 }), withTiming(0, { duration: 80 })));
     ez.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 35 }), withTiming(0, { duration: 90, easing: Easing.out(Easing.quad) })));
@@ -52,7 +50,7 @@ export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: n
       withTiming(0.03, { duration: SIYRIL_MS, easing: Easing.linear }),
       withTiming(1, { duration: 620, easing: Easing.in(Easing.quad) }),
     ));
-  }, [t, cat, cat65, sars, ez, dus, flas]);
+  }, [t, cat, sars, ez, dus, flas]);
 
   const terlikStil = useAnimatedStyle(() => {
     const u = t.value;
@@ -77,7 +75,6 @@ export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: n
   const flasStil = useAnimatedStyle(() => ({ opacity: flas.value }));
   const sarsStil = useAnimatedStyle(() => ({ transform: [{ translateX: sars.value * 10 }, { translateY: sars.value * -6 }] }));
   const catlakStil = useAnimatedStyle(() => ({ opacity: cat.value }));
-  const catlak65Stil = useAnimatedStyle(() => ({ opacity: cat65.value }));
 
   // Katman sırası: terlik (camın arkasında) → çatlak (camın üstünde) → beyaz parlama. Sarsıntı ikisine birlikte.
   return (
@@ -89,11 +86,25 @@ export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: n
         <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, catlakStil]}>
           <Image source={CATLAK_IMG} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} contentFit="fill" cachePolicy="memory-disk" transition={0} />
         </Animated.View>
-        <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, catlak65Stil]}>
-          <Image source={CATLAK_65_IMG} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} contentFit="fill" cachePolicy="memory-disk" transition={0} />
-        </Animated.View>
       </Animated.View>
       <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H, backgroundColor: "#fff" }, flasStil]} />
     </View>
+  );
+}
+
+// EDITOR-INCELEME-TUR7 (2026-12-08, 4/4 editör: "çatlak bitiş kartının üstünde, skor ve lakap okunmuyor"):
+// kart açıkken kalan %65 çatlak ayrı katmanda, bitiş kartı örtüsünün (goOverlay, zIndex 32) ARKASINDA çizilir.
+// Uçuş, çarpma ve tam çatlak yukarıdaki katmanda (zIndex 95) aynen kalır.
+export const TERLIK_IZ_Z = 31;
+export function TerlikCatlakIz({ W, H }: { W: number; H: number }) {
+  const op = useSharedValue(0);
+  useEffect(() => {
+    op.value = withDelay(TERLIK_KART_MS, withTiming(1, { duration: 300 }));
+  }, [op]);
+  const stil = useAnimatedStyle(() => ({ opacity: op.value }));
+  return (
+    <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: W, height: H, zIndex: TERLIK_IZ_Z }, stil]}>
+      <Image source={CATLAK_65_IMG} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} contentFit="fill" cachePolicy="memory-disk" transition={0} />
+    </Animated.View>
   );
 }
