@@ -2401,3 +2401,4 @@ TESLIM_HAZIR: KASILMA-2026-12-07 — video incelendi: takılma sis bölümünde 
 TESLIM_HAZIR: KASILMA-DUZELTME-2026-12-07 — sis opaklığı görsele gömüldü (fener-sis-83.png) + kenar ışığı gölgesiz; simülatörde görünüş aynı, fps farkı simülatörde ölçülemedi; telefonda deneme için build 30 kararı bekleniyor.
 TESLIM_HAZIR: TESTFLIGHT-30-2026-12-07 — TestFlight 1.0.0 (30) yüklendi (sis kasılma düzeltmesi); Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor; telefonda sis bölümünde akıcılık kontrolü bekleniyor. Sonraki yükleme build 31.
 TESLIM_HAZIR: TESTFLIGHT-30-ARKADASLAR-2026-12-07 — build 30 Arkadaşlar grubuna eklendi (kullanıcı "Evet, ekle"); durum Testing; test notu: sis bölümü akıcılığı; telefonda kontrol kullanıcıda.
+TESLIM_HAZIR: KASILMA-DUSUS-2026-12-08 — düşüş anı: çatlak %65 görsele gömüldü, terlik/çatlak ön yüklemede, bitiş kartı gölgesiz/kırpmasız (sahte gölge); simülatörde görünüş doğru; telefonda deneme için build 31 kararı bekleniyor.

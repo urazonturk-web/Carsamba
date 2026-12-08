@@ -3731,3 +3731,31 @@ Kullanıcı: "Evet, build al". 1.0.0 (29) arşivlendi ve App Store Connect'e yü
 - İçerik: build 29 + sis kasılma düzeltmesi (c7e65a8).
 - Not: hermesvm dSYM uyarısı çıktı (yalnız sembol yüklemesi); yüklemeyi engellemedi.
 - Telefonda denenmedi.
+
+## KASILMA-DUSUS-2026-12-08 — düşüş anı takılması hafifletildi (kullanıcı "düşüş anındaki takılmayı da düzelt")
+- **Dosya:**
+  - Yeni dosya assets/terlik/catlak-cam-65.png: catlak-cam.png'nin alfası ×0,65 ile çarpıldı. 798×1972, 605 KB.
+  - src/game/TerlikFirlat.tsx:
+    - Resimler RN Image yerine expo-image ile çiziliyor (memory-disk önbellek, geçiş 0).
+    - Çatlak artık 0,65'e solmuyor. Kart anında %100'lük çatlak 0'a, %65'lik çatlak 1'e 300 ms'de geçiyor.
+    - TERLIK_ON_YUKLE dışa aktarılıyor.
+  - app/index.tsx:
+    - PRELOAD_MODULES'a terlik ve iki çatlak resmi eklendi.
+    - Bitiş kartında goCardHafif (overflow visible, shadowOpacity 0) ve goAirmailUst (posta şeridinin üst köşeleri 6 pt yuvarlak).
+    - Kartın arkasına iki yarı saydam View ile sahte gölge eklendi.
+- **Ölçü/pivot:** Değişmedi. Terlik 130 pt boy, çatlak tam ekran, kart ölçüleri aynı.
+- **Katman:** Değişmedi. Terlik → çatlak → beyaz parlama; kart en üstte (zIndex 32). Sahte gölge pcTilt içinde, kartın arkasında.
+- **Gerekçe (varsayım, cihazda doğrulanmadı):**
+  - Kart açık kaldığı sürece iki maliyet her karede ödeniyordu:
+    - tam ekran çatlak 0,65 opaklıkta, alt katmanlı (ekran dışı grup opaklığı);
+    - kartın shadowRadius 14 gölgesi ile overflow hidden + borderRadius maskesi.
+  - Videoda 114–116 sn ve 124 sn'deki 48–52 fps düşüşleri kartın açık olduğu süreye denk geliyor.
+  - Terlik ve çatlak resimleri önceden yüklenmiyordu; ilk düşüşte çözülüyordu.
+- **Simülatör:**
+  - Release derlendi, kısa basışla düşüldü. Terlik uçuşu (sim-dusus-terlik.png) ve kart + %65 çatlak (sim-dusus-kart.png) doğru görünüyor.
+  - Sahte gölge, gerçek gölgeden biraz daha keskin kenarlı.
+  - fps simülatörde ölçülemez (bkz. KASILMA-DUZELTME).
+- **Risk:**
+  - Kartın girişindeki FadeInDown (250 ms) hâlâ grup opaklığıyla çiziliyor.
+  - Kart içeriği alt köşelerde kırpılmıyor; içerik saydam olduğu için görünmüyor.
+  - Bu sürüm telefonda denenmedi.

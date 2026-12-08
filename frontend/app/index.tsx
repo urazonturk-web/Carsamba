@@ -66,7 +66,7 @@ import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_D
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
-import { TerlikFirlat, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS } from "../src/game/TerlikFirlat";
+import { TerlikFirlat, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, IPUCU_KISA, HIZLI_TEKRAR_MS, DUSUS_YAZI_ON } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
 import { jumpVelocity, advanceFlight } from "../src/game/jump";
@@ -589,6 +589,7 @@ const PRELOAD_MODULES: number[] = [
   ...(PIJAMA_ON ? [HAT_SOURCE, SLIPPER_SOURCE, DOOR_CLOSED_SOURCE, DOOR_OPEN_SOURCE] : []),
   ...(KIS_ON ? [WINTER_HAT_SOURCE, WINTER_SCARF_SOURCE] : []),
   ...(KURUKAFA_ON ? [SKULL_SOURCE] : []),
+  ...(TERLIK_FIRLAT_ON ? TERLIK_ON_YUKLE : []), // KASILMA-DUSUS: ilk düşüşte çözme olmasın
   ...(KC_ARKA_ON ? [CARSI_UZAK, CARSI_SERIT, ...Object.values(KC_VARIANTS).flatMap((v) => [v.uzak, v.serit])] : []),
   ...(MARTI_ON && BOLUM_TEMA === "carsi" ? [CARSI_UZAK, CARSI_SERIT, ...CARSI_PARCA.map((q) => q.src)] : []),
 ];
@@ -6002,8 +6003,12 @@ export default function Game() {
           <Animated.View entering={FadeInDown.duration(250)} onStartShouldSetResponder={() => true} style={[styles.pcWrap, styles.goWrap, { maxHeight: Math.min(H - (insets.top + 70) - insets.bottom - 86, 0.6 * H) }]}
             onLayout={(e) => { const l = e.nativeEvent.layout; setGoCardBottom(l.y + l.height); }}>
             <View style={[styles.pcTilt, styles.goShrink]}>
-            <View style={[styles.pcCard, styles.goShrink]}>
-              <View style={styles.pcAirmail}>
+            {/* KASILMA-DUSUS (2026-12-07): kartın yolsuz gölgesi + yuvarlak köşe kırpması her karede ekran dışı çiziliyordu.
+                Bitiş kartında gerçek gölge yerine iki katmanlı sahte gölge, kırpma yalnız ince posta şeridinde. */}
+            <View pointerEvents="none" style={{ position: "absolute", left: -4, right: -4, top: 6, bottom: -12, borderRadius: 12, backgroundColor: "rgba(42,27,18,0.10)" }} />
+            <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: 4, bottom: -6, borderRadius: 8, backgroundColor: "rgba(42,27,18,0.16)" }} />
+            <View style={[styles.pcCard, styles.goShrink, styles.goCardHafif]}>
+              <View style={[styles.pcAirmail, styles.goAirmailUst]}>
                 {Array.from({ length: 18 }).map((_, k) => <View key={k} style={[styles.pcStripe, { backgroundColor: k % 2 ? "#1f4e79" : "#c0472b" }]} />)}
               </View>
               <ScrollView style={styles.goScroll} bounces={false} showsVerticalScrollIndicator={false}>
@@ -7862,6 +7867,8 @@ const useStyles = makeStyles((colors) => ({
   goOverlay: { justifyContent: "flex-start", backgroundColor: "rgba(20,48,58,0.22)", zIndex: 32 },
   goWrap: { width: "76%", maxWidth: 330 },
   goShrink: { flexShrink: 1 },
+  goCardHafif: { overflow: "visible", shadowOpacity: 0 },
+  goAirmailUst: { borderTopLeftRadius: 6, borderTopRightRadius: 6 },
   goScroll: { flexGrow: 0 },
   goInner: { margin: 8, marginTop: 6, paddingTop: 6, paddingBottom: 4, paddingHorizontal: 12 },
   goGreeting: { fontSize: 16, marginLeft: 40, marginRight: 46, marginBottom: 0 },
