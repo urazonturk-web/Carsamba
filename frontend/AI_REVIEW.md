@@ -3774,3 +3774,10 @@ CHANGED:
 EVIDENCE: ai_review_evidence/EDITOR-INCELEME-2026-12-08/duzeltme/ — bitis-karti-catlak-arkada.jpg (kart temiz, çatlak kenarlarda), harem-bant.jpg (Harem bandı ve kartpostal tek başına), harem-bildirim-sonra.jpg (bildirim bant kapandıktan sonra). iPhone 17 simülatörü, Release, otomatik pilot (bayraklar kaynakta geri alındı). tsc: yalnız eski theme.ts hataları.
 OPEN_ISSUES: Cihazda doğrulanmadı. Çatlak artık skor/HUD'un (zIndex 35) da arkasında; kart açılmadan önceki uçuş/çarpma anı değişmedi. Fizik, kamera, puan değişmedi.
 NEXT: TestFlight build 32 kullanıcı isterse.
+
+## TESTFLIGHT-32 — 2026-12-08
+TASK: Build 32 (kullanıcı: "Evet, build al"). İçerik: 2244745 (bitiş kartında çatlak kartın arkasında, Harem bildirimi durak bandından sonra).
+CHANGED: ios/ CURRENT_PROJECT_VERSION 31→32 (2 yer), Info.plist CFBundleVersion 32 (ios/ izlenmiyor).
+EVIDENCE: archive ~/Library/Developer/Xcode/Archives/byzantion-32.xcarchive (CFBundleVersion 32), REHBER_OTO=false, DUKKAN_TEST=false; export "Uploaded frontend", EXPORT SUCCEEDED.
+OPEN_ISSUES: App Store Connect işlemesi ve Arkadaşlar grubuna ekleme ayrı onay ister. Cihazda doğrulanmadı.
+NEXT: Arkadaşlar grubuna ekleme kullanıcı isterse. Sonraki yükleme build 33.

@@ -2405,3 +2405,4 @@ TESLIM_HAZIR: KASILMA-DUSUS-2026-12-08 — düşüş anı: çatlak %65 görsele 
 TESLIM_HAZIR: TESTFLIGHT-31-2026-12-08 — TestFlight 1.0.0 (31) yüklendi ve Arkadaşlar grubunda (Testing); düşüş anı + sis kasılma düzeltmeleri; telefonda kontrol kullanıcıda. Sonraki yükleme build 32.
 TESLIM_HAZIR: EDITOR-INCELEME-TUR7-2026-12-08 — build 31 puanları ai_review_evidence/EDITOR-INCELEME-2026-12-08/RAPOR.md'de (ortalama 7,6; Codex 8,0); bitiş kartı çatlak katmanı ve Harem bildirimi çakışması düzeltme kararı kullanıcıda.
 TESLIM_HAZIR: EDITOR-TUR7-DUZELTME-2026-12-08 — bitiş kartında çatlak kartın arkasında, Harem bildirimi durak bandından sonra; kanıt ai_review_evidence/EDITOR-INCELEME-2026-12-08/duzeltme/; cihazda doğrulanmadı, build 32 kararı kullanıcıda.
+TESLIM_HAZIR: TESTFLIGHT-32-2026-12-08 — build 32 TestFlight'a yüklendi (çatlak ve Harem düzeltmesi); Arkadaşlar grubuna ekleme kullanıcı kararı bekliyor. Sonraki yükleme build 33.
