@@ -3759,3 +3759,9 @@ Kullanıcı: "Evet, build al". 1.0.0 (29) arşivlendi ve App Store Connect'e yü
   - Kartın girişindeki FadeInDown (250 ms) hâlâ grup opaklığıyla çiziliyor.
   - Kart içeriği alt köşelerde kırpılmıyor; içerik saydam olduğu için görünmüyor.
   - Bu sürüm telefonda denenmedi.
+
+## TESTFLIGHT-31 — 2026-12-08
+- Arşiv: ~/Library/Developer/Xcode/Archives/byzantion-31.xcarchive. CFBundleVersion 31. catlak-cam-65.png ve fener-sis-83.png .app içinde. "Uploaded frontend / EXPORT SUCCEEDED".
+- İçerik: build 30 + düşüş anı kasılma düzeltmesi (0744cb5).
+- Arkadaşlar grubuna eklendi (kullanıcı "Arkadaşlar grubuna ekle"), durum Testing.
+- Telefonda denenmedi.
