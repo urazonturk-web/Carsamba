@@ -2411,3 +2411,10 @@ TESLIM_HAZIR: PUAN-ONERI-SUNUMU-2026-12-08 — tur 7 bulgularından 6 öneri ve 
 TESLIM_HAZIR: PAKET-B-1-2026-12-08 — sis kenar çizgisi yalnız şarjda; zorluk ölçümü ai_review_evidence/ZORLUK-OLCUM-2026-12-08/; bekleyen kullanıcı kararları: sis koyuluğu, zorluk seçeneği, terlik Kıvılcım istemi.
 TESLIM_HAZIR: PAKET-B-2-2026-12-08 — rapor ai_review_evidence/YAGMURLU-KULE-SIS-2026-12-08/RAPOR.md (sis örnek videosu, 4 editörün yağmur kulesi fikirleri, yükseklik ölçümü, terlik istemi); bekleyen kullanıcı kararları: yağmur kulesi fikri, sis yönü, heightVarLate 320, terlik Kıvılcım çağrısı.
 TESLIM_HAZIR: YUKSEKLIK-D-2026-12-09 — heightVarLate 180 → 320 (config.ts etkin dal), ölçüm ai_review_evidence/YUKSEKLIK-OLCUM-2026-12-08/uygulandi.txt; telefonda denenmedi, bir sonraki build (33) ile denenecek.
+
+## SIS-YENI kararları — 2026-12-09
+- Kullanıcı: yeni sis örneği "Daha yoğun olsun".
+- Şarj ışığı: "Nefes sisi itsin". Işık halkası kalkar; basılı tutunca Amca'nın önündeki sis açılır, uzun basınca daha çok açılır.
+- Görseller: "Önce istemi göster". Kıvılcım istemi yazılır, onaydan sonra çağrılır. Mevsim kuralı gereği 4 mevsim sürümü gelmeden oyuna bağlanmaz.
+- Değişmeyen: sıradaki çatının iniş yüzeyi sisin içinde hep seçilir kalır; turuncu kenar çizgisi kalkar; bölüm 17–20. kuleler.
+TESLIM_HAZIR: SIS-YENI-KARAR-2026-12-09 — kararlar kaydedildi (daha yoğun, nefes sisi iter); yoğun+nefes örneği ai_review_evidence/YAGMURLU-KULE-SIS-2026-12-08/sis-ornek/yeni-sis-ornek-v2-yogun-nefes.mp4; Kıvılcım istemi SIS-KIVILCIM-ISTEM.md (çağrılmadı); bekleyen karar: istem onayı.
