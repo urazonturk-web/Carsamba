@@ -1,0 +1,1 @@
+`sis-arka.png` kaydedilemedi — üretilen PNG 2172 × 724 piksel ve alfa şeffaflığı var. İstenen ölçü 2048 × 768 ve hedef klasör salt okunur.

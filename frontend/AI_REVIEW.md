@@ -3816,3 +3816,14 @@ CHANGED: src/game/config.ts heightVarLate etkin dal (EXPERIMENTAL_COURSE=true, Z
 EVIDENCE: simülasyon sonucu, değişmiş gerçek kod, geçersiz kılma yok: ai_review_evidence/YUKSEKLIK-OLCUM-2026-12-08/uygulandi.txt. Ortalama |Δy| 15–29: 108, 30–44: 116, 45–59: 125, 60–75: 130 (önce 94/89/85/79); ulaşılamaz 0; 60–75 pencere medyan 66 ms, p10 39 ms (önce 52). 1–14 aynı. tsc: yalnız önceden var olan src/theme.ts NamedStyles hataları.
 OPEN_ISSUES: telefonda/simülatörde oynanmadı; sınırlarda (platformMinTopY/MaxTopY ±320) kamera kadrajı gözle doğrulanmadı.
 NEXT: bir sonraki build ile telefonda deneme.
+
+## SIS-KIVILCIM — yeni sis katmanları, normal sürüm — 2026-12-09
+TASK: kullanıcı "Evet, çağır" (sis istemi onayı): normal gün sürümünün 3 sis katmanı.
+CHANGED: oyun kodu ve assets/ değişmedi; sis oyuna BAĞLANMADI (kabul ve 4 mevsim sürümü bekleniyor).
+EVIDENCE: ai_review_evidence/SIS-KIVILCIM-2026-12-09/
+- Kıvılcım (gpt-6.2-sol, high), toplam 3 görsel üretimi. İlk turda sandbox salt okunurdu: arka üretildi ama kaydedilmedi (generated_images'tan kopyalandı); orta ve ön ilk turda hiç üretmedi (generated_images boş, doğrulandı), yazma izniyle tekrar çağrıldı. Orta/ön ölçü tutmadığı için Kıvılcım kaydetmedi; dosyalar generated_images'tan kopyalandı.
+- Dosya: arka/sis-arka.png 2172×724, orta/sis-orta.png 2172×724, on/sis-on.png 1190×1322 (istenen 2048×768/640/448 değil). Hepsi RGBA, üst/alt kenar alfa 0.
+- Döşeme: doseme/sis-*-doseme.png, yarım kaydırmalı kenar karıştırma (kodla). Sol-sağ dikiş farkı 23/70/25 → 8,5/2,0/2,6. Ön katman 300–1000 satır aralığından kesildi (1190×700).
+- Maket: kivilcim-sis-maket.mp4 (oyun-09 karesi üstünde 3 katman kayar; 4–6,5 sn nefes açıklığı), maket-2sn.jpg, maket-6sn-nefes.jpg. Masaüstü maket; cihazda denenmedi.
+OPEN_ISSUES: yoğun sis Amca'yı da örtüyor (gerçek sürümde Amca sisin önünde çizilmeli); 3 büyük PNG ~4,4 MB, oyuna bağlanırken küçültülmeli; arka katman dikişi tam sıfır değil.
+NEXT: kullanıcı kabulü; ardından 4 mevsim sürümü (12 çağrı, onay ister).

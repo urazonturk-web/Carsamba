@@ -1,0 +1,1 @@
+`sis-on.png` kaydedilmedi. Tek üretim 1190 × 1322 piksel ve şeffaf çıktı. İstenen 2048 × 448 ölçüsü sağlanmadı.

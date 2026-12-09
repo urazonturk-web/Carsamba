@@ -2418,3 +2418,4 @@ TESLIM_HAZIR: YUKSEKLIK-D-2026-12-09 — heightVarLate 180 → 320 (config.ts et
 - Görseller: "Önce istemi göster". Kıvılcım istemi yazılır, onaydan sonra çağrılır. Mevsim kuralı gereği 4 mevsim sürümü gelmeden oyuna bağlanmaz.
 - Değişmeyen: sıradaki çatının iniş yüzeyi sisin içinde hep seçilir kalır; turuncu kenar çizgisi kalkar; bölüm 17–20. kuleler.
 TESLIM_HAZIR: SIS-YENI-KARAR-2026-12-09 — kararlar kaydedildi (daha yoğun, nefes sisi iter); yoğun+nefes örneği ai_review_evidence/YAGMURLU-KULE-SIS-2026-12-08/sis-ornek/yeni-sis-ornek-v2-yogun-nefes.mp4; Kıvılcım istemi SIS-KIVILCIM-ISTEM.md (çağrılmadı); bekleyen karar: istem onayı.
+TESLIM_HAZIR: SIS-KIVILCIM-2026-12-09 — 3 sis katmanı (normal sürüm) Kıvılcım'dan geldi, döşenebilir yapıldı, maket ai_review_evidence/SIS-KIVILCIM-2026-12-09/kivilcim-sis-maket.mp4; oyuna bağlanmadı; bekleyen karar: katmanların kabulü, ardından mevsim sürümleri.

@@ -1,0 +1,1 @@
+sis-orta.png kaydedilmedi • Üretilen görsel 2172×724 px • Alfa şeffaflığı var • Ölçü hedefi karşılamadı ve yatay tekrarda birleşim izi görünüyor.

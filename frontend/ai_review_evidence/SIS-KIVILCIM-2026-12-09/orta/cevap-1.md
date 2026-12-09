@@ -1,0 +1,1 @@
+sis-orta.png • Hedef 2048×640 • Şeffaflık doğrulanamadı • Klasör salt okunur olduğu için üretim çağrısı yapmadan durdum.
