@@ -46,20 +46,20 @@ Turuncu kenar çizgisi her iki durumda da kalkar.
 
 Yöntem: gerçek kod yüklendi (config, stops, jump, landing, procedural-course). Yalnız CONFIG alanları simülasyon içinde geçersiz kılındı. 300 tohum; iniş penceresi ilk 60 tohumla ölçüldü. Betik ve çıktılar: ../YUKSEKLIK-OLCUM-2026-12-08/.
 
-**Bulgu: yükseklik farkı oyun ilerledikçe azalıyor.** Tavan 15. kulede 250 (heightVarEarly), sonda ise 210 (heightVarLate). Ölçülen ortalama |Δy| 94'ten 79'a düşüyor.
+**Bulgu: yükseklik farkı oyun ilerledikçe azalıyor.** Tavan 15. kulede 220 (heightVarEarly), sonda ise 180 (heightVarLate; ZORLUK_KADEMESI kapalı olduğu için etkin dal 180, ilk yazımda yanlışlıkla 250/210 yazılmıştı). Ölçülen ortalama |Δy| 94'ten 79'a düşüyor.
 
 Ortalama |Δy| (pt), kule aralığına göre:
 
 | Seçenek | 15–29 | 30–44 | 45–59 | 60–75 | 60–75'te |Δy|≥150 | 60–75 pencere p10 | Ulaşılamaz |
 |---|---|---|---|---|---|---|---|
-| Şimdiki (erken 250 → geç 210) | 94 | 89 | 85 | 79 | %13 | 52 ms | 0 |
+| Şimdiki (erken 220 → geç 180) | 94 | 89 | 85 | 79 | %13 | 52 ms | 0 |
 | A: geç 260 | 102 | 105 | 108 | 109 | %32 | 47 ms | 0 |
 | **D: geç 320 (öneri)** | 108 | 116 | 125 | 130 | %40 | 39 ms | 0 |
 | B: erken 280, geç 300 | 122 | 124 | 125 | 123 | %38 | 43 ms | 0 |
 | C: B + dünya sınırı ±400 | 126 | 127 | 128 | 126 | %39 | 43 ms | 0 |
 
 - 1–14. kuleler (kolay ilk durak) hiçbir seçenekte değişmez.
-- **Öneri D.** Tek bir değer değişir (heightVarLate 210 → 320). Fark her durakta artar. Geç bölümde iniş penceresinin en zor %10'u 52 ms'den 39 ms'ye iner.
+- **Öneri D.** Tek bir değer değişir (heightVarLate 180 → 320). Fark her durakta artar. Geç bölümde iniş penceresinin en zor %10'u 52 ms'den 39 ms'ye iner.
 - **B** eğriyi düz tutar ve 15. kuleden itibaren birden zorlaştırır.
 - **C** kamerayı ve dünya sınırlarını etkiler, getirisi çok az. Önerilmez.
 - Simülasyon varsayımı: Amca önceki kulenin ortasından zıplar; zar kuralları dahil değil.
@@ -67,3 +67,7 @@ Ortalama |Δy| (pt), kule aralığına göre:
 
 ## 4. Terlik istemi
 ../TERLIK-ISTEM-2026-12-08/ISTEM.md. Kıvılcım çağrılmadı.
+
+
+## 2026-12-09 uygulama
+Kullanıcı: "Evet, D uygula". config.ts etkin dal (ZORLUK_KADEMESI=false) heightVarLate 180 → 320. Değişmiş kodla ölçüm (geçersiz kılma yok): ../YUKSEKLIK-OLCUM-2026-12-08/uygulandi.txt, D.txt ile satır satır aynı. Telefonda denenmedi.

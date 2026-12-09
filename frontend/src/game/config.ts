@@ -289,7 +289,7 @@ export const CONFIG = REFERENCE_TRIAL ? {
   // this change, not just these two numbers). 340/220 -- see GAME_STUDIO.md
   // for the full reasoning and the min/max table.
   gapLate: EXPERIMENTAL_COURSE ? { min: PREVIOUS_CONFIG.gapLate.min, max: 260 } : PREVIOUS_CONFIG.gapLate,
-  heightVarLate: EXPERIMENTAL_COURSE ? (ZORLUK_KADEMESI ? 210 : 180) : PREVIOUS_CONFIG.heightVarLate,
+  heightVarLate: EXPERIMENTAL_COURSE ? (ZORLUK_KADEMESI ? 210 : 320) : PREVIOUS_CONFIG.heightVarLate, // 2026-12-09 kullanıcı "Evet, D uygula": etkin dal (ZORLUK_KADEMESI kapalı) 180 -> 320 (yükseklik farkı durak durak artsın; kanıt ai_review_evidence/YUKSEKLIK-OLCUM-2026-12-08)
   // 2026-11-16 kullanıcı (video 13-45-25): "hala ilk başlarda çok dar kolonlar var" ->
   // dar kule 2. duraktan (Üsküdar, 30. kule) önce hiç çıkmaz; önce 6. kuleden sonra.
   noNarrowBeforeId: ILK_DURAK_KOLAY ? 29 : PREVIOUS_CONFIG.noNarrowBeforeId,

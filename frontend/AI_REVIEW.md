@@ -3805,7 +3805,14 @@ CHANGED: oyun kodu değişmedi (app/, src/game/ dokunulmadı). Yalnız kanıt do
 EVIDENCE:
 - ai_review_evidence/YAGMURLU-KULE-SIS-2026-12-08/: BRIF.md, codex-fikir.md, claude-oynanis.md, claude-gorsel.md, claude-magaza.md, RAPOR.md.
 - sis-ornek/yeni-sis-ornek.mp4: oyun-09 karesi üstüne kodla üretilmiş 3 katman sis. Oyuna bağlı değil; masaüstü maket, cihaz değil.
-- YUKSEKLIK-OLCUM-2026-12-08/: simülasyon sonucu (gerçek kod, CONFIG yalnız betikte geçersiz kılındı). Şimdiki ortalama |Δy| 94'ten 79'a düşüyor (tavan 250'den 210'a iniyor). D seçeneği (heightVarLate 320): 108, 116, 125, 130; ulaşılamaz kule 0; 60–75'te pencere p10 39 ms.
+- YUKSEKLIK-OLCUM-2026-12-08/: simülasyon sonucu (gerçek kod, CONFIG yalnız betikte geçersiz kılındı). Şimdiki ortalama |Δy| 94'ten 79'a düşüyor (tavan 220'den 180'e iniyor). D seçeneği (heightVarLate 320): 108, 116, 125, 130; ulaşılamaz kule 0; 60–75'te pencere p10 39 ms.
 - TERLIK-ISTEM-2026-12-08/ISTEM.md: Kıvılcım istemi taslağı; çağrılmadı.
 OPEN_ISSUES: Claude editörleri bekleyiş karesini göremedi (yanlış klasör). Varsayım: zar kuralları simülasyonda yok.
 NEXT: kullanıcı kararları: yağmur kulesi fikri, sis yönü ve şarj ışığı, D seçeneği, terlik için Kıvılcım çağrısı.
+
+## YUKSEKLIK-D-UYGULAMA — 2026-12-09
+TASK: kullanıcı "Evet, D uygula": yükseklik farkı durak durak artsın.
+CHANGED: src/game/config.ts heightVarLate etkin dal (EXPERIMENTAL_COURSE=true, ZORLUK_KADEMESI=false) 180 → 320. ZORLUK_KADEMESI dalı (210) aynı. Başka dosya değişmedi.
+EVIDENCE: simülasyon sonucu, değişmiş gerçek kod, geçersiz kılma yok: ai_review_evidence/YUKSEKLIK-OLCUM-2026-12-08/uygulandi.txt. Ortalama |Δy| 15–29: 108, 30–44: 116, 45–59: 125, 60–75: 130 (önce 94/89/85/79); ulaşılamaz 0; 60–75 pencere medyan 66 ms, p10 39 ms (önce 52). 1–14 aynı. tsc: yalnız önceden var olan src/theme.ts NamedStyles hataları.
+OPEN_ISSUES: telefonda/simülatörde oynanmadı; sınırlarda (platformMinTopY/MaxTopY ±320) kamera kadrajı gözle doğrulanmadı.
+NEXT: bir sonraki build ile telefonda deneme.
