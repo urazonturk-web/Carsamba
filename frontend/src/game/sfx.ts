@@ -4,6 +4,7 @@
 // mixes with the user's own music. Calls are JS-thread only, at discrete events
 // (press, release, landing, game over) -- nothing per frame.
 import { createAudioPlayer, setAudioModeAsync, setIsAudioActiveAsync, type AudioPlayer } from "expo-audio";
+import { BULUT_ON } from "./BulutYildirim";
 
 export const SFX_ON = true as boolean;
 export const TAM_SES_ON = true as boolean; // tam isabet ses merdiveni (2026-12-06 kullanıcı kabulü: ElevenLabs A3 "iki yükselen nota", 5'e kadar yükselir sonra sabit)
@@ -51,6 +52,11 @@ const SOURCES = {
   m_karga2: require("@/assets/sounds/mahalle/karga2.wav"),
   m_iiih: require("@/assets/sounds/mahalle/iiih.wav"),
   m_hooyt: require("@/assets/sounds/mahalle/hooyt.wav"),
+  // BULUTLU KULE · YILDIRIM denemesi (2026-12-09, yalnız EXPO_PUBLIC_BULUT=1): kodla sentez çatırtı + gök gürültüsü
+  // (ai_review_evidence/BULUT-YILDIRIM-DENEME-2026-12-09/sentez-bulut-ses.py); "pıt" mevcut kısa gaz kaydının kısık kopyası.
+  y_catirti: require("@/assets/sounds/bulut-catirti.wav"),
+  y_gurultu: require("@/assets/sounds/bulut-gurultu.wav"),
+  y_pit: require("@/assets/sounds/fart-s1.wav"),
 } as const;
 
 export type SfxName = keyof typeof SOURCES;
@@ -60,6 +66,7 @@ const VOLUME: Record<SfxName, number> = {
   tam_1: 0.7, tam_2: 0.7, tam_3: 0.7, tam_4: 0.7, tam_5: 0.7, tam_6: 0.7, tam_7: 0.7, tam_8: 0.7, horn_far: 0.14,
   fart_s1: 0.55, fart_s2: 0.55, fart_m1: 0.55, fart_m2: 0.55, fart_l1: 0.6, fart_l2: 0.6,
   m_islik: 0.35, m_alkis: 0.35, m_panjur: 0.4, m_karga1: 0.3, m_karga2: 0.3, m_iiih: 0.35, m_hooyt: 0.3,
+  y_catirti: 0.6, y_gurultu: 0.4, y_pit: 0.22,
 };
 const FARTS: SfxName[] = ["fart_s1", "fart_s2", "fart_m1", "fart_m2", "fart_l1", "fart_l2"];
 
@@ -86,6 +93,7 @@ export function initSfx() {
     // Mahalle sesleri kapalıyken oynatıcıları hiç oluşturulmaz (kullanıcı takılma hissetti; 14 ek oynatıcı yüklenmesin).
     if (k.startsWith("m_") && !MAHALLE_SES_YUKLE) continue;
     if (k.startsWith("tam_") && !TAM_SES_ON) continue; // kapalıyken 8 ek oynatıcı yüklenmesin
+    if (k.startsWith("y_") && !BULUT_ON) continue; // yıldırım denemesi kapalıyken oynatıcı yok
     const list: AudioPlayer[] = [];
     for (let i = 0; i < (k === "charge" || k.startsWith("tam_") ? 1 : POOL); i++) {
       try {

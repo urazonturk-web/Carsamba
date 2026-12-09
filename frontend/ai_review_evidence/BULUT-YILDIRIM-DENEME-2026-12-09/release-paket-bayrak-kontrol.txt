@@ -1,0 +1,15 @@
+# Ortam değişkeni OLMADAN üretilen Release paketi (env -u EXPO_PUBLIC_BULUT -u EXPO_PUBLIC_BULUT_OTO npx expo export:embed --platform ios --dev false --minify true), 2026-12-09
+# BulutYildirim.tsx modülünün paketteki hali (BULUT_ON=a, BULUT_OTO=o, sonra ILK 4, ARA 4..6, BEKLE 850 ms, DIKEN 2, FLAS_ARA 2000, SAHNE 2200):
+a=!1,o=a,u=4,l=4,s=6,c=850,d=2,f=2e3,_=2200
+# EXPO_PUBLIC_BULUT dizgesi pakette kaç kez geçiyor:
+0
+# index.tsx içinde kullanım örnekleri (sabit false ile korunuyor):
+!1,Y.BULUT_ON&&ji.current(a),ce.DUKKAN_ON&&Uo.current&&(clearTime
+(),Y.BULUT_ON&&(Di.current&&(clearTimeout(Di.current),Di.current=
+1),Y.BULUT_ON&&(Di.current&&(clearTimeout(Di.current),Di.current=
+)),Y.BULUT_ON&&[0,1,2].map(e=>(0,xe.jsx)(Y.BulutYuva,{k:e,platfor
+# sfx.ts: y_ oynatıcıları kapalıyken kurulmuyor (koşul küçültülünce):
+startsWith("y_")||_.BULUT_ON)){for(v
+# Pakete giren yeni ses dosyaları (kod ölü, dosyalar yine de paketleniyor):
+39734 assets/sounds/bulut-catirti.wav
+141164 assets/sounds/bulut-gurultu.wav

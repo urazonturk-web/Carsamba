@@ -25,6 +25,7 @@ import Animated, {
   useAnimatedStyle,
   useDerivedValue,
   useFrameCallback,
+  useReducedMotion,
   useSharedValue,
   type SharedValue,
   withTiming,
@@ -68,6 +69,9 @@ import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/Baga
 import { SisKatmanlari, SIS_YENI_ON } from "../src/game/SisKatmanlari";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
 import { TerlikFirlat, TerlikCatlakIz, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
+// BULUTLU KULE · YILDIRIM denemesi (2026-12-09): bayrak yalnız EXPO_PUBLIC_BULUT=1 paketinde açık; kapalıyken hiçbir şey çizilmez/çalmaz.
+import { BULUT_ON, BULUT_OTO, BULUT_BEKLE_MS, BULUT_DIKEN_ZIPLAMA, BULUT_FLAS_ARA_MS, BULUT_SAHNE_MS, bulutluMu, simsekKur, flasTepe,
+  BulutYuva, SimsekView, FlasKatman, DikenKatman, type Simsek } from "../src/game/BulutYildirim";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, IPUCU_KISA, HIZLI_TEKRAR_MS, DUSUS_YAZI_ON } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
 import { jumpVelocity, advanceFlight } from "../src/game/jump";
@@ -1220,6 +1224,25 @@ export default function Game() {
   const [terlik, setTerlik] = useState<{ x: number; k: number } | null>(null);
   const [goBekle, setGoBekle] = useState(false);
   const goBekleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // BULUTLU KULE · YILDIRIM denemesi: durum (bayrak kapalıyken hep başlangıç değerinde; hiçbir şey çizilmez).
+  const bulutAktif = useSharedValue(1);
+  const yId = useSharedValue(-1);
+  const yT = useSharedValue(0);
+  const bulutSaat = useSharedValue(0);
+  const diken = useSharedValue(0);
+  const [simsek, setSimsek] = useState<Simsek | null>(null);
+  const [yildirimSay, setYildirimSay] = useState(0);
+  const yildirimSayRef = useRef(0);
+  const dikenKalanRef = useRef(0);
+  const bulutTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sonFlasRef = useRef(0);
+  const bulutBantRef = useRef(false);
+  const bulutInisRef = useRef<(id: number) => void>(() => {});
+  const hareketAzalt = useReducedMotion();
+  useFrameCallback((f) => {
+    "worklet";
+    bulutSaat.value = f.timestamp;
+  }, BULUT_ON);
   // Bitiş kartı çıkartması: koşuda yağmur kıyafeti (kasket + mont) giyildiyse aynı kıyafetli poz.
   const [goYagmur, setGoYagmur] = useState(false);
   // Hava satırı koşunun ilk inişinden sonra gelir (ilk anda yalnız "Basılı tut" ipucu).
@@ -2326,6 +2349,7 @@ export default function Game() {
   // ------------------------------------------------------------------------
   const onLanding = useCallback((perfect: number, towersCrossed: number, landedId: number, ratio = 0.5) => {
     sonPatladiRef.current = false; // ipucu: yalnız son zıplamanın patlaması sayılır
+    if (BULUT_ON) bulutInisRef.current(landedId);
     // DÜKKÂN: terasa inip DUKKAN_BEKLE_MS durursa sahip ikram eder (yalnız tek kişilik, yalnız çizim).
     if (DUKKAN_ON && dukkanTimer.current) { clearTimeout(dukkanTimer.current); dukkanTimer.current = null; }
     if (DUKKAN_ON && dukkanRun.value === 1) {
@@ -2803,6 +2827,12 @@ export default function Game() {
       } else setGoBekle(false);
     }
     goAtRef.current = Date.now();
+    if (BULUT_ON) {
+      if (bulutTimer.current) { clearTimeout(bulutTimer.current); bulutTimer.current = null; }
+      dikenKalanRef.current = 0;
+      diken.value = 0;
+      setYildirimSay(yildirimSayRef.current);
+    }
     setGameOver(true);
     // Free-mode runs only: the daily map is a different course every day.
     if (GAME_CENTER_ON && modeRef.current !== "daily") {
@@ -2922,6 +2952,11 @@ export default function Game() {
     setGameOver(false);
     if (goBekleTimer.current) clearTimeout(goBekleTimer.current);
     setGoBekle(false);
+    if (BULUT_ON) {
+      if (bulutTimer.current) { clearTimeout(bulutTimer.current); bulutTimer.current = null; }
+      yildirimSayRef.current = 0; setYildirimSay(0); setSimsek(null); dikenKalanRef.current = 0;
+      runOnUI(() => { "worklet"; yId.value = -1; yT.value = 0; diken.value = 0; })();
+    }
     setFallMsg(null);
     setMenuOpen(false);
     setPerfectVisible(false);
@@ -3805,6 +3840,104 @@ export default function Game() {
       doLaunch(cc * CONFIG.maxChargeDuration * 1000, 0);
     })(c);
   };
+  // BULUTLU KULE · YILDIRIM: bulutlu kuleye inişten BULUT_BEKLE_MS sonra şimşek Amca'yı ıskalayıp antene düşer.
+  // Yalnız çizim/ses/titreşim: fizik, kamera, puan, rekor, kule üretimi değişmez; giriş hiç kilitlenmez.
+  const yildirimCak = (id: number) => {
+    bulutTimer.current = null;
+    if (running.value !== 1) return;
+    const now = Date.now();
+    if (now - sonFlasRef.current < BULUT_FLAS_ARA_MS) return; // ışık hassasiyeti: iki flaş arası en az 2 sn
+    const p = platformById(platforms.value, id);
+    if (!p) return;
+    const ustunde = lastLandedId.value === id && (phase.value === PHASE.IDLE || phase.value === PHASE.CHARGING);
+    const bodyCx = px.value + SOLE_CENTER_OFFSET;
+    sonFlasRef.current = now;
+    setSimsek(simsekKur(now, p, ustunde ? bodyCx : -1e9, CHAR_BODY_HALF_W));
+    runOnUI((yid: number, dk: number) => {
+      "worklet";
+      yId.value = yid;
+      yT.value = 0;
+      yT.value = withTiming(1, { duration: BULUT_SAHNE_MS, easing: Easing.linear });
+      if (dk) diken.value = withTiming(1, { duration: 90 });
+    })(id, ustunde ? 1 : 0);
+    if (SFX_ON) playSfx("y_catirti");
+    if (Platform.OS !== "web") {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid).catch(() => {});
+      setTimeout(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}), 120);
+    }
+    if (ustunde) {
+      yildirimSayRef.current += 1;
+      dikenKalanRef.current = BULUT_DIKEN_ZIPLAMA;
+      if (SFX_ON) setTimeout(() => playSfx("y_pit"), 250);
+    }
+    // Gök gürültüsü kuyruğu; oyuncu şarj ediyorsa çalmaz (şarj sesi maskelenmesin).
+    if (SFX_ON) setTimeout(() => { if (phase.value !== PHASE.CHARGING && running.value === 1) playSfx("y_gurultu"); }, 500);
+  };
+  const bulutOtoSay = useRef(0);
+  const bulutOtoIska = useRef(false);
+  const bulutOtoZipla = () => {
+    if (!BULUT_OTO) return;
+    const list = platforms.value;
+    const from = lastLandedId.value;
+    // 4. bulutlu kuleden sonraki zıplayış bilerek ıska: bitiş kartındaki gri satırın kanıtı.
+    const iska = bulutOtoIska.current;
+    bulutOtoIska.current = false;
+    const c = iska ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : ortaSarj(list, from, px.value, from + 1, W, CHARACTER_WIDTH * 0.8);
+    if (c < 0) return;
+    runOnUI((cc: number) => {
+      "worklet";
+      if (running.value !== 1 || phase.value !== PHASE.IDLE) return;
+      touchStartedAt.value = 0;
+      charge.value = 0;
+      phase.value = PHASE.CHARGING;
+      doLaunch(cc * CONFIG.maxChargeDuration * 1000, 0);
+    })(c);
+  };
+  // Kanıt pilotu ortamları: her 2 bulutlu inişte bir sıradaki hava/gece (weatherTest, sceneTest yalnız gösterim).
+  const BULUT_OTO_ORTAM: [number, number][] = [[-1, 0], [0, 0], [1, 0], [-1, 1], [8, 0]];
+  bulutInisRef.current = (id: number) => {
+    bulutAktif.value = raceRef.current || challengeRef.current ? 0 : 1;
+    if (bulutAktif.value !== 1) return;
+    if (dikenKalanRef.current > 0) {
+      dikenKalanRef.current -= 1;
+      if (dikenKalanRef.current === 0) diken.value = withTiming(0, { duration: 250 });
+    }
+    // İlk bulut görününce uygulama açılışı başına bir kez kısa bant (mevcut kural bandı).
+    if (!bulutBantRef.current && (bulutluMu(id + 1) || bulutluMu(id + 2))) {
+      bulutBantRef.current = true;
+      setTimeout(() => showKural("Bulutlu çatı!", ""), 450);
+    }
+    const bulutlu = bulutluMu(id);
+    if (bulutlu) {
+      if (bulutTimer.current) clearTimeout(bulutTimer.current);
+      bulutTimer.current = setTimeout(() => yildirimCak(id), BULUT_BEKLE_MS);
+    }
+    if (BULUT_OTO) {
+      // 3. bulutlu kulede pilot şimşekten ÖNCE zıplar (afet sürerken zıplama sınaması); diğerlerinde sahneyi bekler.
+      let gecikme = 1300;
+      if (bulutlu) {
+        const n = bulutOtoSay.current++;
+        gecikme = n === 2 ? 350 : 2700;
+        if (n === 3) bulutOtoIska.current = true;
+        const ortam = BULUT_OTO_ORTAM[Math.floor((n + 1) / 2) % BULUT_OTO_ORTAM.length];
+        if (n % 2 === 1) setTimeout(() => { setWeatherTest(ortam[0]); setSceneTest(ortam[1]); }, 2900);
+      }
+      setTimeout(bulutOtoZipla, gecikme);
+    }
+  };
+  useEffect(() => {
+    if (!BULUT_OTO || !assetsReady || !menuOpen || gameOver) return;
+    const t = setTimeout(() => { setMenuOpen(false); havaBekliyorRef.current = true; setTimeout(() => rehberYerlesRef.current(), 300); setTimeout(bulutOtoZipla, 1800); }, 3500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [assetsReady, menuOpen, gameOver]);
+  useEffect(() => {
+    // Bilerek ıskadan sonra pilot durur: bitiş kartı (gri yıldırım satırı) ekranda kalsın.
+    if (!BULUT_OTO || !gameOver || bulutOtoSay.current >= 4) return;
+    const t = setTimeout(() => { restartRef.current(); setTimeout(bulutOtoZipla, 1800); }, 3200);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameOver]);
   rehberYerlesRef.current = () => {
     if (!REHBER_ON || raceRef.current || rehberId.value >= 0) return;
     const list = platforms.value;
@@ -5527,6 +5660,12 @@ export default function Game() {
             effectK={KURUKAFA_ON ? effectK : undefined}
           />
         ))}
+        {/* BULUTLU KULE · YILDIRIM: bulut + anten kuleyle kayar (çarpışmasız); şimşek Amca'nın arkasında. */}
+        {BULUT_ON && [0, 1, 2].map((k) => (
+          <BulutYuva key={`bulut-${k}`} k={k} platforms={platforms} lastLandedId={lastLandedId} px={px} aktif={bulutAktif} yId={yId} yT={yT}
+            saat={bulutSaat} mevsim={bgVariant ?? "normal"} gece={nightHud} />
+        ))}
+        {BULUT_ON && simsek && <SimsekView key={`simsek-${simsek.k}`} s={simsek} yT={yT} />}
         {REHBER_ON && (
           <>
             <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: PENCERE_W, height: PENCERE_H }, rehberPencereStyle]}>
@@ -5751,6 +5890,10 @@ export default function Game() {
           onLoad={() => { poseLoads.current += 1; if (poseLoads.current >= CHARGE_POSES.length) markArtLoaded("character"); }}
           onError={failArt}
         />
+        {BULUT_ON && (
+          <DikenKatman px={px} py={py} poseCharge={poseCharge} diken={diken} saat={bulutSaat} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL}
+            feetCenterOffset={SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE} feetHalf={PH / 2} renk="#1c1512" />
+        )}
         {RIG_ON && BEDEN_ON && HAREKET_ON ? (
           <RigAmca px={px} py={py} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL}
             feetCenterOffset={SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE} feetHalf={PH / 2} gor={rigGor} poz={rigPoz} />
@@ -5788,6 +5931,7 @@ export default function Game() {
 
       </Animated.View>
 
+      {BULUT_ON && <FlasKatman yT={yT} tepe={hareketAzalt ? 0 : flasTepe(bgVariant ?? "normal", nightHud)} />}
       {ICSES_ON && thought && !gameOver && !menuOpen && (
         <ThoughtBubble key={thought.k} text={thought.text} px={px} py={py} camX={camXR} camY={camYR} />
       )}
@@ -6036,6 +6180,9 @@ export default function Game() {
                     ? `Önceki rekor ${goInfo.prevBest}`
                     : best - score > 0 ? `Rekora ${best - score} kule kaldı · Rekor ${best}` : `Rekor ${best}${best === score && score > 0 ? " · rekora eşitledin" : ""}`}
                 </Text>
+                {BULUT_ON && yildirimSay > 0 && (
+                  <Text style={{ color: "#8a8a8a", fontSize: 11, textAlign: "center", marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit testID="yildirim-satiri">{`Yıldırım ${yildirimSay} kez ıskaladı.`}</Text>
+                )}
                 {ARKADAS_BAYRAK_ON && rakipSonuc && mode !== "daily" && (
                   <Text style={styles.rakipSonuc} numberOfLines={1} adjustsFontSizeToFit testID="rival-line">{rakipSonuc}</Text>
                 )}

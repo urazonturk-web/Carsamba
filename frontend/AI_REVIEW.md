@@ -3998,3 +3998,64 @@ EVIDENCE: OYLAR.md.
 OPEN:
 - Kullanıcı kararları: deprem çıkarılsın mı; 1 günlük yıldırım denemesi (EXPO_PUBLIC_BULUT=1, yalnız kullanıcının telefonu) başlasın mı; sonra kar/dolu mu, lodos mu.
 - Slayt taşması gözle kontrol edilmedi.
+
+## BULUT-YILDIRIM-DENEME — 2026-12-09
+TASK: Bulutlu kule, yalnız yıldırım, 1 günlük deneme. Kullanıcı: "yıldırımı dene ama iki bulut arasında bu kadar mesafe olmasın daha yakında olabilirler". Ayrı ekran ve menü yok, yazı yok; yalnız ilk bulutta mevcut kural bandıyla "Bulutlu çatı!".
+CHANGED:
+- Yeni: src/game/BulutYildirim.tsx. Bayrak `BULUT_ON = process.env.EXPO_PUBLIC_BULUT === "1"`. Kanıt pilotu `BULUT_OTO` yalnız BULUT açıkken ve EXPO_PUBLIC_BULUT_OTO=1 iken çalışır.
+- Yerleşim sabitleri tek yerde (BulutYildirim.tsx başı):
+  - İlk bulut en erken 4. kulede (BULUT_ILK_KULE = 4; karmayla 4–6).
+  - İki bulut arası 4–6 kule (BULUT_ARA_MIN 4, BULUT_ARA_MAX 6). Koşu başına sınır yok.
+  - Bekleme BULUT_BEKLE_MS 850 ms, bıyık 2 zıplama, iki flaş arası en az 2000 ms.
+  - Bulutlu kule dizisi yalnız kule indeksinin karmasından, modül yüklenirken bir kez hesaplanır (BULUT_IDLERI). Kule tohumu okunmaz, kule üretim koduna dokunulmadı.
+  - Durak kulesine (15, 30, …) düşen bulut bir sonraki kuleye kayar; o aralık 7'ye çıkabilir.
+  - Yarışta ve meydan okumada kapalı.
+- Çizim (yalnız View/Reanimated; yeni PNG yok):
+  - Bulut: üst üste dairelerden kontur + iki ton dolgu. Uzaktayken gri; Amca'ya yaklaştıkça koyulaşır. Yakındayken içinde ~1,1 sn'de bir 90 ms kısık sarı çıtırtı. Şimşekten sonra açılır.
+  - Anten: kapağın sağ ucunun hemen dışında. Çarpışmaya katılmaz.
+  - Şimşek: zikzak hedefin sağına açılır, 290 ms görünür, titremez. Kıvılcım ışınları ve 2 sn'de sönen is lekesi var. Amca antenin dibindeyse şimşek kulenin sol ucuna düşer ve zikzak sola açılır.
+  - Flaş: tek, sıcak krem (#ffe6ad). Tepe 120 ms, toplam 320 ms. Opaklık en çok 0,30; yağmurda 0,22, gecede 0,15. "Hareketi Azalt" açıksa ekran flaşı yok (useReducedMotion).
+  - Saç ve bıyık: diken çizgileri charge-000 poz koordinatıyla Amca'nın üstüne çizilir. Şarj pozunda baş inişi kadar kayar. 2 zıplama sonra söner.
+- Mevsim renkleri: normal, kar, kış, sonbahar, yağmur ve gece (ay ışığı kenarı) için ayrı tablo, `bgVariant` ve `nightHud`'dan seçilir.
+- app/index.tsx:
+  - onLanding başında tek çağrı.
+  - Bitişte zamanlayıcı ve diken temizliği; restart'ta sıfırlama.
+  - Bulut yuvaları PlatformView'dan sonra, şimşek Amca'nın arkasında, diken ChargePoses'un üstünde, ekran flaşı dünya kabının üstünde.
+  - Bitiş kartına gri satır, yalnız sayı > 0 ise: "Yıldırım N kez ıskaladı." Yalnız şimşek anında Amca o kuledeyse sayılır.
+  - Kanıt pilotu: ortaSarj ile zıplar ve her 2 bulutta havayı değiştirir (weatherTest ya da sceneTest; yalnız gösterim). 3. bulutta şimşekten önce zıplar, 4. buluttan sonra bilerek ıskalar ve durur.
+- src/game/sfx.ts: y_catirti, y_gurultu, y_pit eklendi. BULUT kapalıyken oynatıcıları kurulmaz.
+- Fizik, zıplama, iniş, kamera, kule üretimi, çarpışma, puan, rekor dosyalarına dokunulmadı (config/jump/landing/procedural-course/reference-course diff'i yok).
+- Ses:
+  - Dosya: assets/sounds/bulut-catirti.wav ve bulut-gurultu.wav, yeni. Kodla sentez: ai_review_evidence/BULUT-YILDIRIM-DENEME-2026-12-09/sentez-bulut-ses.py. İndirme ve lisans yok. "Pıt" yeni dosya değil: mevcut fart-s1.wav'ın 0,22 sesli ayrı oynatıcısı.
+  - Ölçü: 44,1 kHz mono 16 bit. Çatırtı 0,45 sn (39 734 B; 4 kıvılcım patlaması, 2,9 ve 4,4 kHz metal tink, alçak güm). Gürültü 1,6 sn (141 164 B; alçak geçiren kahverengi gürültü, iki yuvarlanma).
+  - Katman: sırayla çatırtı (0,6) + Rigid titreşim, 120 ms sonra Light, 250 ms sonra pıt (0,22), 500 ms sonra gök gürültüsü (0,4). Oyuncu şarj ediyorsa gök gürültüsü çalmaz.
+  - Risk: telefon hoparlöründe dinlenmedi. Gürültü küçük hoparlörde duyulmayabilir. Wav dosyaları bayrak kapalı pakete de giriyor (~180 KB).
+EVIDENCE: ai_review_evidence/BULUT-YILDIRIM-DENEME-2026-12-09/
+- Kayıt: bulut-yildirim-kayit.mp4 (125 sn, sıkıştırılmış; ham kayıt commit edilmedi). Simülatör iPhone 17, Release, `EXPO_PUBLIC_BULUT=1 EXPO_PUBLIC_BULUT_OTO=1` (derle-bulut.sh; kaynağa sed yok).
+- Kayıtta 10 şimşek var, aralar ~11–14 sn. 9'u Amca çatıdayken, 1'i erken zıplayışta boş çatıya düştü.
+- Kareler:
+  - 01-bant-bulutlu-cati.png
+  - 02-yaklasinca-koyulasiyor.png
+  - 03-simsek-flas-gece.png: şimşek, flaş, yerel parıltı.
+  - 04-biyik-sac-diken.png
+  - 05-yagmur-erken-zipladi-iska.png: afet sürerken zıplama, sorun yok.
+  - 06-yagmur-simsek.png
+  - 07-kar-simsek.png
+  - 08-sonbahar-bulut.png
+  - 09-sonbahar-simsek.png
+  - 10-kart-gri-satir.png: "Yıldırım 3 kez ıskaladı."; 4 bulutun 3'ünde Amca çatıdaydı.
+- Kare akışı: kayıttaki kare aralıkları şimşek pencerelerinde (+1 sn) ortalama 16,7 ms, en çok 38 ms. Normal bölümde de 16,7 ms ve en çok 37 ms. Simülatörde fark yok; telefonda ölçülmedi.
+- Bayrak kapalı: release-paket-bayrak-kontrol.txt. Ortam değişkeni olmadan `npx expo export:embed --platform ios --dev false --minify true`: `a=!1,o=a` (BULUT_ON false), EXPO_PUBLIC_BULUT 0 kez geçiyor, tüm kullanım `Y.BULUT_ON&&` ile korunuyor.
+- tsc: yalnız src/theme.ts'teki eski 4 hata.
+- Dürüst izlenim:
+  - Şimşek tek bakışta okunuyor. Iska net: zikzak Amca'nın sağında, antende bitiyor. Diken saç ve bıyık küçük ama seçiliyor.
+  - Flaş gecede (0,15) yumuşak, rahatsız edici bulmadım. Yerel krem parıltı ekran flaşından daha belirgin.
+  - Oyun yavaşlamıyor. Komik mi: sahne kısa ve sessiz-komik; asıl güldüren şey "pıt" ve diken bıyık. Telefonda sesle denenmeli.
+OPEN:
+- "Bulutlu çatı!" bandı, kule zarı bandı ("Dar/Geniş kuleler!") hemen arkasından gelince ~1 sn'de üstüne yazılıyor. Bandın alt satırı boş kalıyor.
+- Zar sayacı (→← N) Amca'nın başında diken saçla üst üste biniyor.
+- Bulut sis bölümünde ve zar etkisinde de çıkıyor; rapordaki "sis/zar/köprü kulesinde yok" kuralı uygulanmadı. Yalnız durak kulesi atlanıyor.
+- Bulut gövdesinin alt göbeği düz bir şerit gibi duruyor (küçük görsel kusur).
+- "Hareketi Azalt" yolu, ses ve titreşim cihazda denenmedi. Android doğrulanmadı.
+- Bayrak kapalıyken de birkaç useSharedValue, başlatılmayan bir useFrameCallback ve iki boş useEffect bağlanıyor. Çizim ve davranış değişmiyor.
+- Telefonda açmak için: `EXPO_PUBLIC_BULUT=1` ile derlenmiş paket (pilot için ayrıca EXPO_PUBLIC_BULUT_OTO=1; telefonda verilmemeli).
