@@ -65,6 +65,7 @@ import { ARA_KARE_ON, SAYFA_ON, GOVDE_ACI, TELAFI_MAX, TELAFI_SONUM, YUZ_DX, YUZ
 import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_DALGA, SUZUL_NEFES, SUZUL_HZ } from "../src/game/hareket";
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
+import { SisKatmanlari, SIS_YENI_ON } from "../src/game/SisKatmanlari";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
 import { TerlikFirlat, TerlikCatlakIz, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, IPUCU_KISA, HIZLI_TEKRAR_MS, DUSUS_YAZI_ON } from "../src/game/ipucu";
@@ -1879,7 +1880,7 @@ export default function Game() {
   // Sisli bölüm (fener): skor ve rekor satırı kararmada okunsun diye açık renk (yalnız görünüş).
   const menuKartOlcek = menuKart && menuAmcaUst != null && menuKart.y + menuKart.h > menuAmcaUst - 8
     ? Math.max(0.72, (menuAmcaUst - 8 - menuKart.y) / menuKart.h) : 1;
-  const fogHud = FENER_ON && !raceOn && fenerAktif(lastTowerRef.current);
+  const fogHud = FENER_ON && !SIS_YENI_ON && !raceOn && fenerAktif(lastTowerRef.current); // YENİ SİS: üst kısım açık, HUD normal renkte
   // Koşuda önceki rekor geçilince alt satır etiketi (rekorun kaydı oyun sonunda, değişmedi).
   // EDITOR-INCELEME TUR 4: "YENİ REKOR!" her kulede duruyordu; artık rekor geçildiği anda ~2,2 sn parlar,
   // sonra üst yazı güncel rekoru (bu koşunun skoru) gösterir.
@@ -5699,6 +5700,11 @@ export default function Game() {
             <Image source={CK_Q.src} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
           </Animated.View>
         )}
+        {/* YENİ SİS (2026-12-09): kuleler ile Amca arasında; Amca sisin önünde (yalnız çizim). */}
+        {FENER_ON && SIS_YENI_ON && (
+          <SisKatmanlari W={W} H={H} s={CONFIG.cameraZoom} mevsim={bgVariant ?? "normal"} camX={camXR} camY={camYR} op={fenerOp}
+            platforms={platforms} standingId={standingPlatformId} charge={charge} phase={phase} chargingPhase={PHASE.CHARGING} />
+        )}
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0 }, charOpStyle]}>
         <ChargePoses
           pajama={PIJAMA_ON ? pajama : undefined}
@@ -5752,12 +5758,12 @@ export default function Game() {
           </Animated.View>
         ))}
         {/* KIZARAN YÜZ FENER: sis katmanı amcanın üstünde; ortası açık, şarjla büyür (yalnız çizim). */}
-        {FENER_ON && (
+        {FENER_ON && !SIS_YENI_ON && (
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: FENER_BOY, height: FENER_BOY }, fenerStyle]}>
             <Image source={FENER_KAYNAK} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
           </Animated.View>
         )}
-        {FENER_ON && SIS_KENAR_ON && (
+        {FENER_ON && SIS_KENAR_ON && !SIS_YENI_ON && (
           // KASILMA-2026-12-07: gölge (shadowRadius 14, yolsuz, genişliği değişen) her karede ekran dışı çiziliyordu.
           // Yerine iki saydam katmanlı sahte parıltı; 0,85 çarpanı renklere gömülü.
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, height: SIS_KENAR_H }, sisKenarStyle]}>

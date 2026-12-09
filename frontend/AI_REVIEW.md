@@ -3838,3 +3838,11 @@ EVIDENCE: ai_review_evidence/SIS-KIVILCIM-2026-12-09/mevsim/<mevsim>-<katman>/ (
 - Karşılaştırma: mevsim-karsilastirma.jpg (Kıvılcım hali), mevsim-karsilastirma-ayarli.jpg. İkisi de normal gün arka planı üstünde; oyunda arka plan mevsime göre değişir. Masaüstü maket, cihaz değil.
 OPEN_ISSUES: hangi sürümün kullanılacağı kullanıcı kararı. Ayarlı sürümde kar taneleri ve yapraklar boşluklara düşerse silinir. Paket büyüklüğü: 15 PNG, oyuna bağlarken küçültülmeli.
 NEXT: kullanıcı seçimi; ardından oyuna bağlama kabulü (fener.ts sis katmanı değişir, Amca sisin önünde).
+
+## SIS-BAGLAMA — yeni sis oyuna bağlandı — 2026-12-09
+TASK: kullanıcı "Evet, bağla" (plan: ai_review_evidence/SIS-KIVILCIM-2026-12-09/BAGLAMA-PLANI.md).
+CHANGED: src/game/SisKatmanlari.tsx (yeni, SIS_YENI_ON); app/index.tsx (bileşen kuleler ile Amca arasında; eski fener katmanı, turuncu kenar çizgisi ve sisli HUD rengi SIS_YENI_ON iken kapalı); assets/environment/sis/ (15 PNG).
+1) Dosya: SIS-KIVILCIM-2026-12-09/oyun-hazir/sis-{arka,orta,on}-{normal,kis,kar,sonbahar,yagmur}.png → assets/environment/sis/ (256 renk, toplam ~2,0 MB).
+2) Ölçü/pivot: arka/orta 1600×533, ön 1200×706. Ekranda döşeme genişliği W'nin 2,0/1,8/1,6 katı, yükseklik H'nin 0,31/0,28/0,29'u (fill). Dikey dayanak: sıradaki çatının topY değeri, 900 ms yumuşak geçişle. Katman merkezleri çatıdan −0,20H / +0,13H / +0,27H. Kayma hızı 7/12/20 pt/sn, 10 sn "nefes" (±%12 opaklık, ±8 pt).
+3) Katman: dünya kapsayıcısı içinde, canlı kedi ile Amca arasında. Kuleler sisin altında, Amca ve şarj çubuğu üstünde. Görünürlük fenerOp (17–20. kuleler, FENER_ON aynı). Mevsim: bgVariant (kar > kış > yağmur > sonbahar > normal). Nefes: şarjda ön/orta/arka opaklık en çok %65/%55/%30 düşer; ön ve orta katman 40 pt sağa itilir. Maske kütüphanesi yok, bu yüzden yerel açıklık yerine bu yöntem kullanıldı.
+4) Risk: telefonda denenmedi. Simülatör (Release, FENER_TEST ile ilk 6 kule, otomatik pilot): kayıt 45 sn; saniyedeki kare 56–63, ilk saniye 50; en uzun aralık 147 ms (oyun başlangıcı). Simülatör kare hızı cihazı temsil etmez. Sis çatıların altında yoğun; uzaktaki çatılar bu kayıtta hep görünür kaldı, yani sis zorluğu az artırıyor (görüş). Kanıt: ai_review_evidence/SIS-BAGLAMA-2026-12-09/simulator-sis.mp4, mozaik-4sn.jpg. Test bayrakları geri alındı (FENER_TEST, REHBER_OTO, DUKKAN_TEST false).
