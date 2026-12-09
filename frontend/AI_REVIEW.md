@@ -3985,3 +3985,16 @@ CHANGED: 1d326a8'in oyun kodu kaldırıldı.
 - Kanıt klasörü VAR-MASA-DENEME-2026-12-09 iz olarak bırakıldı.
 EVIDENCE: grep ile VAR kodundan iz kalmadığı görüldü; tsc'de theme.ts dışında hata yok.
 OPEN: Kullanıcının telefonunda VAR açık cihaz derlemesi kurulu. Normal sürüme dönmek için TestFlight'tan yeniden yükleyecek.
+
+## BULUTLU-KULE — 2026-12-09
+TASK: Kullanıcının fikri: bir kulenin üstünde bulut; o kuleye inince yıldırım, kar, rüzgâr ya da deprem gibi bir afet olsun. Editörlerle geliştirilip rapor istendi.
+CHANGED: Kod yok.
+- 5 uzman, 2 tur: oynanış, görsel efekt, ses/haptik, yazar, Codex gpt-6.2-sol (salt okunur).
+- Dosyalar ai_review_evidence/BULUTLU-KULE-2026-12-09/ altında: BRIF, TUR2-GOREV, tur1-*, tur2-*, OYLAR, RAPOR, sunum-kaynak/.
+- Yeni sunum: "Byzantion · Bulutlu kule" (9 slayt).
+EVIDENCE: OYLAR.md.
+- Yıldırım 25 puan, 5/5 birinci. Kar/dolu 12, rüzgâr/lodos 8.
+- Deprem: 5/5 bulut havuzundan çıkarılsın dedi; yerine gök gürültüsü çeşidi.
+OPEN:
+- Kullanıcı kararları: deprem çıkarılsın mı; 1 günlük yıldırım denemesi (EXPO_PUBLIC_BULUT=1, yalnız kullanıcının telefonu) başlasın mı; sonra kar/dolu mu, lodos mu.
+- Slayt taşması gözle kontrol edilmedi.
