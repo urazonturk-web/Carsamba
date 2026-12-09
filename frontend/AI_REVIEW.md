@@ -3884,3 +3884,15 @@ Kod değişmedi; Kıvılcım görsel çağrısı yapılmadı.
 TASK: kullanıcı gelir planı sunumu istedi (dükkân, kazanma/kaybetme, satılık ses ve diğer ürünler).
 CHANGED: kod yok. Yeni: ai_review_evidence/GELIR-PLANI-2026-12-09/RAPOR.md ve sunum-kaynak/ (13 slayt). Sunum claude.ai Artifact olarak yayınlandı ve özel tutuldu.
 OPEN: 5 kullanıcı kararı bekleniyor: para adı, yarım kayıp, yağmurlu kule senaryosu, ilk raf, reklam. Sayılar tahmin.
+
+## GELIR-YARATICI — 2026-12-09
+TASK: kullanıcı ilk gelir sunumunu "yaratıcı fikir göremedim" diye reddetti, işe yarayan ajanların kullanılmasını istedi.
+CHANGED: kod yok. Atölye 2 tur sürdü:
+- Ajanlar: araştırmacı (web), dünya, ekonomi (gd-economy-balance), ses (audio-design), sosyal, Codex gpt-6.2-sol (salt okunur, metin).
+- Çıktı: 30 fikir, oylama ve sentez. Dosyalar: ai_review_evidence/GELIR-YARATICI-2026-12-09/ (BRIF, TUR2-GOREV, tur1-*, tur2-*, OYLAR, SENTEZ, sunum-kaynak/).
+- Artifact sunumu "Byzantion gelir planı · yaratıcı fikirler" (16 slayt) eski 13 slaydın yerine geçti; eski sürüm geçmişte duruyor.
+- Son 5 fikir: Bulutun Emaneti, Askıda Çay, Gramofoncunun Plakları, Bir Pencere Sana Seslensin, Vapur Seferi.
+OPEN:
+- Fiyatlar tahmin. [K] işaretli örnekler araştırma dosyasında kaynaklı.
+- Onay isteyen iki değişiklik: bulut kulesine yeni davranış; tam isabet ezgisinin 5. notadan sonra sürmesi.
+- Kullanıcı kararı: hangi denemeyle başlanacak.
