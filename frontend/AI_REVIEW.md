@@ -3866,3 +3866,16 @@ Arşiv doğrulaması: CFBundleVersion 33. .app içinde assets/environment/sis/ a
 ## TESTFLIGHT-33-ARKADASLAR — 2026-12-09
 Kullanıcı: "Evet, ekle". App Store Connect oturumu düşmüştü, kullanıcı panelde giriş yaptı. Build 1.0.0 (33) Arkadaşlar grubuna eklendi. Türkçe test notu: yeni sis ve yükseklik farkı; sisin akıcılığı ile iniş yerinin okunurluğunun denenmesi istendi. "Automatically notify testers" açık.
 Doğrulama: grup Builds sekmesinde 29 build görünüyor; 1.0.0 (33) satırının durumu "Testing", yükleme 9 Aralık 2026 10:11. Cihazda henüz denenmedi.
+
+## YAGMURLU-KULE-SENARYO — 2026-12-09
+TASK: kullanıcı "daha fazla yaratıcı senaryo üretin, diğer editörler beraber çalışsın, sonunda 5 senaryo sunun".
+YÖNTEM: 4 editör (Claude oynanış, hikâye/mizah, görsel; Codex gpt-6.2-sol/high, salt okunur, görsel üretilmedi).
+- 1. tur: 12 senaryo.
+- 2. tur: her editör 12 senaryonun hepsini okudu, iyileştirme önerdi, 2'şer melez yazdı ve kendi ilk 5'ini sıraladı. Oylar 5-4-3-2-1 ile toplandı; aynı fikrin sürümleri aile sayıldı.
+SONUÇ: ai_review_evidence/YAGMURLU-KULE-SENARYO-2026-12-09/SENARYOLAR.md.
+1. Şimşekli Fotoğrafçı (18)
+2. Hamsi Leğeni (14)
+3. Sardunyaya Bulut (9)
+4. Kargaların Hamamı (8)
+5. Bulutlu Şemsiyeci (4)
+Kod değişmedi; Kıvılcım görsel çağrısı yapılmadı.
