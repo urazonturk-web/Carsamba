@@ -3925,3 +3925,54 @@ OPEN:
 - Onay isteyenler: VAR için tekrar kamerası; Oyuncu Değişikliği için ayrı rekor tablosu.
 - Apple 1.1.6 riski: çatlak ekranı öne çıkaran şaka uygulaması reddedilmiş [K]. Çatlak çerçeve içinde kalmalı ve mağaza görsellerinde baş rol olmamalı.
 - Slayt taşması masaüstünde ölçülemedi (pane gizliydi); boşluklar sıkılaştırıldı.
+
+## VAR-MASA-DENEME — 2026-12-09
+TASK: kullanıcı "Evet, VAR'ı dene" dedi. V.A.R. Monitöre Git fikrinin 1 günlük denemesi kodlandı (SENTEZ.md "## 0", "İlk küçük deneme"). Onay yalnız bu deneme ve tekrar kamerası için. Ek kullanıcı isteği: VAR yalnız kullanıcının kendi telefonunda açılsın, TestFlight testçilerine hiç gitmesin.
+CHANGED:
+- Yeni src/game/var.ts: `VAR_MASA_ON = process.env.EXPO_PUBLIC_VAR_MASA === "1"`. Kaynakta true/false sabit yok. Kanıt pilotu `VAR_OTO` da EXPO_PUBLIC_VAR_OTO=1 ister ve VAR_MASA'ya bağlıdır. Metinler, örnek alanları ve kaba dikdörtgen tanıyıcısı da bu dosyada.
+- Yeni src/game/VarMasa.tsx: yalnız RN View/Text ile çizilir.
+  - VarCizKatman: kesik çizgili dikdörtgen, "Monitöre gitmek için çiz." yazısı ve jest.
+  - VarMonitorDugme: köşedeki MONİTÖR düğmesi.
+  - VarMasa: monitör çerçevesi, "V.A.R. · POZİSYONU İZLİYORUZ" bandı, 3 fısıltı altyazısı.
+    - Arabellekten yeniden çizilen tekrar katmanında yer tutucu Amca ve kuleler var.
+    - Zaman çubuğu sürüklenince geri sarılırken ters gaz çalar.
+    - KARE düğmesi koşan çatının 4 karesini oynatır: ayakkabı burunları çıkar, çatı bandı 2 adım kayar.
+    - Ofsayt çizgisi bırakılınca +4 px kayar ve kalibrasyon yazısı çıkar.
+    - 4 karar düğmesi var. DÜŞÜŞ DEĞİL'de Amca asılı kalıp bacak çırpar, teyze "Hakem satılmış!" der, kamuoyu %50'den %3'e iner. ÇATIYA OFSAYT'ta kırmızı kart çıkar, çatı ekrandan kayar ve "Ofsayt çatıya. Düşüş Amca'ya." yazar. DÜŞÜŞ ve KULEYİ İHRAÇ ET yalnız damga ve SENTEZ cümlesini gösterir.
+- app/index.tsx (+94 satır, silinen satır yok):
+  - İkinci `useFrameCallback(…, VAR_MASA_ON)` eklendi; bayrak kapalıyken hiç başlamaz. 50 ms'de bir px, py, camXR, camYR, faz, düşüş karesi ve ilk 3 kulenin (x, topY, genişlik) kopyasını alır, son 40 örneği (2 sn) tutar. Bunlar yalnız okunur; fizik, kamera ve puan değerlerine yazmaz.
+  - Oyun bitince arabelleğin kopyası alınır. İpucu 400 ms sonra çıkar. Jest katmanı yalnız `goBekle` (TERLIK_KART_MS = 1700 ms) sürerken ya da çizgi sürerken bağlı kalır. Mevcut goBekle zamanlayıcısına dokunulmadı.
+  - Bitiş kartına, karar verildiyse gri satır eklendi: "Karar skoru etkilemez. Skor: N. Değişmedi."
+  - restart() VAR durumunu sıfırlar. VAR_OTO pilotu menüyü geçer, 1 güvenli zıplayıştan sonra ıskalar ve 3 düşüşten sonra durur.
+- src/game/sfx.ts: yalnız `sfxSessiz()` okuyucusu eklendi. Ters gaz, ses kapalıyken çalmaz.
+- Dokunulmayanlar: config.ts, jump.ts, landing.ts, procedural-course.ts, reference-course.ts, kamera, zıplama fiziği, çarpışma, puan, rekor. Yeni PNG yok; monitör camındaki çatlak mevcut terlik/catlak-cam-65.png görselinin yeniden kullanımı.
+- Ters gaz sesi:
+  - Dosya: assets/sounds/fart-ters-m1.wav (fart-m1.wav'dan) ve fart-ters-l1.wav (fart-l1.wav'dan). Python `wave` ile kare sırası ters çevrildi, başlık aynı kaldı. Lisans kaynakla aynı (Pixabay, LICENSE-PIXABAY.md).
+  - Ölçü: mono, 16 bit, 22050 Hz. m1: 14332 kare, 0,65 sn, 28708 bayt. l1: 19183 kare, 0,87 sn, 38410 bayt. Ses düzeyi 0,6.
+  - Katman: sfx havuzuna girmez. Masa açılınca VarMasa iki ayrı expo-audio oynatıcısı kurar, kapanınca `remove()` ile bırakır. Geri sarmada en sık 420 ms'de bir, iki dosya sırayla çalar.
+  - Risk: hızlı ileri-geri sarmada "plak cızırtısı" yok, yalnız 420 ms aralıklı tekrar var. Bayrak kapalıyken kod ölü, ama iki wav dosyası Release paketine yine girer (67 KB). Telefonda dinlenmedi; simülatör kaydında ses alınmadı.
+EVIDENCE: ai_review_evidence/VAR-MASA-DENEME-2026-12-09/
+- var-3-dusus.mp4: simülatör iPhone 17, Release, EXPO_PUBLIC_VAR_MASA=1 ve EXPO_PUBLIC_VAR_OTO=1, 103 sn, 540 px. Üç düşüş var:
+  1. Çizmeden: ipucu çıkar, kart her zamanki gibi gelir, gri satır yok.
+  2. DÜŞÜŞ DEĞİL.
+  3. ÇATIYA OFSAYT.
+- PNG kareleri:
+  - 01-ciz-ipucu, 02-cizmeden-kart
+  - 03-masa-acildi, 04-kosan-cati-ayakkabi
+  - 05-dusus-degil, 06-kart-gri-satir
+  - 07-masa-3-dusus, 08-catiya-ofsayt-kart, 09-cati-kayiyor
+- derle-var.sh: derleme betiği. Kaynak dosyaya sed uygulamaz; bayraklar yalnız xcodebuild ortam değişkeniyle verilir.
+- release-paket-bayrak-kontrol.txt: ortam değişkeni olmadan `npx expo export:embed --platform ios --dev false --minify true` ile paket üretildi. Paketteki var.ts satırı `var t=!1,n=t,…` (VAR_MASA_ON=false, VAR_OTO=false). "EXPO_PUBLIC_VAR_MASA" dizgesi pakette 0 kez geçiyor; değer derlemede sabit false olarak gömülü. index.tsx'teki tüm kullanımlar `Y.VAR_MASA_ON&&(…)` ile korunuyor. Masa bileşenleri pakette duruyor ama hiç bağlanmaz (ölü kod).
+- `npx tsc --noEmit`: yeni hata yok. Kalan 4 hata src/theme.ts'te ve değişiklikten önce de vardı (git stash ile doğrulandı).
+- `git diff`: kaynakta bayrak sabiti yok; index.tsx'te yalnız ekleme var.
+OPEN:
+- Dikdörtgen jesti gerçek parmakla denenmedi. Kayıtta pilot, aynı tanıyıcıya (`dikdortgenMi`) nokta besledi. Simülatör aracının gecikmesi 1,7 sn pencereye sığmadı. Telefonda elle denenmeli; MONİTÖR düğmesi her durumda yedek yol.
+- Çiz penceresi kısa: ipucu 0,4 sn'de çıkar, kart 1,7 sn'de gelir, yani yaklaşık 1,3 sn. Kart açılınca masa MONİTÖR düğmesiyle açılabilir.
+- Kart zamanlamasının ms ölçümü yapılmadı. Kod yolu değişmedi: goBekle zamanlayıcısı aynı satırda, VAR yalnız ek bir 400 ms ipucu zamanlayıcısı kuruyor.
+- Görsel kusurlar:
+  - "Çizgiyi bıyığa çek" yazısı kapat (✕) düğmesinin altında kısmen kalıyor.
+  - MONİTÖR düğmesi ses düğmesinin hemen üstünde, arada çok az boşluk var.
+  - Yer tutucu Amca ve kuleler gerçek çizimden küçük ve sade.
+- Uzun düdük, kulaklık cızırtısı, damga sesi ve "Kararı paylaş" yok. Sahte ödeme kapısı ve sayaçlar kapsam dışı.
+- Bayrak kapalıyken de iki yeni `useSharedValue`, başlatılmayan bir `useFrameCallback` ve üç boş `useEffect` bağlanıyor. Davranış ve çizim değişmiyor; kare maliyeti ölçülmedi.
+- Telefonda açmak için: `EXPO_PUBLIC_VAR_MASA=1 npx expo start`. Android doğrulanmadı.

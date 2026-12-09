@@ -103,6 +103,10 @@ export function initSfx() {
 // FAZ2 kapanış (2026-11-12): oyuncu ses aç/kapa düğmesi. Kapalıyken hiçbir
 // ses başlamaz ve çalanlar durur. Tercih index.tsx'te kalıcı saklanır.
 let muted = false;
+/** V.A.R. denemesi (var.ts): masa kendi ters gaz oynatıcısını kurar, ses kapalıysa çalmaz. */
+export function sfxSessiz() {
+  return muted;
+}
 export function setSfxMuted(m: boolean) {
   muted = m;
   if (m && players) for (const k of Object.keys(players) as SfxName[]) stopSfx(k);

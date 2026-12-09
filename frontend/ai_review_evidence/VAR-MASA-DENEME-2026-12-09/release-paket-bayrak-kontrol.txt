@@ -1,0 +1,10 @@
+# Ortam değişkeni OLMADAN üretilen Release paketi (npx expo export:embed --platform ios --dev false --minify true), 2026-12-09
+# var.ts modülünün paketteki hali (VAR_MASA_ON=t, VAR_OTO=n):
+var t=!1,n=t,i=50,u=40,a=400
+# EXPO_PUBLIC_VAR_MASA dizgesi pakette kaç kez geçiyor:
+0
+# index.tsx içindeki kullanım örneği (sabit false ile korunuyor):
+Y.VAR_MASA_ON&&(Di.current=$v.value.slice()
+# Pakete giren ters ses dosyaları (kod ölü, dosyalar yine de paketleniyor):
+28708 assets/sounds/fart-ters-m1.wav
+38410 assets/sounds/fart-ters-l1.wav
