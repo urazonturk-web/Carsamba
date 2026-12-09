@@ -3896,3 +3896,16 @@ OPEN:
 - Fiyatlar tahmin. [K] işaretli örnekler araştırma dosyasında kaynaklı.
 - Onay isteyen iki değişiklik: bulut kulesine yeni davranış; tam isabet ezgisinin 5. notadan sonra sürmesi.
 - Kullanıcı kararı: hangi denemeyle başlanacak.
+
+## GELIR-ABSURT — 2026-12-09
+TASK: kullanıcı 2. sunumu reddetti: "beğenmedim, bu absürt bir oyun, çocuk oyunu değil; sunucusuz işler olsun". Yeni fikirler istendi.
+CHANGED: kod yok.
+- Brif oyunun gerçek kimliğinden yazıldı: her zıplamada gaz, düşüşte terlik, tavla zarı, kuru sonuç ekranı. Reddedilen tonlar yasaklandı, sunucu yasak.
+- 2 tur, 6 uzman: araştırmacı (web), mizah yazarı, ekonomi, ses, oynanış, Codex gpt-6.2-sol (salt okunur). 23 + 12 fikir çıktı; oylama ve sentez yapıldı.
+- Dosyalar ai_review_evidence/GELIR-ABSURT-2026-12-09/ içinde: BRIF, TUR2-GOREV, tur1-*, tur2-*, OYLAR, SENTEZ, sunum-kaynak/.
+- Artifact "Byzantion gelir planı · absürt" (16 slayt) önceki sürümün yerine geçti.
+- 5 fikir: Susturucu, Düşüş Dosyası, Boşluğa Taşınma, Kuru Fasulye Modu, Hakem Heyeti ve Hileli Zar.
+OPEN:
+- Fiyatlar tahmin.
+- Onay isteyenler: Kuru Fasulye (bulut görüşü kapatır, ayrı rekor) ve Hileli Zar (kule genişliği, ayrı rekor, simüle kumar beyanı).
+- Apple 4.3: mağaza tanıtımında gaz ana ürün gibi öne çıkmamalı; yaş sınırı 13+ beklenir.
