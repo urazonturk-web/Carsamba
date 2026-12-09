@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/SIS-KIVILCIM-2026-12-09/mevsim/yagmur-orta/sonuc.png) · 2172 × 724 px, kaynakla aynı ölçü · Şeffaflık var · Sis kenarları ve saydam boşluklar kaynakla birebir örtüşmüyor.

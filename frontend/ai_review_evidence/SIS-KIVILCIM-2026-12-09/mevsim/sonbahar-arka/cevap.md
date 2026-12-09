@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/SIS-KIVILCIM-2026-12-09/mevsim/sonbahar-arka/sonuc.png) · 2172 × 724 px, kaynakla aynı · Şeffaflık var · Sorun: sisin kenarları ve bazı saydam boşluklar kaynaktan farklı.

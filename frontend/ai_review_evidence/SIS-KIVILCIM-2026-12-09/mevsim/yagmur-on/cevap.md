@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/SIS-KIVILCIM-2026-12-09/mevsim/yagmur-on/sonuc.png) kaydedildi · 1635 × 962 px · Şeffaflık var · Kaynak ölçüsüyle (1190 × 700 px) eşleşmiyor ve bazı sis kenarları ile boşluklar farklı.

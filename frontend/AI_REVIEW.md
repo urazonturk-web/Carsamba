@@ -3827,3 +3827,14 @@ EVIDENCE: ai_review_evidence/SIS-KIVILCIM-2026-12-09/
 - Maket: kivilcim-sis-maket.mp4 (oyun-09 karesi üstünde 3 katman kayar; 4–6,5 sn nefes açıklığı), maket-2sn.jpg, maket-6sn-nefes.jpg. Masaüstü maket; cihazda denenmedi.
 OPEN_ISSUES: yoğun sis Amca'yı da örtüyor (gerçek sürümde Amca sisin önünde çizilmeli); 3 büyük PNG ~4,4 MB, oyuna bağlanırken küçültülmeli; arka katman dikişi tam sıfır değil.
 NEXT: kullanıcı kabulü; ardından 4 mevsim sürümü (12 çağrı, onay ister).
+
+## SIS-KIVILCIM-MEVSIM — 4 mevsim × 3 katman — 2026-12-09
+TASK: kullanıcı "Kabul, mevsimleri iste": normal sürüm kabul; kış, kar, sonbahar, yağmur için 12 Kıvılcım düzenleme çağrısı.
+CHANGED: oyun kodu ve assets/ değişmedi; oyuna bağlanmadı.
+EVIDENCE: ai_review_evidence/SIS-KIVILCIM-2026-12-09/mevsim/<mevsim>-<katman>/ (soru.md, codex.log, cevap.md, sonuc.png). 12 çağrı, her biri tek üretim (generated_images sayımıyla doğrulandı). Kaynak: doseme/sis-<katman>-doseme.png; ton referansı assets/environment/mevsim/master-<mevsim>.jpg.
+- Ölçü: arka/orta 2172×724, ön 1635×962 (kaynak 1190×700, oran aynı).
+- Ölçüm: Kıvılcım kümeleri şişirdi. Ortalama alfa normalde arka/orta/ön 0,26/0,45/0,35; mevsimlerde 0,46–0,53 / 0,63–0,67 / 0,65–0,75. Biçim korelasyonu arka 0,69–0,80, orta 0,80–0,86, ön 0,58–0,69.
+- Kodla iki sürüm hazırlandı. doseme/sis-<k>-<m>-doseme.png: Kıvılcım'ın hali, döşenebilir. doseme/sis-<k>-<m>-ayarli.png: alfa = min(mevsim, normal×1,15), renk ve doku mevsimden, yoğunluk normal günle aynı (alfa ort 0,28/0,49/0,38).
+- Karşılaştırma: mevsim-karsilastirma.jpg (Kıvılcım hali), mevsim-karsilastirma-ayarli.jpg. İkisi de normal gün arka planı üstünde; oyunda arka plan mevsime göre değişir. Masaüstü maket, cihaz değil.
+OPEN_ISSUES: hangi sürümün kullanılacağı kullanıcı kararı. Ayarlı sürümde kar taneleri ve yapraklar boşluklara düşerse silinir. Paket büyüklüğü: 15 PNG, oyuna bağlarken küçültülmeli.
+NEXT: kullanıcı seçimi; ardından oyuna bağlama kabulü (fener.ts sis katmanı değişir, Amca sisin önünde).

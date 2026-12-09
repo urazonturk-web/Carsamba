@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/SIS-KIVILCIM-2026-12-09/mevsim/sonbahar-orta/sonuc.png) kaydedildi · 2172 × 724 px · Şeffaflık var · Sorun: Sis kenarları kaymış, bazı şeffaf boşluklar kısmen kapanmış.

@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/SIS-KIVILCIM-2026-12-09/mevsim/kar-on/sonuc.png) kaydedildi · 1635 × 962 px · Şeffaflık var · Kaynak 1190 × 700 px ve bazı sis boşluklarının biçimi değişmiş.  

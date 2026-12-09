@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/SIS-KIVILCIM-2026-12-09/mevsim/kar-orta/sonuc.png) · 2172 × 724 px (kaynakla aynı) · Şeffaflık var · Sis kenarları ve şeffaf boşluklar kaynakla birebir örtüşmüyor.

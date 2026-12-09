@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/SIS-KIVILCIM-2026-12-09/mevsim/kar-arka/sonuc.png) · 2172 × 724 px · Şeffaflık var · Bazı şeffaf boşluklar kaynağa göre daraldı.

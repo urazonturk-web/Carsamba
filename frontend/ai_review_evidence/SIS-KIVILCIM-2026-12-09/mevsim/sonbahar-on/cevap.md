@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/SIS-KIVILCIM-2026-12-09/mevsim/sonbahar-on/sonuc.png) — 1635 × 962 px, şeffaflık var. Kaynak 1190 × 700 px ve saydam boşluklar birebir örtüşmüyor.
