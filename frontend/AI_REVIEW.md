@@ -3909,3 +3909,19 @@ OPEN:
 - Fiyatlar tahmin.
 - Onay isteyenler: Kuru Fasulye (bulut görüşü kapatır, ayrı rekor) ve Hileli Zar (kule genişliği, ayrı rekor, simüle kumar beyanı).
 - Apple 4.3: mağaza tanıtımında gaz ana ürün gibi öne çıkmamalı; yaş sınırı 13+ beklenir.
+
+## GELIR-VAR — 2026-12-09
+TASK: kullanıcı iki şey istedi: "VAR hakemi uygulaması gibi bir şey olabilir mi" ve "daha absürt, yaratıcı fikirler".
+CHANGED: kod yok.
+- 2 tur, 6 uzman: VAR/futbol yazarı, gerçeküstü yazar, oynanış, ses, araştırmacı (web), Codex gpt-6.2-sol (salt okunur). Bürokrasi kalıbı ve önceki sunumlar yasaklandı.
+- Dosyalar ai_review_evidence/GELIR-VAR-2026-12-09/ içinde: BRIF, TUR2-GOREV, tur1-*, tur2-*, OYLAR, SENTEZ, sunum-kaynak/.
+- Artifact "Byzantion gelir planı · VAR ve absürt" (10 slayt) önceki sürümün yerine geçti.
+- 6 fikir:
+  - V.A.R. Monitöre Git: uzmanların 6'sı da bu birleşimi seçti.
+  - Büyük Patlama: uzmanların 6'sı da birinci seçti.
+  - Alt Kat, Camın İçi, Oyuncu Değişikliği, Boğaz Yankısı.
+OPEN:
+- Fiyatlar tahmin.
+- Onay isteyenler: VAR için tekrar kamerası; Oyuncu Değişikliği için ayrı rekor tablosu.
+- Apple 1.1.6 riski: çatlak ekranı öne çıkaran şaka uygulaması reddedilmiş [K]. Çatlak çerçeve içinde kalmalı ve mağaza görsellerinde baş rol olmamalı.
+- Slayt taşması masaüstünde ölçülemedi (pane gizliydi); boşluklar sıkılaştırıldı.
