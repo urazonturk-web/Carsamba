@@ -3879,3 +3879,8 @@ SONUÇ: ai_review_evidence/YAGMURLU-KULE-SENARYO-2026-12-09/SENARYOLAR.md.
 4. Kargaların Hamamı (8)
 5. Bulutlu Şemsiyeci (4)
 Kod değişmedi; Kıvılcım görsel çağrısı yapılmadı.
+
+## GELIR-PLANI — 2026-12-09
+TASK: kullanıcı gelir planı sunumu istedi (dükkân, kazanma/kaybetme, satılık ses ve diğer ürünler).
+CHANGED: kod yok. Yeni: ai_review_evidence/GELIR-PLANI-2026-12-09/RAPOR.md ve sunum-kaynak/ (13 slayt). Sunum claude.ai Artifact olarak yayınlandı ve özel tutuldu.
+OPEN: 5 kullanıcı kararı bekleniyor: para adı, yarım kayıp, yağmurlu kule senaryosu, ilk raf, reklam. Sayılar tahmin.
