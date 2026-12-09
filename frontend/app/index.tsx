@@ -68,9 +68,6 @@ import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/Baga
 import { SisKatmanlari, SIS_YENI_ON } from "../src/game/SisKatmanlari";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
 import { TerlikFirlat, TerlikCatlakIz, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
-// V.A.R. MONİTÖRE GİT denemesi (2026-12-09): bayrak yalnız EXPO_PUBLIC_VAR_MASA=1 paketinde açık; kapalıyken hiçbir şey çizilmez.
-import { VAR_MASA_ON, VAR_OTO, VAR_ORNEK_MS, VAR_ORNEK_N, VAR_IPUCU_MS, VAR_METIN, type VarKarar, type VarOrnek } from "../src/game/var";
-import { VarCizKatman, VarMasa, VarMonitorDugme } from "../src/game/VarMasa";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, IPUCU_KISA, HIZLI_TEKRAR_MS, DUSUS_YAZI_ON } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
 import { jumpVelocity, advanceFlight } from "../src/game/jump";
@@ -1223,16 +1220,6 @@ export default function Game() {
   const [terlik, setTerlik] = useState<{ x: number; k: number } | null>(null);
   const [goBekle, setGoBekle] = useState(false);
   const goBekleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // V.A.R. denemesi: masa durumu (bayrak kapalıyken hep başlangıç değerinde kalır, hiçbir şey çizilmez).
-  const [varAcik, setVarAcik] = useState(false);
-  const [varKarar, setVarKarar] = useState<VarKarar | null>(null);
-  const [varIpucu, setVarIpucu] = useState(false);
-  const [varCiziyor, setVarCiziyor] = useState(false);
-  const [varOrnek, setVarOrnek] = useState<VarOrnek[]>([]);
-  const [varOtoMod, setVarOtoMod] = useState<VarKarar | null>(null);
-  const varOrnekRef = useRef<VarOrnek[]>([]);
-  const varIpucuTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const varOtoSay = useRef(0);
   // Bitiş kartı çıkartması: koşuda yağmur kıyafeti (kasket + mont) giyildiyse aynı kıyafetli poz.
   const [goYagmur, setGoYagmur] = useState(false);
   // Hava satırı koşunun ilk inişinden sonra gelir (ilk anda yalnız "Basılı tut" ipucu).
@@ -2811,20 +2798,11 @@ export default function Game() {
         }
         setGoBekle(true);
         goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, TERLIK_FIRLAT_ON ? TERLIK_KART_MS : 600);
-        // V.A.R.: ipucu kart beklemesinin içinde çıkar; çizilmezse bekleme ve kart zamanlaması aynen kalır.
-        if (VAR_MASA_ON) {
-          if (varIpucuTimer.current) clearTimeout(varIpucuTimer.current);
-          varIpucuTimer.current = setTimeout(() => setVarIpucu(true), VAR_IPUCU_MS);
-        }
         // EDITOR-INCELEME TUR 6 (3/3): 0,9 sn'de kayboluyordu, kare tam sönerken yakalanıyordu. ~1,6 sn kalır.
         setTimeout(() => setFallMsg(null), 1600);
       } else setGoBekle(false);
     }
     goAtRef.current = Date.now();
-    if (VAR_MASA_ON) {
-      varOrnekRef.current = varBuf.value.slice();
-      if (VAR_OTO) { const r = varOtoSay.current++; setVarOtoMod(r === 1 ? "dusus_degil" : r === 2 ? "ofsayt" : null); }
-    }
     setGameOver(true);
     // Free-mode runs only: the daily map is a different course every day.
     if (GAME_CENTER_ON && modeRef.current !== "daily") {
@@ -2944,11 +2922,6 @@ export default function Game() {
     setGameOver(false);
     if (goBekleTimer.current) clearTimeout(goBekleTimer.current);
     setGoBekle(false);
-    if (VAR_MASA_ON) {
-      if (varIpucuTimer.current) clearTimeout(varIpucuTimer.current);
-      setVarIpucu(false); setVarCiziyor(false); setVarAcik(false); setVarKarar(null); setVarOtoMod(null);
-      varBuf.value = [];
-    }
     setFallMsg(null);
     setMenuOpen(false);
     setPerfectVisible(false);
@@ -3832,39 +3805,6 @@ export default function Game() {
       doLaunch(cc * CONFIG.maxChargeDuration * 1000, 0);
     })(c);
   };
-  // V.A.R. kanıt pilotu (VAR_OTO yalnız EXPO_PUBLIC_VAR_OTO=1 + VAR_MASA paketinde): menüyü geçer, 1 güvenli zıplayış,
-  // sonra her 2,6 sn'de bilerek ıska (kedi kurtarırsa tekrar dener); 3 düşüşten sonra durur.
-  useEffect(() => {
-    if (!VAR_OTO || !assetsReady || !menuOpen || gameOver || varOtoSay.current >= 3) return;
-    const t = setTimeout(() => { setMenuOpen(false); havaBekliyorRef.current = true; setTimeout(() => rehberYerlesRef.current(), 300); }, 3500);
-    return () => clearTimeout(t);
-  }, [assetsReady, menuOpen, gameOver]);
-  useEffect(() => {
-    if (!VAR_OTO || !assetsReady || menuOpen || gameOver || varOtoSay.current >= 3) return;
-    let adim = 0;
-    const t = setInterval(() => {
-      const list = platforms.value;
-      const from = lastLandedId.value;
-      const c = adim === 0 ? ortaSarj(list, from, px.value, from + 1, W, CHARACTER_WIDTH * 0.8) : iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8);
-      adim += 1;
-      if (c < 0) return;
-      runOnUI((cc: number) => {
-        "worklet";
-        if (running.value !== 1 || phase.value !== PHASE.IDLE) return;
-        touchStartedAt.value = 0;
-        charge.value = 0;
-        phase.value = PHASE.CHARGING;
-        doLaunch(cc * CONFIG.maxChargeDuration * 1000, 0);
-      })(c);
-    }, 2600);
-    return () => clearInterval(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [assetsReady, menuOpen, gameOver]);
-  useEffect(() => {
-    if (!VAR_OTO || !gameOver || goBekle || varAcik || varOtoSay.current >= 3) return;
-    const t = setTimeout(() => restartRef.current(), 3200);
-    return () => clearTimeout(t);
-  }, [gameOver, goBekle, varAcik]);
   rehberYerlesRef.current = () => {
     if (!REHBER_ON || raceRef.current || rehberId.value >= 0) return;
     const list = platforms.value;
@@ -3911,25 +3851,6 @@ export default function Game() {
   // ------------------------------------------------------------------------
   // THE GAME LOOP — runs on the UI thread every frame (~60fps).
   // ------------------------------------------------------------------------
-  // V.A.R. halka arabelleği: son 2 sn'nin Amca konumu/pozu ve ekrandaki 3 kule. Yalnız okur, kopyalar;
-  // fiziğe, kameraya, puana yazmaz. Bayrak kapalıyken kare geri çağrısı hiç başlatılmaz.
-  const varBuf = useSharedValue<number[][]>([]);
-  const varSon = useSharedValue(0);
-  useFrameCallback((frame) => {
-    "worklet";
-    if (running.value !== 1) return;
-    if (frame.timestamp - varSon.value < VAR_ORNEK_MS) return;
-    varSon.value = frame.timestamp;
-    const list = platforms.value;
-    const id = lastLandedId.value;
-    const o = [frame.timestamp, px.value, py.value, camXR.value, camYR.value, phase.value, dusus.value, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-    for (let i = 0; i < list.length; i++) {
-      const d = list[i].id - id;
-      if (d >= 0 && d <= 2) { o[7 + d * 3] = list[i].x; o[8 + d * 3] = list[i].topY; o[9 + d * 3] = list[i].width; }
-    }
-    const b = varBuf.value;
-    varBuf.value = b.length >= VAR_ORNEK_N ? b.slice(1).concat([o]) : b.concat([o]);
-  }, VAR_MASA_ON);
   useFrameCallback((frame) => {
     "worklet";
     if (running.value !== 1) return;
@@ -6085,18 +6006,6 @@ export default function Game() {
       {/* EDITOR-DUZELTME: düşüş geri bildirimi (yalnız yazı; kart bundan sonra gelir) */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} />}
       {TERLIK_FIRLAT_ON && terlik && gameOver && <TerlikCatlakIz key={`terlik-iz-${terlik.k}`} W={W} H={H} />}
-      {VAR_MASA_ON && gameOver && !varAcik && (goBekle || varCiziyor) && (
-        <VarCizKatman W={W} H={H} ipucu={varIpucu && goBekle} oto={varOtoMod !== null} onCiziyor={setVarCiziyor}
-          onAc={() => { setVarOrnek(varOrnekRef.current); setVarAcik(true); }} />
-      )}
-      {VAR_MASA_ON && gameOver && !varAcik && (
-        <VarMonitorDugme top={insets.top + 8} onPress={() => { setVarOrnek(varOrnekRef.current); setVarAcik(true); }} />
-      )}
-      {VAR_MASA_ON && gameOver && varAcik && varOrnek.length > 0 && (
-        <VarMasa W={W} H={H} ustBosluk={insets.top + 4} altBosluk={insets.bottom + 8} ornekler={varOrnek} zoom={CONFIG.cameraZoom}
-          amcaBoy={CHARACTER_WIDTH * CONFIG.cameraZoom * 1.15} oto={varOtoMod}
-          onKapat={(k) => { setVarAcik(false); if (k) setVarKarar(k); }} />
-      )}
       {fallMsg && gameOver && (
         <Animated.View key={`dusus-${fallMsg.k}`} entering={FadeIn.duration(140)} exiting={FadeOut.duration(220)} pointerEvents="none"
           style={[styles.fallMsgWrap, { left: Math.max(12, Math.min(W - 192, fallMsg.x - 90)), top: H * 0.62 }]}>
@@ -6127,9 +6036,6 @@ export default function Game() {
                     ? `Önceki rekor ${goInfo.prevBest}`
                     : best - score > 0 ? `Rekora ${best - score} kule kaldı · Rekor ${best}` : `Rekor ${best}${best === score && score > 0 ? " · rekora eşitledin" : ""}`}
                 </Text>
-                {VAR_MASA_ON && varKarar && (
-                  <Text style={{ color: "#8a8a8a", fontSize: 11, textAlign: "center", marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit testID="var-skor-satiri">{VAR_METIN.skor(score)}</Text>
-                )}
                 {ARKADAS_BAYRAK_ON && rakipSonuc && mode !== "daily" && (
                   <Text style={styles.rakipSonuc} numberOfLines={1} adjustsFontSizeToFit testID="rival-line">{rakipSonuc}</Text>
                 )}

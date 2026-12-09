@@ -3976,3 +3976,12 @@ OPEN:
 - Uzun düdük, kulaklık cızırtısı, damga sesi ve "Kararı paylaş" yok. Sahte ödeme kapısı ve sayaçlar kapsam dışı.
 - Bayrak kapalıyken de iki yeni `useSharedValue`, başlatılmayan bir `useFrameCallback` ve üç boş `useEffect` bağlanıyor. Davranış ve çizim değişmiyor; kare maliyeti ölçülmedi.
 - Telefonda açmak için: `EXPO_PUBLIC_VAR_MASA=1 npx expo start`. Android doğrulanmadı.
+
+## VAR-MASA-KALDIRMA — 2026-12-09
+TASK: Kullanıcı VAR denemesini telefonunda denedi: "inanılmaz derecede kötü olmuş bunu kaldır".
+CHANGED: 1d326a8'in oyun kodu kaldırıldı.
+- app/index.tsx ve src/game/sfx.ts, ac73c41 hâline döndü.
+- VarMasa.tsx, var.ts, fart-ters-l1.wav ve fart-ters-m1.wav silindi.
+- Kanıt klasörü VAR-MASA-DENEME-2026-12-09 iz olarak bırakıldı.
+EVIDENCE: grep ile VAR kodundan iz kalmadığı görüldü; tsc'de theme.ts dışında hata yok.
+OPEN: Kullanıcının telefonunda VAR açık cihaz derlemesi kurulu. Normal sürüme dönmek için TestFlight'tan yeniden yükleyecek.
