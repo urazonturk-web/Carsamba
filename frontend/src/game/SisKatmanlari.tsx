@@ -26,9 +26,12 @@ export type SisMevsim = keyof typeof SIS;
 // par: kamera ile kayma oranı (SIS-DUNYA 2026-12-09, kullanıcı: "ekranda kalmış bir tabaka gibi"): sis dünyayla
 // birlikte kayar; uzak katman yavaş (0,35), ön katman kulelerden biraz hızlı (1,15) → derinlik.
 const KATMAN = [
-  { gen: 2.0, boy: 0.31, dy: -0.2, hiz: 7, op: 1.0, nefes: 0.3, par: 0.35 },
-  { gen: 1.8, boy: 0.28, dy: 0.06, hiz: 12, op: 1.0, nefes: 0.55, par: 0.9 },
-  { gen: 1.6, boy: 0.29, dy: 0.27, hiz: 20, op: 0.7, nefes: 0.65, par: 1.15 },
+  // SIS-YOGUN (2026-12-09, kullanıcı: "Daha yoğun olsun"): boylar büyüdü, ön tül koyulaştı,
+  // kulelerin önüne çatı hizasının altında ikinci bir küme katmanı (k=3, orta görseli) eklendi.
+  { img: 0, gen: 2.0, boy: 0.36, dy: -0.2, hiz: 7, op: 1.0, nefes: 0.3, par: 0.35 },
+  { img: 1, gen: 1.8, boy: 0.34, dy: 0.06, hiz: 12, op: 1.0, nefes: 0.55, par: 0.9 },
+  { img: 2, gen: 1.6, boy: 0.32, dy: 0.27, hiz: 20, op: 0.9, nefes: 0.65, par: 1.15 },
+  { img: 1, gen: 2.3, boy: 0.30, dy: 0.17, hiz: 9, op: 0.9, nefes: 0.6, par: 1.0 },
 ] as const;
 
 function hedefCati(list: any[], id: number) {
@@ -42,7 +45,7 @@ type P = {
   camX: SharedValue<number>; camY: SharedValue<number>; op: SharedValue<number>;
   platforms: SharedValue<any[]>; standingId: SharedValue<number>;
   charge: SharedValue<number>; phase: SharedValue<number>; chargingPhase: number;
-  /** Hangi katmanlar çizilsin (0 arka, 1 orta, 2 ön). SIS-DERINLIK: arka+orta kulelerin arkasında, ön kulelerin önünde. */
+  /** Hangi katmanlar çizilsin (0 arka, 1 orta, 2 ön tül, 3 ön küme). SIS-DERINLIK: arka+orta kulelerin arkasında, ön kulelerin önünde. */
   katmanlar: number[];
 };
 
@@ -63,7 +66,7 @@ function Katman({ k, p, cY, nefes, ilerle }: { k: number; p: P; cY: SharedValue<
     const br = 0.88 + 0.12 * Math.sin(nefes.value * Math.PI * 2 + k);
     return { opacity: o * L.op * br * (1 - L.nefes * ch), transform: [{ translateX: x }, { translateY: y }] };
   });
-  const src = SIS[p.mevsim][k];
+  const src = SIS[p.mevsim][L.img];
   return (
     <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: tw * 2, height: th, flexDirection: "row" }, stil]}>
       <Image source={src} style={{ width: tw, height: th }} resizeMode="stretch" fadeDuration={0} />
@@ -84,10 +87,10 @@ export function SisKatmanlari(p: P) {
     },
   );
   const nefes = useSharedValue(0);
-  const i0 = useSharedValue(0), i1 = useSharedValue(0), i2 = useSharedValue(0);
+  const i0 = useSharedValue(0), i1 = useSharedValue(0), i2 = useSharedValue(0), i3 = useSharedValue(0);
   useEffect(() => {
     nefes.value = withRepeat(withTiming(1, { duration: 10000, easing: Easing.linear }), -1, false);
-    [i0, i1, i2].forEach((v, k) => {
+    [i0, i1, i2, i3].forEach((v, k) => {
       const L = KATMAN[k];
       v.value = withRepeat(withTiming(1, { duration: ((L.gen * p.W) / L.hiz) * 1000, easing: Easing.linear }), -1, false);
     });
@@ -96,6 +99,7 @@ export function SisKatmanlari(p: P) {
     <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0 }}>
       {p.katmanlar.includes(0) && <Katman k={0} p={p} cY={cY} nefes={nefes} ilerle={i0} />}
       {p.katmanlar.includes(1) && <Katman k={1} p={p} cY={cY} nefes={nefes} ilerle={i1} />}
+      {p.katmanlar.includes(3) && <Katman k={3} p={p} cY={cY} nefes={nefes} ilerle={i3} />}
       {p.katmanlar.includes(2) && <Katman k={2} p={p} cY={cY} nefes={nefes} ilerle={i2} />}
     </View>
   );

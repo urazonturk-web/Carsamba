@@ -5708,7 +5708,7 @@ export default function Game() {
         {/* YENİ SİS (2026-12-09): ön tül kuleler ile Amca arasında; Amca sisin önünde (yalnız çizim). */}
         {FENER_ON && SIS_YENI_ON && (
           <SisKatmanlari W={W} H={H} s={CONFIG.cameraZoom} mevsim={bgVariant ?? "normal"} camX={camXR} camY={camYR} op={fenerOp}
-            platforms={platforms} standingId={standingPlatformId} charge={charge} phase={phase} chargingPhase={PHASE.CHARGING} katmanlar={[2]} />
+            platforms={platforms} standingId={standingPlatformId} charge={charge} phase={phase} chargingPhase={PHASE.CHARGING} katmanlar={[3, 2]} />
         )}
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0 }, charOpStyle]}>
         <ChargePoses

@@ -3852,3 +3852,8 @@ TASK: kullanıcı (simülatör videosu): "sanki ekranda kalmış bir tabaka gibi
 Gözlem (simulator-sis.mp4): sis kameraya bağlıydı; kuleler kayarken sis ekranda yerinde kalıyordu. Bütün katmanlar kulelerin önündeydi ve ekranı enlemesine düz bantlarla kaplıyordu.
 CHANGED: src/game/SisKatmanlari.tsx: par (kamerayla kayma oranı) arka 0,35, orta 0,9, ön 1,15; dikey takip 900 ms'den 2600 ms'ye; orta katman çatıya göre +0,13H'den +0,06H'ye; ön katman opaklığı 0,85'ten 0,7'ye; katmanlar prop'u. app/index.tsx: arka ve orta katman kulelerin arkasında (oynanan evlerin önünde, arka sıranın arkasında), ön tül kuleler ile Amca arasında.
 EVIDENCE: ai_review_evidence/SIS-BAGLAMA-2026-12-09/simulator-sis-v2-derinlik.mp4, v2-kareler.jpg. Simülatör (FENER_TEST, otomatik pilot), saniyedeki kare 55–62; yükleme anında 27. Telefonda denenmedi. Test bayrakları geri alındı.
+
+## SIS-YOGUN — 2026-12-09
+TASK: kullanıcı "Daha yoğun olsun" (v2 derinlik kaydından sonra).
+CHANGED: src/game/SisKatmanlari.tsx: arka boy 0,31H'den 0,36H'ye; orta 0,28H'den 0,34H'ye; ön tül 0,29H'den 0,32H'ye, opaklık 0,7'den 0,9'a. Yeni k=3 "ön küme" (orta görseli; gen 2,3W, boy 0,30H, çatıdan +0,17H, 9 pt/sn, par 1,0, opaklık 0,9) kulelerin önünde, çatı hizasının altında. app/index.tsx: ön çizim katmanlar={[3, 2]}.
+EVIDENCE: ai_review_evidence/SIS-BAGLAMA-2026-12-09/simulator-sis-v3-yogun.mp4, v3-kareler.jpg. Simülatör (FENER_TEST, otomatik pilot): saniyedeki kare 56–62. Telefonda denenmedi. Test bayrakları geri alındı.
