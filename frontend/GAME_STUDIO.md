@@ -2427,3 +2427,4 @@ TESLIM_HAZIR: SIS-BAGLAMA-2026-12-09 — yeni 3 katmanlı mevsimli sis oyuna ba�
 TESLIM_HAZIR: SIS-DERINLIK-2026-12-09 — sis dünyaya bağlandı (paralaks), arka/orta katman kulelerin arkasına alındı; kayıt ai_review_evidence/SIS-BAGLAMA-2026-12-09/simulator-sis-v2-derinlik.mp4; bekleyen karar: görünüm kabulü, build 33.
 TESLIM_HAZIR: SIS-YOGUN-2026-12-09 — sis yoğunlaştırıldı (ön küme katmanı, daha büyük katmanlar); kayıt ai_review_evidence/SIS-BAGLAMA-2026-12-09/simulator-sis-v3-yogun.mp4; bekleyen karar: görünüm kabulü, build 33.
 TESLIM_HAZIR: TESTFLIGHT-33 — build 33 yüklendi (2026-12-09, App Store Connect işliyor): yükseklik farkı D ve yeni mevsimli sis; arşiv doğrulandı (CFBundleVersion 33, sis PNG'leri pakette, test bayrakları kapalı). Bekleyen karar: Arkadaşlar grubuna ekleme.
+TESLIM_HAZIR: TESTFLIGHT-33-ARKADASLAR — build 33 Arkadaşlar grubunda, durum Testing (2026-12-09); testçilere bildirim gitti. Bekleyen: cihazda sis/FPS geri bildirimi.

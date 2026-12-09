@@ -3862,3 +3862,7 @@ EVIDENCE: ai_review_evidence/SIS-BAGLAMA-2026-12-09/simulator-sis-v3-yogun.mp4, 
 Kullanıcı: "İyi, build al". 1.0.0 (33) arşivlendi ve App Store Connect'e yüklendi ("Uploaded frontend", EXPORT SUCCEEDED; Apple işliyor).
 İçerik: build 32'ye ek olarak yükseklik farkı D (heightVarLate 180 → 320) ve yeni sis (3+1 katman Kıvılcım sisi, mevsim sürümleri, paralaks, kulelerin arkası/önü, nefes; eski fener katmanı kapalı).
 Arşiv doğrulaması: CFBundleVersion 33. .app içinde assets/environment/sis/ altında 15 PNG; sis-orta-kis.png SHA-256 öneki f1b42655ae52b820, depodakiyle aynı. Derleme anında test bayrakları kapalıydı (FENER_TEST, REHBER_OTO, DUKKAN_TEST false). Telefonda denenmedi. Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor.
+
+## TESTFLIGHT-33-ARKADASLAR — 2026-12-09
+Kullanıcı: "Evet, ekle". App Store Connect oturumu düşmüştü, kullanıcı panelde giriş yaptı. Build 1.0.0 (33) Arkadaşlar grubuna eklendi. Türkçe test notu: yeni sis ve yükseklik farkı; sisin akıcılığı ile iniş yerinin okunurluğunun denenmesi istendi. "Automatically notify testers" açık.
+Doğrulama: grup Builds sekmesinde 29 build görünüyor; 1.0.0 (33) satırının durumu "Testing", yükleme 9 Aralık 2026 10:11. Cihazda henüz denenmedi.
