@@ -2424,3 +2424,4 @@ TESLIM_HAZIR: SIS-KIVILCIM-MEVSIM-2026-12-09 — 12 mevsim katmanı geldi (ai_re
 - 2026-12-09 kullanıcı: "Ayarlı sürüm" — mevsim sisleri yoğunluğu normalle eşitlenmiş sürümle (doseme/sis-<k>-<m>-ayarli.png) kullanılacak.
 TESLIM_HAZIR: SIS-AYARLI-HAZIRLIK-2026-12-09 — ayarlı sürüm seçildi; oyun için 15 sıkıştırılmış sis PNG'si (ai_review_evidence/SIS-KIVILCIM-2026-12-09/oyun-hazir/) ve bağlama planı (BAGLAMA-PLANI.md) hazır; bekleyen karar: oyuna bağlama onayı.
 TESLIM_HAZIR: SIS-BAGLAMA-2026-12-09 — yeni 3 katmanlı mevsimli sis oyuna bağlandı (src/game/SisKatmanlari.tsx), simülatör kaydı ai_review_evidence/SIS-BAGLAMA-2026-12-09/; telefonda denenmedi; bekleyen karar: yoğunluk yeterli mi, build 33.
+TESLIM_HAZIR: SIS-DERINLIK-2026-12-09 — sis dünyaya bağlandı (paralaks), arka/orta katman kulelerin arkasına alındı; kayıt ai_review_evidence/SIS-BAGLAMA-2026-12-09/simulator-sis-v2-derinlik.mp4; bekleyen karar: görünüm kabulü, build 33.

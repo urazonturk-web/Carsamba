@@ -5484,6 +5484,11 @@ export default function Game() {
           </Fragment>
         ))}
 
+        {/* SIS-DERINLIK (2026-12-09, kullanıcı: "ekranda kalmış bir tabaka gibi"): arka ve orta sis kulelerin arkasında. */}
+        {FENER_ON && SIS_YENI_ON && (
+          <SisKatmanlari W={W} H={H} s={CONFIG.cameraZoom} mevsim={bgVariant ?? "normal"} camX={camXR} camY={camYR} op={fenerOp}
+            platforms={platforms} standingId={standingPlatformId} charge={charge} phase={phase} chargingPhase={PHASE.CHARGING} katmanlar={[0, 1]} />
+        )}
         {/* REVIZYON-054: playable houses in front of the back row. */}
         {POPUP && !USE_FIXED_PANEL_COURSE && (
           <Animated.View pointerEvents="none" style={[styles.puPageFloor, puFloorStyle]}>
@@ -5700,10 +5705,10 @@ export default function Game() {
             <Image source={CK_Q.src} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
           </Animated.View>
         )}
-        {/* YENİ SİS (2026-12-09): kuleler ile Amca arasında; Amca sisin önünde (yalnız çizim). */}
+        {/* YENİ SİS (2026-12-09): ön tül kuleler ile Amca arasında; Amca sisin önünde (yalnız çizim). */}
         {FENER_ON && SIS_YENI_ON && (
           <SisKatmanlari W={W} H={H} s={CONFIG.cameraZoom} mevsim={bgVariant ?? "normal"} camX={camXR} camY={camYR} op={fenerOp}
-            platforms={platforms} standingId={standingPlatformId} charge={charge} phase={phase} chargingPhase={PHASE.CHARGING} />
+            platforms={platforms} standingId={standingPlatformId} charge={charge} phase={phase} chargingPhase={PHASE.CHARGING} katmanlar={[2]} />
         )}
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0 }, charOpStyle]}>
         <ChargePoses
