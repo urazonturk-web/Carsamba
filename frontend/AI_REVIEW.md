@@ -3857,3 +3857,8 @@ EVIDENCE: ai_review_evidence/SIS-BAGLAMA-2026-12-09/simulator-sis-v2-derinlik.mp
 TASK: kullanıcı "Daha yoğun olsun" (v2 derinlik kaydından sonra).
 CHANGED: src/game/SisKatmanlari.tsx: arka boy 0,31H'den 0,36H'ye; orta 0,28H'den 0,34H'ye; ön tül 0,29H'den 0,32H'ye, opaklık 0,7'den 0,9'a. Yeni k=3 "ön küme" (orta görseli; gen 2,3W, boy 0,30H, çatıdan +0,17H, 9 pt/sn, par 1,0, opaklık 0,9) kulelerin önünde, çatı hizasının altında. app/index.tsx: ön çizim katmanlar={[3, 2]}.
 EVIDENCE: ai_review_evidence/SIS-BAGLAMA-2026-12-09/simulator-sis-v3-yogun.mp4, v3-kareler.jpg. Simülatör (FENER_TEST, otomatik pilot): saniyedeki kare 56–62. Telefonda denenmedi. Test bayrakları geri alındı.
+
+## TESTFLIGHT-33 — 2026-12-09
+Kullanıcı: "İyi, build al". 1.0.0 (33) arşivlendi ve App Store Connect'e yüklendi ("Uploaded frontend", EXPORT SUCCEEDED; Apple işliyor).
+İçerik: build 32'ye ek olarak yükseklik farkı D (heightVarLate 180 → 320) ve yeni sis (3+1 katman Kıvılcım sisi, mevsim sürümleri, paralaks, kulelerin arkası/önü, nefes; eski fener katmanı kapalı).
+Arşiv doğrulaması: CFBundleVersion 33. .app içinde assets/environment/sis/ altında 15 PNG; sis-orta-kis.png SHA-256 öneki f1b42655ae52b820, depodakiyle aynı. Derleme anında test bayrakları kapalıydı (FENER_TEST, REHBER_OTO, DUKKAN_TEST false). Telefonda denenmedi. Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor.
