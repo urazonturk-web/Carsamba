@@ -4175,3 +4175,8 @@ Cihazda etki ölçülmedi (bir tur oynanıp perfKayit çekilecek). Rekor geçme 
 - **Ölçüm (olcum4, cihaz, 30 sn, 8 iniş):** skor deposundan sonra inişteki render 60–70 → 40–50 ms; kule 3 ve 6'da yalnız 13–16 ms. Kule 9–18 arasında her inişte 40–50 ms: "Dar/Geniş kuleler" olayı sürerken `setSkullHud({k,left})` her inişte Game'i ve (skullHud bağımlılığıyla) dünya ağacını yeniden çiziyordu.
 - **Değişiklik:** kalan zıplama `skullSolDepo`da (`DepoSayi`); `skullHud` durumu yalnız olay başlayınca/bitince ({k}) değişir.
 - **Kanıt:** `sim-zar-sayac.png` (simülatör: ↔5→1 iner, sonra kaybolur). Cihazda ölçülmedi.
+
+## TAKILMA-OLCUM5-2026-12-10 — skor + zar deposu sonrası cihaz ölçümü
+- Kaynak: telefon perfKayit, 60 sn, 15 iniş, 3 koşu. `ai_review_evidence/TAKILMA-2026-12-10/olcum5-zar-depo-sonrasi.json`.
+- **Ölçüm (inişten sonraki 150 ms içinde):** Game yeniden çizimi olcum3'te 20/28 inişte (en çok 58 ms), olcum4'te 8/8 (40–49 ms), olcum5'te 2/15 (13, 18 ms). İnişteki JS boşluğu 35–44 ms (olcum4: 63–77 ms). Oyun içi JS >50 ms: 15,5/dk → 23,9/dk → 8,0/dk.
+- **Kalan:** koşu sonu/yeniden başlatma ve ara sıra olay anlarında (bant, şimşek) 47–61 ms yeniden çizim; uygulama açılışında 300–576 ms (oyun dışı). İnişteki 35–44 ms JS boşluğunun kaynağı ölçülmedi (varsayım: iniş işleyicisinin kendisi + ses/titreşim çağrıları).
