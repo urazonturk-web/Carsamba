@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KOMUR-TEPKI-KIVILCIM-2026-12-10/silkele/sonuc.png) kaydedildi · 858×1833 px · Şeffaflık var · Ölçü 516×1103 hedefinden farklı ve omuzdaki el aşağıda kaldığı için silkele pozu korunmadı.

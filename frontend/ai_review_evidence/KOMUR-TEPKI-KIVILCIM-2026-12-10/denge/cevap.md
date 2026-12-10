@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KOMUR-TEPKI-KIVILCIM-2026-12-10/denge/sonuc.png) · 1254×1254 px · Arka plan şeffaf · Ölçü 1100×1103 ile eşleşmiyor ve ayak tabanları alt kenara değmiyor.

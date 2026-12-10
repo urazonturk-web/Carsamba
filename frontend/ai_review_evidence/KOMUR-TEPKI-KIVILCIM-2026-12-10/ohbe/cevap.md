@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KOMUR-TEPKI-KIVILCIM-2026-12-10/ohbe/sonuc.png) · 1254×1254 · Şeffaflık var · Ölçü 1100×1103 ile eşleşmiyor, ayaklar alt kenardan yukarıda ve başın üstünde gri pus var.

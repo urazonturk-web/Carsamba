@@ -320,7 +320,7 @@ export function DikenKatman({ px, py, poseCharge, diken, saat, scale, feetCenter
     const c = Math.max(0, Math.min(1, poseCharge.value));
     const kisalma = Math.round(c * 8) * 26.4;
     // KÖMÜR AMCA: duruş/şarj pozlarındaki Kıvılcım çizimlerinin saçı zaten diken; kod dikenleri orada söner.
-    const gizle = komur && (tepki ? tepki.value : 0) === 0 ? komur.value : 0;
+    const gizle = komur && (tepki ? tepki.value : 0) <= 3 ? komur.value : 0;
     const titre = Math.sin(saat.value / 38) * 1.6;
     return {
       opacity: o * (1 - gizle),

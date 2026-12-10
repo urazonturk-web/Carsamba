@@ -84,6 +84,10 @@ const HALO_COLOR = "rgba(255,248,230,0.8)";
 const KOMUR_TON = "#241b16"; // KomurAmca.KOMUR_RENK ile aynı
 // KÖMÜR AMCA (2026-12-10, kullanıcı: "Kabul, bağla"): Kıvılcım duruş pozu, 516×1103 (ai_review_evidence/KOMUR-KIVILCIM-2026-12-10).
 // Şarj pozları (2026-12-10, kullanıcı: "Kabul, bağla"): ai_review_evidence/KOMUR-SARJ-KIVILCIM-2026-12-10, CHARGE_POSES ile aynı ölçü, tabana hizalı.
+// Tepki pozları (2026-12-10, kullanıcı: "Üçünü de bağla"): silkele, denge, oh be; REACTION_POSES ile aynı ölçü, tabana hizalı.
+const KOMUR_TEPKI_SOURCES: (number | undefined)[] = [
+  require("@/assets/characters/beden/komur-silkele.png"), require("@/assets/characters/beden/komur-denge.png"), require("@/assets/characters/beden/komur-ohbe.png"),
+];
 const KOMUR_POZ_SOURCES = [
   require("@/assets/characters/komur-000.png"), require("@/assets/characters/komur-012.png"), require("@/assets/characters/komur-025.png"),
   require("@/assets/characters/komur-037.png"), require("@/assets/characters/komur-050.png"), require("@/assets/characters/komur-062.png"),
@@ -421,6 +425,9 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
   const pijamaStyle = useAnimatedStyle(() => ({ opacity: agirlik().P }));
   const camurStyle = useAnimatedStyle(() => ({ opacity: dirty ? dirty.value : 0 }));
   const komurStyle = useAnimatedStyle(() => ({ opacity: komur ? komur.value : 0 }));
+  // Tepki pozları 1–3: kömür hâlinde Kıvılcım çizimi; alttaki her şey (kıyafet, çamur, şapka) söner.
+  const komurCizim = komur ? KOMUR_TEPKI_SOURCES[k - 1] : undefined;
+  const tabanStyle = useAnimatedStyle(() => ({ opacity: komurCizim && komur ? 1 - komur.value : 1 }));
   const sapkaStyle = useAnimatedStyle(() => ({ opacity: 1 - (pajama ? pajama.value : 0) }));
   const govde = (source: number, top: number, h: number, left = 0, w: number | "100%" = "100%") => (
     <>
@@ -431,7 +438,7 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
           ))
         : null}
       <Image source={source} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", left, top, width: w, height: h }} />
-      {komur ? (
+      {komur && !KOMUR_TEPKI_SOURCES[k - 1] ? (
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, komurStyle]}>
           <Image source={source} tintColor={KOMUR_TON} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", left, top, width: w, height: h }} />
         </Animated.View>
@@ -441,6 +448,7 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
   const kiyafetli = (q: SayfaKare) => govde(q.source, -q.ust * scale, q.h * scale, -(q.sol ?? 0) * scale, q.w ? q.w * scale : "100%");
   return (
     <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: pose.w * scale, height: pose.h * scale }, style]}>
+      <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, tabanStyle]}>
       {kiyafetliVar ? (
         <>
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, plainStyle]}>
@@ -465,6 +473,12 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, sapkaStyle]}>
           <Image source={eventHat!.source} resizeMode="stretch" fadeDuration={0}
             style={{ position: "absolute", left: sapka.x * scale, top: sapka.y * scale, width: sapka.w * scale, height: sapka.h * scale, transform: [{ rotate: `${sapka.rot}deg` }] }} />
+        </Animated.View>
+      ) : null}
+      </Animated.View>
+      {komurCizim ? (
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, komurStyle]}>
+          <Image source={komurCizim} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", width: "100%", height: "100%" }} />
         </Animated.View>
       ) : null}
     </Animated.View>

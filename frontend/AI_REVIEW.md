@@ -4115,3 +4115,14 @@ Kullanıcı: "şarj pozlarını da kıvılcıma çizdir" (8 çağrı, poz başı
 - **Risk:** 075/087 pozlarında gözler kapalı (normal ifadeyle uyumlu); tepki pozlarına geçişte düz siyah kopya görünür; şarj karesi simülatörde OTO pilot şarjı çok kısa tuttuğu için görüntülenemedi (yalnız alfa ölçümü); telefonda görülmedi.
 ### EVIDENCE
 `tablo.png` (8 çift), `oyunda-sim.png` (simülatör Release: ıska → çarpma → kömür duruş → zıplayınca normal).
+
+## KOMUR-TEPKI-KIVILCIM-2026-12-10 — Kıvılcım kömür Amca tepki pozları bağlandı (yalnız EXPO_PUBLIC_BULUT=1)
+### TASK
+Kullanıcı: "tepki pozlarını da kıvılcıma çizdir" (3 çağrı, poz başına 1) → tablo gösterildi (silkelede el omuzdan düştüğü belirtildi) → "Üçünü de bağla".
+### Asset alanları
+- **Dosya:** `ai_review_evidence/KOMUR-TEPKI-KIVILCIM-2026-12-10/{silkele,denge,ohbe}/sonuc.png` (858×1833, 1254×1254, 1254×1254; şeffaf) → kaynak ölçüsüne LANCZOS + tabana hizalı (dy 7/4/2) → `assets/characters/beden/komur-{silkele,denge,ohbe}.png`.
+- **Ölçü/pivot:** REACTION_POSES 1–3 ile birebir ölçü ve pivot (516×1103 / 1100×1103 / 1100×1103). Gövde (alt %55) alfa IoU: silkele 0.74, denge 0.80, ohbe 0.93.
+- **Katman:** ReactionLayer k 1–3'te tüm içerik (kıyafet sayfaları, çamur, şapka) `tabanStyle` 1−komur ile söner, üstte çizim komur opaklığında; k ≥ 4 (uçuş/geçiş) tint kopyasıyla kalır (kömür zıplayınca söndüğü için görünmez). DikenKatman tepki ≤ 3'te söner.
+- **Risk:** silkele pozunda omuz silkeleme eli yok (kullanıcı bilerek kabul etti); tepki+kömür aynı anı simülatörde yakalanamadı (yalnız derleme ve kömür duruş akışı görüldü); telefonda görülmedi.
+### EVIDENCE
+`tablo.png` (3 çift).
