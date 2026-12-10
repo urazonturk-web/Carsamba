@@ -68,7 +68,7 @@ import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERE
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
 import { SisKatmanlari, SIS_YENI_ON } from "../src/game/SisKatmanlari";
 import { depo, useDepo, type Depo } from "../src/game/hudDepo";
-import { usePerfKayit, PERF_KAYIT_ON } from "../src/game/perfKayit";
+import { usePerfKayit, PERF_KAYIT_ON, perfIz } from "../src/game/perfKayit";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
 import { TerlikFirlat, TerlikCatlakIz, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
 // BULUTLU KULE · YILDIRIM denemesi (2026-12-09): bayrak yalnız EXPO_PUBLIC_BULUT=1 paketinde açık; kapalıyken hiçbir şey çizilmez/çalmaz.
@@ -1255,7 +1255,9 @@ export default function Game() {
   const bulutOncekiRef = useRef(-1); // BULUT ALTINDAN GEÇİŞ: bir önceki iniş kulesi
   const vurSayRef = useRef(0);
   const [vurSay, setVurSay] = useState(0);
-  const [simsek, setSimsek] = useState<Simsek | null>(null);
+  // TAKILMA: şimşek depoda; çakınca dünya ağacı (bütün kuleler) yeniden çizilmez, yalnız DepoSimsek.
+  const simsekDepo = useRef(depo<Simsek | null>(null)).current;
+  const setSimsek = simsekDepo.set;
   const [yildirimSay, setYildirimSay] = useState(0);
   const yildirimSayRef = useRef(0);
   const dikenKalanRef = useRef(0);
@@ -1731,7 +1733,7 @@ export default function Game() {
   // KIZARAN YÜZ FENER: sis görünürlüğü (0..1) ve ışık ölçeği. Yalnız çizim.
   const fenerOp = useSharedValue(0);
   const perfOlay = usePerfKayit({ phase, fenerOp, kule: () => lastTowerRef.current }); // PERF-KAYIT: yalnız EXPO_PUBLIC_PERF=1
-  useLayoutEffect(() => { if (PERF_KAYIT_ON) { const ms = performance.now() - perfRenderT0; if (ms > 12) perfOlay("render", ms); } });
+  useLayoutEffect(() => { if (PERF_KAYIT_ON) { const ms = performance.now() - perfRenderT0; perfIz("game", ms); if (ms > 12) perfOlay("render", ms); } });
   // KENAR DURUŞU (15:16 videosu: "kolonun çok kenarına inmeme rağmen duruşu aynı kaldı"): kenarda durdukça
   // kollar açık denge pozu + sürekli hafif sallanma. -1 arka kenar, +1 ön kenar, 0 yok. Yalnız çizim.
   const kenar = useSharedValue(0);
@@ -2377,7 +2379,7 @@ export default function Game() {
   const onLandingOlc = (perfect: number, towersCrossed: number, landedId: number, ratio = 0.5) => {
     const t = performance.now();
     onLandingRef.current(perfect, towersCrossed, landedId, ratio);
-    if (PERF_KAYIT_ON) perfOlay("inis", performance.now() - t);
+    if (PERF_KAYIT_ON) { perfOlay("inis", performance.now() - t); perfIz("inis", performance.now() - t); }
   };
   const onLandingRef = useRef<(a: number, b: number, c: number, d?: number) => void>(() => {});
   const onLanding = useCallback((perfect: number, towersCrossed: number, landedId: number, ratio = 0.5) => {
@@ -5618,7 +5620,7 @@ export default function Game() {
             saat={bulutSaat} mevsim={bgVariant ?? "normal"} gece={nightHud} />
         ))}
         {BULUT_ON && <KomurIz izX={izX} izY={izY} izOp={izOp} kaynak={CHARGE_POSES[0].source} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL} />}
-        {BULUT_ON && simsek && <SimsekView key={`simsek-${simsek.k}`} s={simsek} yT={yT} />}
+        {BULUT_ON && <DepoSimsek depo={simsekDepo} yT={yT} />}
         {BULUT_ON && <KomurSilkme silkT={silkT} silkX={silkX} silkY={silkY} />}
         {REHBER_ON && (
           <>
@@ -5889,7 +5891,7 @@ export default function Game() {
         )}
 
       </Animated.View>
-  ), [W, H, battery, batteryMood, bgVariant, cepheHal, colors, curEvent, dukkanSoz, kediUsur, menuOpen, mode, nightHud, raceOn, rainMounted, rakipEtiket, roofWx, simsek, skullHud, styles, failArt, raceRef.current]);
+  ), [W, H, battery, batteryMood, bgVariant, cepheHal, colors, curEvent, dukkanSoz, kediUsur, menuOpen, mode, nightHud, raceOn, rainMounted, rakipEtiket, roofWx, skullHud, styles, failArt, raceRef.current]);
 
   return (
     <View style={styles.root} testID="game-root">
@@ -7795,10 +7797,16 @@ const FartPuff = memo(function FartPuff({ i, puffs, now, cut }: any) {
 });
 
 type PopDurum = { vis: boolean; label: string; sub: string; n: number };
+function DepoSimsek({ depo: d, yT }: { depo: Depo<Simsek | null>; yT: SharedValue<number> }) {
+  const s = useDepo(d);
+  return s ? <SimsekView key={`simsek-${s.k}`} s={s} yT={yT} /> : null;
+}
 function DepoSayi({ depo: d }: { depo: Depo<number> }) {
   return <>{useDepo(d)}</>;
 }
 function DepoPop({ depo: d, styles, ust }: { depo: Depo<PopDurum>; styles: any; ust: boolean }) {
+  const t0 = PERF_KAYIT_ON ? performance.now() : 0;
+  useLayoutEffect(() => { if (PERF_KAYIT_ON) perfIz("pop", performance.now() - t0); });
   const p = useDepo(d);
   if (!p.vis) return null;
   return (

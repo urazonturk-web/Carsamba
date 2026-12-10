@@ -9,6 +9,18 @@ import { SharedValue, runOnJS, useFrameCallback, useSharedValue } from "react-na
 
 export const PERF_KAYIT_ON = process.env.EXPO_PUBLIC_PERF === "1";
 
+// AYRINTI (2026-12-10): bir JS karesinde çalışan ölçülü işler; takılma kaydına "not" olarak eklenir.
+const izler: string[] = [];
+export function perfIz(ad: string, ms: number) {
+  if (!PERF_KAYIT_ON || ms < 1 || izler.length > 40) return;
+  izler.push(`${ad}:${Math.round(ms)}`);
+}
+export function perfOlc<T>(ad: string, f: () => T): T {
+  if (!PERF_KAYIT_ON) return f();
+  const t = performance.now();
+  try { return f(); } finally { perfIz(ad, performance.now() - t); }
+}
+
 type Kayit = { t: number; k: string; ms?: number; kule?: number; evre?: number; sis?: number; not?: string };
 
 export function usePerfKayit(p: { phase: SharedValue<number>; fenerOp: SharedValue<number>; kule: () => number }) {
@@ -40,7 +52,8 @@ export function usePerfKayit(p: { phase: SharedValue<number>; fenerOp: SharedVal
       const d = n - son;
       son = n;
       sayac.current.js += 1;
-      if (d > 34) { sayac.current.jsTak += 1; ekle("js", d); }
+      if (d > 34) { sayac.current.jsTak += 1; ekle("js", d, undefined, undefined, izler.join(" ") || undefined); }
+      izler.length = 0;
       id = requestAnimationFrame(dongu);
     };
     id = requestAnimationFrame(dongu);

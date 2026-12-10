@@ -1,3 +1,4 @@
+import { PERF_KAYIT_ON, perfIz } from "./perfKayit";
 // FAZ2 (2026-11-11): game sound effects. All five sounds are synthesized
 // in-house (no third-party samples, no licence cost). Players are created once
 // and reused; playing restarts from 0. Respects the phone's silent switch and
@@ -120,6 +121,12 @@ export function setSfxMuted(m: boolean) {
 }
 
 export function playSfx(name: SfxName) {
+  if (!PERF_KAYIT_ON) return playSfxIc(name);
+  const t = performance.now();
+  playSfxIc(name);
+  perfIz(`ses-${name}`, performance.now() - t);
+}
+function playSfxIc(name: SfxName) {
   if (muted) return;
   const list = players?.[name];
   if (!list || list.length === 0) return;
