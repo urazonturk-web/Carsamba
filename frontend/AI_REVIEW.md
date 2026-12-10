@@ -4139,3 +4139,15 @@ Kullanıcı videosu (14-01-01) "olmamış": bulutlar görünüyor ama yıldırı
 `ai_review_evidence/BULUT-ALTI-2026-12-10/kullanici-video-atliyor.png` (kullanıcı videosu 10–13 sn: bulutlu kule atlanıyor), `sim-atla.png` (simülatör Release, ATLA pilotu: atlanan bulut antene çakıyor, flaş).
 ### OPEN_ISSUES
 Telefonda görülmedi; yıldırım sayacı (sonuç kartı) yalnız Amca kulede vurulunca artar, ıskalar sayılmaz (önceki davranış).
+
+## KOMUR-KOLAY-2026-12-10 — Bulutlu kulede ilk şimşek doğrudan çarpar (yalnız EXPO_PUBLIC_BULUT=1)
+### TASK
+Kullanıcı videosu (14-28-21): "ikinci buluta ulaşamadığım için adamın kömür halini göremedim". Kömür yalnız bulutlu kulede ~2,9 sn oyalanınca çıkıyordu; gerçek oyunda neredeyse hiç olmuyor.
+### CHANGED
+- `app/index.tsx`: bulutlu kuleye inişte BULUT_BEKLE_MS (850 ms) sonra `yildirimVur` (doğrudan çarpma → kömür). Amca o ana dek zıpladıysa `yildirimCak` ile antene düşer (ıska). İkinci zamanlayıcı (KOMUR_VUR_MS) kaldırıldı.
+- Sonuç kartı: yalnız çarpma varsa "Yıldırım N kez çarptı." yazar.
+- Fizik, puan, kamera, kule üretimi değişmedi.
+### EVIDENCE
+`ai_review_evidence/BULUT-ALTI-2026-12-10/sim-kolay-komur.png` (simülatör Release, OTO pilot: ilk bulutlu kulede ~1 sn içinde kömür).
+### OPEN_ISSUES
+Telefona kurulamadı (cihaz bağlantısı zaman aşımı); takılma ölçer kaydı çekilemedi.

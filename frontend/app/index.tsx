@@ -3917,7 +3917,8 @@ export default function Game() {
     const now = Date.now();
     if (now - sonFlasRef.current < BULUT_FLAS_ARA_MS) return;
     const ustunde = lastLandedId.value === id && (phase.value === PHASE.IDLE || phase.value === PHASE.CHARGING);
-    if (!ustunde) return;
+    if (!ustunde) { yildirimCak(id); return; }
+    bulutTimer.current = null;
     const p = platformById(platforms.value, id);
     if (!p) return;
     const bodyCx = px.value + SOLE_CENTER_OFFSET;
@@ -4003,8 +4004,9 @@ export default function Game() {
     }
     if (bulutlu) {
       if (bulutTimer.current) clearTimeout(bulutTimer.current);
-      bulutTimer.current = setTimeout(() => yildirimCak(id), BULUT_BEKLE_MS);
-      bulutTimer2.current = setTimeout(() => yildirimVur(id), KOMUR_VUR_MS); // KÖMÜR AMCA: hâlâ oradaysa doğrudan çarpar
+      // KÖMÜR KOLAY (2026-12-10, kullanıcı: "ikinci buluta ulaşamadığım için kömür halini göremedim"):
+      // bulutlu kuleye inişte ilk şimşek doğrudan Amca'ya çarpar; o ana dek zıpladıysa antene düşer (ıska).
+      bulutTimer.current = setTimeout(() => yildirimVur(id), BULUT_BEKLE_MS);
     }
     if (BULUT_OTO) {
       // 3. bulutlu kulede pilot şimşekten ÖNCE zıplar (afet sürerken zıplama sınaması); diğerlerinde sahneyi bekler.
@@ -6291,8 +6293,8 @@ export default function Game() {
                     ? `Önceki rekor ${goInfo.prevBest}`
                     : best - score > 0 ? `Rekora ${best - score} kule kaldı · Rekor ${best}` : `Rekor ${best}${best === score && score > 0 ? " · rekora eşitledin" : ""}`}
                 </Text>
-                {BULUT_ON && yildirimSay > 0 && (
-                  <Text style={{ color: "#8a8a8a", fontSize: 11, textAlign: "center", marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit testID="yildirim-satiri">{vurSay > 0 ? `Yıldırım ${yildirimSay} kez ıskaladı, ${vurSay} kez çarptı.` : `Yıldırım ${yildirimSay} kez ıskaladı.`}</Text>
+                {BULUT_ON && (yildirimSay > 0 || vurSay > 0) && (
+                  <Text style={{ color: "#8a8a8a", fontSize: 11, textAlign: "center", marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit testID="yildirim-satiri">{yildirimSay === 0 ? `Yıldırım ${vurSay} kez çarptı.` : vurSay > 0 ? `Yıldırım ${yildirimSay} kez ıskaladı, ${vurSay} kez çarptı.` : `Yıldırım ${yildirimSay} kez ıskaladı.`}</Text>
                 )}
                 {ARKADAS_BAYRAK_ON && rakipSonuc && mode !== "daily" && (
                   <Text style={styles.rakipSonuc} numberOfLines={1} adjustsFontSizeToFit testID="rival-line">{rakipSonuc}</Text>
