@@ -2444,3 +2444,4 @@ TESLIM_HAZIR: KOMUR-SARJ-KIVILCIM-2026-12-10 — Kıvılcım kömür Amca 8 şar
 TESLIM_HAZIR: KOMUR-TEPKI-KIVILCIM-2026-12-10 — Kıvılcım kömür Amca 3 tepki pozu (assets/characters/beden/komur-*.png) kullanıcı kabulüyle bağlandı (yalnız EXPO_PUBLIC_BULUT=1); ai_review_evidence/KOMUR-TEPKI-KIVILCIM-2026-12-10/. Bekleyen: telefonda deneme.
 TESLIM_HAZIR: BULUT-ALTI-2026-12-10 — atlanan bulutlu kuleye de yıldırım düşer (yalnız EXPO_PUBLIC_BULUT=1); ai_review_evidence/BULUT-ALTI-2026-12-10/. Bekleyen: telefonda deneme.
 TESLIM_HAZIR: KOMUR-KOLAY-2026-12-10 — bulutlu kulede ilk şimşek doğrudan çarpar, kömür ilk bulutta görülür (yalnız EXPO_PUBLIC_BULUT=1); ai_review_evidence/BULUT-ALTI-2026-12-10/sim-kolay-komur.png. Bekleyen: telefona kurulum (bağlantı yok), takılma ölçümü.
+TESLIM_HAZIR: TAKILMA-SKOR-DEPO-2026-12-10 — inişte skor ve tam isabet yazısı tüm ekranı yeniden çizmiyor (src/game/hudDepo.ts); ai_review_evidence/TAKILMA-2026-12-10/. Bekleyen: cihazda ölçüm.

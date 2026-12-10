@@ -67,6 +67,7 @@ import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_D
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
 import { SisKatmanlari, SIS_YENI_ON } from "../src/game/SisKatmanlari";
+import { depo, useDepo, type Depo } from "../src/game/hudDepo";
 import { usePerfKayit, PERF_KAYIT_ON } from "../src/game/perfKayit";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
 import { TerlikFirlat, TerlikCatlakIz, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
@@ -1097,7 +1098,16 @@ export default function Game() {
   const { width: W, height: H } = useWindowDimensions();
 
   // --- JS-side reactive state (events only, never per-frame) ---------------
-  const [score, setScore] = useState(0);
+  const [score, setScoreState] = useState(0);
+  // TAKILMA: canlı skor depoda; Game durumu yalnız 0↔>0 ve rekor sınırı geçişlerinde ve oyun sonunda güncellenir.
+  const skorDepo = useRef(depo(0)).current;
+  const skorStateRef = useRef(0);
+  const setScore = useCallback((v: number) => {
+    skorDepo.set(v);
+    const c = skorStateRef.current, b = bestRef.current;
+    if ((v === 0) !== (c === 0) || (v > b) !== (c > b)) { skorStateRef.current = v; setScoreState(v); }
+  }, [skorDepo]);
+  const skorEsitle = () => { skorStateRef.current = scoreRef.current; setScoreState(scoreRef.current); };
   const [lastJump, setLastJump] = useState<{ ms: number; percent: number; visualPercent: number; pressToFirstFrameMs: number } | null>(null);
   const reportJump = useCallback((ms: number, power: number, launchVX: number, launchVY: number, width: number, fromId: number, lastVisualCharge: number, pressToFirstFrameMs: number) => {
     setLastJump({ ms: Math.round(ms), percent: Math.round(power * 100), visualPercent: Math.round(lastVisualCharge * 100), pressToFirstFrameMs: Math.round(pressToFirstFrameMs) });
@@ -1214,9 +1224,11 @@ export default function Game() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assetsReady]);
 
-  const [perfectVisible, setPerfectVisible] = useState(false);
-  const [landingLabel, setLandingLabel] = useState("Tam isabet!");
-  const [landingSub, setLandingSub] = useState("");
+  // TAKILMA: "Tam isabet!" yazısı depoda (Game yeniden çizilmez).
+  const popDepo = useRef(depo<PopDurum>({ vis: false, label: "Tam isabet!", sub: "", n: 0 })).current;
+  const setPerfectVisible = (v: boolean) => { const o = popDepo.get(); if (o.vis !== v || v) popDepo.set({ ...o, vis: v, n: v ? o.n + 1 : o.n }); };
+  const setLandingLabel = (l: string) => { const o = popDepo.get(); if (o.label !== l) popDepo.set({ ...o, label: l }); };
+  const setLandingSub = (t: string) => { const o = popDepo.get(); if (o.sub !== t) popDepo.set({ ...o, sub: t }); };
   const [quip, setQuip] = useState(GAME_OVER_LINE);
   const [goInfo, setGoInfo] = useState({ prevBest: 0, newRecord: false });
   // EDITOR-DUZELTME (2026-12-03): menü kartı Amca'nın kafasını örtmesin (kart ölçülür, gerekirse yukarıdan küçülür).
@@ -2857,6 +2869,7 @@ export default function Game() {
       setYildirimSay(yildirimSayRef.current);
       setVurSay(vurSayRef.current);
     }
+    skorEsitle();
     setGameOver(true);
     perfOlay("bitti");
     // Free-mode runs only: the daily map is a different course every day.
@@ -6111,10 +6124,10 @@ export default function Game() {
       {/* Score HUD (EDITOR-DUZELTME: sisli bölümde açık renk + koyu gölge; rekor geçilince "YENİ REKOR!") */}
       {!gameOver && assetsReady && !menuOpen && !raceResult && <View style={[styles.hud, { top: insets.top + 24 }]} onLayout={(e) => { const l = e.nativeEvent.layout; setHudBottom(l.y + l.height); }}>
         <Text style={[styles.scoreText, (POPUP || nightHud || fogHud) && styles.puScoreText, fogHud && styles.fogHudShadow, raceOn && raceRef.current?.canli ? { opacity: 0 } : null]} testID="score-value">
-          {score}
+          <DepoSayi depo={skorDepo} />
         </Text>
         <Text style={[styles.bestText, (POPUP || nightHud || fogHud) && styles.puBestText, fogHud && styles.fogHudShadow, yeniRekorHud && styles.newRecordHud]} testID="best-value">
-          {yeniRekorHud ? "YENİ REKOR!" : `${FAZ1_UI ? (mode === "daily" ? "GÜNÜN REKORU" : "REKOR") : "BEST"} ${rekorGecildi ? score : best}`}
+          {yeniRekorHud ? "YENİ REKOR!" : <>{`${FAZ1_UI ? (mode === "daily" ? "GÜNÜN REKORU" : "REKOR") : "BEST"} `}{rekorGecildi ? <DepoSayi depo={skorDepo} /> : best}</>}
         </Text>
         {MEYDAN_ON && (challenge || OYUN_SONU_TEST) && <Text style={styles.challengeChip}>Hedef {challenge?.target ?? 99}</Text>}
         {OYUN_SONU_TEST && <Text style={[styles.skullChip, styles.skullChipUp]}>🎲 GENİŞ kuleler %20 · 5 zıplama</Text>}
@@ -6234,11 +6247,7 @@ export default function Game() {
       )}
       {DURAK_SEFER && pierFx > 0 && !gameOver && <PierConfetti key={`pier-${pierFx}`} W={W} H={H} onDone={() => setPierFx(0)} />}
       {/* PERFECT! popup */}
-      {perfectVisible && (
-        <View style={[styles.perfectWrap, DURAK_SEFER && stopBanner && { top: "34%" }]}>
-          <PerfectPop key={`${score}-${landingLabel}`} styles={styles} label={landingLabel} sub={landingSub} big={FAZ1_UI} />
-        </View>
-      )}
+      <DepoPop depo={popDepo} styles={styles} ust={!!(DURAK_SEFER && stopBanner)} />
 
       {/* Debug overlay */}
       {DEBUG_MODE && (
@@ -7777,6 +7786,19 @@ const FartPuff = memo(function FartPuff({ i, puffs, now, cut }: any) {
   );
 });
 
+type PopDurum = { vis: boolean; label: string; sub: string; n: number };
+function DepoSayi({ depo: d }: { depo: Depo<number> }) {
+  return <>{useDepo(d)}</>;
+}
+function DepoPop({ depo: d, styles, ust }: { depo: Depo<PopDurum>; styles: any; ust: boolean }) {
+  const p = useDepo(d);
+  if (!p.vis) return null;
+  return (
+    <View style={[styles.perfectWrap, ust && { top: "34%" }]}>
+      <PerfectPop key={`${p.n}-${p.label}`} styles={styles} label={p.label} sub={p.sub} big={FAZ1_UI} />
+    </View>
+  );
+}
 function PerfectPop({ styles, label, sub, big }: any) {
   const s = useSharedValue(0);
   useEffect(() => {

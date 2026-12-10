@@ -4157,3 +4157,16 @@ Telefona kurulamadı (cihaz bağlantısı zaman aşımı); takılma ölçer kayd
 - **Ölçüm:** UI 7560 kare / 131 sn ≈ 57 fps. Render medyanı 35 → 22 ms (olcum2'ye göre). JS >50 ms takılma 38,9/dk → 29,6/dk. Oyun içi inişlerde hâlâ 60–97 ms render+JS (kule 4–13); en büyükleri koşu başı/bitişi (render 137–305 ms, JS 433 ms açılışta).
 - **Varsayım (doğrulanmadı):** inişteki kalan takılma `setScore` ile tüm Game bileşeninin (≈6500 satır) yeniden çizilmesinden; çözüm skor/HUD'u ayrı bileşene ayırmak (büyük refaktör, onay bekliyor).
 - UI iş parçacığında kule 13'te evre 2–3 sırasında 67–117 ms takılmalar (sis/ortam geçişi olabilir; doğrulanmadı).
+
+## TAKILMA-SKOR-DEPO-2026-12-10 — İnişte skor/“Tam isabet!” tüm ekranı yeniden çizmesin
+### TASK
+Kullanıcı: "Evet, düzelt" (olcum3: inişte 60–100 ms render+JS takılması sürüyor).
+### CHANGED (bayraksız, tüm sürümler)
+- Yeni `src/game/hudDepo.ts`: küçük abone deposu (`useSyncExternalStore`).
+- `app/index.tsx`: canlı skor `skorDepo`da; `score` durumu yalnız 0↔>0, rekor sınırı geçişi ve oyun sonunda (`skorEsitle`) güncellenir. HUD skor ve "REKOR N" satırı `DepoSayi` ile çizilir.
+- "Tam isabet!/Tam kıvam!/PATLADI!" yazısı `popDepo` + `DepoPop`; eski üç durum (perfectVisible, landingLabel, landingSub) kaldırıldı, aynı adlı yardımcılar depoya yazar. Yeniden başlatma anahtarı skor yerine sayaç (n).
+- Fizik, puan hesabı, kamera, kule üretimi değişmedi.
+### EVIDENCE
+- Simülatör Release (OTO+PERF, 62 sn, 24 iniş): skor her inişte güncelleniyor (`sim-skor-depo.png`), oyun sonu kartı doğru skor (24) ve "Yıldırım 3 kez çarptı." gösterdi. Ölçer: `sim-skor-depo.json` (Mac'te render >12 ms olayı 16; cihazla karşılaştırılamaz).
+### OPEN_ISSUES
+Cihazda etki ölçülmedi (bir tur oynanıp perfKayit çekilecek). Rekor geçme anı ("YENİ REKOR!") simülatörde görülmedi. "Dar kuleler" sayacı (setSkullHud) ve durak bantları hâlâ Game'i yeniden çizer.
