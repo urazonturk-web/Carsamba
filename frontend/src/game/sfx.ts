@@ -57,6 +57,9 @@ const SOURCES = {
   y_catirti: require("@/assets/sounds/bulut-catirti.wav"),
   y_gurultu: require("@/assets/sounds/bulut-gurultu.wav"),
   y_pit: require("@/assets/sounds/fart-s1.wav"),
+  // KÖMÜR AMCA (2026-12-10): doğrudan çarpma cızırtısı + "öhö" (ai_review_evidence/KOMUR-AMCA-2026-12-10/sentez-komur-ses.py).
+  y_ciz: require("@/assets/sounds/bulut-ciz.wav"),
+  y_ohu: require("@/assets/sounds/bulut-ohu.wav"),
 } as const;
 
 export type SfxName = keyof typeof SOURCES;
@@ -66,7 +69,7 @@ const VOLUME: Record<SfxName, number> = {
   tam_1: 0.7, tam_2: 0.7, tam_3: 0.7, tam_4: 0.7, tam_5: 0.7, tam_6: 0.7, tam_7: 0.7, tam_8: 0.7, horn_far: 0.14,
   fart_s1: 0.55, fart_s2: 0.55, fart_m1: 0.55, fart_m2: 0.55, fart_l1: 0.6, fart_l2: 0.6,
   m_islik: 0.35, m_alkis: 0.35, m_panjur: 0.4, m_karga1: 0.3, m_karga2: 0.3, m_iiih: 0.35, m_hooyt: 0.3,
-  y_catirti: 0.6, y_gurultu: 0.4, y_pit: 0.22,
+  y_catirti: 0.6, y_gurultu: 0.4, y_pit: 0.22, y_ciz: 0.4, y_ohu: 0.5,
 };
 const FARTS: SfxName[] = ["fart_s1", "fart_s2", "fart_m1", "fart_m2", "fart_l1", "fart_l2"];
 

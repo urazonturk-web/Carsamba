@@ -3,7 +3,7 @@ import { Asset } from "expo-asset";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
 import { StatusBar } from "expo-status-bar";
-import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   type GestureResponderEvent,
   Platform,
@@ -67,11 +67,13 @@ import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_D
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
 import { SisKatmanlari, SIS_YENI_ON } from "../src/game/SisKatmanlari";
+import { usePerfKayit, PERF_KAYIT_ON } from "../src/game/perfKayit";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
 import { TerlikFirlat, TerlikCatlakIz, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
 // BULUTLU KULE · YILDIRIM denemesi (2026-12-09): bayrak yalnız EXPO_PUBLIC_BULUT=1 paketinde açık; kapalıyken hiçbir şey çizilmez/çalmaz.
 import { BULUT_ON, BULUT_OTO, BULUT_BEKLE_MS, BULUT_DIKEN_ZIPLAMA, BULUT_FLAS_ARA_MS, BULUT_SAHNE_MS, bulutluMu, simsekKur, flasTepe,
-  BulutYuva, SimsekView, FlasKatman, DikenKatman, type Simsek } from "../src/game/BulutYildirim";
+  BulutYuva, SimsekView, FlasKatman, DikenKatman, simsekVur, type Simsek } from "../src/game/BulutYildirim";
+import { KomurYuz, KomurSilkme, KomurIz, KOMUR_VUR_MS } from "../src/game/KomurAmca";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, IPUCU_KISA, HIZLI_TEKRAR_MS, DUSUS_YAZI_ON } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
 import { jumpVelocity, advanceFlight } from "../src/game/jump";
@@ -1088,6 +1090,7 @@ const KARGA_POOL_IDX = Array.from({ length: KARGA_HAVUZ }, (_, i) => i);
 const KARGA_POOL_SRC = [KARGA_TUNEMIS, KARGA_BAKIS, KARGA_HAVALANMA, KARGA_YEM]; // poz: 0 tünemiş, 1 bakış, 2 uçuş, 3 yem
 
 export default function Game() {
+  const perfRenderT0 = PERF_KAYIT_ON ? performance.now() : 0; // PERF-KAYIT: Game render+commit süresi
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const styles = useStyles();
@@ -1230,6 +1233,15 @@ export default function Game() {
   const yT = useSharedValue(0);
   const bulutSaat = useSharedValue(0);
   const diken = useSharedValue(0);
+  // KÖMÜR AMCA (2026-12-10): ikinci şimşek doğrudan çarpınca (yalnız çizim/ses).
+  const komur = useSharedValue(0);
+  const komurAt = useSharedValue(0);
+  const duman = useSharedValue(0);
+  const izX = useSharedValue(0), izY = useSharedValue(0), izOp = useSharedValue(0);
+  const silkT = useSharedValue(0), silkX = useSharedValue(0), silkY = useSharedValue(0);
+  const bulutTimer2 = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const vurSayRef = useRef(0);
+  const [vurSay, setVurSay] = useState(0);
   const [simsek, setSimsek] = useState<Simsek | null>(null);
   const [yildirimSay, setYildirimSay] = useState(0);
   const yildirimSayRef = useRef(0);
@@ -1705,6 +1717,8 @@ export default function Game() {
   const kabar = useSharedValue(0);
   // KIZARAN YÜZ FENER: sis görünürlüğü (0..1) ve ışık ölçeği. Yalnız çizim.
   const fenerOp = useSharedValue(0);
+  const perfOlay = usePerfKayit({ phase, fenerOp, kule: () => lastTowerRef.current }); // PERF-KAYIT: yalnız EXPO_PUBLIC_PERF=1
+  useLayoutEffect(() => { if (PERF_KAYIT_ON) { const ms = performance.now() - perfRenderT0; if (ms > 12) perfOlay("render", ms); } });
   // KENAR DURUŞU (15:16 videosu: "kolonun çok kenarına inmeme rağmen duruşu aynı kaldı"): kenarda durdukça
   // kollar açık denge pozu + sürekli hafif sallanma. -1 arka kenar, +1 ön kenar, 0 yok. Yalnız çizim.
   const kenar = useSharedValue(0);
@@ -2347,6 +2361,12 @@ export default function Game() {
   // ------------------------------------------------------------------------
   // JS callbacks triggered from the worklet (rare, event-based).
   // ------------------------------------------------------------------------
+  const onLandingOlc = (perfect: number, towersCrossed: number, landedId: number, ratio = 0.5) => {
+    const t = performance.now();
+    onLandingRef.current(perfect, towersCrossed, landedId, ratio);
+    if (PERF_KAYIT_ON) perfOlay("inis", performance.now() - t);
+  };
+  const onLandingRef = useRef<(a: number, b: number, c: number, d?: number) => void>(() => {});
   const onLanding = useCallback((perfect: number, towersCrossed: number, landedId: number, ratio = 0.5) => {
     sonPatladiRef.current = false; // ipucu: yalnız son zıplamanın patlaması sayılır
     if (BULUT_ON) bulutInisRef.current(landedId);
@@ -2831,9 +2851,13 @@ export default function Game() {
       if (bulutTimer.current) { clearTimeout(bulutTimer.current); bulutTimer.current = null; }
       dikenKalanRef.current = 0;
       diken.value = 0;
+      if (bulutTimer2.current) { clearTimeout(bulutTimer2.current); bulutTimer2.current = null; }
+      komur.value = 0; duman.value = 0;
       setYildirimSay(yildirimSayRef.current);
+      setVurSay(vurSayRef.current);
     }
     setGameOver(true);
+    perfOlay("bitti");
     // Free-mode runs only: the daily map is a different course every day.
     if (GAME_CENTER_ON && modeRef.current !== "daily") {
       GameCenter.submitScoreTower(scoreRef.current, lastTowerRef.current, HAFTALIK_ON ? [LEADERBOARD_ID, HAFTALIK_ID] : [LEADERBOARD_ID])
@@ -2868,6 +2892,7 @@ export default function Game() {
   const pushDebug = useCallback((d: typeof debug) => setDebug(d), []);
 
   const restart = useCallback(() => {
+    perfOlay("yeniden");
     if (SPLAT_ON) {
       cancelAnimation(flyT);
       flyT.value = 0;
@@ -2955,7 +2980,9 @@ export default function Game() {
     if (BULUT_ON) {
       if (bulutTimer.current) { clearTimeout(bulutTimer.current); bulutTimer.current = null; }
       yildirimSayRef.current = 0; setYildirimSay(0); setSimsek(null); dikenKalanRef.current = 0;
-      runOnUI(() => { "worklet"; yId.value = -1; yT.value = 0; diken.value = 0; })();
+      if (bulutTimer2.current) { clearTimeout(bulutTimer2.current); bulutTimer2.current = null; }
+      vurSayRef.current = 0; setVurSay(0);
+      runOnUI(() => { "worklet"; yId.value = -1; yT.value = 0; diken.value = 0; komur.value = 0; duman.value = 0; izOp.value = 0; silkT.value = 0; })();
     }
     setFallMsg(null);
     setMenuOpen(false);
@@ -3724,6 +3751,14 @@ export default function Game() {
 
   const doLaunch = (endedAt: number, mode: number) => {
     "worklet";
+    if (BULUT_ON && komur.value > 0.01) {
+      // KÖMÜR AMCA: kalkışta is silkelenir, renk geri gelir.
+      silkX.value = px.value + SOLE_CENTER_OFFSET;
+      silkY.value = py.value + PH / 2 - FART_CHAR_H * 0.55;
+      silkT.value = 0;
+      silkT.value = withTiming(1, { duration: 700 });
+      komur.value = withTiming(0, { duration: 180 });
+    }
     if (KIS_ON) {
       // Silkelenme: biriken karın çoğu kalkışta dökülür, taneler arkada savrulur; soğuksa "hıh!" buharı.
       if (snowAmt.value > 0.08) {
@@ -3873,6 +3908,47 @@ export default function Game() {
     // Gök gürültüsü kuyruğu; oyuncu şarj ediyorsa çalmaz (şarj sesi maskelenmesin).
     if (SFX_ON) setTimeout(() => { if (phase.value !== PHASE.CHARGING && running.value === 1) playSfx("y_gurultu"); }, 500);
   };
+  // KÖMÜR AMCA (2026-12-10): bulutlu kulede KOMUR_VUR_MS boyunca kalan Amca'ya ikinci şimşek doğrudan iner.
+  // Oyun bitmez, puan/fizik değişmez; Amca kömür rengine döner, ilk zıplayışta is silkelenir.
+  const yildirimVur = (id: number) => {
+    bulutTimer2.current = null;
+    if (running.value !== 1 || bulutAktif.value !== 1) return;
+    const now = Date.now();
+    if (now - sonFlasRef.current < BULUT_FLAS_ARA_MS) return;
+    const ustunde = lastLandedId.value === id && (phase.value === PHASE.IDLE || phase.value === PHASE.CHARGING);
+    if (!ustunde) return;
+    const p = platformById(platforms.value, id);
+    if (!p) return;
+    const bodyCx = px.value + SOLE_CENTER_OFFSET;
+    const basY = py.value + PH / 2 - FART_CHAR_H * 0.95;
+    sonFlasRef.current = now;
+    setSimsek(simsekVur(now, p, bodyCx, basY));
+    runOnUI((yid: number, x: number, zemin: number) => {
+      "worklet";
+      yId.value = yid;
+      yT.value = 0;
+      yT.value = withTiming(1, { duration: BULUT_SAHNE_MS, easing: Easing.linear });
+      diken.value = withTiming(1, { duration: 90 });
+      komurAt.value = bulutSaat.value;
+      komur.value = withDelay(40, withTiming(1, { duration: 60 }));
+      duman.value = withDelay(300, withTiming(1, { duration: 400 }));
+      izX.value = x; izY.value = zemin;
+      izOp.value = withDelay(60, withTiming(0.55, { duration: 120 }));
+    })(id, bodyCx, p.topY);
+    vurSayRef.current += 1;
+    dikenKalanRef.current = BULUT_DIKEN_ZIPLAMA;
+    if (SFX_ON) {
+      playSfx("y_catirti");
+      setTimeout(() => playSfx("y_ciz"), 120);
+      setTimeout(() => { if (komur.value > 0.5) playSfx("y_ohu"); }, 760);
+      setTimeout(() => { if (phase.value !== PHASE.CHARGING && running.value === 1) playSfx("y_gurultu"); }, 600);
+    }
+    if (Platform.OS !== "web") {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
+      setTimeout(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid).catch(() => {}), 110);
+      setTimeout(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}), 760);
+    }
+  };
   const bulutOtoSay = useRef(0);
   const bulutOtoIska = useRef(false);
   const bulutOtoZipla = () => {
@@ -3898,9 +3974,10 @@ export default function Game() {
   bulutInisRef.current = (id: number) => {
     bulutAktif.value = raceRef.current || challengeRef.current ? 0 : 1;
     if (bulutAktif.value !== 1) return;
+    if (bulutTimer2.current) { clearTimeout(bulutTimer2.current); bulutTimer2.current = null; }
     if (dikenKalanRef.current > 0) {
       dikenKalanRef.current -= 1;
-      if (dikenKalanRef.current === 0) diken.value = withTiming(0, { duration: 250 });
+      if (dikenKalanRef.current === 0) { diken.value = withTiming(0, { duration: 250 }); duman.value = withTiming(0, { duration: 600 }); }
     }
     // İlk bulut görününce uygulama açılışı başına bir kez kısa bant (mevcut kural bandı).
     if (!bulutBantRef.current && (bulutluMu(id + 1) || bulutluMu(id + 2))) {
@@ -3911,13 +3988,14 @@ export default function Game() {
     if (bulutlu) {
       if (bulutTimer.current) clearTimeout(bulutTimer.current);
       bulutTimer.current = setTimeout(() => yildirimCak(id), BULUT_BEKLE_MS);
+      bulutTimer2.current = setTimeout(() => yildirimVur(id), KOMUR_VUR_MS); // KÖMÜR AMCA: hâlâ oradaysa doğrudan çarpar
     }
     if (BULUT_OTO) {
       // 3. bulutlu kulede pilot şimşekten ÖNCE zıplar (afet sürerken zıplama sınaması); diğerlerinde sahneyi bekler.
       let gecikme = 1300;
       if (bulutlu) {
         const n = bulutOtoSay.current++;
-        gecikme = n === 2 ? 350 : 2700;
+        gecikme = n === 2 ? 350 : n === 1 ? 4300 : 2700; // KÖMÜR: 2. bulutta pilot oyalanır (doğrudan çarpma kanıtı)
         if (n === 3) bulutOtoIska.current = true;
         const ortam = BULUT_OTO_ORTAM[Math.floor((n + 1) / 2) % BULUT_OTO_ORTAM.length];
         if (n % 2 === 1) setTimeout(() => { setWeatherTest(ortam[0]); setSceneTest(ortam[1]); }, 2900);
@@ -3982,6 +4060,7 @@ export default function Game() {
   }, []);
 
   // ------------------------------------------------------------------------
+  onLandingRef.current = onLanding;
   // THE GAME LOOP — runs on the UI thread every frame (~60fps).
   // ------------------------------------------------------------------------
   useFrameCallback((frame) => {
@@ -4152,7 +4231,7 @@ export default function Game() {
           ayakOfs.value = 0;
           lastLandedId.value = tasId.value;
           landPulse.value = withSequence(withTiming(0.6, { duration: 45 }), withTiming(-0.12, { duration: 85 }), withTiming(0, { duration: 100 }));
-          runOnJS(onLanding)(0, 1, tasId.value, 0.5);
+          runOnJS(PERF_KAYIT_ON ? onLandingOlc : onLanding)(0, 1, tasId.value, 0.5);
         }
       }
     }
@@ -4324,7 +4403,7 @@ export default function Game() {
             carsiAktif.value = 1;
             flas.value = 1;
             flas.value = withTiming(0, { duration: 650, easing: Easing.out(Easing.quad) });
-            runOnJS(onLanding)(0, 1, f.id, 0.5);
+            runOnJS(PERF_KAYIT_ON ? onLandingOlc : onLanding)(0, 1, f.id, 0.5);
             runOnJS(showThought)("Burası neresi? Çarşının çatısı!");
           } else {
             phase.value = PHASE_CARRIED;
@@ -4475,7 +4554,7 @@ export default function Game() {
                 withTiming(0, { duration: 170, easing: Easing.inOut(Easing.quad) }),
               );
             }
-            runOnJS(onLanding)(perfect, towersCrossed, p.id, oran);
+            runOnJS(PERF_KAYIT_ON ? onLandingOlc : onLanding)(perfect, towersCrossed, p.id, oran);
           }
         }
       }
@@ -5230,178 +5309,12 @@ export default function Game() {
     };
   });
 
-  return (
-    <View style={styles.root} testID="game-root">
-      <StatusBar style="dark" />
-      <LinearGradient
-        colors={POPUP ? [PU_SKY_TOP, PU_SKY_TOP] : [BG_SKY_TOP_COLOR, BG_SKY_TOP_COLOR]}
-        style={styles.fill}
-      />
-
-      {/* OYUN_AKISI-002 (2026-09-22): FAR layer (whole image, slow parallax,
-          sky + distant skyline) -- see bgFarStyle above. Retired for
-          USE_FIXED_PANEL_COURSE: each of the 4 panel paintings already IS a
-          full scene (sky/sea/skyline + foreground rooftops in one image), so
-          there is no separate far/near split to draw -- see the panel
-          rendering inside the world container below. */}
-      {KC_ARKA_ON && !POPUP && (
-        <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", backgroundColor: "#9cc3e6" }}>
-          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: CU_W * 3, height: CU_H }, kcUzakStyle]}>
-            {[0, 1, 2].map((k) => (
-              <View key={`kc-uzak-${k}`} style={{ position: "absolute", left: k * CU_W, top: 0, width: CU_W, height: CU_H, transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
-                <Image source={CARSI_UZAK} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0}
-                  onLoadStart={k === 0 ? () => markArtStarted("background") : undefined}
-                  onLoad={k === 0 ? () => markArtLoaded("background") : undefined} onError={k === 0 ? failArt : undefined} />
-                {kcVariant && (
-                  <CachedImage source={kcVariant.uzak} cachePolicy="memory-disk" transition={700} contentFit="fill"
-                    style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }} />
-                )}
-              </View>
-            ))}
-          </Animated.View>
-          <Animated.View style={[{ position: "absolute", left: 0, top: H - CS_H + KC_SERIT_IN, width: CS_STEP * 3, height: CS_H }, kcSeritStyle]}>
-            {[0, 1, 2].map((k) => (
-              <View key={`kc-serit-${k}`} style={{ position: "absolute", left: k * CS_STEP, top: 0, width: CS_STEP, height: CS_H, overflow: "hidden", transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
-                <Image source={CARSI_SERIT} style={{ position: "absolute", left: 0, top: 0, width: CS_W, height: CS_H, opacity: kcVariant ? 0 : 1 }} resizeMode="stretch" fadeDuration={0} />
-                {kcVariant && (
-                  <CachedImage source={kcVariant.serit} cachePolicy="memory-disk" transition={0} contentFit="fill"
-                    style={{ position: "absolute", left: 0, top: 0, width: CS_W, height: CS_H }} />
-                )}
-              </View>
-            ))}
-          </Animated.View>
-          {/* EDITOR-DUZELTME-2 (oyun-11/12/13): yakın, büyük pencereli çarşı binası kulelerin önündeymiş gibi okunuyordu.
-              Şerit üstüne ekran sabit mavi atmosfer örtüsü (uzaklık hissi); kamera/paralaks hızı aynı. */}
-          <LinearGradient pointerEvents="none" colors={["rgba(156,195,230,0)", "rgba(156,195,230,0.46)", "rgba(150,188,224,0.40)"]} locations={[0.12, 0.38, 1]}
-            style={{ position: "absolute", left: 0, top: H - CS_H + KC_SERIT_IN, width: W, height: CS_H - KC_SERIT_IN }} />
-        </View>
-      )}
-      {!KC_ARKA_ON && !USE_FIXED_PANEL_COURSE && !POPUP && BG_SCROLL_TEST && (
-        <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: bgTileW * BG_SCROLL_TILES, height: bgTileH }, bgScrollStyle]} pointerEvents="none">
-          {Array.from({ length: BG_SCROLL_TILES }).map((_, k) => (
-            <View key={`bg-tile-${k}`} pointerEvents="none"
-              style={{ position: "absolute", left: k * bgTileW, top: 0, width: bgTileW, height: bgTileH, transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
-              <Image source={MASTER_NEIGHBORHOOD_SOURCE} resizeMode="stretch" fadeDuration={0}
-                onLoadStart={k === 0 ? () => markArtStarted("background") : undefined}
-                onLoad={k === 0 ? () => markArtLoaded("background") : undefined}
-                onError={k === 0 ? failArt : undefined}
-                style={{ width: "100%", height: "100%" }}
-              />
-              {bgVariant && (
-                <CachedImage source={BG_VARIANTS[bgVariant].m} cachePolicy="memory-disk" transition={700} contentFit="fill"
-                  style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }} />
-              )}
-              {!SHOW_BACK_DISTRICT && (
-                <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: "100%", marginTop: -1, aspectRatio: BG_IMG_W / BG_LOW_SIL_H }}>
-                  <Image source={BG_LOW_SIL_SOURCE} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
-                  {bgVariant && (
-                    <CachedImage source={BG_VARIANTS[bgVariant].a} cachePolicy="memory-disk" transition={700} contentFit="fill"
-                      style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }} />
-                  )}
-                </View>
-              )}
-            </View>
-          ))}
-        </Animated.View>
-      )}
-      {!KC_ARKA_ON && !USE_FIXED_PANEL_COURSE && !POPUP && !BG_SCROLL_TEST && (
-        <Animated.View style={[{ position: "absolute", left: 0, top: 0 }, bgFarStyle]} pointerEvents="none">
-          {LIVE_RN_IMAGE ? (
-            <Image source={MASTER_NEIGHBORHOOD_SOURCE} resizeMode="stretch" fadeDuration={0}
-              onLoadStart={() => markArtStarted("background")}
-              onLoad={() => markArtLoaded("background")}
-              onError={failArt}
-              style={{ width: "100%", height: "100%" }}
-            />
-          ) : (
-            <CachedImage cachePolicy="memory-disk" priority="high" transition={0}
-              source={MASTER_NEIGHBORHOOD_SOURCE}
-              onLoadStart={() => markArtStarted("background")}
-              onLoad={() => markArtLoaded("background")}
-              onError={failArt}
-              style={{ width: "100%", height: "100%" }}
-              contentFit="fill"
-            />
-          )}
-          {/* REVIZYON-056: back row off -> the far image's own painted roof band,
-              mirrored + hazed (no windows read), continues below its bottom so
-              a low camera never shows bare sky under the houses. */}
-          {!SHOW_BACK_DISTRICT && (
-            <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: "100%", marginTop: -1, aspectRatio: BG_IMG_W / BG_LOW_SIL_H }}>
-              <Image source={BG_LOW_SIL_SOURCE} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
-            </View>
-          )}
-        </Animated.View>
-      )}
-      {/* KAR-FILTRE (2026-11-25, "kar filtresini biraz hafiflet"): karda beyaz örtü 0.26 -> 0.12 ve ufuktaki sıcak
-          (turuncu) ton kapalı; karlı master zaten kapalı-gri çizim, üst üste binince sahne soluk-sarımsı oluyordu. */}
-      {!POPUP && <View style={[styles.backgroundWash, GORUNUM_REV && { opacity: roofWx === "kar" ? 0.12 : 0.26 }]} pointerEvents="none" />}
-      {/* REVIZYON-034: very light depth/colour: warm glow toward the horizon,
-          deeper blue at the top. Screen-space, under the world + HUD. */}
-      {!POPUP && <LinearGradient pointerEvents="none" colors={roofWx === "kar" ? ["rgba(60,110,190,0.08)", "rgba(255,190,120,0)", "rgba(255,170,100,0)"] : ["rgba(30,120,230,0.10)", "rgba(255,190,120,0)", "rgba(255,170,100,0.10)"]}
-        locations={[0, 0.5, 1]} style={styles.fill} />}
-      {DURAK_SEFER && !POPUP && <Animated.View pointerEvents="none" style={[styles.fill, skyTintStyle]} />}
-      {DURAK_SEFER && !POPUP && (
-        <Animated.View pointerEvents="none" style={[styles.fill, starsStyle]}>
-          {NIGHT_STARS.map((st, i) => (
-            <View key={i} style={{ position: "absolute", left: `${st.x}%`, top: `${st.y}%`, width: st.r, height: st.r, borderRadius: st.r / 2, backgroundColor: "#fff6d8", opacity: st.o }} />
-          ))}
-        </Animated.View>
-      )}
-      {ISTANBUL_ON && !POPUP && (
-        <SkyWeather W={W} H={H} weather={shownWeather} night={nightAmt} moon={moon} active={assetsReady} season={season} />
-      )}
-      {AMBIENT_ON && !POPUP && (
-        <AmbientEvents W={W} H={H} active={assetsReady && !gameOver} onHorn={() => { if (SFX_ON) playSfx("horn_far"); }} />
-      )}
-      {MARTI_ON && BOLUM_TEMA === "carsi" && (
-        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", backgroundColor: "#9cc3e6" }, carsiBgStyle]}>
-          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: CU_W, height: CU_H }, carsiUzakStyle]}>
-            <Image source={CARSI_UZAK} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
-          </Animated.View>
-          <Animated.View style={[{ position: "absolute", left: 0, top: H - CS_H, width: CS_W, height: CS_H }, carsiSeritStyle]}>
-            <Image source={CARSI_SERIT} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
-          </Animated.View>
-        </Animated.View>
-      )}
-      {POPUP && (
-        <>
-          {/* POPUP-002: approved backdrop as one screen-fixed matte (height = screen,
-              centred, wider than the screen), then sun and moving clouds. */}
-          <Animated.View pointerEvents="none" style={[{ position: "absolute", top: -Math.round((PU_BACKDROP_PAD * H) / (PU_BACKDROP_H - PU_BACKDROP_PAD)),
-            left: Math.round((W - (H * PU_BACKDROP_W) / (PU_BACKDROP_H - PU_BACKDROP_PAD)) / 2),
-            width: Math.round((H * PU_BACKDROP_W) / (PU_BACKDROP_H - PU_BACKDROP_PAD)), height: Math.round((H * PU_BACKDROP_H) / (PU_BACKDROP_H - PU_BACKDROP_PAD)) }, puBackdropStyle]}>
-            <Image source={PU_BACKDROP_SOURCE} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0}
-              onLoadStart={() => markArtStarted("background")} onLoad={() => markArtLoaded("background")} onError={failArt} />
-          </Animated.View>
-          <Animated.View pointerEvents="none" style={[{ position: "absolute", right: 22, top: 86, width: 108, height: 108 }, puSunStyle]}>
-            <Image source={PU_SUN_SOURCE} style={{ width: "100%", height: "100%" }} fadeDuration={0} />
-          </Animated.View>
-          {[[puCloud0, PU_CLOUD_A_SOURCE, 131, 57], [puCloud1, PU_CLOUD_B_SOURCE, 74, 33], [puCloud2, PU_CLOUD_C_SOURCE, 59, 29]].map(([st, src, cw, ch]: any, k) => (
-            <Animated.View key={`pu-cloud-${k}`} pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: cw, height: ch }, st]}>
-              <Image source={src} style={{ width: "100%", height: "100%" }} fadeDuration={0} />
-            </Animated.View>
-          ))}
-        </>
-      )}
-      <AmbientBirds width={W} height={H} />
-      {POPUP && (
-        <>
-          {/* POPUP-001: the eraser's story on the left -- drawn BEHIND the world
-              layer, so it can never cover the character, a platform or a gap. */}
-          <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, width: PU_ERASED_W, height: H }}>
-            <Image source={PU_ERASED_SOURCE} resizeMode="stretch" fadeDuration={0}
-              onLoad={() => markArtLoaded("district")} onError={failArt} style={{ width: "100%", height: "100%" }} />
-          </View>
-          <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 8, top: Math.round(H * 0.17), width: 74, height: 87 }, puEraserStyle]}>
-            <Image source={PU_ERASER_SOURCE} style={{ width: "100%", height: "100%" }} fadeDuration={0} />
-          </Animated.View>
-        </>
-      )}
-
-      {gameReady && (
-        <>
-          {/* Scaled world container — everything in world coords lives here */}
+  // TAKILMA-2026-12-10 (cihaz ölçümü, ai_review_evidence/TAKILMA-2026-12-10): her inişte skor/etiket durumu
+  // değişince tüm Game ağacı yeniden kuruluyordu (30–57 ms JS donması). Dünya ağacı (kuleler, Amca, sis, bulut)
+  // yalnız aşağıdaki React değerleri değişince yeniden kurulur; içindeki her şey SharedValue/animasyon stiliyle
+  // UI iş parçacığında yürür. Bu bloğa yeni bir React durumu/değişkeni eklenirse bağımlılık listesine de ekle.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const dunyaAgaci = useMemo(() => (
           <Animated.View style={[styles.world, worldStyle]}>
         {/* GORSEL-015/016 ground band + near-image tiles: DISABLED as of
             ACIL KURTARMA-02 (2026-09-23). Real iPhone evidence
@@ -5665,7 +5578,9 @@ export default function Game() {
           <BulutYuva key={`bulut-${k}`} k={k} platforms={platforms} lastLandedId={lastLandedId} px={px} aktif={bulutAktif} yId={yId} yT={yT}
             saat={bulutSaat} mevsim={bgVariant ?? "normal"} gece={nightHud} />
         ))}
+        {BULUT_ON && <KomurIz izX={izX} izY={izY} izOp={izOp} kaynak={CHARGE_POSES[0].source} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL} />}
         {BULUT_ON && simsek && <SimsekView key={`simsek-${simsek.k}`} s={simsek} yT={yT} />}
+        {BULUT_ON && <KomurSilkme silkT={silkT} silkX={silkX} silkY={silkY} />}
         {REHBER_ON && (
           <>
             <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: PENCERE_W, height: PENCERE_H }, rehberPencereStyle]}>
@@ -5885,6 +5800,7 @@ export default function Game() {
           ucusKol={HAREKET_ON && BEDEN_ON ? ucusKol : undefined}
           dalisKay={HAREKET_ON && BEDEN_ON ? dalisKay : undefined}
           dusus={DUSUS_ON ? dusus : undefined}
+          komur={BULUT_ON ? komur : undefined}
           phase={phase}
           onLoadStart={() => markArtStarted("character")}
           onLoad={() => { poseLoads.current += 1; if (poseLoads.current >= CHARGE_POSES.length) markArtLoaded("character"); }}
@@ -5893,6 +5809,10 @@ export default function Game() {
         {BULUT_ON && (
           <DikenKatman px={px} py={py} poseCharge={poseCharge} diken={diken} saat={bulutSaat} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL}
             feetCenterOffset={SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE} feetHalf={PH / 2} renk="#1c1512" />
+        )}
+        {BULUT_ON && (
+          <KomurYuz px={px} py={py} poseCharge={poseCharge} saat={bulutSaat} komur={komur} komurAt={komurAt} duman={duman} tepki={BEDEN_ON ? tepki : undefined}
+            scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL} feetCenterOffset={SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE} feetHalf={PH / 2} />
         )}
         {RIG_ON && BEDEN_ON && HAREKET_ON ? (
           <RigAmca px={px} py={py} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL}
@@ -5930,6 +5850,181 @@ export default function Game() {
         )}
 
       </Animated.View>
+  ), [W, H, battery, batteryMood, bgVariant, cepheHal, colors, curEvent, dukkanSoz, kediUsur, menuOpen, mode, nightHud, raceOn, rainMounted, rakipEtiket, roofWx, simsek, skullHud, styles, failArt, raceRef.current]);
+
+  return (
+    <View style={styles.root} testID="game-root">
+      <StatusBar style="dark" />
+      <LinearGradient
+        colors={POPUP ? [PU_SKY_TOP, PU_SKY_TOP] : [BG_SKY_TOP_COLOR, BG_SKY_TOP_COLOR]}
+        style={styles.fill}
+      />
+
+      {/* OYUN_AKISI-002 (2026-09-22): FAR layer (whole image, slow parallax,
+          sky + distant skyline) -- see bgFarStyle above. Retired for
+          USE_FIXED_PANEL_COURSE: each of the 4 panel paintings already IS a
+          full scene (sky/sea/skyline + foreground rooftops in one image), so
+          there is no separate far/near split to draw -- see the panel
+          rendering inside the world container below. */}
+      {KC_ARKA_ON && !POPUP && (
+        <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", backgroundColor: "#9cc3e6" }}>
+          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: CU_W * 3, height: CU_H }, kcUzakStyle]}>
+            {[0, 1, 2].map((k) => (
+              <View key={`kc-uzak-${k}`} style={{ position: "absolute", left: k * CU_W, top: 0, width: CU_W, height: CU_H, transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
+                <Image source={CARSI_UZAK} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0}
+                  onLoadStart={k === 0 ? () => markArtStarted("background") : undefined}
+                  onLoad={k === 0 ? () => markArtLoaded("background") : undefined} onError={k === 0 ? failArt : undefined} />
+                {kcVariant && (
+                  <CachedImage source={kcVariant.uzak} cachePolicy="memory-disk" transition={700} contentFit="fill"
+                    style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }} />
+                )}
+              </View>
+            ))}
+          </Animated.View>
+          <Animated.View style={[{ position: "absolute", left: 0, top: H - CS_H + KC_SERIT_IN, width: CS_STEP * 3, height: CS_H }, kcSeritStyle]}>
+            {[0, 1, 2].map((k) => (
+              <View key={`kc-serit-${k}`} style={{ position: "absolute", left: k * CS_STEP, top: 0, width: CS_STEP, height: CS_H, overflow: "hidden", transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
+                <Image source={CARSI_SERIT} style={{ position: "absolute", left: 0, top: 0, width: CS_W, height: CS_H, opacity: kcVariant ? 0 : 1 }} resizeMode="stretch" fadeDuration={0} />
+                {kcVariant && (
+                  <CachedImage source={kcVariant.serit} cachePolicy="memory-disk" transition={0} contentFit="fill"
+                    style={{ position: "absolute", left: 0, top: 0, width: CS_W, height: CS_H }} />
+                )}
+              </View>
+            ))}
+          </Animated.View>
+          {/* EDITOR-DUZELTME-2 (oyun-11/12/13): yakın, büyük pencereli çarşı binası kulelerin önündeymiş gibi okunuyordu.
+              Şerit üstüne ekran sabit mavi atmosfer örtüsü (uzaklık hissi); kamera/paralaks hızı aynı. */}
+          <LinearGradient pointerEvents="none" colors={["rgba(156,195,230,0)", "rgba(156,195,230,0.46)", "rgba(150,188,224,0.40)"]} locations={[0.12, 0.38, 1]}
+            style={{ position: "absolute", left: 0, top: H - CS_H + KC_SERIT_IN, width: W, height: CS_H - KC_SERIT_IN }} />
+        </View>
+      )}
+      {!KC_ARKA_ON && !USE_FIXED_PANEL_COURSE && !POPUP && BG_SCROLL_TEST && (
+        <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: bgTileW * BG_SCROLL_TILES, height: bgTileH }, bgScrollStyle]} pointerEvents="none">
+          {Array.from({ length: BG_SCROLL_TILES }).map((_, k) => (
+            <View key={`bg-tile-${k}`} pointerEvents="none"
+              style={{ position: "absolute", left: k * bgTileW, top: 0, width: bgTileW, height: bgTileH, transform: k % 2 ? [{ scaleX: -1 }] : undefined }}>
+              <Image source={MASTER_NEIGHBORHOOD_SOURCE} resizeMode="stretch" fadeDuration={0}
+                onLoadStart={k === 0 ? () => markArtStarted("background") : undefined}
+                onLoad={k === 0 ? () => markArtLoaded("background") : undefined}
+                onError={k === 0 ? failArt : undefined}
+                style={{ width: "100%", height: "100%" }}
+              />
+              {bgVariant && (
+                <CachedImage source={BG_VARIANTS[bgVariant].m} cachePolicy="memory-disk" transition={700} contentFit="fill"
+                  style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }} />
+              )}
+              {!SHOW_BACK_DISTRICT && (
+                <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: "100%", marginTop: -1, aspectRatio: BG_IMG_W / BG_LOW_SIL_H }}>
+                  <Image source={BG_LOW_SIL_SOURCE} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
+                  {bgVariant && (
+                    <CachedImage source={BG_VARIANTS[bgVariant].a} cachePolicy="memory-disk" transition={700} contentFit="fill"
+                      style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }} />
+                  )}
+                </View>
+              )}
+            </View>
+          ))}
+        </Animated.View>
+      )}
+      {!KC_ARKA_ON && !USE_FIXED_PANEL_COURSE && !POPUP && !BG_SCROLL_TEST && (
+        <Animated.View style={[{ position: "absolute", left: 0, top: 0 }, bgFarStyle]} pointerEvents="none">
+          {LIVE_RN_IMAGE ? (
+            <Image source={MASTER_NEIGHBORHOOD_SOURCE} resizeMode="stretch" fadeDuration={0}
+              onLoadStart={() => markArtStarted("background")}
+              onLoad={() => markArtLoaded("background")}
+              onError={failArt}
+              style={{ width: "100%", height: "100%" }}
+            />
+          ) : (
+            <CachedImage cachePolicy="memory-disk" priority="high" transition={0}
+              source={MASTER_NEIGHBORHOOD_SOURCE}
+              onLoadStart={() => markArtStarted("background")}
+              onLoad={() => markArtLoaded("background")}
+              onError={failArt}
+              style={{ width: "100%", height: "100%" }}
+              contentFit="fill"
+            />
+          )}
+          {/* REVIZYON-056: back row off -> the far image's own painted roof band,
+              mirrored + hazed (no windows read), continues below its bottom so
+              a low camera never shows bare sky under the houses. */}
+          {!SHOW_BACK_DISTRICT && (
+            <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: "100%", marginTop: -1, aspectRatio: BG_IMG_W / BG_LOW_SIL_H }}>
+              <Image source={BG_LOW_SIL_SOURCE} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
+            </View>
+          )}
+        </Animated.View>
+      )}
+      {/* KAR-FILTRE (2026-11-25, "kar filtresini biraz hafiflet"): karda beyaz örtü 0.26 -> 0.12 ve ufuktaki sıcak
+          (turuncu) ton kapalı; karlı master zaten kapalı-gri çizim, üst üste binince sahne soluk-sarımsı oluyordu. */}
+      {!POPUP && <View style={[styles.backgroundWash, GORUNUM_REV && { opacity: roofWx === "kar" ? 0.12 : 0.26 }]} pointerEvents="none" />}
+      {/* REVIZYON-034: very light depth/colour: warm glow toward the horizon,
+          deeper blue at the top. Screen-space, under the world + HUD. */}
+      {!POPUP && <LinearGradient pointerEvents="none" colors={roofWx === "kar" ? ["rgba(60,110,190,0.08)", "rgba(255,190,120,0)", "rgba(255,170,100,0)"] : ["rgba(30,120,230,0.10)", "rgba(255,190,120,0)", "rgba(255,170,100,0.10)"]}
+        locations={[0, 0.5, 1]} style={styles.fill} />}
+      {DURAK_SEFER && !POPUP && <Animated.View pointerEvents="none" style={[styles.fill, skyTintStyle]} />}
+      {DURAK_SEFER && !POPUP && (
+        <Animated.View pointerEvents="none" style={[styles.fill, starsStyle]}>
+          {NIGHT_STARS.map((st, i) => (
+            <View key={i} style={{ position: "absolute", left: `${st.x}%`, top: `${st.y}%`, width: st.r, height: st.r, borderRadius: st.r / 2, backgroundColor: "#fff6d8", opacity: st.o }} />
+          ))}
+        </Animated.View>
+      )}
+      {ISTANBUL_ON && !POPUP && (
+        <SkyWeather W={W} H={H} weather={shownWeather} night={nightAmt} moon={moon} active={assetsReady} season={season} />
+      )}
+      {AMBIENT_ON && !POPUP && (
+        <AmbientEvents W={W} H={H} active={assetsReady && !gameOver} onHorn={() => { if (SFX_ON) playSfx("horn_far"); }} />
+      )}
+      {MARTI_ON && BOLUM_TEMA === "carsi" && (
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", backgroundColor: "#9cc3e6" }, carsiBgStyle]}>
+          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: CU_W, height: CU_H }, carsiUzakStyle]}>
+            <Image source={CARSI_UZAK} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
+          </Animated.View>
+          <Animated.View style={[{ position: "absolute", left: 0, top: H - CS_H, width: CS_W, height: CS_H }, carsiSeritStyle]}>
+            <Image source={CARSI_SERIT} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0} />
+          </Animated.View>
+        </Animated.View>
+      )}
+      {POPUP && (
+        <>
+          {/* POPUP-002: approved backdrop as one screen-fixed matte (height = screen,
+              centred, wider than the screen), then sun and moving clouds. */}
+          <Animated.View pointerEvents="none" style={[{ position: "absolute", top: -Math.round((PU_BACKDROP_PAD * H) / (PU_BACKDROP_H - PU_BACKDROP_PAD)),
+            left: Math.round((W - (H * PU_BACKDROP_W) / (PU_BACKDROP_H - PU_BACKDROP_PAD)) / 2),
+            width: Math.round((H * PU_BACKDROP_W) / (PU_BACKDROP_H - PU_BACKDROP_PAD)), height: Math.round((H * PU_BACKDROP_H) / (PU_BACKDROP_H - PU_BACKDROP_PAD)) }, puBackdropStyle]}>
+            <Image source={PU_BACKDROP_SOURCE} style={{ width: "100%", height: "100%" }} resizeMode="stretch" fadeDuration={0}
+              onLoadStart={() => markArtStarted("background")} onLoad={() => markArtLoaded("background")} onError={failArt} />
+          </Animated.View>
+          <Animated.View pointerEvents="none" style={[{ position: "absolute", right: 22, top: 86, width: 108, height: 108 }, puSunStyle]}>
+            <Image source={PU_SUN_SOURCE} style={{ width: "100%", height: "100%" }} fadeDuration={0} />
+          </Animated.View>
+          {[[puCloud0, PU_CLOUD_A_SOURCE, 131, 57], [puCloud1, PU_CLOUD_B_SOURCE, 74, 33], [puCloud2, PU_CLOUD_C_SOURCE, 59, 29]].map(([st, src, cw, ch]: any, k) => (
+            <Animated.View key={`pu-cloud-${k}`} pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: cw, height: ch }, st]}>
+              <Image source={src} style={{ width: "100%", height: "100%" }} fadeDuration={0} />
+            </Animated.View>
+          ))}
+        </>
+      )}
+      <AmbientBirds width={W} height={H} />
+      {POPUP && (
+        <>
+          {/* POPUP-001: the eraser's story on the left -- drawn BEHIND the world
+              layer, so it can never cover the character, a platform or a gap. */}
+          <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, width: PU_ERASED_W, height: H }}>
+            <Image source={PU_ERASED_SOURCE} resizeMode="stretch" fadeDuration={0}
+              onLoad={() => markArtLoaded("district")} onError={failArt} style={{ width: "100%", height: "100%" }} />
+          </View>
+          <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 8, top: Math.round(H * 0.17), width: 74, height: 87 }, puEraserStyle]}>
+            <Image source={PU_ERASER_SOURCE} style={{ width: "100%", height: "100%" }} fadeDuration={0} />
+          </Animated.View>
+        </>
+      )}
+
+      {gameReady && (
+        <>
+          {/* Scaled world container — everything in world coords lives here */}
+          {dunyaAgaci}
 
       {BULUT_ON && <FlasKatman yT={yT} tepe={hareketAzalt ? 0 : flasTepe(bgVariant ?? "normal", nightHud)} />}
       {ICSES_ON && thought && !gameOver && !menuOpen && (
@@ -6181,7 +6276,7 @@ export default function Game() {
                     : best - score > 0 ? `Rekora ${best - score} kule kaldı · Rekor ${best}` : `Rekor ${best}${best === score && score > 0 ? " · rekora eşitledin" : ""}`}
                 </Text>
                 {BULUT_ON && yildirimSay > 0 && (
-                  <Text style={{ color: "#8a8a8a", fontSize: 11, textAlign: "center", marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit testID="yildirim-satiri">{`Yıldırım ${yildirimSay} kez ıskaladı.`}</Text>
+                  <Text style={{ color: "#8a8a8a", fontSize: 11, textAlign: "center", marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit testID="yildirim-satiri">{vurSay > 0 ? `Yıldırım ${yildirimSay} kez ıskaladı, ${vurSay} kez çarptı.` : `Yıldırım ${yildirimSay} kez ıskaladı.`}</Text>
                 )}
                 {ARKADAS_BAYRAK_ON && rakipSonuc && mode !== "daily" && (
                   <Text style={styles.rakipSonuc} numberOfLines={1} adjustsFontSizeToFit testID="rival-line">{rakipSonuc}</Text>

@@ -225,6 +225,10 @@ export function simsekKur(k: number, p: Plat, amcaX: number, amcaYariGen: number
   const x = anten ? ax : p.x + 6;
   return { k, x, y0: p.topY - BULUT_TABAN - 8, y1: anten ? p.topY - ANTEN_H : p.topY, zemin: p.topY, anten };
 }
+/** KÖMÜR AMCA: ikinci şimşek doğrudan Amca'nın başına iner (x = gövde ortası, y1 = baş tepesi). */
+export function simsekVur(k: number, p: Plat, amcaX: number, basY: number): Simsek {
+  return { k, x: amcaX, y0: p.topY - BULUT_TABAN - 8, y1: basY, zemin: p.topY, anten: false };
+}
 // Zikzak hedefin sağında kalır (Amca hep solda): ıskalama net okunsun.
 const ZIG = [[34, 0], [6, 0.3], [40, 0.52], [10, 0.76], [24, 0.88], [0, 1]] as const;
 

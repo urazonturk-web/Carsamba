@@ -4059,3 +4059,37 @@ OPEN:
 - "Hareketi Azalt" yolu, ses ve titreşim cihazda denenmedi. Android doğrulanmadı.
 - Bayrak kapalıyken de birkaç useSharedValue, başlatılmayan bir useFrameCallback ve iki boş useEffect bağlanıyor. Çizim ve davranış değişmiyor.
 - Telefonda açmak için: `EXPO_PUBLIC_BULUT=1` ile derlenmiş paket (pilot için ayrıca EXPO_PUBLIC_BULUT_OTO=1; telefonda verilmemeli).
+
+## TAKILMA-2026-12-10 — iPhone'da her inişte JS donması: dünya ağacı useMemo
+### TASK
+Kullanıcı: "oyun çok takılıyor" (ScreenRecording 10-29-18) → "Evet, araştır".
+### CHANGED
+- `src/game/perfKayit.ts` (yeni): yalnız `EXPO_PUBLIC_PERF=1` paketinde UI kare aralıkları (>20 ms) ve JS rAF boşlukları (>34 ms), Game render+commit süresi (>12 ms) ve onLanding süresi AsyncStorage "perfKayit"e yazılır; Mac'ten `devicectl device copy from` ile çekilir. Release/TestFlight'ta kapalı.
+- `app/index.tsx`: dünya ağacı (`<Animated.View style={[styles.world, worldStyle]}>`, TS ayrıştırıcısıyla bulunan tam öğe) `dunyaAgaci = useMemo(...)` içine alındı; bağımlılıklar betikle çıkarıldı (W, H, battery, batteryMood, bgVariant, cepheHal, colors, curEvent, dukkanSoz, kediUsur, menuOpen, mode, nightHud, raceOn, rainMounted, rakipEtiket, roofWx, simsek, skullHud, styles, failArt, raceRef.current). Animasyon stil tutamaçları `useRef` ile kararlı (reanimated useAnimatedStyle.ts:325-350). BU DEĞİŞİKLİK BAYRAKSIZDIR (sonraki TestFlight paketine de girer).
+### EVIDENCE
+- Ölçüm (kullanıcı videosu kare zamanları, `TAKILMA-2026-12-10/kullanici-video-kare-zamanlari.txt`): ilk 45 sn ~60 kare/sn; 51–52 sn ve 62–68 sn'de 50–83 ms boşluklar (ekran kaydı yükü dahil).
+- Ölçüm (cihaz, `olcum1-ilk.json`): UI iş parçacığında >34 ms yalnız açılışta 2 kez; JS'te her inişte 60–90 ms, ~1 sn sonra 35–50 ms.
+- Ölçüm (cihaz, `olcum2-render.json`): onLanding 4–20 ms (ort 7); Game render+commit 24–66 ms (ort 43) → donmanın kaynağı render.
+- Instruments (xctrace) cihazı "Devices Offline" gördü (kablo dahil); kullanılamadı.
+### OPEN_ISSUES
+- Düzeltme SONRASI cihaz ölçümü henüz alınmadı (ölçerli paket telefonda kurulu; kullanıcı oynayınca çekilecek). Kazanç doğrulanmadı.
+- Dünya bloğuna ileride yeni React durumu eklenirse bağımlılık listesine eklenmezse bayat çizim olur (yorum satırı uyarıyor).
+### NEXT
+Kullanıcının oyunundan sonra perfKayit'i çek; render süresi düşmediyse HUD dışı diğer büyük blokları (sonuç kartı, menü) ayrıca memo'la.
+
+## KOMUR-AMCA-2026-12-10 — Yıldırım doğrudan çarpma: kömür Amca (yalnız EXPO_PUBLIC_BULUT=1)
+### TASK
+Kullanıcı: "amca biraz daha kararsın kömür rengine dönsün" → 6 maddelik öneri → "hepsini yap" (2 sn sorusu: oyun BİTMEZ).
+### CHANGED
+- `src/game/KomurAmca.tsx` (yeni): KomurYuz (beyaz gözler + 520–640 ms tek kırpma, saçtan 3 duman, 760 ms'de "öhö" is bulutu), KomurSilkme (kalkışta 10 is tanesi), KomurIz (çatıda yatırılmış/basık kömür renkli duruş silueti), `KOMUR_VUR_MS = 2900`.
+- `src/game/ChargePoses.tsx`: `komur` prop; PoseLayer ve ReactionLayer gövdesinin `tintColor` kopyası (yağmurda yağmurluk karesi de) komur opaklığıyla.
+- `src/game/BulutYildirim.tsx`: `simsekVur` (şimşek başa iner).
+- `app/index.tsx`: bulutlu inişte ikinci zamanlayıcı; 2900 ms'de Amca hâlâ o kulede IDLE/CHARGING ise ve son flaştan ≥2000 ms geçtiyse doğrudan çarpma; doLaunch'ta silkelenme (komur 180 ms'de 0); bitiş kartı "Yıldırım N kez ıskaladı, M kez çarptı."; pilot (BULUT_OTO) 2. bulutta 4300 ms bekler.
+- Sesler: `assets/sounds/bulut-ciz.wav` (0,7 sn), `bulut-ohu.wav` (0,62 sn), kodla sentez (`sentez-komur-ses.py`, tohum 20261210).
+### Asset alanları
+- **Dosya:** bulut-ciz.wav / bulut-ohu.wav (kodla üretildi, indirme yok). Görsel yok: kararma mevcut pozların tintColor kopyası, göz/duman/is View çizimi.
+- **Ölçü/pivot:** göz (330,226) 86×46, ikinci göz (428,212), ağız (480,440) charge-000 poz pikseli (516×1103, pivot 308,1103), `bas.png` ızgara ölçümü; şarjda kısalma DikenKatman ile aynı (26,4 px/kademe).
+- **Katman:** kömür kopyası gövdenin üstünde, kışlık atkı/bere/yağmur şapkasının altında (onlar renkli kalır); KomurYuz DikenKatman'ın üstünde; KomurIz ve KomurSilkme dünya ağacında şimşeğin altında/üstünde.
+- **Risk:** sesler hiç dinlenmedi; tepki pozlarında gözler gizli; iz sivri çatıda kısmen havaya taşabilir; telefonda henüz görülmedi.
+### EVIDENCE
+Simülatör (Release, BULUT_OTO): `komur-kayit.mp4`, `komur-yakin.png` (ıska → doğrudan çarpma → kömür/göz/duman/öhö → zıplayınca renk geri). Fizik/puan/kamera/kule dosyalarına dokunulmadı.

@@ -71,6 +71,8 @@ type Props = {
   ucusKol?: { value: number };
   dalisKay?: { value: number }; // GECIS: dalış pozu (k 6) aşağı kayması, sprite px
   dusus?: SharedValue<number>; // DÜŞÜŞ: 0 yok, 1/2 çırpınma karesi
+  /** KÖMÜR AMCA (yalnız EXPO_PUBLIC_BULUT=1): 0..1, gövdenin kömür renkli kopyasının opaklığı. */
+  komur?: SharedValue<number>;
   phase?: SharedValue<number>;
   onLoad?: () => void;
   onLoadStart?: () => void;
@@ -79,6 +81,7 @@ type Props = {
 
 const HALO_PX = 9; // sprite pixels
 const HALO_COLOR = "rgba(255,248,230,0.8)";
+const KOMUR_TON = "#241b16"; // KomurAmca.KOMUR_RENK ile aynı
 const HALO_OFFSETS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 const DIRT_SPOTS = [
   { x: 0.52, y: 0.58, d: 0.30 }, { x: 0.40, y: 0.72, d: 0.22 }, { x: 0.60, y: 0.82, d: 0.24 },
@@ -87,7 +90,7 @@ const DIRT_SPOTS = [
 ];
 const DIRT_COLORS = ["rgba(150,104,48,0.92)", "rgba(126,86,40,0.92)", "rgba(171,124,62,0.9)"];
 
-function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, strain, dirty, pajama, winter, snow, nose, breath, rain, rainLayers, eventHat, umbrella, umbOpen, umbFlip, offsetX, offsetY, tepki, phase, dusus, ucusKol, ...cb }: Props & { i: number }) {
+function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, strain, dirty, pajama, winter, snow, nose, breath, rain, rainLayers, eventHat, umbrella, umbOpen, umbFlip, offsetX, offsetY, tepki, phase, dusus, ucusKol, komur, ...cb }: Props & { i: number }) {
   const yagmurKatman = !!(rain && rainLayers); // UCUS-SAYFA-YAGMUR: ReactionLayer yağmurluklu sayfa karesini yalnız bu durumda çizer
   const kisKatman = !!(winter && KIS_SAYFA_ON && !(eventHat && !eventHat.keepCaps)); // HAVA-KARE: kışlık sayfa kareleri (özel gün şapkası bereyi örter -> eşofmanlı kare)
   const pijamaKatman = !!(pajama && PIJAMA_SAYFA_ON); // HAVA-KARE: gece sayfa kareleri
@@ -131,6 +134,7 @@ function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, l
     };
   });
   const dirtStyle = useAnimatedStyle(() => ({ opacity: dirty ? dirty.value : 0 }));
+  const komurStyle = useAnimatedStyle(() => ({ opacity: komur ? komur.value : 0 }));
   const pajamaStyle = useAnimatedStyle(() => ({ opacity: pajama ? pajama.value : 0 }));
   const scarfStyle = useAnimatedStyle(() => ({ opacity: winter ? winter.value : 0 }));
   const eventHatStyle = useAnimatedStyle(() => ({ opacity: 1 - (pajama ? pajama.value : 0) }));
@@ -211,6 +215,12 @@ function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, l
       {rain && rainLayers ? (
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, rainBodyStyle]}>
           <Image source={RAIN_POSE_SOURCES[i]} resizeMode="stretch" fadeDuration={0} style={{ width: "100%", height: "100%" }} />
+        </Animated.View>
+      ) : null}
+      {komur ? (
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, komurStyle]}>
+          <Image source={pose.source} tintColor={KOMUR_TON} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", width: "100%", height: "100%" }} />
+          {rain && rainLayers ? <Image source={RAIN_POSE_SOURCES[i]} tintColor={KOMUR_TON} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", width: "100%", height: "100%" }} /> : null}
         </Animated.View>
       ) : null}
       {dirty ? (
@@ -338,7 +348,7 @@ function SnowLump({ b, scale }: { b: SnowBlob; scale: number }) {
 
 // BEDEN DİLİ: tepki pozu katmanı (k = 1..3). PoseLayer ile aynı dönüşüm ve hale; kıyafet katmanı yok
 // (kıyafet görünürken reactionVisible false olur, tepki hiç çizilmez).
-function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay }: Props & { k: number }) {
+function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay, komur }: Props & { k: number }) {
   const pose = REACTION_POSES[k - 1];
   // UCUS-SAYFA-YAGMUR: yağmurluklu sayfa karesi (k 12–17); eşofmanlı kare 1−yağmur, yağmurluklu kare yağmur opaklığında.
   const rs: SayfaKare | undefined = rain && rainLayers ? RAIN_SAYFA[k] : undefined;
@@ -400,6 +410,7 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
   const kisStyle = useAnimatedStyle(() => ({ opacity: agirlik().W }));
   const pijamaStyle = useAnimatedStyle(() => ({ opacity: agirlik().P }));
   const camurStyle = useAnimatedStyle(() => ({ opacity: dirty ? dirty.value : 0 }));
+  const komurStyle = useAnimatedStyle(() => ({ opacity: komur ? komur.value : 0 }));
   const sapkaStyle = useAnimatedStyle(() => ({ opacity: 1 - (pajama ? pajama.value : 0) }));
   const govde = (source: number, top: number, h: number, left = 0, w: number | "100%" = "100%") => (
     <>
@@ -410,6 +421,11 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
           ))
         : null}
       <Image source={source} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", left, top, width: w, height: h }} />
+      {komur ? (
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, komurStyle]}>
+          <Image source={source} tintColor={KOMUR_TON} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", left, top, width: w, height: h }} />
+        </Animated.View>
+      ) : null}
     </>
   );
   const kiyafetli = (q: SayfaKare) => govde(q.source, -q.ust * scale, q.h * scale, -(q.sol ?? 0) * scale, q.w ? q.w * scale : "100%");
