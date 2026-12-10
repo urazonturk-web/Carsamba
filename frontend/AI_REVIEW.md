@@ -4126,3 +4126,16 @@ Kullanıcı: "tepki pozlarını da kıvılcıma çizdir" (3 çağrı, poz başı
 - **Risk:** silkele pozunda omuz silkeleme eli yok (kullanıcı bilerek kabul etti); tepki+kömür aynı anı simülatörde yakalanamadı (yalnız derleme ve kömür duruş akışı görüldü); telefonda görülmedi.
 ### EVIDENCE
 `tablo.png` (3 çift).
+
+## BULUT-ALTI-2026-12-10 — Atlanan bulutlu kuleye de yıldırım (yalnız EXPO_PUBLIC_BULUT=1)
+### TASK
+Kullanıcı videosu (14-01-01) "olmamış": bulutlar görünüyor ama yıldırım hiç çakmadı. Kare incelemesi: Amca hiçbir bulutlu kuleye inmedi, hep atladı (bulut zıplama yolunda; sık kulelerde atlama olağan); sonuç kartında yıldırım satırı yok (yildirimSay 0). Kullanıcı seçimi: "Bulutun altından geçince".
+### CHANGED
+- `app/index.tsx` bulutInisRef: bulutlu olmayan bir kuleye inişte önceki iniş ile bu iniş arasında bulutlu kule atlandıysa 140 ms sonra `yildirimCak(atlananId)` → Amca üstünde olmadığı için şimşek antene düşer (ıska, flaş, çatırtı/gürültü, titreşim). Kömür yine yalnız bulutlu kulede KOMUR_VUR_MS oyalanınca.
+- `BulutYildirim.tsx` BulutYuva: şimşek sahnesi sürerken (yId, yT<1) atlanan bulut yerinde kalır.
+- Pilot sınaması: `EXPO_PUBLIC_BULUT_ATLA=1` (yalnız BULUT_OTO ile) sıradaki bulutlu kuleyi atlar.
+- Fizik, puan, kamera, kule üretimi değişmedi.
+### EVIDENCE
+`ai_review_evidence/BULUT-ALTI-2026-12-10/kullanici-video-atliyor.png` (kullanıcı videosu 10–13 sn: bulutlu kule atlanıyor), `sim-atla.png` (simülatör Release, ATLA pilotu: atlanan bulut antene çakıyor, flaş).
+### OPEN_ISSUES
+Telefonda görülmedi; yıldırım sayacı (sonuç kartı) yalnız Amca kulede vurulunca artar, ıskalar sayılmaz (önceki davranış).

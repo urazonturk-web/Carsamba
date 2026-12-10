@@ -72,7 +72,7 @@ import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, 
 import { TerlikFirlat, TerlikCatlakIz, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
 // BULUTLU KULE · YILDIRIM denemesi (2026-12-09): bayrak yalnız EXPO_PUBLIC_BULUT=1 paketinde açık; kapalıyken hiçbir şey çizilmez/çalmaz.
 import { BULUT_ON, BULUT_OTO, BULUT_BEKLE_MS, BULUT_DIKEN_ZIPLAMA, BULUT_FLAS_ARA_MS, BULUT_SAHNE_MS, bulutluMu, simsekKur, flasTepe,
-  BulutYuva, SimsekView, FlasKatman, DikenKatman, simsekVur, type Simsek } from "../src/game/BulutYildirim";
+  BulutYuva, SimsekView, FlasKatman, DikenKatman, simsekVur, bulutSira, BULUT_IDLERI, type Simsek } from "../src/game/BulutYildirim";
 import { KomurYuz, KomurSilkme, KomurIz, KOMUR_VUR_MS } from "../src/game/KomurAmca";
 import { IPUCU_ON, IPUCU_MAX, IPUCU_KEY, IPUCU_METIN, IPUCU_KISA, HIZLI_TEKRAR_MS, DUSUS_YAZI_ON } from "../src/game/ipucu";
 import { HANIM_ON, ICSES_ON, LAKAP_ON, newRunStats, noteLanding, icSesAfterLanding, icSesIdle, hanimMessage, lakap } from "../src/game/amcaSesi";
@@ -1240,6 +1240,7 @@ export default function Game() {
   const izX = useSharedValue(0), izY = useSharedValue(0), izOp = useSharedValue(0);
   const silkT = useSharedValue(0), silkX = useSharedValue(0), silkY = useSharedValue(0);
   const bulutTimer2 = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const bulutOncekiRef = useRef(-1); // BULUT ALTINDAN GEÇİŞ: bir önceki iniş kulesi
   const vurSayRef = useRef(0);
   const [vurSay, setVurSay] = useState(0);
   const [simsek, setSimsek] = useState<Simsek | null>(null);
@@ -3958,7 +3959,10 @@ export default function Game() {
     // 4. bulutlu kuleden sonraki zıplayış bilerek ıska: bitiş kartındaki gri satırın kanıtı.
     const iska = bulutOtoIska.current;
     bulutOtoIska.current = false;
-    const c = iska ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : ortaSarj(list, from, px.value, from + 1, W, CHARACTER_WIDTH * 0.8);
+    // ATLA sınaması (EXPO_PUBLIC_BULUT_ATLA=1): sıradaki kule bulutluysa pilot onu atlar (altından geçiş kanıtı).
+    let hedef = from + 1;
+    if (process.env.EXPO_PUBLIC_BULUT_ATLA === "1" && bulutluMu(from + 1) && ortaSarj(list, from, px.value, from + 2, W, CHARACTER_WIDTH * 0.8) >= 0) hedef = from + 2;
+    const c = iska ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : ortaSarj(list, from, px.value, hedef, W, CHARACTER_WIDTH * 0.8);
     if (c < 0) return;
     runOnUI((cc: number) => {
       "worklet";
@@ -3985,6 +3989,18 @@ export default function Game() {
       setTimeout(() => showKural("Bulutlu çatı!", ""), 450);
     }
     const bulutlu = bulutluMu(id);
+    // BULUT ALTINDAN GEÇİŞ (2026-12-10, kullanıcı: "Bulutun altından geçince"): Amca bulutlu kuleyi atlayıp
+    // ilerideki bir kuleye inerse, atlanan bulut yine çakar ve antene düşer (ıska; kömür yalnız kulede oyalanınca).
+    const onceki = bulutOncekiRef.current;
+    bulutOncekiRef.current = id;
+    if (!bulutlu && onceki >= 0 && id > onceki + 1) {
+      const bi = bulutSira(onceki + 1);
+      if (bi < BULUT_IDLERI.length && BULUT_IDLERI[bi] < id) {
+        const cid = BULUT_IDLERI[bi];
+        if (bulutTimer.current) clearTimeout(bulutTimer.current);
+        bulutTimer.current = setTimeout(() => yildirimCak(cid), 140);
+      }
+    }
     if (bulutlu) {
       if (bulutTimer.current) clearTimeout(bulutTimer.current);
       bulutTimer.current = setTimeout(() => yildirimCak(id), BULUT_BEKLE_MS);

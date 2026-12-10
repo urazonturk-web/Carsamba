@@ -128,7 +128,10 @@ export function BulutYuva({ k, platforms, lastLandedId, px, aktif, yId, yT, saat
   const r = bulutRenk(mevsim, gece);
   const yer = useDerivedValue((): Yer => {
     if (aktif.value !== 1) return null;
-    const i = bulutSira(lastLandedId.value - 1) + k;
+    // Atlanan buluta şimşek düşerken (yId) o bulut sahne bitene dek yerinde kalır.
+    let i0 = bulutSira(lastLandedId.value - 1);
+    if (yId.value >= 0 && yT.value < 1) i0 = Math.min(i0, bulutSira(yId.value));
+    const i = i0 + k;
     if (i >= BULUT_IDLERI.length) return null;
     const id = BULUT_IDLERI[i];
     const list = platforms.value;
