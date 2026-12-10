@@ -4151,3 +4151,9 @@ Kullanıcı videosu (14-28-21): "ikinci buluta ulaşamadığım için adamın k�
 `ai_review_evidence/BULUT-ALTI-2026-12-10/sim-kolay-komur.png` (simülatör Release, OTO pilot: ilk bulutlu kulede ~1 sn içinde kömür).
 ### OPEN_ISSUES
 Telefona kurulamadı (cihaz bağlantısı zaman aşımı); takılma ölçer kaydı çekilemedi.
+
+## TAKILMA-OLCUM3-2026-12-10 — useMemo sonrası cihaz ölçümü
+- Kaynak: telefon perfKayit, kullanıcı videosu 14-28-21 oturumu (131 sn, 13 koşu). `ai_review_evidence/TAKILMA-2026-12-10/olcum3-usememo-sonrasi.json`.
+- **Ölçüm:** UI 7560 kare / 131 sn ≈ 57 fps. Render medyanı 35 → 22 ms (olcum2'ye göre). JS >50 ms takılma 38,9/dk → 29,6/dk. Oyun içi inişlerde hâlâ 60–97 ms render+JS (kule 4–13); en büyükleri koşu başı/bitişi (render 137–305 ms, JS 433 ms açılışta).
+- **Varsayım (doğrulanmadı):** inişteki kalan takılma `setScore` ile tüm Game bileşeninin (≈6500 satır) yeniden çizilmesinden; çözüm skor/HUD'u ayrı bileşene ayırmak (büyük refaktör, onay bekliyor).
+- UI iş parçacığında kule 13'te evre 2–3 sırasında 67–117 ms takılmalar (sis/ortam geçişi olabilir; doğrulanmadı).
