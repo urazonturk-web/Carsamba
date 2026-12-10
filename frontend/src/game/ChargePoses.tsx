@@ -82,6 +82,8 @@ type Props = {
 const HALO_PX = 9; // sprite pixels
 const HALO_COLOR = "rgba(255,248,230,0.8)";
 const KOMUR_TON = "#241b16"; // KomurAmca.KOMUR_RENK ile aynı
+// KÖMÜR AMCA (2026-12-10, kullanıcı: "Kabul, bağla"): Kıvılcım duruş pozu, 516×1103 (ai_review_evidence/KOMUR-KIVILCIM-2026-12-10).
+const KOMUR_DURUS_SOURCE = require("@/assets/characters/komur-000.png");
 const HALO_OFFSETS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 const DIRT_SPOTS = [
   { x: 0.52, y: 0.58, d: 0.30 }, { x: 0.40, y: 0.72, d: 0.22 }, { x: 0.60, y: 0.82, d: 0.24 },
@@ -135,6 +137,8 @@ function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, l
   });
   const dirtStyle = useAnimatedStyle(() => ({ opacity: dirty ? dirty.value : 0 }));
   const komurStyle = useAnimatedStyle(() => ({ opacity: komur ? komur.value : 0 }));
+  // Duruş pozunda (i 0) kömür Amca kabul edilmiş Kıvılcım çizimiyle değişir: alttaki her şey (gövde, giysi, şapka) söner.
+  const tabanStyle = useAnimatedStyle(() => ({ opacity: i === 0 && komur ? 1 - komur.value : 1 }));
   const pajamaStyle = useAnimatedStyle(() => ({ opacity: pajama ? pajama.value : 0 }));
   const scarfStyle = useAnimatedStyle(() => ({ opacity: winter ? winter.value : 0 }));
   const eventHatStyle = useAnimatedStyle(() => ({ opacity: 1 - (pajama ? pajama.value : 0) }));
@@ -176,6 +180,7 @@ function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, l
       pointerEvents="none"
       style={[{ position: "absolute", left: 0, top: 0, width: pose.w * scale, height: pose.h * scale }, style]}
     >
+      <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, tabanStyle]}>
       {umbrella ? <Umbrella scale={scale} closedStyle={umbClosedStyle} openStyle={umbOpenStyle} canopyStyle={umbCanopyStyle} /> : null}
       {halo && LIVE_RN_IMAGE
         ? HALO_OFFSETS.map(([dx, dy], k) => (
@@ -217,7 +222,7 @@ function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, l
           <Image source={RAIN_POSE_SOURCES[i]} resizeMode="stretch" fadeDuration={0} style={{ width: "100%", height: "100%" }} />
         </Animated.View>
       ) : null}
-      {komur ? (
+      {komur && i !== 0 ? (
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, komurStyle]}>
           <Image source={pose.source} tintColor={KOMUR_TON} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", width: "100%", height: "100%" }} />
           {rain && rainLayers ? <Image source={RAIN_POSE_SOURCES[i]} tintColor={KOMUR_TON} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", width: "100%", height: "100%" }} /> : null}
@@ -281,6 +286,12 @@ function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, l
           ))}
           <Image source={HAT_SOURCE} resizeMode="stretch" fadeDuration={0}
             style={{ position: "absolute", left: HAT_BOX.x * scale, top: HAT_BOX.y * scale, width: HAT_BOX.w * scale, height: HAT_BOX.h * scale }} />
+        </Animated.View>
+      ) : null}
+      </Animated.View>
+      {komur && i === 0 ? (
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, komurStyle]}>
+          <Image source={KOMUR_DURUS_SOURCE} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", width: "100%", height: "100%" }} />
         </Animated.View>
       ) : null}
     </Animated.View>

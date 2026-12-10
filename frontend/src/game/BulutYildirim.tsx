@@ -308,8 +308,9 @@ const SAC: [number, number, number, number][] = [
 const BIYIK: [number, number, number, number][] = [
   [272, 402, -125, 120], [300, 418, -150, 110], [350, 425, 175, 100], [410, 420, 155, 105], [460, 404, 130, 115], [488, 380, 100, 120],
 ];
-export function DikenKatman({ px, py, poseCharge, diken, saat, scale, feetCenterOffset, feetHalf, renk }: {
+export function DikenKatman({ px, py, poseCharge, diken, saat, scale, feetCenterOffset, feetHalf, renk, komur, tepki }: {
   px: SharedValue<number>; py: SharedValue<number>; poseCharge: SharedValue<number>; diken: SharedValue<number>; saat: SharedValue<number>;
+  komur?: SharedValue<number>; tepki?: SharedValue<number>;
   scale: number; feetCenterOffset: number; feetHalf: number; renk: string;
 }) {
   const s = useAnimatedStyle(() => {
@@ -318,9 +319,11 @@ export function DikenKatman({ px, py, poseCharge, diken, saat, scale, feetCenter
     // Şarj pozları kısalır (1103 → 892 px); baş o kadar aşağı iner.
     const c = Math.max(0, Math.min(1, poseCharge.value));
     const kisalma = Math.round(c * 8) * 26.4;
+    // KÖMÜR AMCA: duruş pozundaki Kıvılcım çiziminin saçı zaten diken; kod dikenleri orada söner.
+    const gizle = komur && Math.round(c * 8) === 0 && (tepki ? tepki.value : 0) === 0 ? komur.value : 0;
     const titre = Math.sin(saat.value / 38) * 1.6;
     return {
-      opacity: o,
+      opacity: o * (1 - gizle),
       transform: [
         { translateX: px.value + feetCenterOffset - 308 * scale + titre },
         { translateY: py.value + feetHalf - 1103 * scale + kisalma * scale },

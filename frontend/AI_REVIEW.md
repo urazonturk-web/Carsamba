@@ -4093,3 +4093,14 @@ Kullanıcı: "amca biraz daha kararsın kömür rengine dönsün" → 6 maddelik
 - **Risk:** sesler hiç dinlenmedi; tepki pozlarında gözler gizli; iz sivri çatıda kısmen havaya taşabilir; telefonda henüz görülmedi.
 ### EVIDENCE
 Simülatör (Release, BULUT_OTO): `komur-kayit.mp4`, `komur-yakin.png` (ıska → doğrudan çarpma → kömür/göz/duman/öhö → zıplayınca renk geri). Fizik/puan/kamera/kule dosyalarına dokunulmadı.
+
+## KOMUR-KIVILCIM-2026-12-10 — Kıvılcım kömür Amca duruş pozu bağlandı (yalnız EXPO_PUBLIC_BULUT=1)
+### TASK
+Kullanıcı: "kıvılcım çalışsın adamın kömür versiyonuna" (1 çağrı) → sonuç gösterildi → "Kabul, bağla".
+### Asset alanları
+- **Dosya:** Kıvılcım çıktısı `ai_review_evidence/KOMUR-KIVILCIM-2026-12-10/sonuc.png` (858×1833, şeffaf) → LANCZOS ile 516×1103'e küçültülüp `assets/characters/komur-000.png` olarak kondu. İstem ve kayıt: `soru.md`, `codex.log`, `cevap.md`.
+- **Ölçü/pivot:** charge-000 ile aynı kutu 516×1103, pivot (308,1103). Alfa taraması: ayak x aralığı kaynak 87–358, sonuç 91–340 (≤18 px fark); yüz/burun sonuçta 466 px'te biter (kaynak 515) → alttaki poz tamamen söndürülür, taşma görünmez.
+- **Katman:** PoseLayer i=0'da tüm alt katman (gövde, yağmurluk, atkı, bere, pijama) `tabanStyle` ile 1−komur, üstte kömür çizimi komur opaklığında. Şarj pozları (i>0) ve tepki pozları tintColor kopyasıyla kalır. Duruş pozunda kod gözleri (KomurYuz) ve DikenKatman söner; duman, öhö bulutu, iz, silkelenme sürer.
+- **Risk:** şarj/tepki pozlarına geçişte görünüm farkı (düz siyah kopya ↔ çizim); sol duman kıvrımı üst kenarda kesik; telefonda görülmedi; sesler dinlenmedi.
+### EVIDENCE
+`karsilastirma.png` (kaynak ↔ sonuç), `oyunda-yakin.png` (simülatör Release, BULUT_OTO: ıska → çarpma → Kıvılcım kömür çizimi → zıplayınca normal).

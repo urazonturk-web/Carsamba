@@ -5808,7 +5808,7 @@ export default function Game() {
         />
         {BULUT_ON && (
           <DikenKatman px={px} py={py} poseCharge={poseCharge} diken={diken} saat={bulutSaat} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL}
-            feetCenterOffset={SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE} feetHalf={PH / 2} renk="#1c1512" />
+            feetCenterOffset={SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE} feetHalf={PH / 2} renk="#1c1512" komur={komur} tepki={BEDEN_ON ? tepki : undefined} />
         )}
         {BULUT_ON && (
           <KomurYuz px={px} py={py} poseCharge={poseCharge} saat={bulutSaat} komur={komur} komurAt={komurAt} duman={duman} tepki={BEDEN_ON ? tepki : undefined}

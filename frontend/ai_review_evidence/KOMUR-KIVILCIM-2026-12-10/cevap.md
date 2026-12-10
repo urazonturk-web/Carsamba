@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KOMUR-KIVILCIM-2026-12-10/sonuc.png) · 858×1833 px · Şeffaf arka plan var · Ölçü ve ayak hizası kaynakla birebir örtüşmüyor, sol duman kıvrımı üst kenarda kesiliyor.
