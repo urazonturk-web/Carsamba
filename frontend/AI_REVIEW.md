@@ -4170,3 +4170,8 @@ Kullanıcı: "Evet, düzelt" (olcum3: inişte 60–100 ms render+JS takılması 
 - Simülatör Release (OTO+PERF, 62 sn, 24 iniş): skor her inişte güncelleniyor (`sim-skor-depo.png`), oyun sonu kartı doğru skor (24) ve "Yıldırım 3 kez çarptı." gösterdi. Ölçer: `sim-skor-depo.json` (Mac'te render >12 ms olayı 16; cihazla karşılaştırılamaz).
 ### OPEN_ISSUES
 Cihazda etki ölçülmedi (bir tur oynanıp perfKayit çekilecek). Rekor geçme anı ("YENİ REKOR!") simülatörde görülmedi. "Dar kuleler" sayacı (setSkullHud) ve durak bantları hâlâ Game'i yeniden çizer.
+
+## TAKILMA-ZAR-DEPO-2026-12-10 — zar sayacı da depoya
+- **Ölçüm (olcum4, cihaz, 30 sn, 8 iniş):** skor deposundan sonra inişteki render 60–70 → 40–50 ms; kule 3 ve 6'da yalnız 13–16 ms. Kule 9–18 arasında her inişte 40–50 ms: "Dar/Geniş kuleler" olayı sürerken `setSkullHud({k,left})` her inişte Game'i ve (skullHud bağımlılığıyla) dünya ağacını yeniden çiziyordu.
+- **Değişiklik:** kalan zıplama `skullSolDepo`da (`DepoSayi`); `skullHud` durumu yalnız olay başlayınca/bitince ({k}) değişir.
+- **Kanıt:** `sim-zar-sayac.png` (simülatör: ↔5→1 iner, sonra kaybolur). Cihazda ölçülmedi.

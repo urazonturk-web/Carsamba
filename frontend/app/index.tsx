@@ -2681,7 +2681,15 @@ export default function Game() {
   }, []);
 
   // KURUKAFA: alınınca tabela + sayaç; her inişte sayaç.
-  const [skullHud, setSkullHud] = useState<{ k: number; left: number } | null>(null);
+  const [skullHud, setSkullDurum] = useState<{ k: number } | null>(null);
+  // TAKILMA: kalan zıplama sayacı depoda; Game (ve dünya ağacı) yalnız olay başlayınca/bitince yeniden çizilir.
+  const skullSolDepo = useRef(depo(0)).current;
+  const skullKRef = useRef(0);
+  const setSkullHud = useCallback((v: { k: number; left: number } | null) => {
+    if (v) skullSolDepo.set(v.left);
+    const k = v ? v.k : 0;
+    if (k !== skullKRef.current) { skullKRef.current = k; setSkullDurum(v ? { k: v.k } : null); }
+  }, [skullSolDepo]);
   const onSkull = useCallback((k: number, left: number) => {
     setSkullHud({ k, left });
     // EDITOR-DUZELTME-2: küçük iniş yazısı yerine büyük kural bandı.
@@ -5731,7 +5739,7 @@ export default function Game() {
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: SKULL_BADGE_W, height: SKULL_BADGE_H, alignItems: "center", justifyContent: "center" }, skullBadgeStyle]}>
             {skullHud && (
               <View style={[styles.skullBadge, skullHud.k > 1 ? styles.skullChipUp : styles.skullChipDown]}>
-                <Text style={styles.skullBadgeText}>{skullHud.k > 1 ? "↔" : "→←"} {skullHud.left}</Text>
+                <Text style={styles.skullBadgeText}>{skullHud.k > 1 ? "↔" : "→←"} <DepoSayi depo={skullSolDepo} /></Text>
               </View>
             )}
           </Animated.View>
@@ -6134,7 +6142,7 @@ export default function Game() {
         {OYUN_SONU_TEST && <Text style={styles.dailyChip}>📅 Günün haritası · 23 Kasım</Text>}
         {KURUKAFA_ON && ZAR_SERIT_ON && skullHud && (
           <Text style={[styles.skullChip, skullHud.k > 1 ? styles.skullChipUp : styles.skullChipDown]} testID="skull-hud">
-            🎲 {skullHud.k > 1 ? "Geniş kuleler!" : "Dar kuleler!"} {skullHud.left} zıplama
+            🎲 {skullHud.k > 1 ? "Geniş kuleler!" : "Dar kuleler!"} <DepoSayi depo={skullSolDepo} /> zıplama
           </Text>
         )}
         {DAILY_MAP && mode === "daily" && score > 0 && <Text style={styles.dailyChip}>📅 Günün haritası · {todayLabel()}</Text>}
