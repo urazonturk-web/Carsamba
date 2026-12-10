@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KOMUR-SARJ-KIVILCIM-2026-12-10/sarj-075/sonuc.png) kaydedildi · 923 × 1703 px · Şeffaflık var · Sorunlar — ölçü 516 × 951’den farklı, gözler kapalı ve ayaklar alt kenardan yukarıda.

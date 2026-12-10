@@ -4104,3 +4104,14 @@ Kullanıcı: "kıvılcım çalışsın adamın kömür versiyonuna" (1 çağrı)
 - **Risk:** şarj/tepki pozlarına geçişte görünüm farkı (düz siyah kopya ↔ çizim); sol duman kıvrımı üst kenarda kesik; telefonda görülmedi; sesler dinlenmedi.
 ### EVIDENCE
 `karsilastirma.png` (kaynak ↔ sonuç), `oyunda-yakin.png` (simülatör Release, BULUT_OTO: ıska → çarpma → Kıvılcım kömür çizimi → zıplayınca normal).
+
+## KOMUR-SARJ-KIVILCIM-2026-12-10 — Kıvılcım kömür Amca şarj pozları bağlandı (yalnız EXPO_PUBLIC_BULUT=1)
+### TASK
+Kullanıcı: "şarj pozlarını da kıvılcıma çizdir" (8 çağrı, poz başına 1; ilk deneme kabuk hatasıyla hiç çağrı göndermeden düştü, düzeltilip yeniden başlatıldı) → tablo gösterildi → "Kabul, bağla".
+### Asset alanları
+- **Dosya:** `ai_review_evidence/KOMUR-SARJ-KIVILCIM-2026-12-10/sarj-NNN/sonuc.png` (867×1815 … 954×1649, şeffaf) → kaynak ölçüsüne LANCZOS + tabana hizalı (dy 2–18 px) → `assets/characters/komur-{012,025,037,050,062,075,087,100}.png`. Kaynaklar: charge-012/025/037-r12, charge-050…100-r12-ifade.
+- **Ölçü/pivot:** CHARGE_POSES ile birebir ölçü ve pivot; alt taban satırı her pozda kaynakla eşit (alfa taraması). Gövde (alt %55) alfa örtüşmesi IoU 0.86–0.93.
+- **Katman:** PoseLayer'da tüm 9 poz için `tabanStyle` 1−komur, üstte `KOMUR_POZ_SOURCES[i]` komur opaklığında; eski tintColor kopyası (PoseLayer) kaldırıldı. Kod gözleri (KomurYuz) artık hiç görünmez; DikenKatman tepki dışındaki tüm pozlarda söner. Tepki pozları (ReactionLayer) tint kopyasıyla kalır.
+- **Risk:** 075/087 pozlarında gözler kapalı (normal ifadeyle uyumlu); tepki pozlarına geçişte düz siyah kopya görünür; şarj karesi simülatörde OTO pilot şarjı çok kısa tuttuğu için görüntülenemedi (yalnız alfa ölçümü); telefonda görülmedi.
+### EVIDENCE
+`tablo.png` (8 çift), `oyunda-sim.png` (simülatör Release: ıska → çarpma → kömür duruş → zıplayınca normal).

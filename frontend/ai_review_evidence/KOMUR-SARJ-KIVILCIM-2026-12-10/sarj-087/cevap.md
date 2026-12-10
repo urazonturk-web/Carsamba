@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KOMUR-SARJ-KIVILCIM-2026-12-10/sarj-087/sonuc.png) kaydedildi · 938×1677 px · Şeffaflık var · Ölçü ve ayak hizası kaynakla birebir tutmadı, gözler kapalı kaldı.

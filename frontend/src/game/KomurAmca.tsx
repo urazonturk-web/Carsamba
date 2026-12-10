@@ -44,9 +44,9 @@ export function KomurYuz({ px, py, poseCharge, saat, komur, komurAt, duman, tepk
     const t = saat.value - komurAt.value;
     const kirp = t > 520 && t < 640 ? 0.12 : 1; // tek kırpma
     const tk = tepki ? tepki.value : 0;
-    // Duruş pozunda (idx 0) Kıvılcım kömür çiziminin kendi gözleri var: kod gözleri yalnız şarj pozlarında.
+    // Duruş ve şarj pozlarının Kıvılcım kömür çizimlerinin kendi gözleri var: kod gözleri artık hiç görünmez (tepki pozlarında zaten kapalı).
     const idx = Math.round(Math.max(0, Math.min(1, poseCharge.value)) * 8);
-    return { opacity: tk === 0 && idx > 0 ? komur.value : 0, transform: [{ scaleY: kirp }] };
+    return { opacity: tk === 0 && idx > 8 ? komur.value : 0, transform: [{ scaleY: kirp }] };
   });
   const ohu = useAnimatedStyle(() => {
     const t = saat.value - komurAt.value - 760;

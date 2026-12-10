@@ -1,0 +1,1 @@
+[sonuc.png](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KOMUR-SARJ-KIVILCIM-2026-12-10/sarj-025/sonuc.png) kaydedildi — 877 × 1794 px, şeffaf arka plan var. Ölçü 516 × 1056 hedefinden farklı ve ayak tabanları alt kenarın biraz üzerinde.
