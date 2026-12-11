@@ -4329,3 +4329,15 @@ Kullanıcı: Instagram ve Facebook'ta kaydettiği eklenti, repo ve ajan videolar
 
 ## MAFYA-CIZIM-2026-12-11 — kabul
 - Kullanıcı v3 (İtalyan mafyası) görünüşünü kabul etti: "Tamam". Oyuna bağlamak için gereken pozlar: 9 şarj, 6 uçuş, 2 düşüş (Amca: assets/characters/charge-*-r12, beden/amca-sayfa-1..6, beden/amca-dusus-1/2). Mevsim kıyafetleri bu karakterde yok.
+
+## APPSTORE-ON-KONTROL-2026-12-11 — app-store-preflight ile ilk tarama (yalnız rapor)
+### TASK
+Kullanıcı: "app store kontrolünü oyun için çalıştır". Seçim: yalnız rapor; kapsam içerik/güvenlik (1), iş (3), uygulama içi satın alma, gizlilik bildirimi, gizlilik dosyası; App Store Connect Chrome'da okunacaktı.
+### EVIDENCE
+- Rapor: `ai_review_evidence/APPSTORE-ON-KONTROL-2026-12-11/PREFLIGHT_REPORT.md` (26 ajan; ara dosyalar `.preflight/`, gitignore'da).
+- ❌ 1: SDWebImage (expo-image) gizlilik dosyası olmadan geliyor → yüklemede ITMS-91061 riski. Önerilen düzeltme: `ios/Podfile.properties.json`'a `"EXPO_USE_PRECOMPILED_MODULES": "false"`. Not: TestFlight yüklemeleri bugüne kadar geçti; App Store Connect e-postalarında uyarı var mı bakılmalı.
+- ⚠️ 5: iade sonrası rozet açıklamasız kayboluyor; hermes gizlilik dosyası yok; uygulamada geliştiriciye ulaşma yolu yok (1.5); Ekran Süresi ile satın alma kısıtlıysa çay kartı yine görünüyor; SDWebImage/hermes imzasız.
+- Profil notları: kullanılmayan Face ID izin metni (expo-secure-store), ShareCard'da TestFlight bağlantısı, `canli-ag.ts:13` playerGroup 9001 (TestFlight değeri).
+- İçerik (1.1) için verilen ret işareti şüpheci ajan tarafından düşürüldü.
+### OPEN_ISSUES
+App Store Connect okunamadı (Chrome'da giriş yok); 572 madde "elle/ASC" bekliyor. Kapsam dışı (2, 4, 5 ve ASC diğer) taranmadı. Kod değişmedi.

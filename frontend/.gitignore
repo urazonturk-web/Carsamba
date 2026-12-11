@@ -50,3 +50,6 @@ ai_review_evidence/REPO-VIDEO-2026-11-23/sh*.jpg
 ai_review_evidence/REPO-VIDEO-2026-11-23/ses.*
 ai_review_evidence/REPO-VIDEO-2026-11-23/brif-tam.md
 ai_review_evidence/VIDEO-2026-11-22/f16.png
+
+# app-store-preflight ara dosyaları
+.preflight/
