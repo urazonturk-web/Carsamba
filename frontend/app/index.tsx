@@ -2128,7 +2128,8 @@ export default function Game() {
     rakipFlagIds.value = sec.map((r) => r.tower);
     rakipDevrik.value = sec.map(() => false);
     rakipSecRef.current = sec;
-    setRakipEtiket(et);
+    // TAKILMA: etiketler aynıysa durumu değiştirme; her oyun başında dünya ağacı yeniden çizilmesin.
+    setRakipEtiket((o) => (JSON.stringify(o) === JSON.stringify(et) ? o : et));
   }, [recordFlagId, rakipFlagIds, rakipDevrik]);
   const loadRakipler = useCallback(async () => {
     if (!ARKADAS_BAYRAK_ON) return;

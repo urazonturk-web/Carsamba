@@ -4225,3 +4225,17 @@ Kullanıcı: "belirli bir puanın üzerine çıkanlara küçük hediyeler veriri
 ### OPEN_ISSUES
 - Hukuki görüş değil; gerçek hediye gündeme gelirse avukat + gerekirse MPİ yazılı uygun görüş.
 - Kıvılcım'ın "Apple eski çekiliş bileti kısıtını kaldırdı" iddiası doğrulanmadı.
+
+## TAKILMA-BANT — 2026-12-11
+### TASK
+Kullanıcı: "oyunda oynarken ikinci 3. kolondan sonra hissediyorum".
+### CHANGED
+- `app/index.tsx`: durak (`stopBanner`), kural (`kuralBant`) ve köprü (`bridgeStrip`) bantları depoya taşındı → `DepoGoster`; `DepoPop` üst konumu depodan okuyor. Rakip etiketleri yalnız içerik değişince güncelleniyor. PERF derlemesinde Game useState izi (`st<n>=değer`) ve dünya ağacı bağımlılık izi.
+### EVIDENCE
+- Ölçüm (telefon, `olcum7` → `olcum8`, oyun içi): UI kare düşüşü 9 → 0; 34 ms'yi aşan iniş JS boşluğu 31 → 14 (ort. 44 → 36 ms); ≥12 ms Game çizimi 54 → 29, kalanların çoğu oyun başında rakip etiketi (bu turda giderildi, telefonda ölçülmedi).
+- İz eşlemesi: st47=stopBanner, st72=kuralBant, st74=bridgeStrip (her inişte null) erken kulelerde Game'i 12–20 ms yeniden çizdiriyordu.
+- `sim-bantlar-depo.png`: bantlar ("Mahalle girişi", "Dar/Geniş kuleler", "Sis bastı") görünüyor.
+### OPEN_ISSUES
+- Rakip etiketi düzeltmesi telefonda ölçülmedi. Hava/arka plan değişiminde 100–150 ms çizim sürüyor (seyrek).
+### NEXT
+Kullanıcı denemesi.
