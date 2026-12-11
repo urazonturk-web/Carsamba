@@ -4268,3 +4268,10 @@ Kullanıcı: "ikisi de iyi ama sen tekrar kontrol et".
 - Gözlem (simülatör, pilot, `sim-mavi-alim.png`): şişe mavi yanarken alındı → "Geniş kuleler!" bandı ve ↔8 rozeti; kayıt "iksir mavi k=1.23 n=8".
 - Ölçüm (telefon, `olcum9`): oyun içinde 4 UI kare düşüşü (21–46 ms), hepsi kule 8→10 uçuşunda; nedeni belirlenmedi (iksir alımı olabilir, doğrulanmadı). Yeni sürüm iksir olayını kaydettiği için bir sonraki telefon ölçümünde eşleştirilebilecek.
 - Kırmızı alım görüntüde görülmedi; yalnız kod testiyle doğrulandı.
+
+## IKSIR-TELEFON — 2026-12-11
+### EVIDENCE
+- Ölçüm (telefon, `olcum10-iksir-telefon.json`, 13 oyun): 5 iksir alımı; kırmızı 4 kez (k=0.73/0.79/0.81/0.88), mavi 1 kez (k=1.27). Renk → etki eşlemesi cihazda doğru.
+- Oyun içi: UI kare düşüşü 0; 50 ms'yi aşan JS boşluğu 2; ≥20 ms Game çizimi 0. İksir alımı anında takılma yok. Önceki ölçümdeki 4 düşüş tekrar etmedi.
+### OPEN_ISSUES
+- 5 alımın 4'ü kırmızı: tek oyuncu, küçük örnek; yanıp sönme süresi (600 ms) zorluk açısından izlenmeli.

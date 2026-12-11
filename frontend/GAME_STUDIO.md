@@ -2452,3 +2452,4 @@ TESLIM_HAZIR: OYUNSONU-IGNE-2026-12-11 — oyun sonunda iğneleme + rekor/arkada
 TESLIM_HAZIR: HEDIYE-ALISVERIS-2026-12-11 — alışveriş şartlı hediye önerilmedi; öneri: puanı geçen herkese ücretsiz oyun içi kozmetik, satın alma ayrı ve isteğe bağlı; ai_review_evidence/HEDIYE-ALISVERIS-2026-12-11/SENTEZ.md. Kod değişmedi.
 TESLIM_HAZIR: TAKILMA-BANT — erken kule bantları ve rakip etiketi oyunu yeniden çizdirmiyor; kanıt ai_review_evidence/TAKILMA-2026-12-10/olcum8-bant-sonrasi.json, sim-bantlar-depo.png; kullanıcı denemesi bekleniyor.
 TESLIM_HAZIR: IKSIR — zar yerine yanıp sönen kırmızı/mavi iksir (kırmızı daraltır, mavi genişletir); kanıt ai_review_evidence/IKSIR-KIVILCIM-2026-12-11/; telefonda deneme bekleniyor.
+TESLIM_HAZIR: IKSIR-TELEFON — iksir telefonda doğrulandı (kırmızı daraltır, mavi genişletir), oyun içi takılma yok; kanıt ai_review_evidence/TAKILMA-2026-12-10/olcum10-iksir-telefon.json.
