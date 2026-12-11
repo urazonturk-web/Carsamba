@@ -4198,3 +4198,17 @@ Kullanıcı: "evet ölç ve azalt". İnişteki 35–44 ms JS boşluğunun ve ara
 - App Store: bu boyda kare kaçırma inceleme reddi sebebi değildir (ret: çökme, uzun donma, bozuk özellik).
 ### NEXT
 Kullanıcı bir tur oynayınca olcum7 alınacak.
+
+## OYUNSONU-IGNE-2026-12-11 — oyun sonunda iğneleme fikri değerlendirildi (kod yok)
+### TASK
+Kullanıcı: düşünce "beceremedin" anlamında düzeyli iğneleme; rekor kırınca ve arkadaşı geçince güzel söz. Değerlendir, kod yazma.
+### EVIDENCE
+- Kıvılcım (gpt-6.2-sol, high), 1 çağrı: `ai_review_evidence/OYUNSONU-IGNE-2026-12-11/codex-soru.md`, `codex-1.log`.
+- Sentez: `ai_review_evidence/OYUNSONU-IGNE-2026-12-11/SENTEZ.md`.
+- Mevcut metin taraması: lakap (`src/game/amcaSesi.ts`, açık) zaten hafif iğne; sonuç esprileri (`src/game/copy.ts`, `QUIP_ON=false`) kapalı; `fallMsg` "Az bastın!/Fazla bastın!" (`DUSUS_YAZI_ON=false`) kapalı; rekor/arkadaş satırları yalnız bilgi veriyor.
+### SONUÇ
+- İki görüş aynı: yapılabilir, şartla. Laf hamleye vurur, kişiye değil; Amca'nın ağzından tek satır; mümkünse düşüşün nedenini (kısa/fazla bastın) taşır.
+- Sıklık: uygun düşüşlerin ~1/3'ü, ilk 3 oyunda yok, rekora 1–3 kule kalada yok; ayarda kapatma.
+- Apple: hamleye dönük kuru alayda 1.1.1 riski düşük; sık kullanılırsa yaş derecesi 9+ → 13+ olabilir. Arkadaş adı yalnız övgüde geçer.
+### OPEN_ISSUES
+Ton (kime, ne kadar acı) kullanıcı kararı bekliyor. Tutundurma etkisi ölçülmedi; ölçüm bayraklı TestFlight denemesiyle yapılmalı.

@@ -2448,3 +2448,4 @@ TESLIM_HAZIR: TAKILMA-SKOR-DEPO-2026-12-10 — inişte skor ve tam isabet yazıs
 TESLIM_HAZIR: TAKILMA-ZAR-DEPO-2026-12-10 — zar sayacı inişte tüm ekranı yeniden çizmiyor; ai_review_evidence/TAKILMA-2026-12-10/olcum4 + sim-zar-sayac.png. Bekleyen: cihazda ölçüm.
 TESLIM_HAZIR: TAKILMA-OLCUM5-2026-12-10 — cihaz ölçümü: inişte ekran yeniden çizimi 20/28 → 2/15, oyun içi 50 ms+ takılma 15,5/dk → 8/dk; ai_review_evidence/TAKILMA-2026-12-10/olcum5-zar-depo-sonrasi.json.
 TESLIM_HAZIR: TAKILMA-AYRINTI — şimşek ve zar rozeti depoya, pil bağımlılığı çıkarıldı; kanıt ai_review_evidence/TAKILMA-2026-12-10/olcum6-ayrinti-iz.json, sim-zar-rozet-depo.png; telefonda son ölçüm bekleniyor.
+TESLIM_HAZIR: OYUNSONU-IGNE-2026-12-11 — oyun sonunda iğneleme + rekor/arkadaş övgüsü değerlendirildi (Claude + Kıvılcım); ai_review_evidence/OYUNSONU-IGNE-2026-12-11/SENTEZ.md. Bekleyen: kullanıcının ton seçimi (kime, ne kadar acı).

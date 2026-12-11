@@ -1,0 +1,53 @@
+# OYUNSONU-IGNE — oyun sonunda iğneleme, rekor ve arkadaş geçince övgü (2026-12-11)
+
+Kullanıcı: "game over olunca insanı sinir eden şeyler olmalı … beceremedin anlamı taşıyan düzeyli aşağılamalar … arkadaşını geçince ya da kendi rekorunu geçince güzel şeyler söylesin."
+
+Kaynaklar: Claude görüşü + Kıvılcım (gpt-6.2-sol, high, 1 çağrı): `codex-soru.md`, `codex-1.log`. Kod yazılmadı.
+
+## Ortak sonuç (iki görüş aynı yerde buluşuyor)
+**Fikir yapılabilir, ama şartlı.** Laf hamleye vurursa "bir tur daha" dedirtir. Düşüş haksız geliyorsa aynı laf oyunu sildirir.
+
+## 1. Kızdırma tutundurur mu?
+- Bilinen iki tür işe yarıyor: (a) cezalandırıcı tırmanış oyunu, anlatıcı kuru kuru alay eder, düşüş bir sahneye döner; (b) çok zor hassas platform oyunu, ölüm anında hata açıkça görünür, yeniden deneme anında başlar.
+- İkisinde de ortak şart: oyuncu **neden** düştüğünü bilir ve "benim hatam" der. Laf, haksızlık hissinin üstüne gelirse kapattırır.
+- Kıvılcım: anlık "bir tur daha"yı artırabilir; ertesi gün geri dönüşü artırdığı varsayılmamalı, ölçülmeli.
+- Claude: kısa, çok tekrarlanan oyunlarda ilk 1–3 oyun en hassas yer. Yeni oyuncu henüz Amca'yı sevmeden iğne yerse en kolay orada siler.
+
+## 2. "Düzeyli aşağılama" sınırı
+- Laf **o atlayışa** vurur, oyuncunun kendisine değil. "Bu atlayış kötüydü" olur; "sen beceriksizsin" kalıcı damgadır, sınırın dışında.
+- Amca'nın ağzından, huysuz ihtiyar tonuyla, tek satır. İkinci tekil şahıs ("sen") kullanılabilir.
+- Laf mümkünse bilgi taşısın: "kısa bastın / fazla bastın" zaten ölçülüyor (kapalı `fallMsg`: "Az bastın!" / "Fazla bastın!"). İğne + neden birlikte gelirse düşüş adil hissedilir.
+- Küfür, argo, görünüş, zekâ, yaş, cinsiyet üzerine laf yok.
+
+## 3. Sıklık
+- Her düşüşte değil. Öneri: uygun düşüşlerin yaklaşık üçte birinde, iki oyun üst üste değil.
+- "Uygun düşüş": belirgin ıskalama ya da art arda hızlı düşüşler (ör. 3 kısa oyun üst üste). Rekora 1–3 kule kala düşüşte iğne yok; orada oyuncu zaten kızgın.
+- İlk 3 oyunda hiç yok.
+- Kapatma: ayarlarda tek anahtar ("Amca sussun"). Varsayılan açık. Deneme önce yalnız `EXPO_PUBLIC_*` bayrağıyla açılır.
+
+## 4. Apple riski
+- 1.1.1 kişiyi küçük düşüren kötü niyetli içeriği kapsar. Hamleye dönük kuru alayda ret riski düşük; tekrarlanan kişisel aşağılamada yükselir.
+- Yaş anketinde bu mizah "Profanity or Crude Humor" sayılabilir: seyrek → 9+, sık → 13+. Seyrek tutmak dereceyi korur.
+- Arkadaş adı geçen satırda iğne olmaz (bir gerçek kişiyi aşağılamak gibi okunur). Arkadaş adı yalnız övgüde geçer.
+
+## 5. Övgünün tonu
+- Kısa ve içten; Amca överken de huysuzluğunu bırakmaz ama alay etmez.
+- Rekor: oyuncu kendi çıtasını aştı. Arkadaş geçme: sıralamayı değiştirdi.
+- İkisi aynı turda olursa tek övgü (arkadaş geçme öncelikli).
+
+## Ton kalibrasyonu (yalnız 3 örnek)
+- Düşüş: "Bu atlayışa kaldırım bile fazla."
+- Rekor: "O rekoru söktün attın."
+- Arkadaş: "Arkadaşını geçtin, bileğine sağlık."
+
+## 6. Mevcut metinler bu fikre ne kadar uyuyor?
+- **Lakap** (`src/game/amcaSesi.ts`, açık): "paspasta kalan", "freni tutmayan", "terliği ısınmayan" zaten hafif iğne. Hamleye vuruyor, kişiye değil. Yeni satır için en uygun yer: lakabın hemen altı ya da lakabın yerine.
+- **Sonuç esprileri** (`src/game/copy.ts`, `QUIP_ON=false`): "Düştün. Zaten bekliyordun." gibi. Ton fazla yumuşak ve kuru; kullanıcı "zayıf" dedi. İğne fikri bu boşluğu doldurur, ama metinler yeniden yazılmalı.
+- **`fallMsg`** (`app/index.tsx`, `DUSUS_YAZI_ON=false`): "Az bastın!" / "Fazla bastın!" — iğnenin "neden" kısmı olarak yeniden kullanılabilir.
+- **Rekor ve arkadaş satırları** (oyun sonu kartı): "Önceki rekor N", "X'i geçtin! · Y'ye 3 kule kaldı" — bilgi veriyor, duygu vermiyor. Övgü bunların yanına tek satır olarak eklenebilir.
+- **Hanım ve iç ses** (kapalı): kullanıcı beğenmedi; geri getirilmemeli.
+
+## Kullanıcıya önerilen ilk soru
+"Amca lafı kime atsın: kendi kendine söylenir gibi düşüşe mi ('Bu atlayışa kaldırım bile fazla'), yoksa doğrudan sana mı ('Kısa bastın, yine')? Ve ne kadar acı olsun: hafif / orta / sert?"
+
+Ton seçilince: 3–5 satırlık küçük deneme seti, bayrakla (ör. `EXPO_PUBLIC_IGNE=1`), TestFlight arkadaş grubunda birkaç gün; bakılacak: hemen yeniden başlama oranı ve ertesi gün dönüş.
