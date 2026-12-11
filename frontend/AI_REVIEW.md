@@ -4180,3 +4180,21 @@ Cihazda etki ölçülmedi (bir tur oynanıp perfKayit çekilecek). Rekor geçme 
 - Kaynak: telefon perfKayit, 60 sn, 15 iniş, 3 koşu. `ai_review_evidence/TAKILMA-2026-12-10/olcum5-zar-depo-sonrasi.json`.
 - **Ölçüm (inişten sonraki 150 ms içinde):** Game yeniden çizimi olcum3'te 20/28 inişte (en çok 58 ms), olcum4'te 8/8 (40–49 ms), olcum5'te 2/15 (13, 18 ms). İnişteki JS boşluğu 35–44 ms (olcum4: 63–77 ms). Oyun içi JS >50 ms: 15,5/dk → 23,9/dk → 8,0/dk.
 - **Kalan:** koşu sonu/yeniden başlatma ve ara sıra olay anlarında (bant, şimşek) 47–61 ms yeniden çizim; uygulama açılışında 300–576 ms (oyun dışı). İnişteki 35–44 ms JS boşluğunun kaynağı ölçülmedi (varsayım: iniş işleyicisinin kendisi + ses/titreşim çağrıları).
+
+## TAKILMA-AYRINTI — 2026-12-11
+### TASK
+Kullanıcı: "evet ölç ve azalt". İnişteki 35–44 ms JS boşluğunun ve ara sıra gelen 40–50 ms yeniden çizimlerin kaynağını bulmak, azaltmak.
+### CHANGED
+- `src/game/perfKayit.ts`: `perfIz`/`perfOlc`; JS takılma kaydına o karede çalışan işler "not" olarak eklenir (yalnız EXPO_PUBLIC_PERF=1).
+- `src/game/sfx.ts`: playSfx süresi ölçülür (yalnız PERF).
+- `app/index.tsx`: şimşek (`simsek`) depoya taşındı → `DepoSimsek`; zar türü (`skullHud`) depoya taşındı → `DepoZar`; ham `battery` dünya ağacı bağımlılığından çıkarıldı (yalnız `batteryMood` çiziliyor); pil sorgusu değer değişmediyse durum güncellemiyor; dünya ağacı bağımlılık izi (yalnız PERF).
+### EVIDENCE
+- Ölçüm (telefon, `olcum6-ayrinti-iz.json`, 2,7 dk): UI iş parçacığında 9960 karede 3 düşüş, üçü de açılışta → oyun içi kare (zıplama/kamera) akıcı. JS'de 81 boşluk; iniş karesi ≈ inis 5 ms + pop 8 ms + game 10–16 ms; 37–51 ms'lik çizimler oyun sonu/yeniden başla ve ara olaylarda.
+- Simülasyon (simülatör, pilot): dünya ağacını yeniden çizdirenler `battery`, `skullHud`, `menuOpen`, hava/arka plan değişimi. Düzeltmeden sonra `battery` ve `skullHud` listeden çıktı; kalanlar seyrek ve gerçek görsel değişim.
+- `sim-zar-rozet-depo.png`: zar rozeti 4→3→2→1 sayıyor, şimşek ve kömür Amca çalışıyor.
+### OPEN_ISSUES
+- Değişiklik sonrası telefon ölçümü henüz alınmadı (sürüm kurulu).
+- İniş başına ~35 ms JS boşluğu sürüyor; UI karesini etkilemiyor. Oyun sonu/yeniden başlama çizimi 40–50 ms.
+- App Store: bu boyda kare kaçırma inceleme reddi sebebi değildir (ret: çökme, uzun donma, bozuk özellik).
+### NEXT
+Kullanıcı bir tur oynayınca olcum7 alınacak.

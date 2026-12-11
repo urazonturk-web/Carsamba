@@ -1892,7 +1892,7 @@ export default function Game() {
         setIstWeather(null); // çevrimdışı ve bilgi eski: açık hava + gerçek saat
       }
     };
-    const pollBattery = async () => { const b = await GameCenter.battery(); if (alive) setBattery(b); };
+    const pollBattery = async () => { const b = await GameCenter.battery(); if (alive) setBattery((o) => (o && b && o.charging === b.charging && Math.round(o.level * 100) === Math.round(b.level * 100) ? o : b)); };
     refresh();
     pollBattery();
     const id = setInterval(() => { refresh(); pollBattery(); }, 60_000);
@@ -2683,15 +2683,16 @@ export default function Game() {
   }, []);
 
   // KURUKAFA: alınınca tabela + sayaç; her inişte sayaç.
-  const [skullHud, setSkullDurum] = useState<{ k: number } | null>(null);
+  // TAKILMA: zar türü de depoda; rozet açılıp kapanınca dünya ağacı yeniden çizilmez.
+  const skullKDepo = useRef(depo(0)).current;
   // TAKILMA: kalan zıplama sayacı depoda; Game (ve dünya ağacı) yalnız olay başlayınca/bitince yeniden çizilir.
   const skullSolDepo = useRef(depo(0)).current;
   const skullKRef = useRef(0);
   const setSkullHud = useCallback((v: { k: number; left: number } | null) => {
     if (v) skullSolDepo.set(v.left);
     const k = v ? v.k : 0;
-    if (k !== skullKRef.current) { skullKRef.current = k; setSkullDurum(v ? { k: v.k } : null); }
-  }, [skullSolDepo]);
+    if (k !== skullKRef.current) { skullKRef.current = k; skullKDepo.set(k); }
+  }, [skullSolDepo, skullKDepo]);
   const onSkull = useCallback((k: number, left: number) => {
     setSkullHud({ k, left });
     // EDITOR-DUZELTME-2: küçük iniş yazısı yerine büyük kural bandı.
@@ -5355,6 +5356,14 @@ export default function Game() {
   // yalnız aşağıdaki React değerleri değişince yeniden kurulur; içindeki her şey SharedValue/animasyon stiliyle
   // UI iş parçacığında yürür. Bu bloğa yeni bir React durumu/değişkeni eklenirse bağımlılık listesine de ekle.
   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // PERF-KAYIT: dünya ağacını hangi bağımlılığın yeniden çizdirdiği (yalnız EXPO_PUBLIC_PERF=1).
+  const dunyaDeps = [W, H, batteryMood, bgVariant, cepheHal, colors, curEvent, dukkanSoz, kediUsur, menuOpen, mode, nightHud, raceOn, rainMounted, rakipEtiket, roofWx, styles, failArt, raceRef.current];
+  const dunyaOnceki = useRef<unknown[] | null>(null);
+  if (PERF_KAYIT_ON) {
+    const o = dunyaOnceki.current;
+    if (o) { const ad = ['W', 'H', 'batteryMood', 'bgVariant', 'cepheHal', 'colors', 'curEvent', 'dukkanSoz', 'kediUsur', 'menuOpen', 'mode', 'nightHud', 'raceOn', 'rainMounted', 'rakipEtiket', 'roofWx', 'styles', 'failArt', 'raceRef.current']; const d = dunyaDeps.map((v, i) => (Object.is(v, o[i]) ? "" : ad[i])).filter(Boolean); if (d.length) perfIz("dunya<" + d.join(",") + ">", 1); }
+    dunyaOnceki.current = dunyaDeps;
+  }
   const dunyaAgaci = useMemo(() => (
           <Animated.View style={[styles.world, worldStyle]}>
         {/* GORSEL-015/016 ground band + near-image tiles: DISABLED as of
@@ -5739,11 +5748,11 @@ export default function Game() {
         )}
         {KURUKAFA_ON && (
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: SKULL_BADGE_W, height: SKULL_BADGE_H, alignItems: "center", justifyContent: "center" }, skullBadgeStyle]}>
-            {skullHud && (
-              <View style={[styles.skullBadge, skullHud.k > 1 ? styles.skullChipUp : styles.skullChipDown]}>
-                <Text style={styles.skullBadgeText}>{skullHud.k > 1 ? "↔" : "→←"} <DepoSayi depo={skullSolDepo} /></Text>
+            <DepoZar depo={skullKDepo}>{(k) => (
+              <View style={[styles.skullBadge, k > 1 ? styles.skullChipUp : styles.skullChipDown]}>
+                <Text style={styles.skullBadgeText}>{k > 1 ? "↔" : "→←"} <DepoSayi depo={skullSolDepo} /></Text>
               </View>
-            )}
+            )}</DepoZar>
           </Animated.View>
         )}
         {DUKKAN_ON && DUKKANLAR.map((d, i) => (
@@ -5891,7 +5900,7 @@ export default function Game() {
         )}
 
       </Animated.View>
-  ), [W, H, battery, batteryMood, bgVariant, cepheHal, colors, curEvent, dukkanSoz, kediUsur, menuOpen, mode, nightHud, raceOn, rainMounted, rakipEtiket, roofWx, skullHud, styles, failArt, raceRef.current]);
+  ), dunyaDeps);
 
   return (
     <View style={styles.root} testID="game-root">
@@ -6142,11 +6151,11 @@ export default function Game() {
         {MEYDAN_ON && (challenge || OYUN_SONU_TEST) && <Text style={styles.challengeChip}>Hedef {challenge?.target ?? 99}</Text>}
         {OYUN_SONU_TEST && <Text style={[styles.skullChip, styles.skullChipUp]}>🎲 GENİŞ kuleler %20 · 5 zıplama</Text>}
         {OYUN_SONU_TEST && <Text style={styles.dailyChip}>📅 Günün haritası · 23 Kasım</Text>}
-        {KURUKAFA_ON && ZAR_SERIT_ON && skullHud && (
-          <Text style={[styles.skullChip, skullHud.k > 1 ? styles.skullChipUp : styles.skullChipDown]} testID="skull-hud">
-            🎲 {skullHud.k > 1 ? "Geniş kuleler!" : "Dar kuleler!"} <DepoSayi depo={skullSolDepo} /> zıplama
+        {KURUKAFA_ON && ZAR_SERIT_ON && <DepoZar depo={skullKDepo}>{(k) => (
+          <Text style={[styles.skullChip, k > 1 ? styles.skullChipUp : styles.skullChipDown]} testID="skull-hud">
+            🎲 {k > 1 ? "Geniş kuleler!" : "Dar kuleler!"} <DepoSayi depo={skullSolDepo} /> zıplama
           </Text>
-        )}
+        )}</DepoZar>}
         {DAILY_MAP && mode === "daily" && score > 0 && <Text style={styles.dailyChip}>📅 Günün haritası · {todayLabel()}</Text>}
       </View>}
 
@@ -7800,6 +7809,10 @@ type PopDurum = { vis: boolean; label: string; sub: string; n: number };
 function DepoSimsek({ depo: d, yT }: { depo: Depo<Simsek | null>; yT: SharedValue<number> }) {
   const s = useDepo(d);
   return s ? <SimsekView key={`simsek-${s.k}`} s={s} yT={yT} /> : null;
+}
+function DepoZar({ depo: d, children }: { depo: Depo<number>; children: (k: number) => React.ReactNode }) {
+  const k = useDepo(d);
+  return k ? <>{children(k)}</> : null;
 }
 function DepoSayi({ depo: d }: { depo: Depo<number> }) {
   return <>{useDepo(d)}</>;
