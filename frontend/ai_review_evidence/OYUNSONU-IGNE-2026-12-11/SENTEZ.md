@@ -74,3 +74,7 @@ Deneme: "Napıyosun kardeşim ya?" / "Hadi len, sil şunu." / "Sende o iş yok k
 "Daha ağır olsun." Doğrudan beceriksizlik + "lan"; Amca'nın kendi adına kızması (oyuncu onu düşürdü). Tavan: küfür ve müstehcenlik yok.
 Deneme: "Salak mısın lan?" / "Elin ayağın tutmuyo mu?" / "Rezil ettin beni lan, bırak telefonu."
 Risk: sık kullanılırsa yaş derecesi 13+ (Profanity or Crude Humor, sık); küfür olmadıkça 1.1 reddi beklenmez.
+
+## Kullanıcı cevabı 6 (2026-12-11)
+"Salak mısın değil istediğim." Çıkarım: hakaret sözcüğü (salak) değil; kabul edilenler gibi küçümseme — "sende yok, bu oyun sana göre değil". Ağırlık sözcükten değil, umursamazlıktan gelsin.
+Deneme: "Boşuna uğraşma kardeşim, sende yok." / "Kimse senden bişey beklemiyodu zaten." / "Bu oyun sana fazla gelir kanka."
