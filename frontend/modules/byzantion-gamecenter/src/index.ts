@@ -20,6 +20,7 @@ type Native = {
   battery?(): Promise<{ level: number; state: number }>;
   istanbulWeather?(): Promise<AppleWeather>;
   shareSnapshot?(x: number, y: number, w: number, h: number, message: string): Promise<string>;
+  storeCanPay?(): boolean;
   storeProducts?(ids: string[]): Promise<StoreProduct[]>;
   storePurchase?(id: string): Promise<StorePurchaseResult>;
   storeOwned?(): Promise<string[]>;
@@ -164,6 +165,11 @@ export async function shareSnapshot(x: number, y: number, w: number, h: number, 
 export type StoreProduct = { id: string; price: string; name: string };
 export type StorePurchaseResult = { status: "purchased" | "cancelled" | "pending" | "error"; id?: string; message?: string };
 
+/** Bu cihazda satın alma açık mı (Ekran Süresi kısıtı). Modül eskiyse true varsayar. */
+export function storeCanPay(): boolean {
+  if (!native?.storeCanPay) return true;
+  try { return native.storeCanPay(); } catch { return true; }
+}
 export async function storeProducts(ids: string[]): Promise<StoreProduct[]> {
   if (!native?.storeProducts) return [];
   try { return await native.storeProducts(ids); } catch { return []; }

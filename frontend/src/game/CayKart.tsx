@@ -20,6 +20,11 @@ export function CayKart({ styles, owned, onOwned, onClose }: {
 
   useEffect(() => {
     let live = true;
+    // Satın alma kapalıysa (Ekran Süresi) fiyat getirme: düğmeler kapalı kalır, nedeni yazılır.
+    if (!GameCenter.storeCanPay()) {
+      setNot("Bu cihazda satın alma kapalı (Ekran Süresi). Ayarlardan açılabilir.");
+      return;
+    }
     GameCenter.storeProducts(CAY_IDLER).then((ps) => {
       if (!live) return;
       const m: Record<string, string> = {};

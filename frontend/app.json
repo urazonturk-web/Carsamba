@@ -46,7 +46,12 @@
       ],
       "expo-font",
       "expo-image",
-      "expo-secure-store",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
       "expo-web-browser",
       "expo-status-bar",
       [
@@ -56,7 +61,8 @@
           "recordAudioAndroid": false,
           "enableBackgroundPlayback": false
         }
-      ]
+      ],
+      "./plugins/withKaynaktanModuller"
     ],
     "experiments": {
       "typedRoutes": true

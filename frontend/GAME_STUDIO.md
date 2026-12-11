@@ -2465,3 +2465,4 @@ TESLIM_HAZIR: MAFYA-CIZIM-v3-2026-12-11 — Mafya Babası İtalyan mafyası gör
 TESLIM_HAZIR: MAFYA-KABUL-2026-12-11 — kullanıcı Mafya Babası v3 görünüşünü kabul etti; sıradaki adım 3 poz sayfası (9 şarj, 6 uçuş, düşüş + iki adam), her biri 1 üretim, onay bekliyor.
 TESLIM_HAZIR: APPSTORE-ON-KONTROL-2026-12-11 — App Store ön kontrolü (yalnız rapor): 1 ret riski (SDWebImage gizlilik dosyası), 5 uyarı; ai_review_evidence/APPSTORE-ON-KONTROL-2026-12-11/PREFLIGHT_REPORT.md. Bekleyen: düzeltme onayı, App Store Connect girişi.
 TESLIM_HAZIR: MAFYA-POZ-2026-12-11 — Mafya Babası şarj/uçuş/düşüş sayfaları çizildi; ai_review_evidence/MAFYA-POZ-2026-12-11/onizleme-*.jpg. Bekleyen: kullanıcı kabulü (şarjda çift keman kutusu kusuru), sonra kesim + kod.
+TESLIM_HAZIR: APPSTORE-ON-KONTROL-DUZELTME-2026-12-11 — SDWebImage gizlilik dosyası (kaynaktan derleme), Face ID metni kaldırıldı, Ekran Süresi satın alma kısıtı; derleme bekliyor.

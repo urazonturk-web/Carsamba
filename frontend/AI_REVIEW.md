@@ -4344,3 +4344,17 @@ App Store Connect okunamadı (Chrome'da giriş yok); 572 madde "elle/ASC" bekliy
 
 ## MAFYA-POZ-2026-12-11 — Mafya Babası poz sayfaları
 - Kıvılcım 3 üretim (şarj 9, uçuş 6, düşüş + iki adam + parçalar); Amca pozları gri siluet referansı olarak verildi. `ai_review_evidence/MAFYA-POZ-2026-12-11/` (NOT.md, onizleme-*.jpg). Kusur: şarj 4–9 keman kutusu çift görünüyor. Oyuna bağlanmadı.
+
+## APPSTORE-ON-KONTROL-DUZELTME-2026-12-11 — ret riski ve iki uyarı düzeltildi
+### TASK
+Kullanıcı: "Evet, düzelt" (ön kontrol bulguları). app/index.tsx başka oturumda olduğu için ona dokunulmadı.
+### CHANGED
+- `plugins/withKaynaktanModuller.js` + `app.json`: `EXPO_USE_PRECOMPILED_MODULES=false` (Expo modülleri kaynaktan) → SDWebImage kendi gizlilik dosyasıyla gelir (PRIV-73 / ITMS-91061). Yerel `ios/Podfile.properties.json` da güncellendi (ios/ depoda değil).
+- `app.json`: expo-secure-store `faceIDPermission: false` → kullanılmayan Face ID izin metni kalktı; yerel `ios/frontend/Info.plist`'ten de silindi.
+- `modules/byzantion-gamecenter`: `storeCanPay()` (StoreKit `AppStore.canMakePayments`); `src/game/CayKart.tsx`: satın alma kapalıysa fiyat getirilmez, düğmeler kapalı, "Bu cihazda satın alma kapalı (Ekran Süresi)…" yazar (IAP-88).
+### EVIDENCE
+- Build 35 arşivinde `SDWebImage.framework` içinde PrivacyInfo.xcprivacy yok (diğer çatılarda var) → bulgu doğru.
+- `npx expo config --type introspect`: `EXPO_USE_PRECOMPILED_MODULES: 'false'`, NSFaceIDUsageDescription yok. `tsc` bu dosyalarda hata vermedi.
+### OPEN_ISSUES
+- Derlenmedi: `pod install` + Xcode derlemesi gerekli (kaynaktan derleme ilk seferde uzun sürer). Yeni arşivde `SDWebImage` gizlilik paketi görülmeli.
+- index.tsx'e bağlı kalanlar: uygulamada iletişim yolu (1.5), iade sonrası rozet mesajı (IAP-68/84). Yayın öncesi: `canli-ag.ts:13` playerGroup 9001, ShareCard TestFlight bağlantısı.

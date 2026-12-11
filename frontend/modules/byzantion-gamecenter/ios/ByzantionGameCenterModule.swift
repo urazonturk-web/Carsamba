@@ -396,6 +396,11 @@ public class ByzantionGameCenterModule: Module {
       self.startStoreListener()
     }
 
+    // Ekran Süresi vb. ile satın alma kapalıysa false (HIG: mağazayı gösterme ya da nedenini söyle).
+    Function("storeCanPay") { () -> Bool in
+      AppStore.canMakePayments
+    }
+
     AsyncFunction("storeProducts") { (ids: [String], promise: Promise) in
       Task {
         do {
