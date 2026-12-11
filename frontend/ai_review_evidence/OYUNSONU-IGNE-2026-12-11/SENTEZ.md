@@ -69,3 +69,8 @@ Deneme: "Git başka oyun oyna." / "Bu neydi şimdi?" / "Bir daha deneme bence."
 ## Kullanıcı cevabı 4 (2026-12-11)
 "Git başka oyun oyna" türü de değil: "sokak ağzı olmalı". Konuşma yazımı (napıyosun), hitap (kardeşim, kanka), küfür yok.
 Deneme: "Napıyosun kardeşim ya?" / "Hadi len, sil şunu." / "Sende o iş yok kanka."
+
+## Kullanıcı cevabı 5 (2026-12-11)
+"Daha ağır olsun." Doğrudan beceriksizlik + "lan"; Amca'nın kendi adına kızması (oyuncu onu düşürdü). Tavan: küfür ve müstehcenlik yok.
+Deneme: "Salak mısın lan?" / "Elin ayağın tutmuyo mu?" / "Rezil ettin beni lan, bırak telefonu."
+Risk: sık kullanılırsa yaş derecesi 13+ (Profanity or Crude Humor, sık); küfür olmadıkça 1.1 reddi beklenmez.
