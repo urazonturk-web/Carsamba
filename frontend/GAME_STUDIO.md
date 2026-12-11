@@ -2456,3 +2456,4 @@ TESLIM_HAZIR: IKSIR-TELEFON — iksir telefonda doğrulandı (kırmızı daralt�
 TESLIM_HAZIR: TESTFLIGHT-34 — build 34 TestFlight'a yüklendi (takılma düzeltmeleri + iksir; bulut kapalı); Arkadaşlar grubuna ekleme kullanıcı kararı bekliyor.
 TESLIM_HAZIR: TESTFLIGHT-35 — build 35 (bulut, şimşek, kömür Amca açık + iksir + takılma düzeltmeleri) TestFlight'a yüklendi; Arkadaşlar grubuna ekleme Apple işlemesi bitince.
 TESLIM_HAZIR: TESTFLIGHT-35-ARKADASLAR — build 35 (bulut açık) Arkadaşlar grubunda, durum Testing; bekleyen karar yok.
+TESLIM_HAZIR: KARAKTER-SATIS-2026-12-11 — satılık karakter kısa listesi (Vampir, Üç Fare, Uçamayan Süper Kahraman, Pandomimci, Kablolu Cadı); ai_review_evidence/KARAKTER-SATIS-2026-12-11/SENTEZ.md. Bekleyen: kullanıcı seçimi.

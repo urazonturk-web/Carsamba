@@ -4293,3 +4293,12 @@ OPEN_ISSUES: Bu paket telefonda denenmedi. Bulut özelliği yalnız kullanıcın
 
 ## TESTFLIGHT-35-ARKADASLAR — 2026-12-11
 Build 1.0.0 (35) Apple işlemesi bitince Arkadaşlar grubuna eklendi; Türkçe test notu: bulutlu kule ve yıldırım, iksir (kırmızı daraltır, mavi genişletir), takılma azaltımı. "Automatically notify testers" açık. Doğrulama: TestFlight sayfasında durum "Testing", gruplar Ekip + Arkadaşlar, davet 9. Cihazda henüz denenmedi.
+
+## KARAKTER-SATIS-2026-12-11 — satılık yeni karakterler (2. tur)
+### TASK
+Kullanıcı: "satılacak yeni karakterler üretelim, mesela süpürgesine binen cadı gibi". İlk liste "çok kötü" bulundu: mahalle klişesiydi, hepsi aynı şablondaydı, kendi şakası yoktu. Kullanıcı cadıda karakterin kendisini sevdiğini söyledi.
+### EVIDENCE
+- `ai_review_evidence/KARAKTER-SATIS-2026-12-11/claude-ham.md` (18 fikir), `codex-soru.md` + `codex-1.log` (Kıvılcım, 25 fikir, tek çağrı). İki liste birbirini görmeden yazıldı.
+- `SENTEZ.md`: 5'lik kısa liste. Vampir, Tek Paltoda Üç Fare, Uçamayan Süper Kahraman, Pandomimci, Kablolu Cadı. Vampiri iki editör ayrı ayrı 1 numara seçti.
+### OPEN_ISSUES
+- Kullanıcı seçimi bekleniyor. Çizim (Kıvılcım görsel üretimi) ayrıca onay ister. Kod değişmedi.
