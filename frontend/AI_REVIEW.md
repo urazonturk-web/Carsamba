@@ -4341,3 +4341,6 @@ Kullanıcı: "app store kontrolünü oyun için çalıştır". Seçim: yalnız r
 - İçerik (1.1) için verilen ret işareti şüpheci ajan tarafından düşürüldü.
 ### OPEN_ISSUES
 App Store Connect okunamadı (Chrome'da giriş yok); 572 madde "elle/ASC" bekliyor. Kapsam dışı (2, 4, 5 ve ASC diğer) taranmadı. Kod değişmedi.
+
+## MAFYA-POZ-2026-12-11 — Mafya Babası poz sayfaları
+- Kıvılcım 3 üretim (şarj 9, uçuş 6, düşüş + iki adam + parçalar); Amca pozları gri siluet referansı olarak verildi. `ai_review_evidence/MAFYA-POZ-2026-12-11/` (NOT.md, onizleme-*.jpg). Kusur: şarj 4–9 keman kutusu çift görünüyor. Oyuna bağlanmadı.
