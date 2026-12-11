@@ -2449,3 +2449,4 @@ TESLIM_HAZIR: TAKILMA-ZAR-DEPO-2026-12-10 — zar sayacı inişte tüm ekranı y
 TESLIM_HAZIR: TAKILMA-OLCUM5-2026-12-10 — cihaz ölçümü: inişte ekran yeniden çizimi 20/28 → 2/15, oyun içi 50 ms+ takılma 15,5/dk → 8/dk; ai_review_evidence/TAKILMA-2026-12-10/olcum5-zar-depo-sonrasi.json.
 TESLIM_HAZIR: TAKILMA-AYRINTI — şimşek ve zar rozeti depoya, pil bağımlılığı çıkarıldı; kanıt ai_review_evidence/TAKILMA-2026-12-10/olcum6-ayrinti-iz.json, sim-zar-rozet-depo.png; telefonda son ölçüm bekleniyor.
 TESLIM_HAZIR: OYUNSONU-IGNE-2026-12-11 — oyun sonunda iğneleme + rekor/arkadaş övgüsü değerlendirildi (Claude + Kıvılcım); ai_review_evidence/OYUNSONU-IGNE-2026-12-11/SENTEZ.md. Bekleyen: kullanıcının ton seçimi (kime, ne kadar acı).
+TESLIM_HAZIR: HEDIYE-ALISVERIS-2026-12-11 — alışveriş şartlı hediye önerilmedi; öneri: puanı geçen herkese ücretsiz oyun içi kozmetik, satın alma ayrı ve isteğe bağlı; ai_review_evidence/HEDIYE-ALISVERIS-2026-12-11/SENTEZ.md. Kod değişmedi.

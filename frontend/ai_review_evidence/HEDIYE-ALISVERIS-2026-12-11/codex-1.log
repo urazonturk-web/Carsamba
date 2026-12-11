@@ -1,0 +1,188 @@
+Reading additional input from stdin...
+2026-12-11T07:27:55.966927Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-11T07:27:55.991014Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+OpenAI Codex v0.173.0-alpha.4.1
+--------
+workdir: /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/HEDIYE-ALISVERIS-2026-12-11
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a26400-4cc2-7723-82a1-02664fcbf44d
+--------
+user
+# Byzantion — "Puan + zorunlu alışveriş = hediye" fikri, bağımsız görüş (2026-12-11)
+
+Sen bağımsız bir editörsün. Başka bir editörün görüşünü görmüyorsun. Kısa, net, Türkçe yaz. Hukuki konuda kesin hüküm verme; risk ve "avukata danışılmalı" noktalarını ayır.
+
+## Oyun
+- Byzantion: Expo/React Native iPhone oyunu. Tek dokunuş, bıyıklı huysuz Amca İstanbul çatılarında zıplar. Yetişkin, absürt mizah. Türkiye + dünya.
+- SUNUCU YOK. Skor, rekor, satın alma durumu yalnız telefonda (yerel depolama). Lider tablosu yok/sunucusuz.
+- Mevcut gerçek para: "Amcaya çay ısmarla" bahşiş IAP (29,99 / 79,99 / 199,99 TL). Ayrıca oyunda "tavla zarı" denen bir rastgele olay var (havada zara değersen kuleler genişler/daralır) — kumar havası zaten tartışılıyor.
+
+## Kullanıcının fikri (aynen)
+"Oyunda belirli bir puanın üzerine çıkanlara küçük hediyeler veririz ama o küçük hediyeleri kazanabilmek için de belirli bir alışveriş yapılmasını zorunlu kılarız."
+"Hediye" ne olduğu belirtilmedi: fiziksel ürün (kupa, tişört, magnet), indirim kodu, gerçek para/hediye kartı ya da oyun içi şey olabilir.
+
+## Değerlendir (her başlıkta 3-6 madde)
+1. Apple App Store İnceleme Kuralları: 5.3 (Gaming, Gambling, Lotteries; 5.3.1-5.3.4: yarışma/çekilişin resmi kuralları, Apple'ın sponsor olmadığı beyanı, IAP ile katılım/çekiliş bileti satılamaz), 3.1.1 (dijital içerik IAP zorunluluğu), 3.1.3/3.1.5 (fiziksel ürün), 3.2.2 (teşvikli davranış). Ödül fiziksel/dijital olunca ne değişir? "Satın alma şartı" Apple'da nerede kırmızı çizgi?
+2. Türkiye: 7258 sayılı Kanun ve Milli Piyango İdaresi (artık Hazine ve Maliye Bakanlığı / MPİ yetkisi) izinli çekiliş/promosyon kuralları; "satın alma şartlı" promosyon izin gerektirir mi; şans unsuru yoksa (salt beceri, eşik puanı) durum farklı mı; 6502 TKHK / ticari reklam ve haksız ticari uygulamalar yönetmeliği; KVKK (adres toplamak); vergi/gönderim. Kumar sayılma riski.
+3. Hile: sunucusuz, skor cihazda. Sahte skor, kaydı düzenleme, ekran görüntüsü sahteciliği, aynı kişinin çok hesabı; fiziksel ödülde maliyet.
+4. Oyuncu algısı: "pay to win", "para ver hediye al" görüntüsü, App Store yorumları, yetişkin absürt ton ile uyumu.
+5. Daha güvenli seçenekler: satın almasız ödül, kozmetik (Amca kıyafeti/başlık), satın almadan bağımsız sezon/eşik ödülleri, "AMOE" (satın almadan katılım yolu), bahşiş IAP'e teşekkür kozmetiği, vs. Sunucusuz uygulanabilir olanları seç.
+6. Sonuç: 3 seçenek sırala (En güvenli / Orta / Yapma). Fikrin hangi şekliyle uygulanabilir olduğunu tek paragrafta söyle.
+2026-12-11T07:28:01.160368Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+2026-12-11T07:28:24.232365Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+codex
+Apple’ın güncel inceleme kurallarını ve Türkiye’deki resmî düzenlemeleri kontrol edip fikri, oyunun mevcut sunucusuz yapısıyla birlikte değerlendireceğim.
+web search: 
+exec
+/bin/zsh -lc "rg -n -i 'HEDIYE-ALISVERIS|bahşiş|tavla zarı|sunucusuz|hediye|kumar' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/HEDIYE-ALISVERIS-2026-12-11
+ succeeded in 0ms:
+839:- EDITOR-INCELEME-2026-12-03, 8,5, arkadaş bayrakları, haftalık sıralama, Game Center, App Store Connect, 3bbf897, tavla zarı
+
+web search: site:developer.apple.com app store review guidelines 5.3.3 3.2.2 3.1.3 e physical goods contests sweepstakes ...
+2026-12-11T07:28:41.186266Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+web search: 
+web search: "Karşılığı Nakit Olmayan Piyangolar ve Çekilişler" "beceri" "yarışmalar" Resmi Gazete madde 2 ...
+2026-12-11T07:29:03.745521Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+web search: 
+web search: Milli piyango karşılığı nakit olmayan piyangolar çekilişler yönetmelik kapsam dışı yarışmalar bilgi beceri alışveriş madde 2 madde 6 ...
+2026-12-11T07:29:33.633415Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+web search: 
+web search: 'MADDE 2'
+2026-12-11T07:29:50.546549Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+codex
+Apple’ın güncel 5.3.3 metni, sorudaki bilet yasağından daha dar. Türkiye’de de ilan edilen şartları sağlayan herkese ödül verilmesi ile kazananların seçildiği yarışmalar farklı hükümlere tabi.
+web search: 
+exec
+/bin/zsh -lc "sed -n '830,847p' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/HEDIYE-ALISVERIS-2026-12-11
+ succeeded in 0ms:
+- extensions/skysight/resources/2026-12-03T11-10-00-HFhx-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-03T11-10-00-HFhx-10min-memory-summary.md, updated_at=2026-12-03T11:10:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-03T10-50-00-LARr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-03T10-50-00-LARr-10min-memory-summary.md, updated_at=2026-12-03T10:50:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-03T10-40-00-ARSD-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-03T10-40-00-ARSD-10min-memory-summary.md, updated_at=2026-12-03T10:40:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-03T10-30-00-ldCR-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-03T10-30-00-ldCR-10min-memory-summary.md, updated_at=2026-12-03T10:30:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-03T10-10-00-FtTN-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-03T10-10-00-FtTN-10min-memory-summary.md, updated_at=2026-12-03T10:10:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-03T09-30-00-OMBB-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-03T09-30-00-OMBB-10min-memory-summary.md, updated_at=2026-12-03T09:30:00+00:00) [skysight memory]
+
+### keywords
+
+- EDITOR-INCELEME-2026-12-03, 8,5, arkadaş bayrakları, haftalık sıralama, Game Center, App Store Connect, 3bbf897, tavla zarı
+
+## Task 2: Build 24 dice counter and friend flag fixes
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-04T11-10-00-azRp-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-04T11-10-00-azRp-10min-memory-summary.md, updated_at=2026-12-04T11:10:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-05T07-20-00-KqKN-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-05T07-20-00-KqKN-10min-memory-summary.md, updated_at=2026-12-05T07:20:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-05T10-00-00-sIHS-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-05T10-00-00-sIHS-10min-memory-summary.md, updated_at=2026-12-05T10:00:00+00:00) [skysight memory]
+
+web search: site:resmigazete.gov.tr 20061004 26309 Milli Piyango Karşılığı Nakit Olmayan Piyangolar Çekilişler Yönetmelik ...
+2026-12-11T07:30:18.641029Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+web search: 
+web search: "Çekiliş yapılmaksızın" "26309" site:resmigazete.gov.tr 20061004 piyangolar ...
+2026-12-11T07:30:50.051763Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+web search: 
+web search: 'Karşılığı Nakit Olmayan' in https://www.resmigazete.gov.tr/eskiler/2006/10/20061004.htm
+2026-12-11T07:32:30.977600Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-11T07:35:58.453093Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+web search: 
+web search: 1 Temmuz 2026 "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde" "MADDE" 15 değişiklik ...
+2026-12-11T07:36:20.752409Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-11T07:37:05.990344Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+codex
+# Byzantion · Bağımsız editör görüşü · 11 Aralık 2026
+
+**Mevcut sunucusuz sürümde alışverişi ödül şartı yapmazdım.** Puan eşiğini korur, aşan herkese oyunda bir Amca kozmetiği verirdim.
+
+## 1. Apple App Store
+
+- **5.3.1–5.3.2:** Yarışma veya çekilişin sponsoru geliştirici olmalı. Resmî kurallar uygulamada yer almalı ve Apple’ın sponsor olmadığı, etkinliğe katılmadığı açıkça belirtilmeli. [App Review Guidelines §5.3](https://developer.apple.com/app-store/review/guidelines/#gaming-gambling-and-lotteries)
+- **5.3.3–5.3.4:** Güncel 5.3.3, gerçek parayla oynanan oyunlarda kullanılacak kredi veya para biriminin IAP ile alınmasını yasaklıyor. Apple eski bilet kısıtını kaldırdı. **Ödeme + şans + ödül** birleşimi piyango incelemesini gündeme getirir. Gerçek paralı oyun ve piyangolarda yerel izin, coğrafi kısıtlama ve ücretsiz uygulama şartı var. [Güncel kurallar](https://developer.apple.com/app-store/review/guidelines/#gaming-gambling-and-lotteries) · [Apple’ın değişiklik duyurusu](https://developer.apple.com/news/?id=npbbcwsx)
+- **Dijital ödül:** Ücretsiz puan eşiğiyle kostüm açılabilir. Ücretli kostüm ve uygulama içinde satılan, dijital içerikte kullanılan kupon için 3.1.1 uyarınca genel kural IAP. [Apple ödeme kuralları](https://developer.apple.com/app-store/review/guidelines/#payments)
+- **Fiziksel ödül:** Kupa veya tişört *satışının* ödemesi 3.1.3(e) uyarınca IAP dışında alınır. 3.1.5 kripto parayı düzenler. Fiziksel ürün ödemesini ayrı almak, o alışverişe bağlanan ödül kampanyasının 5.3 değerlendirmesini çözmez. [Apple ödeme ve yarışma kuralları](https://developer.apple.com/app-store/review/guidelines/)
+- **3.2.2(x):** Bölüm tamamlama teşvik edilebilir. İçerik veya işlev erişimi için puan verme, yorum yazma ya da başka uygulama indirme şartı konamaz. [Apple §3.2.2](https://developer.apple.com/app-store/review/guidelines/#other-business-model-issues)
+
+## 2. Türkiye
+
+- **İzin riski:** Nakit dışı çekilişlerde, katılım ücretsiz olsa bile, kural olarak MPİ izni gerekir. Satın alma şartı tek başına izin sonucunu belirlemez. Yönetmelik m.2/1-c, çekiliş yapılmadan ilan edilen şartları karşılayan herkese ödül verilmesini kapsam dışında tutar. [MPİ çekiliş ve uygun görüş başvuruları](https://www.mpi.gov.tr/lottery) · [İlgili yönetmelik](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=10677&MevzuatTertip=5&MevzuatTur=7)
+- **Beceri ve kumar riski:** Salt beceriyle, ilan edilmiş eşiği geçen herkese ödül verilmesi riski azaltır. Tavla zarı kule genişliğini ve eşiğe ulaşma ihtimalini etkiliyorsa bu varsayım zayıflar. 7258 spor müsabakalarına dayalı bahisleri düzenler. Bu fikirde TCK 228 açısından bakılacak unsur, kazanç amacı ile kâr ve zararın talihe bağlılığıdır. [AYM · 7258](https://www.anayasa.gov.tr/media/4917/kararlar_dergisi_53_3.pdf#page=167) · [AYM · TCK 228](https://www.anayasa.gov.tr/media/8648/02_cilt_kararlar_dergisi_59.pdf#page=366)
+- **Avukata danışılmalı:** Zorunlu alışveriş veya dışarıda kullanılabilen ödül gündemde kalırsa, kesin kurallarla birlikte ödül türünü, zarın etkisini ve hedef ülkeleri inceletin. Türkiye için MPİ’den yazılı uygun görüş isteyin. [MPİ](https://www.mpi.gov.tr/lottery)
+- **Tüketici:** Alışveriş şartını, ödülü, varsa adet sınırını, tarihleri ve teslim koşullarını ödeme öncesinde açıkça gösterin. Şartı rekor kırıldıktan sonra açıklamak 6502 ve reklam yönetmeliği açısından aldatıcılık riski yaratır. [6502 m.61–62](https://www.resmigazete.gov.tr/eskiler/2013/11/20131128-1.htm) · [Yönetmelik m.15](https://ticaret.gov.tr/data/5d42a9b313b87632542a2dae/Tuketicinin_Korunmasi_Hakkinda_Kanun_6502_Ocak_2021_Kitap.pdf#page=237)
+- **KVKK, vergi ve gönderim:** Adresi yalnız teslimat gereken kişilerden alın. İşleme dayanağını, kargo aktarımını ve saklama süresini belirleyip aydınlatma yapın. Ödülün vergi ve beyan durumunu mali müşavirle, kargo ve varsa gümrük maliyetini kampanyadan önce netleştirin. [KVKK aydınlatma rehberi](https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/bff28bcd-c557-4f81-a577-0db565b2687e.PDF) · [GİB](https://kilis.gib.gov.tr/vergi-konulari/1_bireysel/12_veraset_ve_intikal_vergisi/12)
+
+## 3. Hile
+
+- Yerel skor ve satın alma kaydı değiştirilebilir. Satın alma işlemini doğrulamak, skoru doğrulamaz.
+- Ekran görüntüsü düzenlenebilir veya başkasından alınabilir. Farklı cihaz ve hesaplarla aynı kişi tekrar başvurabilir.
+- Fiziksel ödülde her sahte talep ürün, kargo ve destek maliyeti yaratır. Mevcut yapıda skor kanıtına dayanarak fiziksel ödül dağıtmazdım.
+
+## 4. Oyuncu algısı
+
+- Ödeme skoru artırmasa bile, ödül kapısını açıyorsa **“pay to win”** algısı oluşabilir.
+- Rekordan sonra ödeme istemek, App Store yorumlarında “Kazandım dediler, sonra para istediler” tepkisine açık.
+- **“Çatı Muhtarı”** unvanı Amca’nın mizahına uyuyor. Zar, ödeme ve gerçek ödül aynı akışta birleşince kumar çağrışımı güçleniyor.
+
+## 5. Daha güvenli seçenekler
+
+- **Ücretsiz eşik veya sezon ödülü:** Puanı geçen herkese cihazda açılan, oynanış avantajı vermeyen kıyafet, şapka veya unvan.
+- **İsteğe bağlı destek:** Çay bahşişine kısa teşekkür animasyonu. Kalıcı destekçi kıyafeti için fiyatı baştan belli, StoreKit üzerinden geri yüklenebilen ayrı bir kozmetik IAP. [Apple StoreKit](https://developer.apple.com/in-app-purchase/)
+- **AMOE:** Satın almadan eşdeğer katılım yolu ödeme engelini kaldırabilir. MPİ değerlendirmesi ve skor doğrulama ihtiyacı sürer. Bu sürümde çekiliş yerine doğrudan eşik ödülü daha uygulanabilir.
+
+## 6. Sonuç
+
+1. **En güvenli** — Puanı aşan herkese ücretsiz, devredilemeyen oyun içi kozmetik.
+2. **Orta** — Ücretsiz eşik ödülüne ek olarak, skordan bağımsız ve isteğe bağlı destekçi kozmetiği.
+3. **Yapma** — Alışveriş şartıyla yerel skora dayanarak kupa, indirim kodu, hediye kartı veya nakit dağıtmak.
+
+Bugün uygulanabilir biçim **“Puanı geç, Amca’nın şapkasını aç.”** Satın alma fikrini denemek istersen, oyuncunun içeriğini baştan bildiği isteğe bağlı bir destekçi kozmetiği sat. Böylece yerel skor, dışarıda kullanılabilen bir ödül talebine dönüşmez.
+tokens used
+71.605
+# Byzantion · Bağımsız editör görüşü · 11 Aralık 2026
+
+**Mevcut sunucusuz sürümde alışverişi ödül şartı yapmazdım.** Puan eşiğini korur, aşan herkese oyunda bir Amca kozmetiği verirdim.
+
+## 1. Apple App Store
+
+- **5.3.1–5.3.2:** Yarışma veya çekilişin sponsoru geliştirici olmalı. Resmî kurallar uygulamada yer almalı ve Apple’ın sponsor olmadığı, etkinliğe katılmadığı açıkça belirtilmeli. [App Review Guidelines §5.3](https://developer.apple.com/app-store/review/guidelines/#gaming-gambling-and-lotteries)
+- **5.3.3–5.3.4:** Güncel 5.3.3, gerçek parayla oynanan oyunlarda kullanılacak kredi veya para biriminin IAP ile alınmasını yasaklıyor. Apple eski bilet kısıtını kaldırdı. **Ödeme + şans + ödül** birleşimi piyango incelemesini gündeme getirir. Gerçek paralı oyun ve piyangolarda yerel izin, coğrafi kısıtlama ve ücretsiz uygulama şartı var. [Güncel kurallar](https://developer.apple.com/app-store/review/guidelines/#gaming-gambling-and-lotteries) · [Apple’ın değişiklik duyurusu](https://developer.apple.com/news/?id=npbbcwsx)
+- **Dijital ödül:** Ücretsiz puan eşiğiyle kostüm açılabilir. Ücretli kostüm ve uygulama içinde satılan, dijital içerikte kullanılan kupon için 3.1.1 uyarınca genel kural IAP. [Apple ödeme kuralları](https://developer.apple.com/app-store/review/guidelines/#payments)
+- **Fiziksel ödül:** Kupa veya tişört *satışının* ödemesi 3.1.3(e) uyarınca IAP dışında alınır. 3.1.5 kripto parayı düzenler. Fiziksel ürün ödemesini ayrı almak, o alışverişe bağlanan ödül kampanyasının 5.3 değerlendirmesini çözmez. [Apple ödeme ve yarışma kuralları](https://developer.apple.com/app-store/review/guidelines/)
+- **3.2.2(x):** Bölüm tamamlama teşvik edilebilir. İçerik veya işlev erişimi için puan verme, yorum yazma ya da başka uygulama indirme şartı konamaz. [Apple §3.2.2](https://developer.apple.com/app-store/review/guidelines/#other-business-model-issues)
+
+## 2. Türkiye
+
+- **İzin riski:** Nakit dışı çekilişlerde, katılım ücretsiz olsa bile, kural olarak MPİ izni gerekir. Satın alma şartı tek başına izin sonucunu belirlemez. Yönetmelik m.2/1-c, çekiliş yapılmadan ilan edilen şartları karşılayan herkese ödül verilmesini kapsam dışında tutar. [MPİ çekiliş ve uygun görüş başvuruları](https://www.mpi.gov.tr/lottery) · [İlgili yönetmelik](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=10677&MevzuatTertip=5&MevzuatTur=7)
+- **Beceri ve kumar riski:** Salt beceriyle, ilan edilmiş eşiği geçen herkese ödül verilmesi riski azaltır. Tavla zarı kule genişliğini ve eşiğe ulaşma ihtimalini etkiliyorsa bu varsayım zayıflar. 7258 spor müsabakalarına dayalı bahisleri düzenler. Bu fikirde TCK 228 açısından bakılacak unsur, kazanç amacı ile kâr ve zararın talihe bağlılığıdır. [AYM · 7258](https://www.anayasa.gov.tr/media/4917/kararlar_dergisi_53_3.pdf#page=167) · [AYM · TCK 228](https://www.anayasa.gov.tr/media/8648/02_cilt_kararlar_dergisi_59.pdf#page=366)
+- **Avukata danışılmalı:** Zorunlu alışveriş veya dışarıda kullanılabilen ödül gündemde kalırsa, kesin kurallarla birlikte ödül türünü, zarın etkisini ve hedef ülkeleri inceletin. Türkiye için MPİ’den yazılı uygun görüş isteyin. [MPİ](https://www.mpi.gov.tr/lottery)
+- **Tüketici:** Alışveriş şartını, ödülü, varsa adet sınırını, tarihleri ve teslim koşullarını ödeme öncesinde açıkça gösterin. Şartı rekor kırıldıktan sonra açıklamak 6502 ve reklam yönetmeliği açısından aldatıcılık riski yaratır. [6502 m.61–62](https://www.resmigazete.gov.tr/eskiler/2013/11/20131128-1.htm) · [Yönetmelik m.15](https://ticaret.gov.tr/data/5d42a9b313b87632542a2dae/Tuketicinin_Korunmasi_Hakkinda_Kanun_6502_Ocak_2021_Kitap.pdf#page=237)
+- **KVKK, vergi ve gönderim:** Adresi yalnız teslimat gereken kişilerden alın. İşleme dayanağını, kargo aktarımını ve saklama süresini belirleyip aydınlatma yapın. Ödülün vergi ve beyan durumunu mali müşavirle, kargo ve varsa gümrük maliyetini kampanyadan önce netleştirin. [KVKK aydınlatma rehberi](https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/bff28bcd-c557-4f81-a577-0db565b2687e.PDF) · [GİB](https://kilis.gib.gov.tr/vergi-konulari/1_bireysel/12_veraset_ve_intikal_vergisi/12)
+
+## 3. Hile
+
+- Yerel skor ve satın alma kaydı değiştirilebilir. Satın alma işlemini doğrulamak, skoru doğrulamaz.
+- Ekran görüntüsü düzenlenebilir veya başkasından alınabilir. Farklı cihaz ve hesaplarla aynı kişi tekrar başvurabilir.
+- Fiziksel ödülde her sahte talep ürün, kargo ve destek maliyeti yaratır. Mevcut yapıda skor kanıtına dayanarak fiziksel ödül dağıtmazdım.
+
+## 4. Oyuncu algısı
+
+- Ödeme skoru artırmasa bile, ödül kapısını açıyorsa **“pay to win”** algısı oluşabilir.
+- Rekordan sonra ödeme istemek, App Store yorumlarında “Kazandım dediler, sonra para istediler” tepkisine açık.
+- **“Çatı Muhtarı”** unvanı Amca’nın mizahına uyuyor. Zar, ödeme ve gerçek ödül aynı akışta birleşince kumar çağrışımı güçleniyor.
+
+## 5. Daha güvenli seçenekler
+
+- **Ücretsiz eşik veya sezon ödülü:** Puanı geçen herkese cihazda açılan, oynanış avantajı vermeyen kıyafet, şapka veya unvan.
+- **İsteğe bağlı destek:** Çay bahşişine kısa teşekkür animasyonu. Kalıcı destekçi kıyafeti için fiyatı baştan belli, StoreKit üzerinden geri yüklenebilen ayrı bir kozmetik IAP. [Apple StoreKit](https://developer.apple.com/in-app-purchase/)
+- **AMOE:** Satın almadan eşdeğer katılım yolu ödeme engelini kaldırabilir. MPİ değerlendirmesi ve skor doğrulama ihtiyacı sürer. Bu sürümde çekiliş yerine doğrudan eşik ödülü daha uygulanabilir.
+
+## 6. Sonuç
+
+1. **En güvenli** — Puanı aşan herkese ücretsiz, devredilemeyen oyun içi kozmetik.
+2. **Orta** — Ücretsiz eşik ödülüne ek olarak, skordan bağımsız ve isteğe bağlı destekçi kozmetiği.
+3. **Yapma** — Alışveriş şartıyla yerel skora dayanarak kupa, indirim kodu, hediye kartı veya nakit dağıtmak.
+
+Bugün uygulanabilir biçim **“Puanı geç, Amca’nın şapkasını aç.”** Satın alma fikrini denemek istersen, oyuncunun içeriğini baştan bildiği isteğe bağlı bir destekçi kozmetiği sat. Böylece yerel skor, dışarıda kullanılabilen bir ödül talebine dönüşmez.

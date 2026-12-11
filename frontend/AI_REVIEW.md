@@ -4212,3 +4212,16 @@ Kullanıcı: düşünce "beceremedin" anlamında düzeyli iğneleme; rekor kır�
 - Apple: hamleye dönük kuru alayda 1.1.1 riski düşük; sık kullanılırsa yaş derecesi 9+ → 13+ olabilir. Arkadaş adı yalnız övgüde geçer.
 ### OPEN_ISSUES
 Ton (kime, ne kadar acı) kullanıcı kararı bekliyor. Tutundurma etkisi ölçülmedi; ölçüm bayraklı TestFlight denemesiyle yapılmalı.
+
+## HEDIYE-ALISVERIS-2026-12-11 — puan eşiği + zorunlu alışveriş = hediye fikri
+### TASK
+Kullanıcı: "belirli bir puanın üzerine çıkanlara küçük hediyeler veririz ama o hediyeleri kazanabilmek için belirli bir alışveriş yapılmasını zorunlu kılarız". Apple 5.3 / 3.1.1, Türkiye mevzuatı (MPİ, kumar riski, 6502, KVKK), hile, oyuncu algısı ve güvenli seçenekler değerlendirildi. Kod değişmedi.
+### EVIDENCE
+- `ai_review_evidence/HEDIYE-ALISVERIS-2026-12-11/codex-soru.md`, `codex-1.log` — Kıvılcım (gpt-6.2-sol, high), tek çağrı, bağımsız görüş.
+- `ai_review_evidence/HEDIYE-ALISVERIS-2026-12-11/SENTEZ.md` — Claude + Kıvılcım sentezi.
+### SONUÇ
+- İki editör uyuştu: alışveriş şartlı gerçek hediye bu sürümde yapılmamalı. Sebep: skor telefonda, doğrulanamaz (fiziksel ödülde sahte talep maliyeti); ödeme + zar (şans) + ödül kumar/piyango çağrışımı; Apple 5.3 incelemesi; Türkiye'de MPİ/TCK 228/6502 riski; "kazandım dediler sonra para istediler" algısı.
+- Önerilen: puanı geçen herkese ücretsiz oyun içi kozmetik; satın alma ayrı, isteğe bağlı, skordan bağımsız destekçi kozmetiği (IAP).
+### OPEN_ISSUES
+- Hukuki görüş değil; gerçek hediye gündeme gelirse avukat + gerekirse MPİ yazılı uygun görüş.
+- Kıvılcım'ın "Apple eski çekiliş bileti kısıtını kaldırdı" iddiası doğrulanmadı.
