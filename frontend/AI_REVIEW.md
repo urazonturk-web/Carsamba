@@ -4290,3 +4290,6 @@ Kullanıcı: "Evet, aç ve yükle" (bulutları testçilere aç, build 35, Arkada
 CHANGED: `src/game/BulutYildirim.tsx` BULUT_ON varsayılan açık (`EXPO_PUBLIC_BULUT !== "0"`); bulut, şimşek, kömür Amca normal pakette. OTO/ATLA/PERF yine yalnız ortam değişkeniyle. ios/ CURRENT_PROJECT_VERSION 35, Info.plist 35 (ios/ izlenmiyor).
 EVIDENCE: arşiv ~/Library/Developer/Xcode/Archives/byzantion-35.xcarchive (CFBundleVersion 35), .app içinde 8 komur-0*.png; derleme anında EXPO_PUBLIC_BULUT/PERF/BULUT_OTO/BULUT_ATLA tanımsız; "Uploaded frontend", EXPORT SUCCEEDED.
 OPEN_ISSUES: Bu paket telefonda denenmedi. Bulut özelliği yalnız kullanıcının telefonunda denenmişti; testçilerde ilk kez.
+
+## TESTFLIGHT-35-ARKADASLAR — 2026-12-11
+Build 1.0.0 (35) Apple işlemesi bitince Arkadaşlar grubuna eklendi; Türkçe test notu: bulutlu kule ve yıldırım, iksir (kırmızı daraltır, mavi genişletir), takılma azaltımı. "Automatically notify testers" açık. Doğrulama: TestFlight sayfasında durum "Testing", gruplar Ekip + Arkadaşlar, davet 9. Cihazda henüz denenmedi.
