@@ -56,3 +56,7 @@ Ton seçilince: 3–5 satırlık küçük deneme seti, bayrakla (ör. `EXPO_PUBL
 "Bu önerilerinin hiç birini beğenmedim." Neden: **fazla yumuşak** ve **örnek cümleler kötü**.
 Yeni yön: her düşüşte laf, kapatma yok; laf doğrudan oyuncuya ve skoruna; sert ama küfürsüz.
 Ton denemesi (3 cümle): "Telefonu ters mi tutuyorsun?" / "{N} kule. Ben bunu merdivenle çıkardım." / "Bu skoru kimseye gösterme."
+
+## Kullanıcı cevabı 2 (2026-12-11)
+Yalnız "Bu skoru kimseye gösterme" düzeyi kabul; "daha sert olmalı". Ölçü: utandırma + oyunu bıraktırma ekseni.
+Daha sert deneme (3 cümle): "Sil bu oyunu. Sana göre değil." / "Rezil oldun, bütün mahalle gördü." / "{N} kule. Ben olsam telefonu denize atardım."
