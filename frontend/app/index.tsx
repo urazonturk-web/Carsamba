@@ -2718,7 +2718,8 @@ export default function Game() {
     const k = v ? v.k : 0;
     if (k !== skullKRef.current) { skullKRef.current = k; skullKDepo.set(k); }
   }, [skullSolDepo, skullKDepo]);
-  const onSkull = useCallback((k: number, left: number) => {
+  const onSkull = useCallback((k: number, left: number, renk = 0) => {
+    if (PERF_KAYIT_ON) perfOlay("iksir", undefined, `${renk === 1 ? "kirmizi" : renk === 2 ? "mavi" : "zar"} k=${k.toFixed(2)} n=${left}`);
     setSkullHud({ k, left });
     // EDITOR-DUZELTME-2: küçük iniş yazısı yerine büyük kural bandı.
     // EDITOR-INCELEME TUR 5 (3/3): bant "7 zıplama boyunca" derken ilk inişte sayaç 6'ya düşüyor, üst şerit ve
@@ -4405,7 +4406,7 @@ export default function Game() {
           const fx = IKSIR_ON ? iksirEtki(runSeed.value, skullOwner.value, iksirFaz.value < 0.5) : rollSkullEffect(runSeed.value, skullOwner.value);
           effectK.value = fx.k;
           effectLeft.value = fx.jumps;
-          runOnJS(onSkull)(fx.k, fx.jumps);
+          runOnJS(onSkull)(fx.k, fx.jumps, IKSIR_ON ? (iksirFaz.value < 0.5 ? 1 : 2) : 0);
         }
       }
 

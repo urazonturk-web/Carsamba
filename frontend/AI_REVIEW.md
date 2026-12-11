@@ -4257,3 +4257,14 @@ Kullanıcı telefonda deneyecek.
 ## TAKILMA-OLCUM9 — 2026-12-11
 ### EVIDENCE
 - Ölçüm (telefon, oyun içi; `olcum7` → `olcum8` → `olcum9-rakip-iksir-sonrasi.json`): 50 ms'yi aşan JS boşluğu 28 → 12 → 1; ≥12 ms Game çizimi 54 → 29 → 9; UI kare düşüşü 9 → 0 → 4. Rakip etiketi kaynaklı oyun başı çizimi (25–44 ms) kayboldu. Kalan çizimler 12–30 ms, oyun başında sıfırlama.
+
+## IKSIR-KONTROL — 2026-12-11
+### TASK
+Kullanıcı: "ikisi de iyi ama sen tekrar kontrol et".
+### CHANGED
+- `app/index.tsx`: iksir alınınca PERF derlemesinde "iksir" olayı (renk, k, süre) kaydediliyor; `onSkull` üçüncü argüman olarak rengi alıyor (oyun davranışı aynı).
+### EVIDENCE
+- Simülasyon sonucu (`test_iksir_etki.cjs`, gerçek `kurukafa.ts`, 199 tohum × 56 kule = 11144 durum): kırmızıda her zaman k<1, mavide k>1; oran %10–30 ve süre zarla birebir aynı. 11144/11144.
+- Gözlem (simülatör, pilot, `sim-mavi-alim.png`): şişe mavi yanarken alındı → "Geniş kuleler!" bandı ve ↔8 rozeti; kayıt "iksir mavi k=1.23 n=8".
+- Ölçüm (telefon, `olcum9`): oyun içinde 4 UI kare düşüşü (21–46 ms), hepsi kule 8→10 uçuşunda; nedeni belirlenmedi (iksir alımı olabilir, doğrulanmadı). Yeni sürüm iksir olayını kaydettiği için bir sonraki telefon ölçümünde eşleştirilebilecek.
+- Kırmızı alım görüntüde görülmedi; yalnız kod testiyle doğrulandı.
