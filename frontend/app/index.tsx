@@ -3,7 +3,7 @@ import { Asset } from "expo-asset";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
 import { StatusBar } from "expo-status-bar";
-import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState as useStateReact } from "react";
 import {
   type GestureResponderEvent,
   Platform,
@@ -68,7 +68,7 @@ import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERE
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
 import { SisKatmanlari, SIS_YENI_ON } from "../src/game/SisKatmanlari";
 import { depo, useDepo, type Depo } from "../src/game/hudDepo";
-import { usePerfKayit, PERF_KAYIT_ON, perfIz } from "../src/game/perfKayit";
+import { usePerfKayit, PERF_KAYIT_ON, perfIz, perfIzler } from "../src/game/perfKayit";
 import { FENER_ON, FENER_MIN, FENER_MAX, FENER_BOY, FENER_KAYNAK, FENER_BASLIK, FENER_ALT, FENER_BAS, FENER_TEST, SIS_KENAR_ON, fenerAktif } from "../src/game/fener";
 import { TerlikFirlat, TerlikCatlakIz, TERLIK_FIRLAT_ON, TERLIK_UCUS_MS, TERLIK_KART_MS, TERLIK_ON_YUKLE } from "../src/game/TerlikFirlat";
 // BULUTLU KULE · YILDIRIM denemesi (2026-12-09): bayrak yalnız EXPO_PUBLIC_BULUT=1 paketinde açık; kapalıyken hiçbir şey çizilmez/çalmaz.
@@ -1090,7 +1090,25 @@ const BEDEN_TEST = false as boolean; // GEÇİCİ: her inişte sırayla 3 poz (s
 const KARGA_POOL_IDX = Array.from({ length: KARGA_HAVUZ }, (_, i) => i);
 const KARGA_POOL_SRC = [KARGA_TUNEMIS, KARGA_BAKIS, KARGA_HAVALANMA, KARGA_YEM]; // poz: 0 tünemiş, 1 bakış, 2 uçuş, 3 yem
 
+// PERF-KAYIT: Game'in hangi useState'inin değiştiğini izler (yalnız EXPO_PUBLIC_PERF=1; aksi halde düz useState).
+let stSira = -1;
+const stSarici = new WeakMap<Function, Function>();
+function useStateIz<T>(ilk: T | (() => T)): [T, (v: T | ((o: T) => T)) => void] {
+  const r = useStateReact(ilk);
+  if (stSira < 0) return r;
+  const n = stSira++;
+  let w = stSarici.get(r[1]);
+  if (!w) {
+    const asil = r[1];
+    w = (v: unknown) => { let a = ""; try { a = typeof v === "function" ? "fn" : JSON.stringify(v)?.slice(0, 18) ?? ""; } catch {} perfIz(`st${n}=${a}`, 1); asil(v as T); };
+    stSarici.set(asil, w);
+  }
+  return [r[0], w as (v: T | ((o: T) => T)) => void];
+}
+const useState = PERF_KAYIT_ON ? useStateIz : useStateReact;
+
 export default function Game() {
+  if (PERF_KAYIT_ON) stSira = 0;
   const perfRenderT0 = PERF_KAYIT_ON ? performance.now() : 0; // PERF-KAYIT: Game render+commit süresi
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
@@ -1574,7 +1592,9 @@ export default function Game() {
   const [dukkanSoz, setDukkanSoz] = useState<{ id: number; tur: number } | null>(null);
   const dukkanTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const farthestRef = useRef(0);
-  const [stopBanner, setStopBanner] = useState<{ key: number; title: string; sub: string; pier?: boolean } | null>(null);
+  // TAKILMA: durak, kural ve köprü bantları depoda; inişte açılıp kapanınca Game yeniden çizilmez.
+  const stopDepo = useRef(depo<{ key: number; title: string; sub: string; pier?: boolean } | null>(null)).current;
+  const setStopBanner = stopDepo.set;
   const [pierFx, setPierFx] = useState(0); // final kutlaması anahtarı (0 = yok)
   const [bigCard, setBigCard] = useState<number | null>(null); // albümde büyütülen kart
   // MEYDAN OKUMA
@@ -1639,7 +1659,8 @@ export default function Game() {
   }, []);
   // EDITOR-DUZELTME-2: kural bildirimleri (sis, kurukafa, dar/geniş kuleler) üst-ortada büyük başlık bandı, ~2 sn.
   // Yalnız görünüş; oyun durmaz, dokunuşları almaz.
-  const [kuralBant, setKuralBant] = useState<{ baslik: string; alt: string; k: number } | null>(null);
+  const kuralDepo = useRef(depo<{ baslik: string; alt: string; k: number } | null>(null)).current;
+  const setKuralBant = kuralDepo.set;
   const kuralTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const showKural = useCallback((baslik: string, alt: string) => {
     setKuralBant({ baslik, alt, k: Date.now() });
@@ -1661,7 +1682,8 @@ export default function Game() {
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [arrivalCard, setArrivalCard] = useState<number | null>(null); // varışta kayan küçük kart
   const arrivalTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [bridgeStrip, setBridgeStrip] = useState<{ name: string; from: string; to: string; progress: number } | null>(null);
+  const bridgeDepo = useRef(depo<{ name: string; from: string; to: string; progress: number } | null>(null)).current;
+  const setBridgeStrip = bridgeDepo.set;
   // KARTPOSTAL ALBÜMÜ
   const unlockedRef = useRef<number[]>([]);
   const [unlocked, setUnlocked] = useState<number[]>([]);
@@ -1733,7 +1755,7 @@ export default function Game() {
   // KIZARAN YÜZ FENER: sis görünürlüğü (0..1) ve ışık ölçeği. Yalnız çizim.
   const fenerOp = useSharedValue(0);
   const perfOlay = usePerfKayit({ phase, fenerOp, kule: () => lastTowerRef.current }); // PERF-KAYIT: yalnız EXPO_PUBLIC_PERF=1
-  useLayoutEffect(() => { if (PERF_KAYIT_ON) { const ms = performance.now() - perfRenderT0; perfIz("game", ms); if (ms > 12) perfOlay("render", ms); } });
+  useLayoutEffect(() => { if (PERF_KAYIT_ON) { const ms = performance.now() - perfRenderT0; perfIz("game", ms); if (ms > 8) perfOlay("render", ms, perfIzler() || undefined); } });
   // KENAR DURUŞU (15:16 videosu: "kolonun çok kenarına inmeme rağmen duruşu aynı kaldı"): kenarda durdukça
   // kollar açık denge pozu + sürekli hafif sallanma. -1 arka kenar, +1 ön kenar, 0 yok. Yalnız çizim.
   const kenar = useSharedValue(0);
@@ -5902,6 +5924,7 @@ export default function Game() {
       </Animated.View>
   ), dunyaDeps);
 
+  if (PERF_KAYIT_ON) stSira = -1;
   return (
     <View style={styles.root} testID="game-root">
       <StatusBar style="dark" />
@@ -6204,7 +6227,7 @@ export default function Game() {
         </View>
       )}
 
-      {DURAK_SEFER && stopBanner && !gameOver && (
+      {DURAK_SEFER && !gameOver && <DepoGoster depo={stopDepo}>{(stopBanner) => (
         <Animated.View key={`stop-${stopBanner.key}`} entering={FadeIn.duration(180)} exiting={FadeOut.duration(260)} pointerEvents="none"
           style={[styles.stopBannerWrap, { top: insets.top + 108 }]}>
           <View style={[styles.stopSign, stopBanner.pier && styles.stopSignPier]}>
@@ -6212,7 +6235,7 @@ export default function Game() {
             {stopBanner.sub !== "" && <Text style={[styles.stopSignSub, stopBanner.pier && styles.stopSignSubPier]}>{stopBanner.sub}</Text>}
           </View>
         </Animated.View>
-      )}
+      )}</DepoGoster>}
       {REHBER_ON && tekirKart && (
         <Animated.View entering={FadeIn.duration(350)} exiting={FadeOut.duration(400)} pointerEvents="none"
           style={{ position: "absolute", left: 20, right: 20, top: hudBottom != null ? Math.max(insets.top + 64, hudBottom + 8) : insets.top + 120, alignItems: "center" }}>
@@ -6223,7 +6246,7 @@ export default function Game() {
           </View>
         </Animated.View>
       )}
-      {kuralBant && !gameOver && !menuOpen && (
+      {!gameOver && !menuOpen && <DepoGoster depo={kuralDepo}>{(kuralBant) => (
         <Animated.View key={`kural-${kuralBant.k}`} entering={FadeInDown.duration(220)} exiting={FadeOut.duration(320)} pointerEvents="none"
           style={[styles.kuralWrap, { top: hudBottom != null ? Math.max(insets.top + 64, hudBottom + 10) : insets.top + 150 }]} testID="kural-bandi">
           <View style={styles.kuralBox}>
@@ -6231,7 +6254,7 @@ export default function Game() {
             <Text style={styles.kuralAlt} numberOfLines={1} adjustsFontSizeToFit>{kuralBant.alt}</Text>
           </View>
         </Animated.View>
-      )}
+      )}</DepoGoster>}
       {toast && (
         <Animated.View entering={FadeIn.duration(200)} exiting={FadeOut.duration(300)} pointerEvents="none"
           style={[styles.toastWrap,
@@ -6250,7 +6273,7 @@ export default function Game() {
           <Text style={styles.arrivalText}>📮 {POSTCARDS[arrivalCard - 1].name}</Text>
         </Animated.View>
       )}
-      {DURAK_SEFER && bridgeStrip && !gameOver && (
+      {DURAK_SEFER && !gameOver && <DepoGoster depo={bridgeDepo}>{(bridgeStrip) => (
         <View pointerEvents="none" style={[styles.bridgeWrap, { top: insets.top + 176 }]} testID="bridge-strip">
           <View style={styles.bridgePill}>
             <Text style={styles.bridgeName}>🌉 {bridgeStrip.name}</Text>
@@ -6263,10 +6286,10 @@ export default function Game() {
             </View>
           </View>
         </View>
-      )}
+      )}</DepoGoster>}
       {DURAK_SEFER && pierFx > 0 && !gameOver && <PierConfetti key={`pier-${pierFx}`} W={W} H={H} onDone={() => setPierFx(0)} />}
       {/* PERFECT! popup */}
-      <DepoPop depo={popDepo} styles={styles} ust={!!(DURAK_SEFER && stopBanner)} />
+      <DepoPop depo={popDepo} styles={styles} ustDepo={DURAK_SEFER ? (stopDepo as unknown as Depo<unknown>) : undefined} />
 
       {/* Debug overlay */}
       {DEBUG_MODE && (
@@ -7814,10 +7837,16 @@ function DepoZar({ depo: d, children }: { depo: Depo<number>; children: (k: numb
   const k = useDepo(d);
   return k ? <>{children(k)}</> : null;
 }
+const BOS_DEPO: Depo<unknown> = depo<unknown>(null);
+function DepoGoster<T>({ depo: d, children }: { depo: Depo<T | null>; children: (v: T) => React.ReactNode }) {
+  const v = useDepo(d);
+  return v ? <>{children(v)}</> : null;
+}
 function DepoSayi({ depo: d }: { depo: Depo<number> }) {
   return <>{useDepo(d)}</>;
 }
-function DepoPop({ depo: d, styles, ust }: { depo: Depo<PopDurum>; styles: any; ust: boolean }) {
+function DepoPop({ depo: d, styles, ustDepo }: { depo: Depo<PopDurum>; styles: any; ustDepo?: Depo<unknown> }) {
+  const ust = !!useDepo(ustDepo ?? BOS_DEPO);
   const t0 = PERF_KAYIT_ON ? performance.now() : 0;
   useLayoutEffect(() => { if (PERF_KAYIT_ON) perfIz("pop", performance.now() - t0); });
   const p = useDepo(d);

@@ -15,6 +15,7 @@ export function perfIz(ad: string, ms: number) {
   if (!PERF_KAYIT_ON || ms < 1 || izler.length > 40) return;
   izler.push(`${ad}:${Math.round(ms)}`);
 }
+export function perfIzler() { return izler.join(" "); }
 export function perfOlc<T>(ad: string, f: () => T): T {
   if (!PERF_KAYIT_ON) return f();
   const t = performance.now();
