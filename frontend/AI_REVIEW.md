@@ -4253,3 +4253,7 @@ Kullanıcı: "zar yerine onun büyüklüğünde iki farklı renkte iksir olsun b
 - `sim-yanip-sonme.png`: simülatörde şişe kırmızı/mavi sırayla yanıyor. `sim-oyun.png`: oyun akışı, şimşek/kömür ve bantlar yerinde.
 ### NEXT
 Kullanıcı telefonda deneyecek.
+
+## TAKILMA-OLCUM9 — 2026-12-11
+### EVIDENCE
+- Ölçüm (telefon, oyun içi; `olcum7` → `olcum8` → `olcum9-rakip-iksir-sonrasi.json`): 50 ms'yi aşan JS boşluğu 28 → 12 → 1; ≥12 ms Game çizimi 54 → 29 → 9; UI kare düşüşü 9 → 0 → 4. Rakip etiketi kaynaklı oyun başı çizimi (25–44 ms) kayboldu. Kalan çizimler 12–30 ms, oyun başında sıfırlama.
