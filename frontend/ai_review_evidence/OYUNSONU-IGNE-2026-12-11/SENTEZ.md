@@ -60,3 +60,8 @@ Ton denemesi (3 cümle): "Telefonu ters mi tutuyorsun?" / "{N} kule. Ben bunu me
 ## Kullanıcı cevabı 2 (2026-12-11)
 Yalnız "Bu skoru kimseye gösterme" düzeyi kabul; "daha sert olmalı". Ölçü: utandırma + oyunu bıraktırma ekseni.
 Daha sert deneme (3 cümle): "Sil bu oyunu. Sana göre değil." / "Rezil oldun, bütün mahalle gördü." / "{N} kule. Ben olsam telefonu denize atardım."
+
+## Kullanıcı cevabı 3 (2026-12-11)
+Kabul: "Sil bu oyunu. Sana göre değil." Ret: "Rezil oldun, bütün mahalle gördü" — "çok yapay, yapay zeka yazdığı belli oluyor".
+Kural: kısa, düz konuşma, imge/mahalle süsü yok, emir ya da soru kipi.
+Deneme: "Git başka oyun oyna." / "Bu neydi şimdi?" / "Bir daha deneme bence."
