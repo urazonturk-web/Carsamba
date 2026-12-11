@@ -4358,3 +4358,9 @@ Kullanıcı: "Evet, düzelt" (ön kontrol bulguları). app/index.tsx başka otur
 ### OPEN_ISSUES
 - Derlenmedi: `pod install` + Xcode derlemesi gerekli (kaynaktan derleme ilk seferde uzun sürer). Yeni arşivde `SDWebImage` gizlilik paketi görülmeli.
 - index.tsx'e bağlı kalanlar: uygulamada iletişim yolu (1.5), iade sonrası rozet mesajı (IAP-68/84). Yayın öncesi: `canli-ag.ts:13` playerGroup 9001, ShareCard TestFlight bağlantısı.
+
+## APPSTORE-ON-KONTROL-DERLEME-2026-12-11 — düzeltmeler derlendi
+- `pod install` (LANG=en_US.UTF-8 gerekli; yoksa cocoapods unicode hatası): SDWebImage artık kaynaktan, `Pods/SDWebImage/WebImage/PrivacyInfo.xcprivacy` var.
+- İlk Release derlemesi düştü: `Pods/ReactNativeDependencies` açılmış kopyasında ios-arm64 dilimi eksikti (proje taşınmasından kalma bozuk kopya; tarball sağlamdı). Klasör silinip `pod install` ile yeniden açıldı.
+- İmzasız Release derlemesi (iphoneos): **BUILD SUCCEEDED**. Uygulamada `SDWebImage.bundle/PrivacyInfo.xcprivacy` var (build 35'te yoktu); `NSFaceIDUsageDescription` yok; Swift modülü (`storeCanPay`) derlendi.
+- Doğrulanmayan: telefonda çalıştırma, Ekran Süresi kısıtıyla çay kartı görünümü, App Store Connect yüklemesi.
