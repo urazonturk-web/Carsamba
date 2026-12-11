@@ -4239,3 +4239,17 @@ Kullanıcı: "oyunda oynarken ikinci 3. kolondan sonra hissediyorum".
 - Rakip etiketi düzeltmesi telefonda ölçülmedi. Hava/arka plan değişiminde 100–150 ms çizim sürüyor (seyrek).
 ### NEXT
 Kullanıcı denemesi.
+
+## IKSIR — 2026-12-11
+### TASK
+Kullanıcı: "zar yerine onun büyüklüğünde iki farklı renkte iksir olsun biri kötü biri iyi bu sürekli yanıp sönsün ilk önce kırmızı … sonra mavi"; renkler: kırmızı daraltır, mavi genişletir; Kıvılcım çizimi kabul: "Kabul, bağla".
+### CHANGED
+- **Dosya:** `assets/environment/kurukafa/iksir-kirmizi.png`, `iksir-mavi.png` (Kıvılcım, tek çağrı, `ai_review_evidence/IKSIR-KIVILCIM-2026-12-11/`; kaynak `zar.png`). Zar dosyası duruyor, kullanılmıyor (`IKSIR_ON=false` ile geri döner).
+- **Ölçü/pivot:** 256×256 RGBA, alfa kutusu (28,20)-(228,240); zar (25,19)-(226,240) ile aynı yerleşim, yeniden boyutlandırma yok. Çizim boyu `SKULL_SIZE` (110 dünya birimi), merkez pivot.
+- **Katman:** zarın yerinde, aynı `skullStyle` görünümünde iki `Animated.Image` üst üste; `iksirFaz` (0..1, 1200 ms döngü) <0,5 kırmızı, ≥0,5 mavi görünür; renk değişince 0,12 ölçekli kısa büyüme.
+- **Kural:** `src/game/kurukafa.ts` `iksirEtki`: oran ve süre zarla aynı karmadan (`rollSkullEffect`), yön alındığı andaki renkten (kırmızı → 1−oran, mavi → 1+oran). Yerleşim, sıklık, süre değişmedi. Worklet sırası için `iksirEtki` dosya sonunda.
+- **Risk:** Alma anında renk değişimi sınırındaysa oyuncu bir rengi görüp ötekini alabilir (≤1 kare). Telefonda denenmedi. Pilot bu kayıtta iksiri almadı; etki yönü kodla doğrulandı, görüntüyle değil.
+### EVIDENCE
+- `sim-yanip-sonme.png`: simülatörde şişe kırmızı/mavi sırayla yanıyor. `sim-oyun.png`: oyun akışı, şimşek/kömür ve bantlar yerinde.
+### NEXT
+Kullanıcı telefonda deneyecek.

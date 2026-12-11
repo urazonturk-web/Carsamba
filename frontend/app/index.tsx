@@ -116,7 +116,7 @@ setTimeout(hideOpening, 6000); // güvenlik: bir şey takılırsa açılış ekr
 const MENU_ON = true; // açılış menüsü
 import { REHBER_ON, KEDI_TUTTUM_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU_N, iskaSarj } from "../src/game/rehber";
 import { MARTI_ON, MARTI_TETIK_ID, SIMIT_LIFT, SIMIT_SIZE, SIMIT_HIT_R, TASIMA_MS, TASIMA_YAY, PHASE_CARRIED, BOLUM_N, KONTEYNER_N, BOLUM_TEMA, bolumSigar, bolumUret, denizX, hareketliListe } from "../src/game/deniz";
-import { KURUKAFA_ON, SKULL_SOURCE, SKULL_SIZE, SKULL_HIT_R, skullTouches, skullAfter, skullLift, skullPoint, scaledPlatforms, rollSkullEffect } from "../src/game/kurukafa";
+import { KURUKAFA_ON, SKULL_SOURCE, IKSIR_ON, IKSIR_KIRMIZI, IKSIR_MAVI, IKSIR_RENK_MS, iksirEtki, SKULL_SIZE, SKULL_HIT_R, skullTouches, skullAfter, skullLift, skullPoint, scaledPlatforms, rollSkullEffect } from "../src/game/kurukafa";
 import { referencePlatform, referenceTowerWidth } from "../src/game/reference-course";
 import { DUKKAN_ON, DUKKAN_TEST, DUKKANLAR, DUKKAN_BEKLE_MS, DUKKAN_ANIM_MS, dukkanTuru, dukkanGenislik } from "../src/game/dukkan";
 import { generateProceduralPlatform, mulberry32Step, classifyPlatformVisualType, ROOFTOP_GROUND_Y, type PlatformVisualType } from "../src/game/procedural-course";
@@ -596,7 +596,7 @@ const PRELOAD_MODULES: number[] = [
   ...CHARGE_POSES.map((p) => p.source),
   ...(PIJAMA_ON ? [HAT_SOURCE, SLIPPER_SOURCE, DOOR_CLOSED_SOURCE, DOOR_OPEN_SOURCE] : []),
   ...(KIS_ON ? [WINTER_HAT_SOURCE, WINTER_SCARF_SOURCE] : []),
-  ...(KURUKAFA_ON ? [SKULL_SOURCE] : []),
+  ...(KURUKAFA_ON ? (IKSIR_ON ? [IKSIR_KIRMIZI, IKSIR_MAVI] : [SKULL_SOURCE]) : []),
   ...(TERLIK_FIRLAT_ON ? TERLIK_ON_YUKLE : []), // KASILMA-DUSUS: ilk düşüşte çözme olmasın
   ...(KC_ARKA_ON ? [CARSI_UZAK, CARSI_SERIT, ...Object.values(KC_VARIANTS).flatMap((v) => [v.uzak, v.serit])] : []),
   ...(MARTI_ON && BOLUM_TEMA === "carsi" ? [CARSI_UZAK, CARSI_SERIT, ...CARSI_PARCA.map((q) => q.src)] : []),
@@ -2074,6 +2074,7 @@ export default function Game() {
   const effectK = useSharedValue(1); // 1.2 / 0.8 / 1
   const effectLeft = useSharedValue(0); // kalan iniş
   const skullBob = useSharedValue(0); // süzülme (0..1 döngü)
+  const iksirFaz = useSharedValue(0); // İKSİR: 0..1 döngü; <0,5 kırmızı yanık, ≥0,5 mavi
   // MARTI KAPTI (gri kutu): simit, taşınma, deniz bölümü.
   const simitX = useSharedValue(0);
   const simitY = useSharedValue(0);
@@ -2100,6 +2101,7 @@ export default function Game() {
   const flas = useSharedValue(0); // beyaz parlama
   useEffect(() => {
     if (KURUKAFA_ON) skullBob.value = withRepeat(withTiming(1, { duration: 1600, easing: Easing.linear }), -1, false);
+    if (KURUKAFA_ON && IKSIR_ON) iksirFaz.value = withRepeat(withTiming(1, { duration: IKSIR_RENK_MS * 2, easing: Easing.linear }), -1, false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const walkY = useSharedValue(0);
@@ -4400,7 +4402,7 @@ export default function Game() {
         if (skullTouches(skullX.value, skullY.value, SKULL_SIZE * SKULL_HIT_R, bodyCx - CHAR_BODY_HALF_W, feetY - FART_CHAR_H, bodyCx + CHAR_BODY_HALF_W, feetY)) {
           skullTaken.value = skullOwner.value;
           skullVis.value = 0;
-          const fx = rollSkullEffect(runSeed.value, skullOwner.value);
+          const fx = IKSIR_ON ? iksirEtki(runSeed.value, skullOwner.value, iksirFaz.value < 0.5) : rollSkullEffect(runSeed.value, skullOwner.value);
           effectK.value = fx.k;
           effectLeft.value = fx.jumps;
           runOnJS(onSkull)(fx.k, fx.jumps);
@@ -5129,6 +5131,15 @@ export default function Game() {
     const on = denizIlk.value >= 0 && govdeX1.value > govdeX0.value ? 1 : 0;
     return { opacity: on, width: Math.max(0, govdeX1.value - govdeX0.value), transform: [{ translateX: govdeX0.value }, { translateY: govdeY.value }] };
   });
+  // İKSİR: renk değişirken kısa bir "yanma" büyümesi.
+  const iksirKirmiziStyle = useAnimatedStyle(() => {
+    const f = iksirFaz.value, on = f < 0.5 ? 1 : 0, t = (f % 0.5) / 0.5;
+    return { opacity: on, transform: [{ scale: 1 + 0.12 * Math.max(0, 1 - t * 5) }] };
+  });
+  const iksirMaviStyle = useAnimatedStyle(() => {
+    const f = iksirFaz.value, on = f >= 0.5 ? 1 : 0, t = (f % 0.5) / 0.5;
+    return { opacity: on, transform: [{ scale: 1 + 0.12 * Math.max(0, 1 - t * 5) }] };
+  });
   const skullStyle = useAnimatedStyle(() => {
     const a = skullBob.value * Math.PI * 2;
     return {
@@ -5758,7 +5769,12 @@ export default function Game() {
         {MARTI_ON && BOLUM_TEMA === "carsi" && BOLUM_IDX.map((i) => <CarsiSlot key={`carsi-${i}`} index={i} platforms={platforms} denizIlk={denizIlk} />)}
         {KURUKAFA_ON && (
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: SKULL_SIZE, height: SKULL_SIZE }, skullStyle]}>
-            <Image source={SKULL_SOURCE} resizeMode="stretch" fadeDuration={0} style={{ width: "100%", height: "100%" }} />
+            {IKSIR_ON ? (
+              <>
+                <Animated.Image source={IKSIR_KIRMIZI} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", width: "100%", height: "100%" }, iksirKirmiziStyle]} />
+                <Animated.Image source={IKSIR_MAVI} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", width: "100%", height: "100%" }, iksirMaviStyle]} />
+              </>
+            ) : <Image source={SKULL_SOURCE} resizeMode="stretch" fadeDuration={0} style={{ width: "100%", height: "100%" }} />}
           </Animated.View>
         )}
         {ISTANBUL_ON && batteryMood && menuOpen && (

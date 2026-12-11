@@ -12,6 +12,13 @@ import { isStopTower } from "./stops";
 // Görsel: Kıvılcım (1 çağrı), kullanıcı kabulü 2026-11-16 ("Evet, kabul"; gece külahlı hâli).
 export const KURUKAFA_ON = true as boolean;
 export const SKULL_SOURCE = require("@/assets/environment/kurukafa/zar.png"); // EDITOR-INCELEME 2026-12-03: kullanıcı kabulü, kurukafa yerine tavla zarı
+// İKSİR (2026-12-11, kullanıcı: "zar yerine onun büyüklüğünde iki farklı renkte iksir olsun biri kötü biri iyi
+// bu sürekli yanıp sönsün"; çizim Kıvılcım, kabul "Kabul, bağla"). Şişe sırayla kırmızı/mavi yanar;
+// kırmızı yanarken alınırsa kuleler daralır, mavi yanarken genişler. Oran, süre ve yerleşim aynı.
+export const IKSIR_ON = true as boolean;
+export const IKSIR_KIRMIZI = require("@/assets/environment/kurukafa/iksir-kirmizi.png");
+export const IKSIR_MAVI = require("@/assets/environment/kurukafa/iksir-mavi.png");
+export const IKSIR_RENK_MS = 600; // her rengin yanık kalma süresi
 
 // 2026-11-16 kullanıcı: "random olsun" -> çıkış yeri, yükseklik, etki oranı ve süre rastgele.
 export const SKULL_SCALE_MIN = 0.1; // etki oranı %10..%30 arası rastgele (büyüme ya da küçülme)
@@ -113,4 +120,13 @@ export function scaledPlatforms<T extends P>(list: readonly T[], k: number): T[]
     out.push({ ...p, x: p.x + (p.width * (1 - k)) / 2, width: p.width * k });
   }
   return out;
+}
+
+// Worklet sırası: rollSkullEffect'ten SONRA bildirilir.
+/** İksirde etki: oran ve süre zarla aynı karmadan, yön alındığı andaki renkten. */
+export function iksirEtki(seed: number, id: number, kirmizi: boolean) {
+  "worklet";
+  const fx = rollSkullEffect(seed, id);
+  const mag = Math.abs(fx.k - 1);
+  return { k: kirmizi ? 1 - mag : 1 + mag, jumps: fx.jumps };
 }
