@@ -51,3 +51,8 @@ Kaynaklar: Claude görüşü + Kıvılcım (gpt-6.2-sol, high, 1 çağrı): `cod
 "Amca lafı kime atsın: kendi kendine söylenir gibi düşüşe mi ('Bu atlayışa kaldırım bile fazla'), yoksa doğrudan sana mı ('Kısa bastın, yine')? Ve ne kadar acı olsun: hafif / orta / sert?"
 
 Ton seçilince: 3–5 satırlık küçük deneme seti, bayrakla (ör. `EXPO_PUBLIC_IGNE=1`), TestFlight arkadaş grubunda birkaç gün; bakılacak: hemen yeniden başlama oranı ve ertesi gün dönüş.
+
+## Kullanıcı cevabı (2026-12-11)
+"Bu önerilerinin hiç birini beğenmedim." Neden: **fazla yumuşak** ve **örnek cümleler kötü**.
+Yeni yön: her düşüşte laf, kapatma yok; laf doğrudan oyuncuya ve skoruna; sert ama küfürsüz.
+Ton denemesi (3 cümle): "Telefonu ters mi tutuyorsun?" / "{N} kule. Ben bunu merdivenle çıkardım." / "Bu skoru kimseye gösterme."
