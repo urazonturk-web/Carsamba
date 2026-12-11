@@ -20,3 +20,15 @@ Kusurlar:
   - Yeni yüz: yuvarlak, etli, çift çeneli; küçük kalkık burun; amber camlı yuvarlak gözlük; açık ten; sakal gölgesi yok. Amca'dan açıkça ayrışıyor.
   - Pozlar ve takım elbise korundu.
 - Kalan kusur: havadaki karede keman kutusu hücre sınırını aşıyor. Kıvılcım'a göre iki adamda küçük farklar oluştu; konsept için önemsiz.
+
+## v3 — İtalyan mafyası (kullanıcı: "italyan mafyası görüntüsü olsun")
+- Kıvılcım 1 üretim, v2 üzerine düzenleme (`brief-v3.md`, `codex-v3.log`).
+- Sonuç: `mafya-sayfa-v3.png` (1536×1024, şeffaf), `onizleme-v3.jpg`.
+- Değişenler:
+  - Sicilya kasketi, siyah ve kırçıl saç, keçi sakalı, siyah yuvarlak güneş gözlüğü.
+  - Açık yakalı gömlek, altın zincir, kırmızı karanfil, iki renkli ayakkabı.
+  - Adamlarda da kasket ve açık yaka.
+- Yüz yuvarlak kaldı; Amca'dan ayrışıyor.
+- Kusurlar:
+  - Düşüş karesinde iki karanfil var (biri fazla).
+  - Havadaki karede keman kutusu hücreyi ~30 px aşıyor.

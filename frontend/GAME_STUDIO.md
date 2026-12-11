@@ -2461,3 +2461,4 @@ TESLIM_HAZIR: KARAKTER-SATIS-3-2026-12-11 — absürt satılık karakterler 3. t
 TESLIM_HAZIR: KARAKTER-SATIS-4-2026-12-11 — kullanıcının seçtiği 6 karakter (Cadı, Yağlı Güreşçi, Uzaylı, Ninja, Mafya Babası, Korsan) için zıplama/düşüş/replik; ai_review_evidence/KARAKTER-SATIS-2026-12-11/SENTEZ.md. Bekleyen: ilk karakter seçimi, çizim onayı.
 TESLIM_HAZIR: MAFYA-CIZIM-2026-12-11 — Mafya Babası konsept sayfası (6 kare, şeffaf); ai_review_evidence/MAFYA-CIZIM-2026-12-11/onizleme.jpg. Bekleyen: kullanıcı kabulü, sonra oyun içi poz sayfaları.
 TESLIM_HAZIR: MAFYA-CIZIM-v2-2026-12-11 — Mafya Babası yüzü Amca'dan ayrıştırıldı (yuvarlak yüz, küçük burun, amber gözlük); ai_review_evidence/MAFYA-CIZIM-2026-12-11/onizleme-v2.jpg. Bekleyen: kullanıcı kabulü.
+TESLIM_HAZIR: MAFYA-CIZIM-v3-2026-12-11 — Mafya Babası İtalyan mafyası görünüşünde; ai_review_evidence/MAFYA-CIZIM-2026-12-11/onizleme-v3.jpg. Bekleyen: kullanıcı kabulü.

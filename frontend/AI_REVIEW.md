@@ -4325,3 +4325,4 @@ Kullanıcı: Instagram ve Facebook'ta kaydettiği eklenti, repo ve ajan videolar
 ## MAFYA-CIZIM-2026-12-11 — Mafya Babası konsept çizimi
 - Kıvılcım 1 üretim: `ai_review_evidence/MAFYA-CIZIM-2026-12-11/mafya-sayfa.png` + `onizleme.jpg`, `NOT.md`. İlk deneme istem ulaşmadığı için üretimsiz bitti. Oyuna bağlanmadı; kullanıcı kabulü bekleniyor.
 - v2: yüz Amca'ya benziyordu, Kıvılcım 1 üretimle yalnız yüzü değiştirdi (`mafya-sayfa-v2.png`, `onizleme-v2.jpg`).
+- v3: İtalyan mafyası görünüşü (Sicilya kasketi, keçi sakalı, karanfil), `mafya-sayfa-v3.png`, `onizleme-v3.jpg`. Kusur: düşüşte çift karanfil.
