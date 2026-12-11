@@ -4280,3 +4280,7 @@ Kullanıcı: "ikisi de iyi ama sen tekrar kontrol et".
 Kullanıcı: "testflight'a yükle". 1.0.0 (34) arşivlendi (~/Library/Developer/Xcode/Archives/byzantion-34.xcarchive, CFBundleVersion 34) ve App Store Connect'e yüklendi ("Uploaded frontend", EXPORT SUCCEEDED; Apple işliyor).
 İçerik: build 33'e ek olarak takılma düzeltmeleri (skor, zar, şimşek, bant ve rakip etiketi depoları; pil sorgusu) ve zar yerine yanıp sönen kırmızı/mavi iksir. EXPO_PUBLIC_BULUT / PERF / BULUT_OTO derleme anında tanımsızdı: bulut, şimşek, kömür Amca ve ölçer pakette kapalı. Test bayrakları kapalı (FENER_TEST, REHBER_OTO, DUKKAN_TEST, OYUN_SONU_TEST false; TEST_START_TOWER 0). .app içinde iksir-kirmizi.png ve iksir-mavi.png var.
 Not: ilk denemeler internet kesintisi ve Xcode hesap girişinin düşmesiyle başarısız oldu; kullanıcı Xcode'da yeniden giriş yaptı. ios/ izlenmiyor (CURRENT_PROJECT_VERSION 34, Info.plist 34). Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor. Bu paket telefonda denenmedi.
+
+## TESTFLIGHT-34-ARKADASLAR — 2026-12-11
+Kullanıcı: "Evet, ekle". App Store Connect oturumu düşmüştü, kullanıcı panelde giriş yaptı. Build 1.0.0 (34) Arkadaşlar grubuna eklendi. Türkçe test notu: iksir (kırmızı daraltır, mavi genişletir) ve takılma azaltımı; renk seçmenin kolaylığı ile akıcılığın denenmesi istendi. "Automatically notify testers" açık.
+Doğrulama: TestFlight iOS Builds sayfasında 1.0.0 (34) durumu "Testing", gruplar Ekip + Arkadaşlar. Cihazda henüz denenmedi.
