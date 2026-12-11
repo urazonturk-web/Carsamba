@@ -4302,3 +4302,13 @@ Kullanıcı: "satılacak yeni karakterler üretelim, mesela süpürgesine binen 
 - `SENTEZ.md`: 5'lik kısa liste. Vampir, Tek Paltoda Üç Fare, Uçamayan Süper Kahraman, Pandomimci, Kablolu Cadı. Vampiri iki editör ayrı ayrı 1 numara seçti.
 ### OPEN_ISSUES
 - Kullanıcı seçimi bekleniyor. Çizim (Kıvılcım görsel üretimi) ayrıca onay ister. Kod değişmedi.
+
+## KAYITLI-VIDEO-ARAC-2026-12-11 — kaydedilen videolardaki araçlar
+### TASK
+Kullanıcı: Instagram ve Facebook'ta kaydettiği eklenti, repo ve ajan videolarını incele, işe yarayanları indir. Ardından onay: "Hepsi üçü".
+### EVIDENCE
+- `ai_review_evidence/KAYITLI-VIDEO-ARAC-2026-12-11/OZET.md`: Facebook'ta ~80 kayıt okundu (Chrome). 17'si araç videosu; sesi duyulmadı, ekran yazıları ve açıklamalar okundu.
+- Kurulanlar: `frontend/CLAUDE.md` (Garry Tan kuralları, kendi sözlerimizle), Ponytail 5.3.3 eklentisi (yerel kapsam, kaynağı okundu, webhook boş), mirroir-mcp 0.55.0 (yerel kapsam, sürüm sabit, `claude mcp get` sonucu Connected).
+### OPEN_ISSUES
+- Instagram incelenmedi (Chrome'da oturum kapalı).
+- mirroir gerçek iPhone'da denenmedi; macOS izinlerini kullanıcı verecek.
