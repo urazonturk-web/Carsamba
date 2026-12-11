@@ -1,8 +1,8 @@
 # Kaydedilen videolardaki araçlar — 2026-12-11
 
-Kaynak: Facebook kaydedilenler (Chrome, ~80 kayıt). Instagram: henüz okunmadı, Chrome'da oturum kapalı.
+Kaynak: Facebook kaydedilenler (Chrome, ~80 kayıt) ve Instagram kaydedilenler (Chrome, 210 kayıt; Instagram bölümü aşağıda).
 Videoların sesi duyulamadı. Ekrandaki yazılar, açıklamalar ve GitHub bilgileri okundu. Yalnız sözle geçen bir araç atlanmış olabilir.
-Yıldız sayıları GitHub'dan bugün alındı. Hiçbir şey kurulmadı, indirilmedi.
+Yıldız sayıları GitHub'dan bugün alındı. Kurulanlar aşağıdaki "Kurulanlar" bölümünde.
 
 ## İşe yarayabilecekler
 
@@ -36,7 +36,7 @@ Yıldız sayıları GitHub'dan bugün alındı. Hiçbir şey kurulmadı, indiril
 
 Diğer kayıtlar spor, yemek, oyun haberi ve film önerisi; araçla ilgisi yok.
 
-## Kurulanlar (kullanıcı onayı: "Hepsi üçü", 2026-12-11)
+## Kurulanlar — kurulumu Claude yaptı, kullanıcının onayıyla ("Hepsi üçü", 2026-12-11)
 1. **Garry Tan kuralları**: `frontend/CLAUDE.md` açıldı, kurallar kendi sözlerimizle 6 madde olarak yazıldı.
 2. **Ponytail 5.3.3**: önce kaynak okundu. Kancalar oturum başında yalnız kendi talimatını ve `git ls-files` ile dosya haritasını ekliyor. Dışarıya veri yalnız webhook adresi verilirse gidiyor; adres boş bırakıldı. Kurulum yerel kapsamda, yalnız bu projede: `claude plugin install ponytail@ponytail --scope local`. Görev tablosu `~/.config/ponytail/band/` altına yerel CSV olarak yazılıyor.
 3. **mirroir-mcp 0.55.0**: npm paketi okundu. Kurulumda GitHub sürümünden hazır ikili iniyor ve SHA256 ile doğrulanıyor. Sürüm sabitlendi, kapsam yerel: `claude mcp add --scope local mirroir -- npx -y mirroir-mcp@0.55.0`. Bağlantı testi geçti. Varsayılanı salt okuma; dokunma ve yazma için `permissions.json` ile ayrıca izin vermek gerekiyor.
@@ -44,4 +44,31 @@ Diğer kayıtlar spor, yemek, oyun haberi ve film önerisi; araçla ilgisi yok.
 Açık kalanlar:
 - mirroir için Mac'te iPhone Yansıtma açık olmalı, ilk kullanımda macOS Ekran Kaydı ve Erişilebilirlik izni isteyecek. Bu izinleri kullanıcı verir. Gerçek telefonda henüz denenmedi.
 - Ponytail ve mirroir yalnız yeni açılan oturumlarda görünür.
-- Instagram kaydedilenleri incelenmedi, çünkü Chrome'da Instagram oturumu kapalı.
+
+## Instagram (210 kayıt, en yeniden eskiye; 154'ü yapay zekâ ya da oyunla ilgili)
+Açıklamalar okundu, videolar oynatılmadı. Bağlantıların çoğu "yoruma yaz, DM'den göndereyim" ile verildiği için repo adları GitHub'da arandı. Eşleşmesi kesin olmayanlar "aday" diye yazıldı.
+
+### İşe yarayabilecek yeni adaylar
+| Araç | Kayıt | Byzantion için |
+|---|---|---|
+| **App Store ret kontrolü**. Videoda adı "App Store Compliance" (128 ret kalıbı). Aday repolar: `ilan-uzan/app-store-preflight` (★77), `cruisediary/apple-app-review-skills` (★21) | "Claude Code'u güçlendiren 5 ücretsiz eklenti" | **Yarar.** Oyun TestFlight'ta, App Store başvurusundan önce ret sebeplerini tarar. Hangi reponun kastedildiği kesin değil, kurmadan önce okunmalı. |
+| **Claude-Code-Game-Studios**: `Donchitos/Claude-Code-Game-Studios` (★43 bin) | "Kod bilmeden oyun", "Claude'a 77 oyun becerisi" | **Kısmen var.** `frontend/.claude/skills` altında bu türden 16 beceri zaten kurulu (level-design, game-feel, puzzle…). Tamamını kurmak 49 ajan ve 75 beceri getirir, fazlası Godot ve Unity için. Önermiyorum. |
+| **Superpowers**: `obra/superpowers` (★336 bin) | 2 ayrı video | **Belki.** Önce soru sorduruyor, sonra plan, uygulama ve denetim yaptırıyor. Bizde claudex-loop ve Kıvılcım bu işi zaten görüyor; çakışabilir. |
+
+### Zaten kurulu ya da bu oturumda kurulan
+- Ponytail (Graphify ve Agent Skills ile aynı videoda geçiyor): kuruldu.
+- Claudex Loop: `frontend/.claude/skills/claudex-loop` olarak zaten var.
+- Claude in Chrome: kullanılıyor.
+
+### İşe yaramayanlar (özet)
+- **Oyun ama başka motor:** Godogen, Godot MCP, Unity MCP, godot-ai, opengame, sprite-stacking, threejs-game-skills, coop-anything, rea-games. Byzantion Expo/React Native.
+- **Oyun kaynakları:** Game UI Database (menü ve HUD örnekleri, yalnız ilham için), Indie Game Bridge, "0 TL ile oyun" rehberi, Knights of Bloom devlog.
+- **Video ve ses:** HyperFrames, FFmpeg, Whisper, YT-DLP, Gemini Neon. Oyunun tanıtım videosu gerekirse bakılabilir.
+- **Ajan kalabalığı:** Ruflo (100+ ajan), Paperclip, Agency. Paralel oturum düzenimiz zaten var.
+- **Ücretsiz model ve donanım:** Nemotron, DeepSeek Harness, kiralık ekran kartı, Kaggle TPU, Hugging Face modelleri.
+- **Genel listeler:** Perplexity, Playwright, Firecrawl, Context7, Figma, Canva, Impeccable, UI UX Pro Max, Claude HUD, find-skills, "700 bin skill" arşivleri. Oyuna doğrudan katkısı yok.
+- **Konu dışı:** Raspberry Pi VPN, akıllı TV, internet hızı, fatura, YouTube içerik paketi, Excel.
+
+## Kurulum için yeni onay bekleyen
+1. App Store ret kontrolü skill'i. Önce iki aday repo okunacak, uygun olan seçilecek.
+2. Superpowers (isteğe bağlı, önce tek oturumda denenmeli).

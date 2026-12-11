@@ -4310,5 +4310,5 @@ Kullanıcı: Instagram ve Facebook'ta kaydettiği eklenti, repo ve ajan videolar
 - `ai_review_evidence/KAYITLI-VIDEO-ARAC-2026-12-11/OZET.md`: Facebook'ta ~80 kayıt okundu (Chrome). 17'si araç videosu; sesi duyulmadı, ekran yazıları ve açıklamalar okundu.
 - Kurulanlar: `frontend/CLAUDE.md` (Garry Tan kuralları, kendi sözlerimizle), Ponytail 5.3.3 eklentisi (yerel kapsam, kaynağı okundu, webhook boş), mirroir-mcp 0.55.0 (yerel kapsam, sürüm sabit, `claude mcp get` sonucu Connected).
 ### OPEN_ISSUES
-- Instagram incelenmedi (Chrome'da oturum kapalı).
+- Instagram 210 kayıt sonradan incelendi (açıklamalar okundu). Yeni adaylar: App Store ret kontrolü skill'i, Superpowers. Onay bekliyor.
 - mirroir gerçek iPhone'da denenmedi; macOS izinlerini kullanıcı verecek.
