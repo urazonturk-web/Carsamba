@@ -2458,3 +2458,4 @@ TESLIM_HAZIR: TESTFLIGHT-35 — build 35 (bulut, şimşek, kömür Amca açık +
 TESLIM_HAZIR: TESTFLIGHT-35-ARKADASLAR — build 35 (bulut açık) Arkadaşlar grubunda, durum Testing; bekleyen karar yok.
 TESLIM_HAZIR: KARAKTER-SATIS-2026-12-11 — satılık karakter kısa listesi (Vampir, Üç Fare, Uçamayan Süper Kahraman, Pandomimci, Kablolu Cadı); ai_review_evidence/KARAKTER-SATIS-2026-12-11/SENTEZ.md. Bekleyen: kullanıcı seçimi.
 TESLIM_HAZIR: KARAKTER-SATIS-3-2026-12-11 — absürt satılık karakterler 3. tur (Gaz, Sudan Korkan Deniz, Kaçak Bıyık, Kira, Muz Kabuğu); ai_review_evidence/KARAKTER-SATIS-2026-12-11/SENTEZ.md. Bekleyen: kullanıcı seçimi.
+TESLIM_HAZIR: KARAKTER-SATIS-4-2026-12-11 — kullanıcının seçtiği 6 karakter (Cadı, Yağlı Güreşçi, Uzaylı, Ninja, Mafya Babası, Korsan) için zıplama/düşüş/replik; ai_review_evidence/KARAKTER-SATIS-2026-12-11/SENTEZ.md. Bekleyen: ilk karakter seçimi, çizim onayı.

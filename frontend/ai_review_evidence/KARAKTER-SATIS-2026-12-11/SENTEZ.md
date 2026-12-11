@@ -112,3 +112,28 @@ Yedekler:
 
 ## Öneri
 Gaz ile başlanmalı. Oyunun omurgasındaki şakayı tersine çeviriyor, oyunu seven herkes tanıyor ve videosu kendi kendini anlatıyor. İkinci sıra Kira: Türkiye'de paylaşılma şansı en yüksek olan.
+
+---
+
+# 4. tur — kalibrasyon ve seçilen yön
+
+Kullanıcı 3. tur için "hepsi birbirinden kötü" dedi. Bunun üzerine 12 yönlük bir kalibrasyon listesi sunuldu.
+
+Kullanıcının seçtikleri: 1 Süpürgeli Cadı, 2 Yağlı Güreşçi, 3 Uzaylı, 5 Ninja, 7 Mafya Babası, 12 Korsan.
+Seçilmeyenler: kedi, dinozor kostümlü adam, astronot, robot, köpekbalığı, ayı.
+
+Çıkarım: Aranan şey herkesin tanıdığı klasik bir kostüm tipi ve onun üstünde, görünen, bedensel tek bir gag. Uzun, kurgulu esprili gerekçeler (vampirin davet kuralı gibi) ve soyut kavramlar istenmiyor.
+
+Kural aynı: fizik ve çarpışma aynı kalır; değişen görünüş, zıplama izi, düşüş anı ve sonuç repliğidir. Replikler kısa ve düz.
+
+| Karakter | Zıplama izi | Düşüş anı | Replik |
+|---|---|---|---|
+| Süpürgeli Cadı | Süpürgeden yeşil kıvılcım izi | Süpürge ekrana çarpar, sivri şapka ağır ağır süzülüp iner | "Süpürge bakıma gitti." |
+| Yağlı Güreşçi | Her zıplamada yağ damlası saçılır, inişte ayak bir an kayar (görsel) | Ekrana yağlı iki el izi; bir bez gelip silmeye çalışır, daha çok yayar | "Rakip yoktu. Yine de kaybettin." |
+| Uzaylı | Her zıplamada "bip" ve yeşil halka | Uçan daire ışınla geri çeker ama yanlış şeyi alır: çatıdaki çanak anten | "Dünya incelendi. Tavsiye edilmez." |
+| Ninja | Gizli zıplar ama her inişte pencerelerin ışığı yanar | Duman bombası atar; duman dağılınca hâlâ ekrana yapışık durur | "Kimse görmedi. Herkes duydu." |
+| Mafya Babası | Koltuğunun altındaki keman kutusu her zıplamada sallanır | İki takım elbiseli adam gelir, çatlağı siler, "Biz bir şey görmedik" der | "Bu düşüş hiç yaşanmadı." |
+| Korsan | Her inişte tahta bacak "tak", omzundaki papağan bağırır | Ekrana hazine haritası yapışır; X tam düştüğü yerde | "Hazine burada değilmiş." |
+
+Aynı yönde yedekler: Viking (kalkanla kayar), Kovboy (kementle karşı kuleyi yakalamaya çalışır), Şövalye (zırhı her inişte tenekeler gibi tangırdar).
+Not: Mafya'da puro yok (yaş sınırı). Para simgesi yok. Gerçek kişi ya da film göndermesi yok.

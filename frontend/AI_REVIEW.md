@@ -4318,3 +4318,6 @@ Kullanıcı: Instagram ve Facebook'ta kaydettiği eklenti, repo ve ajan videolar
 - Kullanıcı 2. tur listesine: "daha absürt komik şeyler bekliyorum", "insanların almak isteyeceği".
 - Kanıt: `ai_review_evidence/KARAKTER-SATIS-2026-12-11/claude-ham-2.md`, `codex-soru-2.md`, `codex-2.log` (Kıvılcım, 30 fikir, tek çağrı), `SENTEZ.md` 3. tur bölümü.
 - Kısa liste: Gaz, Sudan Korkan Deniz, Kaçak Bıyık, Kira, Muz Kabuğu. Öneri Gaz. Kullanıcı seçimi bekleniyor; kod değişmedi.
+
+## KARAKTER-SATIS-2026-12-11 — 4. tur (kalibrasyon)
+- 3. tur reddedildi; 12 yönlük kalibrasyonda kullanıcı Cadı, Yağlı Güreşçi, Uzaylı, Ninja, Mafya Babası, Korsan seçti. Altısının zıplama/düşüş/replik tablosu `SENTEZ.md` 4. tur bölümünde. Kod değişmedi.
