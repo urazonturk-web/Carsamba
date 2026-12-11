@@ -65,3 +65,7 @@ Daha sert deneme (3 cümle): "Sil bu oyunu. Sana göre değil." / "Rezil oldun, 
 Kabul: "Sil bu oyunu. Sana göre değil." Ret: "Rezil oldun, bütün mahalle gördü" — "çok yapay, yapay zeka yazdığı belli oluyor".
 Kural: kısa, düz konuşma, imge/mahalle süsü yok, emir ya da soru kipi.
 Deneme: "Git başka oyun oyna." / "Bu neydi şimdi?" / "Bir daha deneme bence."
+
+## Kullanıcı cevabı 4 (2026-12-11)
+"Git başka oyun oyna" türü de değil: "sokak ağzı olmalı". Konuşma yazımı (napıyosun), hitap (kardeşim, kanka), küfür yok.
+Deneme: "Napıyosun kardeşim ya?" / "Hadi len, sil şunu." / "Sende o iş yok kanka."
