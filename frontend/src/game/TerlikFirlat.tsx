@@ -30,7 +30,8 @@ const CAT_MX = 0.489, CAT_MY = 0.383; // ölçülen kırılma merkezi (alfa/parl
 const HIT_STOP_MS = 120; // çarpmada terlik camda kısa durur
 const SIYRIL_MS = 160; // camda yapışık yavaş kayma
 
-export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: number }) {
+// MAFYA (2026-12-11): Mafya Babası seçiliyse terlik yerine keman kutusu fırlar (img/oran); boy aynı.
+export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, oran = ORAN, boy = BOY, silinir = false }: { startX: number; W: number; H: number; img?: number; oran?: number; boy?: number; silinir?: boolean }) {
   const t = useSharedValue(0); // 0..1 uçuş
   const cat = useSharedValue(0); // çatlak görünürlüğü
   const sars = useSharedValue(0); // çarpma sarsıntısı (terlik + cam birlikte)
@@ -42,7 +43,10 @@ export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: n
   useEffect(() => {
     t.value = withTiming(1, { duration: TERLIK_UCUS_MS, easing: Easing.in(Easing.quad) });
     // Kart açılınca çatlak solar (kartın yazısı okunsun), ama cam kırık kalır.
-    cat.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 30 }), withDelay(TERLIK_KART_MS - TERLIK_UCUS_MS - 30, withTiming(0, { duration: 300 }))));
+    // MAFYA: adamlar silerken çatlak erir (silme UCUS+370'te başlar, kart açılmadan biter).
+    cat.value = withDelay(TERLIK_UCUS_MS, silinir
+      ? withSequence(withTiming(1, { duration: 30 }), withDelay(420, withTiming(0, { duration: 700, easing: Easing.in(Easing.quad) })))
+      : withSequence(withTiming(1, { duration: 30 }), withDelay(TERLIK_KART_MS - TERLIK_UCUS_MS - 30, withTiming(0, { duration: 300 }))));
     flas.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(0.5, { duration: 30 }), withTiming(0, { duration: 200 })));
     sars.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 40 }), withTiming(-0.7, { duration: 60 }), withTiming(0.4, { duration: 60 }), withTiming(0, { duration: 80 })));
     ez.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 35 }), withTiming(0, { duration: 90, easing: Easing.out(Easing.quad) })));
@@ -64,8 +68,8 @@ export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: n
     const e = ez.value;
     return {
       transform: [
-        { translateX: x - (BOY * ORAN) / 2 },
-        { translateY: y - BOY / 2 + d * H * 1.05 },
+        { translateX: x - (boy * oran) / 2 },
+        { translateY: y - boy / 2 + d * H * 1.05 },
         { rotate: `${rot + d * 8}deg` },
         { scaleX: sc * (1 + 0.08 * e) },
         { scaleY: sc * (1 - 0.08 * e) },
@@ -81,7 +85,7 @@ export function TerlikFirlat({ startX, W, H }: { startX: number; W: number; H: n
     <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, width: W, height: H, zIndex: 95 }}>
       <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, sarsStil]}>
         <Animated.View style={[{ position: "absolute", left: 0, top: 0 }, terlikStil]}>
-          <Image source={TERLIK_IMG} style={{ width: BOY * ORAN, height: BOY }} contentFit="contain" cachePolicy="memory-disk" transition={0} />
+          <Image source={img} style={{ width: boy * oran, height: boy }} contentFit="contain" cachePolicy="memory-disk" transition={0} />
         </Animated.View>
         <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, catlakStil]}>
           <Image source={CATLAK_IMG} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} contentFit="fill" cachePolicy="memory-disk" transition={0} />

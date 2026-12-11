@@ -4364,3 +4364,42 @@ Kullanıcı: "Evet, düzelt" (ön kontrol bulguları). app/index.tsx başka otur
 - İlk Release derlemesi düştü: `Pods/ReactNativeDependencies` açılmış kopyasında ios-arm64 dilimi eksikti (proje taşınmasından kalma bozuk kopya; tarball sağlamdı). Klasör silinip `pod install` ile yeniden açıldı.
 - İmzasız Release derlemesi (iphoneos): **BUILD SUCCEEDED**. Uygulamada `SDWebImage.bundle/PrivacyInfo.xcprivacy` var (build 35'te yoktu); `NSFaceIDUsageDescription` yok; Swift modülü (`storeCanPay`) derlendi.
 - Doğrulanmayan: telefonda çalıştırma, Ekran Süresi kısıtıyla çay kartı görünümü, App Store Connect yüklemesi.
+
+## MAFYA-KOD-2026-12-11 — Mafya Babası oyuna bağlandı (seçim + kalıcı satın alma + düşüş sahnesi)
+### TASK
+Kullanıcı: "Kutuyu düzelt, sonra koda geç". Şarj sayfası tek kutuyla yeniden çizildi (Kıvılcım, 1 üretim, onaylı). Ardından kareler kesildi ve karakter koda bağlandı.
+### CHANGED
+- `scripts/mafya-kes.py` sayfaları keser ve `assets/characters/mafya/*` ile `src/game/mafya-pozlar.ts` dosyalarını üretir.
+  - Ölçek: duruş 1103 px; uçuş ve düşüş, yüz genişliğine göre eşlenir.
+  - Pivot kuralları Amca ile aynı.
+  - Ayrıca keman kutusu parçası ve kart etiketi (516x1103) çıkarılır.
+- `src/game/karakter.ts` ve `KarakterKart.tsx`:
+  - Menüye "Karakter değiştir" eklendi.
+  - Amca her zaman seçilebilir. Mafya, kalıcı ürün `byzantion.karakter.mafya` ile açılır.
+  - Kartta "Satın alımları geri yükle" düğmesi var.
+  - Ekran Süresi ile satın alma kapalıysa düğme kapanır (CayKart ile aynı kural).
+  - Seçim ve sahiplik yerelde saklanır. İade edilince seçim Amca'ya döner.
+- `ChargePoses.tsx` `mafya` prop'u alır: şarj, tepki ve düşüş tablosu değişir.
+- `app/index.tsx` (Mafya seçiliyken):
+  - Kıyafet, kar, yağmur, şemsiye, özel gün şapkası, çamur ve kömür katmanları verilmez.
+  - Dünya önbelleğinin bağımlılıklarına `mafya` eklendi. Önceden menüde seçim değişince Amca görünmeye devam ediyordu.
+  - Bitiş ve paylaşım kartı portresi Mafya oldu.
+- Düşüş sahnesi:
+  - Terlik yerine keman kutusu fırlar (`TerlikFirlat` img/oran/boy/silinir).
+  - `MafyaAdamlar.tsx`: iki takım elbiseli adam girer, biri bezle siler, balonda "Biz bir şey görmedik." yazar.
+  - Çatlak silinirken erir; kalıcı çatlak izi çizilmez.
+### EVIDENCE
+- Simülatör (iPhone 17, Release, `EXPO_PUBLIC_MAFYA_ACIK=1`; simülatörde mağaza yok, bu bayrak yalnız test paketinde var). Dosyalar `ai_review_evidence/MAFYA-KOD-2026-12-11/`:
+  - sim-1 karakter kartı
+  - sim-2 Mafya seçili
+  - sim-3 menüde Mafya
+  - sim-4 uçuş kareleri, kutu, adamlar, çatlağın silinmesi, kart
+  - sim-5 kart portresi
+  - sim-kayit.mp4
+- `tsc` yeni dosyalarda hata vermedi (src/theme.ts'deki eski hatalar dışında).
+### OPEN_ISSUES
+- App Store Connect'te `byzantion.karakter.mafya` ürünü (tüketilmeyen) kullanıcı tarafından oluşturulmalı; fiyat seçilmedi. Ürün yoksa kartta fiyat "…" kalır ve düğme kapalı olur.
+- Gerçek satın alma (Sandbox) ve telefon denenmedi.
+- Mafya'da Amca'nın ara tepki pozları için en yakın uçuş karesi kullanılıyor.
+- Hayalet yarış rakibi, düşünce balonu ve kömür izi hâlâ Amca çizimini kullanıyor.
+- "Bu düşüş hiç yaşanmadı." sonuç satırı eklenmedi.

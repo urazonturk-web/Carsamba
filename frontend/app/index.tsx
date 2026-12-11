@@ -127,6 +127,10 @@ import { storage } from "@/src/utils/storage";
 import * as GameCenter from "../modules/byzantion-gamecenter/src";
 import { CAY_ON, CAY_IDLER, CAY_KEY, CAY_ONERI_MIN_OYUN, CAY_URUNLER, CAY_ROZET_MENU, cayKademe } from "../src/game/cay";
 import { CayKart } from "../src/game/CayKart";
+import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, MAFYA_URUN, MAFYA_TEST_ACIK, type Karakter } from "../src/game/karakter";
+import { KarakterKart } from "../src/game/KarakterKart";
+import { MafyaAdamlar, MAFYA_ON_YUKLE } from "../src/game/MafyaAdamlar";
+import { MAFYA_KUTU, MAFYA_KUTU_ORAN, MAFYA_ETIKET } from "../src/game/mafya-pozlar";
 
 // Game Center: Apple hesabıyla otomatik giriş + serbest oyun rekoru için
 // arkadaş sıralaması. Kimlik App Store Connect'teki skor tablosuyla aynı olmalı.
@@ -598,6 +602,7 @@ const PRELOAD_MODULES: number[] = [
   ...(KIS_ON ? [WINTER_HAT_SOURCE, WINTER_SCARF_SOURCE] : []),
   ...(KURUKAFA_ON ? (IKSIR_ON ? [IKSIR_KIRMIZI, IKSIR_MAVI] : [SKULL_SOURCE]) : []),
   ...(TERLIK_FIRLAT_ON ? TERLIK_ON_YUKLE : []), // KASILMA-DUSUS: ilk düşüşte çözme olmasın
+  ...(KARAKTER_ON ? [...MAFYA_ON_YUKLE, MAFYA_KUTU] : []), // MAFYA: düşüş sahnesi ilk seferde takılmasın (küçük görseller)
   ...(KC_ARKA_ON ? [CARSI_UZAK, CARSI_SERIT, ...Object.values(KC_VARIANTS).flatMap((v) => [v.uzak, v.serit])] : []),
   ...(MARTI_ON && BOLUM_TEMA === "carsi" ? [CARSI_UZAK, CARSI_SERIT, ...CARSI_PARCA.map((q) => q.src)] : []),
 ];
@@ -1571,6 +1576,30 @@ export default function Game() {
     const sub = GameCenter.onStoreUpdate(() => { GameCenter.storeOwned().then(setCayOwned); });
     return () => sub?.remove();
   }, [setCayOwned]);
+  // SATILIK KARAKTER (2026-12-11): seçili karakter + sahip olunan karakter ürünleri (önce yerel önbellek, sonra Apple kayıtları).
+  const [karakter, setKarakterState] = useState<Karakter>("amca");
+  const [karakterSahip, setKarakterSahipState] = useState<string[]>([]);
+  const [karakterOpen, setKarakterOpen] = useState(false);
+  const setKarakter = useCallback((k: Karakter) => { setKarakterState(k); storage.setItem(KARAKTER_KEY, k); }, []);
+  const setKarakterSahip = useCallback((ids: string[]) => {
+    const benim = ids.filter((i) => i === MAFYA_URUN);
+    setKarakterSahipState(benim);
+    storage.setItem(KARAKTER_SAHIP_KEY, benim.join(","));
+    // İade/geri alma: sahip olunmayan karakter seçili kalmaz.
+    if (!MAFYA_TEST_ACIK && !benim.includes(MAFYA_URUN)) setKarakterState((k) => (k === "mafya" ? "amca" : k));
+  }, []);
+  useEffect(() => {
+    if (!KARAKTER_ON) return;
+    Promise.all([storage.getItem<string>(KARAKTER_KEY, "amca"), storage.getItem<string>(KARAKTER_SAHIP_KEY, "")]).then(([k, raw]) => {
+      const sahip = raw ? raw.split(",").filter(Boolean) : [];
+      setKarakterSahipState(sahip);
+      if (k === "mafya" && (MAFYA_TEST_ACIK || sahip.includes(MAFYA_URUN))) setKarakterState("mafya");
+    });
+    GameCenter.storeOwned().then((ids) => { if (GameCenter.gameCenterAvailable) setKarakterSahip(ids); });
+    const sub = GameCenter.onStoreUpdate(() => { GameCenter.storeOwned().then(setKarakterSahip); });
+    return () => sub?.remove();
+  }, [setKarakterSahip]);
+  const mafya = KARAKTER_ON && karakter === "mafya";
   const [hanim, setHanim] = useState<string | null>(null);
   const hanimTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [lakapText, setLakapText] = useState<string | null>(null);
@@ -5392,11 +5421,11 @@ export default function Game() {
   // UI iş parçacığında yürür. Bu bloğa yeni bir React durumu/değişkeni eklenirse bağımlılık listesine de ekle.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   // PERF-KAYIT: dünya ağacını hangi bağımlılığın yeniden çizdirdiği (yalnız EXPO_PUBLIC_PERF=1).
-  const dunyaDeps = [W, H, batteryMood, bgVariant, cepheHal, colors, curEvent, dukkanSoz, kediUsur, menuOpen, mode, nightHud, raceOn, rainMounted, rakipEtiket, roofWx, styles, failArt, raceRef.current];
+  const dunyaDeps = [W, H, batteryMood, bgVariant, cepheHal, colors, curEvent, dukkanSoz, kediUsur, menuOpen, mode, nightHud, raceOn, rainMounted, rakipEtiket, roofWx, styles, failArt, raceRef.current, mafya];
   const dunyaOnceki = useRef<unknown[] | null>(null);
   if (PERF_KAYIT_ON) {
     const o = dunyaOnceki.current;
-    if (o) { const ad = ['W', 'H', 'batteryMood', 'bgVariant', 'cepheHal', 'colors', 'curEvent', 'dukkanSoz', 'kediUsur', 'menuOpen', 'mode', 'nightHud', 'raceOn', 'rainMounted', 'rakipEtiket', 'roofWx', 'styles', 'failArt', 'raceRef.current']; const d = dunyaDeps.map((v, i) => (Object.is(v, o[i]) ? "" : ad[i])).filter(Boolean); if (d.length) perfIz("dunya<" + d.join(",") + ">", 1); }
+    if (o) { const ad = ['W', 'H', 'batteryMood', 'bgVariant', 'cepheHal', 'colors', 'curEvent', 'dukkanSoz', 'kediUsur', 'menuOpen', 'mode', 'nightHud', 'raceOn', 'rainMounted', 'rakipEtiket', 'roofWx', 'styles', 'failArt', 'raceRef.current', 'mafya']; const d = dunyaDeps.map((v, i) => (Object.is(v, o[i]) ? "" : ad[i])).filter(Boolean); if (d.length) perfIz("dunya<" + d.join(",") + ">", 1); }
     dunyaOnceki.current = dunyaDeps;
   }
   const dunyaAgaci = useMemo(() => (
@@ -5856,17 +5885,19 @@ export default function Game() {
         )}
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0 }, charOpStyle]}>
         <ChargePoses
-          pajama={PIJAMA_ON ? pajama : undefined}
-          snow={KIS_ON ? snowAmt : undefined}
-          nose={KIS_ON ? noseRed : undefined}
-          breath={KIS_ON ? breath : undefined}
-          winter={KIS_ON ? winterWear : undefined}
-          rain={YAGMUR_ON ? rainWear : undefined}
-          rainLayers={YAGMUR_ON && rainMounted}
-          eventHat={curEvent?.hat ?? null}
-          umbrella={SEMSIYE_ON ? umbVis : undefined}
-          umbOpen={SEMSIYE_ON ? umbOpen : undefined}
-          umbFlip={SEMSIYE_ON ? umbFlip : undefined}
+          // SATILIK KARAKTER: Mafya Babası'nda Amca'ya özgü kıyafet, çamur, özel gün şapkası ve kömür katmanları çizilmez.
+          mafya={mafya}
+          pajama={PIJAMA_ON && !mafya ? pajama : undefined}
+          snow={KIS_ON && !mafya ? snowAmt : undefined}
+          nose={KIS_ON && !mafya ? noseRed : undefined}
+          breath={KIS_ON && !mafya ? breath : undefined}
+          winter={KIS_ON && !mafya ? winterWear : undefined}
+          rain={YAGMUR_ON && !mafya ? rainWear : undefined}
+          rainLayers={YAGMUR_ON && rainMounted && !mafya}
+          eventHat={mafya ? null : curEvent?.hat ?? null}
+          umbrella={SEMSIYE_ON && !mafya ? umbVis : undefined}
+          umbOpen={SEMSIYE_ON && !mafya ? umbOpen : undefined}
+          umbFlip={SEMSIYE_ON && !mafya ? umbFlip : undefined}
           offsetX={PIJAMA_ON ? walkX : undefined}
           offsetY={PIJAMA_ON ? walkY : undefined}
           px={px}
@@ -5884,23 +5915,23 @@ export default function Game() {
           landPulse={FAZ2_SQUASH ? landPulse : undefined}
           halo={FAZ2_HALO}
           strain={OVERCHARGE ? overT : undefined}
-          dirty={SPLAT_ON ? dirty : undefined}
+          dirty={SPLAT_ON && !mafya ? dirty : undefined}
           tepki={BEDEN_ON ? tepki : undefined}
           tepkiP={BEDEN_ON ? tepkiP : undefined}
           ucusKol={HAREKET_ON && BEDEN_ON ? ucusKol : undefined}
           dalisKay={HAREKET_ON && BEDEN_ON ? dalisKay : undefined}
           dusus={DUSUS_ON ? dusus : undefined}
-          komur={BULUT_ON ? komur : undefined}
+          komur={BULUT_ON && !mafya ? komur : undefined}
           phase={phase}
           onLoadStart={() => markArtStarted("character")}
           onLoad={() => { poseLoads.current += 1; if (poseLoads.current >= CHARGE_POSES.length) markArtLoaded("character"); }}
           onError={failArt}
         />
-        {BULUT_ON && (
+        {BULUT_ON && !mafya && (
           <DikenKatman px={px} py={py} poseCharge={poseCharge} diken={diken} saat={bulutSaat} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL}
             feetCenterOffset={SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE} feetHalf={PH / 2} renk="#1c1512" komur={komur} tepki={BEDEN_ON ? tepki : undefined} />
         )}
-        {BULUT_ON && (
+        {BULUT_ON && !mafya && (
           <KomurYuz px={px} py={py} poseCharge={poseCharge} saat={bulutSaat} komur={komur} komurAt={komurAt} duman={duman} tepki={BEDEN_ON ? tepki : undefined}
             scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL} feetCenterOffset={SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE} feetHalf={PH / 2} />
         )}
@@ -6330,8 +6361,12 @@ export default function Game() {
 
       {/* Game Over — KARTPOSTAL (2026-11-16) */}
       {/* EDITOR-DUZELTME: düşüş geri bildirimi (yalnız yazı; kart bundan sonra gelir) */}
-      {TERLIK_FIRLAT_ON && terlik && gameOver && <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} />}
-      {TERLIK_FIRLAT_ON && terlik && gameOver && <TerlikCatlakIz key={`terlik-iz-${terlik.k}`} W={W} H={H} />}
+      {TERLIK_FIRLAT_ON && terlik && gameOver && (mafya
+        ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={MAFYA_KUTU} oran={1 / MAFYA_KUTU_ORAN} boy={84} silinir />
+        : <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} />)}
+      {/* MAFYA: adamlar camı siler -> kart arkasında çatlak izi kalmaz */}
+      {TERLIK_FIRLAT_ON && terlik && gameOver && mafya && <MafyaAdamlar key={`mafya-${terlik.k}`} W={W} H={H} />}
+      {TERLIK_FIRLAT_ON && terlik && gameOver && !mafya && <TerlikCatlakIz key={`terlik-iz-${terlik.k}`} W={W} H={H} />}
       {fallMsg && gameOver && (
         <Animated.View key={`dusus-${fallMsg.k}`} entering={FadeIn.duration(140)} exiting={FadeOut.duration(220)} pointerEvents="none"
           style={[styles.fallMsgWrap, { left: Math.max(12, Math.min(W - 192, fallMsg.x - 90)), top: H * 0.62 }]}>
@@ -6491,8 +6526,8 @@ export default function Game() {
             <View pointerEvents="none" style={[styles.pcSticker, styles.goSticker]}>
               {(() => {
                 const sev = goInfo.newRecord ? "rec" : score === 0 || score < best * 0.3 ? "low" : "mid";
-                if (!goYagmur) return (
-                  <CachedImage source={PC_STICKER[sev]} contentFit="fill"
+                if (!goYagmur || mafya) return (
+                  <CachedImage source={mafya ? MAFYA_ETIKET : PC_STICKER[sev]} contentFit="fill"
                     style={{ position: "absolute", width: 84, height: 84 * 1103 / 516, left: -7, top: -5 }} />
                 );
                 // EDITOR-DUZELTME: koşudaki yağmur kıyafeti (kasket + mont) ile aynı Amca; mevcut poz + kasket görselleri.
@@ -6525,7 +6560,7 @@ export default function Game() {
             newRecord={goInfo.newRecord}
             place={reachedLine(k)}
             photo={POSTCARDS_ON && k >= 1 && k <= POSTCARDS.length ? POSTCARDS[k - 1].source : PC_STAMP}
-            sticker={goInfo.newRecord ? PC_STICKER.rec : score === 0 || score < best * 0.3 ? PC_STICKER.low : PC_STICKER.mid}
+            sticker={mafya ? MAFYA_ETIKET : goInfo.newRecord ? PC_STICKER.rec : score === 0 || score < best * 0.3 ? PC_STICKER.low : PC_STICKER.mid}
             stamp={shownWeather && !shownWeather.test ? weatherStamp(shownWeather, TR_MONTHS_TITLE) : `${trNow.getUTCDate()} ${TR_MONTHS_TITLE[trNow.getUTCMonth()]}, İstanbul`}
             time={`${hh}:${mm}`}
             lakap={LAKAP_ON ? lakapText : null}
@@ -6643,6 +6678,13 @@ export default function Game() {
                       </Pressable>
                     )}
                   </View>
+                  {KARAKTER_ON && (GameCenter.gameCenterAvailable || MAFYA_TEST_ACIK) && (
+                    <Pressable testID="menu-karakter" onPress={() => setKarakterOpen(true)} hitSlop={6}
+                      style={({ pressed }) => [styles.linkRow, { alignSelf: "center", marginTop: 8 }, pressed && styles.playBtnPressed]}>
+                      <Ico name="person.crop.circle" size={20} color="#b5482c" />
+                      <Text style={[styles.goLink, { marginTop: 0, color: "#b5482c" }]}>{mafya ? "Karakter: Mafya Babası" : "Karakter değiştir"}</Text>
+                    </Pressable>
+                  )}
                   {CAY_ON && GameCenter.gameCenterAvailable && (
                     <Pressable testID="menu-cay" onPress={() => setCayOpen(true)} hitSlop={6}
                       style={({ pressed }) => [styles.linkRow, { alignSelf: "center", marginTop: 8 }, pressed && styles.playBtnPressed]}>
@@ -6916,6 +6958,7 @@ export default function Game() {
           </View>
         </View>
       )}
+      {KARAKTER_ON && karakterOpen && <KarakterKart styles={styles} secili={karakter} sahip={karakterSahip} onSec={setKarakter} onSahip={setKarakterSahip} onClose={() => setKarakterOpen(false)} />}
       {CAY_ON && cayOpen && <CayKart styles={styles} owned={cayOwned} onOwned={setCayOwned} onClose={() => setCayOpen(false)} />}
       {MAHALLE_ON && catBook && (
         <View style={styles.albumOverlay} testID="cat-book">
