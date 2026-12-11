@@ -4284,3 +4284,9 @@ Not: ilk denemeler internet kesintisi ve Xcode hesap girişinin düşmesiyle ba�
 ## TESTFLIGHT-34-ARKADASLAR — 2026-12-11
 Kullanıcı: "Evet, ekle". App Store Connect oturumu düşmüştü, kullanıcı panelde giriş yaptı. Build 1.0.0 (34) Arkadaşlar grubuna eklendi. Türkçe test notu: iksir (kırmızı daraltır, mavi genişletir) ve takılma azaltımı; renk seçmenin kolaylığı ile akıcılığın denenmesi istendi. "Automatically notify testers" açık.
 Doğrulama: TestFlight iOS Builds sayfasında 1.0.0 (34) durumu "Testing", gruplar Ekip + Arkadaşlar. Cihazda henüz denenmedi.
+
+## TESTFLIGHT-35 — 2026-12-11
+Kullanıcı: "Evet, aç ve yükle" (bulutları testçilere aç, build 35, Arkadaşlar grubuna ekle).
+CHANGED: `src/game/BulutYildirim.tsx` BULUT_ON varsayılan açık (`EXPO_PUBLIC_BULUT !== "0"`); bulut, şimşek, kömür Amca normal pakette. OTO/ATLA/PERF yine yalnız ortam değişkeniyle. ios/ CURRENT_PROJECT_VERSION 35, Info.plist 35 (ios/ izlenmiyor).
+EVIDENCE: arşiv ~/Library/Developer/Xcode/Archives/byzantion-35.xcarchive (CFBundleVersion 35), .app içinde 8 komur-0*.png; derleme anında EXPO_PUBLIC_BULUT/PERF/BULUT_OTO/BULUT_ATLA tanımsız; "Uploaded frontend", EXPORT SUCCEEDED.
+OPEN_ISSUES: Bu paket telefonda denenmedi. Bulut özelliği yalnız kullanıcının telefonunda denenmişti; testçilerde ilk kez.

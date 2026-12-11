@@ -8,7 +8,9 @@ import React from "react";
 import { View, StyleSheet } from "react-native";
 import Animated, { useAnimatedStyle, useDerivedValue, type SharedValue } from "react-native-reanimated";
 
-export const BULUT_ON = process.env.EXPO_PUBLIC_BULUT === "1";
+// 2026-12-11 kullanıcı: "Evet, aç ve yükle" -> bulut, şimşek ve kömür Amca normal sürümde (TestFlight 35) açık.
+// Kapatmak için paket EXPO_PUBLIC_BULUT=0 ile üretilir.
+export const BULUT_ON = process.env.EXPO_PUBLIC_BULUT !== "0";
 /** Kanıt kaydı otomatik pilotu (yalnız simülatör). BULUT kapalıysa hiçbir zaman açılmaz. */
 export const BULUT_OTO = BULUT_ON && process.env.EXPO_PUBLIC_BULUT_OTO === "1";
 
