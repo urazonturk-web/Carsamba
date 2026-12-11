@@ -4311,7 +4311,7 @@ Kullanıcı: Instagram ve Facebook'ta kaydettiği eklenti, repo ve ajan videolar
 - Kurulanlar: `frontend/CLAUDE.md` (Garry Tan kuralları, kendi sözlerimizle), Ponytail 5.3.3 eklentisi (yerel kapsam, kaynağı okundu, webhook boş), mirroir-mcp 0.55.0 (yerel kapsam, sürüm sabit, `claude mcp get` sonucu Connected).
 ### OPEN_ISSUES
 - Instagram 210 kayıt sonradan incelendi (açıklamalar okundu). Yeni adaylar: App Store ret kontrolü skill'i, Superpowers. Onay bekliyor.
-- App Store kontrolü: iki repo okundu, `ilan-uzan/app-store-preflight` seçildi (tek ağ çağrısı Apple kurallar sayfası, kurulum betiği yok, Expo destekli). Kopyalama izin denetimine takıldı, kurulmadı. Superpowers kullanıcı isteğiyle kurulmadı.
+- App Store kontrolü: iki repo okundu, `ilan-uzan/app-store-preflight` seçildi (tek ağ çağrısı Apple kurallar sayfası, kurulum betiği yok, Expo destekli). İlk kopyalama izin denetimine takıldı. Kullanıcının doğrudan onayıyla ("Evet, kur") `frontend/.claude/skills/app-store-preflight` altına kuruldu (kaynak commit 03296c380690). Projede henüz çalıştırılmadı. Superpowers kullanıcı isteğiyle kurulmadı.
 - mirroir gerçek iPhone'da denenmedi; macOS izinlerini kullanıcı verecek.
 
 ## KARAKTER-SATIS-2026-12-11 — 3. tur (daha absürt, satın alınır)
