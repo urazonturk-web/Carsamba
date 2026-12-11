@@ -2453,3 +2453,4 @@ TESLIM_HAZIR: HEDIYE-ALISVERIS-2026-12-11 — alışveriş şartlı hediye öner
 TESLIM_HAZIR: TAKILMA-BANT — erken kule bantları ve rakip etiketi oyunu yeniden çizdirmiyor; kanıt ai_review_evidence/TAKILMA-2026-12-10/olcum8-bant-sonrasi.json, sim-bantlar-depo.png; kullanıcı denemesi bekleniyor.
 TESLIM_HAZIR: IKSIR — zar yerine yanıp sönen kırmızı/mavi iksir (kırmızı daraltır, mavi genişletir); kanıt ai_review_evidence/IKSIR-KIVILCIM-2026-12-11/; telefonda deneme bekleniyor.
 TESLIM_HAZIR: IKSIR-TELEFON — iksir telefonda doğrulandı (kırmızı daraltır, mavi genişletir), oyun içi takılma yok; kanıt ai_review_evidence/TAKILMA-2026-12-10/olcum10-iksir-telefon.json.
+TESLIM_HAZIR: TESTFLIGHT-34 — build 34 TestFlight'a yüklendi (takılma düzeltmeleri + iksir; bulut kapalı); Arkadaşlar grubuna ekleme kullanıcı kararı bekliyor.

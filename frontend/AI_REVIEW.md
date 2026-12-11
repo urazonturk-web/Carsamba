@@ -4275,3 +4275,8 @@ Kullanıcı: "ikisi de iyi ama sen tekrar kontrol et".
 - Oyun içi: UI kare düşüşü 0; 50 ms'yi aşan JS boşluğu 2; ≥20 ms Game çizimi 0. İksir alımı anında takılma yok. Önceki ölçümdeki 4 düşüş tekrar etmedi.
 ### OPEN_ISSUES
 - 5 alımın 4'ü kırmızı: tek oyuncu, küçük örnek; yanıp sönme süresi (600 ms) zorluk açısından izlenmeli.
+
+## TESTFLIGHT-34 — 2026-12-11
+Kullanıcı: "testflight'a yükle". 1.0.0 (34) arşivlendi (~/Library/Developer/Xcode/Archives/byzantion-34.xcarchive, CFBundleVersion 34) ve App Store Connect'e yüklendi ("Uploaded frontend", EXPORT SUCCEEDED; Apple işliyor).
+İçerik: build 33'e ek olarak takılma düzeltmeleri (skor, zar, şimşek, bant ve rakip etiketi depoları; pil sorgusu) ve zar yerine yanıp sönen kırmızı/mavi iksir. EXPO_PUBLIC_BULUT / PERF / BULUT_OTO derleme anında tanımsızdı: bulut, şimşek, kömür Amca ve ölçer pakette kapalı. Test bayrakları kapalı (FENER_TEST, REHBER_OTO, DUKKAN_TEST, OYUN_SONU_TEST false; TEST_START_TOWER 0). .app içinde iksir-kirmizi.png ve iksir-mavi.png var.
+Not: ilk denemeler internet kesintisi ve Xcode hesap girişinin düşmesiyle başarısız oldu; kullanıcı Xcode'da yeniden giriş yaptı. ios/ izlenmiyor (CURRENT_PROJECT_VERSION 34, Info.plist 34). Arkadaşlar grubuna ekleme kullanıcı onayı bekliyor. Bu paket telefonda denenmedi.
