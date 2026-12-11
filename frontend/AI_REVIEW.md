@@ -4312,3 +4312,8 @@ Kullanıcı: Instagram ve Facebook'ta kaydettiği eklenti, repo ve ajan videolar
 ### OPEN_ISSUES
 - Instagram 210 kayıt sonradan incelendi (açıklamalar okundu). Yeni adaylar: App Store ret kontrolü skill'i, Superpowers. Onay bekliyor.
 - mirroir gerçek iPhone'da denenmedi; macOS izinlerini kullanıcı verecek.
+
+## KARAKTER-SATIS-2026-12-11 — 3. tur (daha absürt, satın alınır)
+- Kullanıcı 2. tur listesine: "daha absürt komik şeyler bekliyorum", "insanların almak isteyeceği".
+- Kanıt: `ai_review_evidence/KARAKTER-SATIS-2026-12-11/claude-ham-2.md`, `codex-soru-2.md`, `codex-2.log` (Kıvılcım, 30 fikir, tek çağrı), `SENTEZ.md` 3. tur bölümü.
+- Kısa liste: Gaz, Sudan Korkan Deniz, Kaçak Bıyık, Kira, Muz Kabuğu. Öneri Gaz. Kullanıcı seçimi bekleniyor; kod değişmedi.

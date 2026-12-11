@@ -55,3 +55,60 @@ Yedekler:
 
 ## Öneri
 Vampirle başlanmalı. İki editör ayrı ayrı onu seçti; ~70 px'te bile tanınıyor ve çatıda olmasının kendi gerekçesi var. Çizim ve kod, kullanıcı seçim yaptıktan sonra konuşulur. Kıvılcım ile görsel üretimi ayrıca onay ister.
+
+---
+
+# 3. tur — daha absürt ve satın alınır
+
+Kullanıcının 2. tur listesine tepkisi:
+- "daha absürt komik şeyler bekliyorum"
+- "insanların almak isteyeceği"
+
+Kaynaklar:
+- Claude: `claude-ham-2.md`, 12 fikir.
+- Kıvılcım: `codex-soru-2.md`, `codex-2.log`; 30 fikir, tek çağrı. Kıvılcım'a giden soru kullanıcının "almak isteyeceği" notundan önce gönderildi; satın alma ölçütünü elemede Claude uyguladı.
+
+Yeni eleme ölçütleri:
+- Saçma bir önerme ciddi yüzle sonuna kadar uygulanmalı.
+- Tek karede komik görünmeli.
+- İnsan "ben bunu oynamak istiyorum" demeli.
+
+Satın aldıran üç şey bulduk:
+- Oyunun kendi simgesi (gaz, bıyık).
+- Herkesin derdi (kira).
+- Arkadaşa gösterilecek tek görüntü.
+
+Kıvılcım'ın soyut fikirleri (İade Fişi, Yarım Kalmış Bayılma, Dipnot, Pazartesi) çok absürt ama ~70 px'te okunmuyor ve "sahip olma" isteği zayıf. Bu yüzden yedekte kaldılar.
+
+## Kısa liste (5)
+
+1. **Gaz** (Claude)
+   - Önerme: Bu sefer oyuncu gazın kendisi; her zıplamada arkasından küçük bir Amca püskürüyor.
+   - Düşüş: Gaz dağılır, ekrana minik Amca çarpar.
+   - Replik: "Ortam havalandırıldı." / "Sorumlu bulunamadı."
+2. **Sudan Korkan Deniz** (Kıvılcım)
+   - Önerme: Bir dalga iki kuru ayakla İstanbul'u suya basmadan geçmeye çalışıyor.
+   - Düşüş: Altta küçük bir su birikintisi görür, ayaklarını karnına çekip tepetaklak çakılır, sonra tabanlarını tek tek yoklar.
+   - Replik: "Deniz sudan çıkarıldı." / "Ayaklar kuru."
+3. **Kaçak Bıyık** (Claude)
+   - Önerme: Bıyık Amca'yı terk edip solo kariyere başlamış; tırtıl gibi kıvrılıp fırlıyor.
+   - Düşüş: Ekrana yapışır, cam bıyıklı kalır.
+   - Replik: "Solo kariyerde ilk düşüş." / "Amca hâlâ haber bekliyor."
+4. **Kira** (Claude)
+   - Önerme: Hiç düşmeyen kira.
+   - Düşüş: Iskalayınca düşmeyi reddeder, ekranın tepesine yapışır, üstündeki rakam artmaya devam eder.
+   - Replik: "Kira düşmedi. Sen düştün." / "Yeni dönem: yüzde kırk artış."
+5. **Muz Kabuğu** (Kıvılcım ham listesinden)
+   - Önerme: Herkesi düşürmekten sıkılmış; bir kez de kendisi kaymak için ayakkabı almış.
+   - Düşüş: Ayakkabı ekrana çarpar, kabuk kayar.
+   - Replik: "Hayatında ilk kez kaydı. Beğendi." / "Ayakkabı iade edildi."
+
+Yedekler:
+- Terlik: oyuncu terlik, ıskalayınca ekrana Amca çarpar.
+- Kendi İçine Kargo.
+- İade Fişi.
+- Yarım Kalmış Bayılma.
+- Kırılmaz Cam.
+
+## Öneri
+Gaz ile başlanmalı. Oyunun omurgasındaki şakayı tersine çeviriyor, oyunu seven herkes tanıyor ve videosu kendi kendini anlatıyor. İkinci sıra Kira: Türkiye'de paylaşılma şansı en yüksek olan.

@@ -1,0 +1,514 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0-alpha.4.1
+--------
+workdir: /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a26629-fb17-7891-b626-3397ec24d7dd
+--------
+user
+# Byzantion — satılık karakterler, 3. tur: ÇOK DAHA ABSÜRT (2026-12-11)
+
+Bağımsız editörsün. Türkçe, kısa yaz.
+
+## Oyun
+- iPhone, tek dokunuş: basılı tut, bırak, zıpla. Bıyıklı huysuz Amca İstanbul çatılarında kuleden kuleye zıplar. Her zıplamada GAZ çıkarır. Iskalarsa düşer, ekrana TERLİK çarpar, cam çatlar.
+- Yetişkin, absürt, kuru ve ciddi yüzlü mizah. Sunucu yok. Karakterler kalıcı IAP; avantaj vermez (fizik aynı; görünüş, ses, zıplama izi, düşüş anı, sonuç repliği değişir).
+
+## Kullanıcının tepkisi
+1. tur (kapıcı, vapur kaptanı, teyze, muhtar, taksici, martı, hayalet, "kostüm+ses+düşen eşya" şablonu): "çok kötü".
+2. tur kısa listesi: Vampir (davetsiz kapıdan giremez, çatıdan girer), Tek Paltoda Üç Fare, Uçamayan Süper Kahraman (fıtık kemeri), Pandomimci (görünmez merdiveni söküldü), Kablolu Cadı (elektrikli süpürge, kablo uzar).
+Tepki: "DAHA ABSÜRT KOMİK ŞEYLER BEKLİYORUM." Yani bunlar fazla makul, fazla tanıdık; tanınan tip + küçük espri yetmiyor.
+
+## Kullanıcının SEVDİĞİ absürtlük ölçüsü (onaylı örnek)
+"Boşluğa Taşınma": Amca düşünce takım elbiseli emlakçı düştüğü boşluğu "eşyalı daire" diye kiraya verir. Ölçü şeridini sallar, boşluğa sandalye sürer, sandalye kaybolur, 4 saniye sessizlik, uzaktan "güm". İlan: "Kiralık boşluk. Manzara: aşağı. Aidat dahil. Zemin hariç." Sonuç ekranı örnekleri: "Düştün ama bunu emeklilik olarak duyurmaya karar verdin." Yani: saçma bir önerme, ciddi yüzle ve sonuna kadar uygulanıyor; oyuncu "bunu kim düşündü" diye gülüp ekran görüntüsü alıyor.
+
+## Kurallar
+- Karakter insan olmak zorunda değil: eşya, kavram, beden parçası, yiyecek, belge, kurum, hayvan, doğa olayı olabilir. Ama zıplayan bir "karakter" olarak okunmalı ve ~70 px'te seçilmeli.
+- Her birinin TEK CÜMLELİK, yabancıya söyleyince güldüren bir önermesi olmalı. Önerme oyunda (zıplama, düşüş, sonuç ekranı) sonuna kadar uygulanmalı.
+- Gerçek kişi, marka, telifli karakter, dini figür/ünlem yok. Tatlı/çocuksu/nostaljik ton yok.
+- Yukarıdaki iki turdaki hiçbir fikri ve kılık değiştirmiş hâlini tekrar etme.
+
+## İste
+1. 30 ham fikir, her biri tek satır.
+2. En absürt ve en komik 5: ad, önerme, zıplama izi (gazın karşılığı), düşüş anı (terliğin karşılığı; Boşluğa Taşınma gibi küçük bir sahne olabilir), iki sonuç ekranı repliği (kısa, düz, kuru).
+3. Hangisiyle başlanmalı, tek cümle.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Önce Carsamba notlarında bu turu etkileyen bir karar var mı diye bakıyorum. İlk beşi seçerken düşüş sahnesinin, karakteri ilk kez gören birine de tek başına komik gelmesini arayacağım.
+exec
+/bin/zsh -lc "pwd && rg --files --hidden -g 'AGENTS.md' -g '"'!node_modules'"' -g '"'!.git'"' . && true" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+ exited 1 in 0ms:
+/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+
+exec
+/bin/zsh -lc "rg -ni 'karakter.satış|satılık karakter|boşluğa taşınma|kozmetik|three mice|pandomim|IAP|oyun ekonomisi' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+ succeeded in 0ms:
+1516:- tekrar oynanabilirlik, kedi, Jeton, kozmetik, seviye, oyun ekonomisi, gelir modeli
+
+exec
+/bin/zsh -lc 'for path in ../../AGENTS.md ../AGENTS.md ./AGENTS.md; do if test -f "$path"; then sed -n '"'1,180p' \""'$path"; fi; done' in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "nl -ba /Users/bekirurazonturk/.codex/memories/MEMORY.md | sed -n '1498,1536p'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+ succeeded in 0ms:
+  1498	- extensions/skysight/resources/2026-11-29T12-00-00-HaGe-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-29T12-00-00-HaGe-6h-memory-summary.md, updated_at=2026-11-29T18:00:00+00:00, race builds and test arc) [skysight memory]
+  1499	- extensions/skysight/resources/2026-11-29T12-30-00-vJXT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-29T12-30-00-vJXT-10min-memory-summary.md, updated_at=2026-11-29T12:30:00+00:00, work resumed; simulator and delivery pending) [skysight memory]
+  1500	- extensions/skysight/resources/2026-11-29T11-10-00-hURE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-29T11-10-00-hURE-10min-memory-summary.md, updated_at=2026-11-29T11:10:00+00:00, revised fallback and reported push) [skysight memory]
+  1501	 
+  1502	### keywords
+  1503	
+  1504	- canlı kule yarışı, 25. kule, Game Center, arkadaş daveti, rastgele eşleşme, 24318b9, GAME_STUDIO.md, tek kişilik oyun
+  1505	
+  1506	## Task 2: Cat replayability and game economy exploration
+  1507	
+  1508	### rollout_summary_files
+  1509	
+  1510	- extensions/skysight/resources/2026-11-29T08-40-00-gkip-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-29T08-40-00-gkip-10min-memory-summary.md, updated_at=2026-11-29T08:40:00+00:00, planning tools requested) [skysight memory]
+  1511	- extensions/skysight/resources/2026-11-29T08-10-00-cJqE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-29T08-10-00-cJqE-10min-memory-summary.md, updated_at=2026-11-29T08:10:00+00:00, economy exploration) [skysight memory]
+  1512	- extensions/skysight/resources/2026-11-29T08-00-00-CTjs-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-11-29T08-00-00-CTjs-10min-memory-summary.md, updated_at=2026-11-29T08:00:00+00:00, replayability brief) [skysight memory]
+  1513	
+  1514	### keywords
+  1515	
+  1516	- tekrar oynanabilirlik, kedi, Jeton, kozmetik, seviye, oyun ekonomisi, gelir modeli
+  1517	
+  1518	## User preferences
+  1519	
+  1520	- The user clarified classic games were examples they could play without boredom and asked how the cat could make the current game more fun and replayable. They wanted to explore earned currency, cosmetic unlocks and sales, level-linked purchases and visible multiplayer progress; these are exploration requests, not implemented decisions. [Task 2] [skysight memory]
+  1521	
+  1522	## Reusable knowledge
+  1523	
+  1524	- The user chose first to tower 25 as winner and discussed friend invitation or random matching; the reported rule puts a falling player one tower behind the last player. A later decision cancels online play and returns to single-player if no opponent is found within 20–30 seconds, superseding the ghost-race fallback. Claude reported GAME_STUDIO.md pushed as `24318b9`; verify current design and remote. [Task 1] [skysight memory]
+  1525	- Build 9 crashed on one phone at the 25th tower; Game Center reconnect during match closure was a hypothesis, not a verified cause. Claude reported Build 10 had a fix; Build 11 removed cat and score display from live race, added six opponent jump frames and a short fade on respawn. Build 11 reached TestFlight Arkadaşlar Testing; two-phone validation of crash, jump, respawn and cat absence remained pending. [Task 1] [skysight memory]
+  1526	- The user kept the 25-tower target and current fall respawn to avoid making the race easier, and chose to retain skull, darkness, durak and +4 labels. Claude reported these decisions recorded in GAME_STUDIO.md and pushed; verify current code and remote. [Task 1] [skysight memory]
+  1527	
+  1528	## Failures and how to do differently
+  1529	
+  1530	- GitHub Desktop showed a disconnected remote; a later successful push was reported in Claude, not independently verified. Check the actual remote. [Task 1] [skysight memory]
+  1531	
+  1532	# Task Group: Carsamba Peşimdeki Kedi and Tuttum rescue
+  1533	
+  1534	scope: Cat follow animation, rescue phone feedback and subsequent cat-centered game ideas.
+  1535	applies_to: cwd=/Users/bekirurazonturk/Documents/GitHub/Carsamba/frontend; reuse_rule=observed reported game state on 2026-11-28; verify current checkout, device and decisions before continuing.
+  1536	
+
+exec
+/bin/zsh -lc "git status --short -- . && rg --files --hidden -g '"'!.git'"' ." in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+ succeeded in 2562ms:
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: error: couldn't create cache file '/tmp/xcrun_db-yKHa1reR' (errno=Operation not permitted)
+2026-12-11 20:32:55.313 xcodebuild[28604:560945]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-11 20:32:55.549 xcodebuild[28604:560940] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: error: couldn't create cache file '/tmp/xcrun_db-qZyFUvld' (errno=Operation not permitted)
+2026-12-11 20:32:56.101 xcodebuild[28615:561015]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-11 20:32:56.225 xcodebuild[28615:561013] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+?? codex-2.log
+?? codex-soru-2.md
+./claude-ham.md
+./codex-soru-2.md
+./SENTEZ.md
+./codex-2.log
+./codex-1.log
+./codex-soru.md
+
+codex
+Önceki fikirlerle çakışmayı kontrol etmek için Carsamba Studio çalışma yönergesine ve dosya başlıklarına bakıyorum. Üçüncü tur önerilerini bağımsız hazırlayacağım.
+exec
+/bin/zsh -lc "sed -n '1,200p' /Users/bekirurazonturk/Projeler/Carsamba/frontend/.claude/skills/carsamba-studio/SKILL.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+ succeeded in 0ms:
+---
+name: carsamba-studio
+description: Carsamba oyununda çalışma düzenini standardize eder — hangi görevin hangi "atölye"ye ait olduğunu, karar/kanıt kayıtlarının nereye yazılacağını ve hangi sınırların değiştirilemeyeceğini belirler. GORSEL-*, DIYALOG-*, GAME_STUDIO.md, AI_REVIEW.md ile ilgili herhangi bir Carsamba görevine başlarken, ya da hangi atölyenin sorumlu olduğu belirsizse kullan.
+---
+
+# Carsamba Studio — çalışma düzeni
+
+Bu beceri **genel bir agent paketi değildir**; yalnızca bu proje (Carsamba) için rol/kayıt/sınır tanımlarını tek yerde toplar. Yeni bir kod, asset veya davranış üretmez — mevcut çalışma biçimini standardize eder.
+
+## Dört atölye
+
+- **Atölye** — kod ve entegrasyon (fizik, oynanış, UI, asset'lerin koda bağlanması). Ana geliştirici rolü budur.
+- **Görsel** — asset üretimi (sprite, arka plan, çevre elemanları). Asset'i üretmez, üretilmiş asset'i teslim alıp **entegre eder**.
+- **Diyalog** — metin/yazı (oyun içi replikler, bildirimler, kopya metni). `src/game/copy.ts` gibi merkezi sabitlere yazılır.
+- **Antigravity** — salt-okunur QA/tanı. Kod değiştirmez; yalnız okur, ölçer, teşhis eder (örn. koordinat/render zinciri incelemesi). Bulgusu bir sonraki adımı belirler, kendisi düzeltme yapmaz.
+
+Bir görev hangi atölyeye aitse yalnız onun sınırları içinde kal; diğer atölyelerin açık görevlerine, dosyalarına veya kararlarına müdahale etme.
+
+## İki kayıt dosyası, iki farklı amaç
+
+- **`GAME_STUDIO.md`** — karar ve kapsam kaydı: hangi görsel/diyalog/tasarım kararı alındı, hangi aşamadayız, sıradaki teslim ne. `TESLIM_HAZIR:` satırları buraya yazılır (bkz. aşağıdaki kural).
+- **`AI_REVIEW.md`** — teknik kanıt kaydı: ölçüm, kod değişikliği, test sonucu, açık risk. Fizik/matematik incelemeleri için ayrıca `physics-evidence` becerisindeki yöntemi kullan (gerçek kodu çalıştır, gözlem/ölçüm/varsayım/simülasyon ayrımını koru).
+
+İkisini karıştırma: bir karar `AI_REVIEW.md`'ye, bir ölçüm/kanıt `GAME_STUDIO.md`'ye yazılmaz.
+
+## TESLIM_HAZIR satırı
+
+Bir iş **gerçekten bittiğinde** (ara ilerleme değil), `GAME_STUDIO.md`'nin SONUNA tek satır ekle:
+
+```
+TESLIM_HAZIR: <görev kimliği> — <teslimin kısa adı ve dosya/rapor konumu>; <bekleyen kullanıcı kararı varsa belirt>.
+```
+
+Bu satır koordinasyon tarafının otomatik bildirim alması içindir.
+
+## Platform sırası
+
+Doğrulama ve kabul her zaman **önce iPhone, sonra Android** sırasıyla ilerler. Android henüz doğrulanmamışsa bunu açıkça "doğrulanmadı" diye belirt; iPhone sonucunu Android için de geçerliymiş gibi sunma.
+
+## Asset entegrasyonu kuralı
+
+Kullanıcı kabulü olmadan hiçbir asset seti **aktif** (gerçek render ağacına bağlı) hale getirilmez. Kullanıcı bir set için "kabul edildi" demeden onu placeholder olarak bile oyuna bağlama; mimariyi/planı hazırlamak serbesttir, asset'i bağlamak değildir.
+
+## Arka plan mevsim kuralı (kullanıcı, 2026-11-17 ve 2026-12-06)
+
+Arka plan (uzak manzara, şerit, siluet) ekleyen ya da değiştiren her iş, aynı teslimde **kar, kış (karsız), sonbahar ve yağmur** sürümlerini de içerir. Görsel onayı istenirken bu 4 sürüm birlikte sorulur. Sürümleri hazır olmayan bir arka plan oyuna bağlanmaz. "Hava çeşitlemeleri bu manzarada yok" diye not düşüp geçmek kabul değildir: kolonlar, amca ve mahalle mevsime göre değişirken arka planın yaz renginde kalması tutarsızlıktır.
+
+## Asset teslim raporu zorunlu alanları
+
+Bir asset entegre edildiğinde `AI_REVIEW.md` girdisinde şu dört alan bulunmalı:
+1. **Dosya** — hangi PNG/kaynak, nereden kopyalandı, nereye konuldu.
+2. **Ölçü/pivot** — piksel ölçüleri, pivot/ankor noktası, hangi yöntemle (alpha taraması, JSON) belirlendiği.
+3. **Katman** — z-sırası, hangi bileşenin neyin önünde/arkasında çizildiği, karışım/geçiş yöntemi.
+4. **Risk** — bilinen sınırlama, cihazda doğrulanmamış nokta, olası yan etki.
+
+## Değişmeyen çekirdek (yeni kanıt olmadan)
+
+Şunlar bir görevin doğal kapsamı içinde bile **varsayılan olarak değişmez**; değiştirmek için ayrı, açık kullanıcı onayı ve yeni kanıt/ölçüm gerekir:
+- fizik sabitleri ve formülleri (`src/game/config.ts`, `jump.ts`, `landing.ts`)
+- collision / `footSoles`
+- procedural course üretimi (`procedural-course.ts`, `reference-course.ts`)
+- camera
+- charge → jump → landing matematiği (charge okuma, launch power hesabı, iniş tespiti)
+
+Bir görev bu dosyalardan birine dokunmayı gerektiriyor gibi görünüyorsa, önce durup kullanıcıya sor.
+
+## GORSEL-009 zorunlu kısıtları
+
+GORSEL-009 (veya onu genişleten bir görev) kapsamında:
+- Paralaks katmanları **ayrı PNG dosyaları** olarak gelir/entegre edilir (tek düzleştirilmiş görsel değil).
+- Kolon üstü **düz ve okunaklı** olmalı (karakterin iniş yaptığı yüzey net seçilebilir olmalı).
+- Kediler (veya benzer dekoratif hareketli öğeler) **çarpışma/iniş yolundan uzak** konumlandırılmalı; footSoles/iniş tespiti alanına görsel olarak bile girmemeli.
+
+## Commit/push/deploy
+
+**Commit ve push (GitHub):** kullanıcı talimatı (2026-11-23): "githubda bunun gibi işlemleri yapmak için benden onay bekleme". Doğrulanmış bir iş bitince onay beklemeden commit + push yapılır (push: GitHub Desktop; `git ls-remote origin main` ile doğrula) ve sonuç bildirilir. Yine de önce sorulur: force-push, push edilmiş geçmişi yeniden yazma, dal/etiket silme, gizli bilgi içeren dosyalar, büyük ham/üçüncü taraf içerik.
+
+**Deploy (TestFlight/App Store), para ve hesap işlemleri:** yalnızca kullanıcının o an açıkça istediği durumda; bir önceki onay sonrakine geçmez.
+
+exec
+/bin/zsh -lc "rg -n '"'^#{1,4} '"' SENTEZ.md claude-ham.md codex-soru.md codex-soru-2.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+ succeeded in 0ms:
+SENTEZ.md:1:# KARAKTER-SATIS — satılık yeni karakterler, 2. tur (2026-12-11)
+SENTEZ.md:22:## Kısa liste (5)
+SENTEZ.md:56:## Öneri
+codex-soru.md:1:# Byzantion — satılık yeni oynanabilir karakterler, bağımsız fikir turu (2026-12-11)
+codex-soru.md:5:## Oyun
+codex-soru.md:11:## Kullanıcının isteği
+codex-soru.md:15:## Kullanıcının REDDETTİKLERİ (bunları ve kılık değiştirmiş hâllerini önerme)
+codex-soru.md:19:## Kurallar
+codex-soru.md:24:## İste
+claude-ham.md:1:# Claude — ham liste (Kıvılcım'ın listesini görmeden)
+codex-soru-2.md:1:# Byzantion — satılık karakterler, 3. tur: ÇOK DAHA ABSÜRT (2026-12-11)
+codex-soru-2.md:5:## Oyun
+codex-soru-2.md:9:## Kullanıcının tepkisi
+codex-soru-2.md:14:## Kullanıcının SEVDİĞİ absürtlük ölçüsü (onaylı örnek)
+codex-soru-2.md:17:## Kurallar
+codex-soru-2.md:23:## İste
+
+exec
+/bin/zsh -lc "rg -n -m 20 '"'^[[:space:]]*[0-9]{1,2}[.)] '"' codex-1.log" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+ succeeded in 0ms:
+38:1. Önce 25 ham fikir: her biri tek satır (karakter + şakası).
+39:2. Sonra en iyi 5'i seç. Her biri için: ad, tek cümle şaka, zıplama izi (gazın karşılığı), düşüş anı (terliğin karşılığı), bir sonuç ekranı repliği (kuru, ciddi yüzlü), neden para verilir.
+40:3. En sonda: hangi 1 tanesiyle başlanmalı ve neden (2 cümle).
+98:1. **Vampir** — Kapıdan girmek için davet gerektiğinden apartmanlara çatıdan uğramayı usule uygun sayıyor.
+99:2. **Tek Paltoda Üç Fare** — Çatılarda tek kişi gibi dolaşıyorlar çünkü üçünden yalnızca biri düşme riskini kabul etti.
+100:3. **Ahtapot** — Düşerken korkuluğu tutma işini sekiz kolu da birbirine devrediyor.
+101:4. **Çamaşır Makinesi** — İçindeki tek çorabı dengeleyemediği için her sıkmada bir sonraki çatıya sekiyor.
+102:5. **Pandomimci** — Görünmez merdivenini görünmez belediye sökünce işe çatılardan gitmeye başladı.
+103:6. **Mumya** — Kendi sargısına her basışını planlı kalkış sayıyor.
+104:7. **İskelet** — Asansör onu boş sefer saydığı için evine çatıdan çıkıyor.
+105:8. **Kurtadam** — Kira sözleşmesi insan adına olduğu için dolunayda eve çatıdan giriyor.
+106:9. **Balon Balığı** — Yükseklikten korkup şiştikçe daha yükseğe çıkıyor.
+107:10. **Devekuşu** — İstanbul’da başını gömecek bir avuç toprak bulmak için her çatıya kafasını vuruyor.
+108:11. **T-Rex** — Her inişini alkışlamak istiyor ama elleri birbirine yetişmiyor.
+109:12. **Dalgıç** — Derinlik göstergesi bozulduğundan çatıları batık ilan edip üstlerine atlıyor.
+110:13. **Astronot** — Yere her çakılışını Dünya’yla başarılı ilk temas diye raporluyor.
+111:14. **Canlı Matruşka** — İçindeki kiracıları çıkarmak için her inişi tahliye işlemi sayıyor.
+112:15. **Kavanozdaki Beyin** — Bedeni istifa edince işe kavanozuyla gitmeye başladı.
+113:16. **Boksör** — Her düşüşte zeminin bel altı vurduğunu iddia ediyor.
+114:17. **Flamingo** — İkinci ayağını yere basmayı fazla mesai sayıyor.
+
+exec
+/bin/zsh -lc "sed -n '1,100p' SENTEZ.md && sed -n '1,90p' claude-ham.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+ succeeded in 0ms:
+# KARAKTER-SATIS — satılık yeni karakterler, 2. tur (2026-12-11)
+
+Kullanıcı: "Satılacak yeni karakterler üretelim, mesela süpürgesine binen cadı gibi." İlk liste "çok kötü" bulundu. Kusurları:
+- Mahalle klişesiydi: vapur kaptanı, teyze, kapıcı, muhtar, martı, taksici.
+- Hepsi aynı kalıptaydı: kostüm + ses + düşen eşya.
+- Hiçbirinin kendi şakası yoktu.
+
+Cadı örneğinde sevilen şey: **karakterin kendisi**, yani tanınan, güçlü bir tip.
+
+Yöntem:
+- Claude (`claude-ham.md`, 18 fikir) ve Kıvılcım (`codex-soru.md`, `codex-1.log`, 25 fikir; gpt-6.2-sol / high, tek çağrı) birbirinin listesini görmeden yazdı.
+- Eleme ölçütleri:
+  - tanınan bir tip olmalı;
+  - tek cümlelik bir şakası olmalı;
+  - zıplama izi ve düşüşü karakterin kendisinden çıkmalı;
+  - ~70 px'te tanınmalı;
+  - daha önce reddedilen bir şeye benzememeli;
+  - dini figür, telifli karakter, gerçek marka olmamalı.
+
+Kural: Hiçbir karakter avantaj vermez. Fizik ve çarpışma aynı kalır; değişen görünüş, ses, zıplama izi, düşüş anı ve sonuç repliğidir. Satış kalıcı IAP ile yapılır ve geri yüklenebilir.
+
+## Kısa liste (5)
+
+1. **Vampir** (iki editör ayrı ayrı 1 numara seçti)
+   - Şaka: Davet edilmeden kapıdan giremediği için apartmanlara çatıdan girmeyi usule uygun sayıyor.
+   - Zıplama izi: Havada iki diş deliği açılıp kapanır.
+   - Düşüş: Pelerin ekranı perde gibi kapatır.
+   - Replik: "Kapıyı kullanmadığım tutanağa geçsin."
+2. **Tek Paltoda Üç Fare** (Kıvılcım)
+   - Şaka: Tek kişi gibi dolaşıyorlar çünkü üçünden yalnız biri düşme riskini kabul etti.
+   - Zıplama izi: Paltonun altından çıkan üç kuyruk havada düğümlenir.
+   - Düşüş: Palto söner, üç fare ekranın üç köşesine tutunup birbirini işaret eder.
+   - Replik: "Kalkış oybirliğiyle, iniş bireysel kararla gerçekleşti."
+3. **Uçamayan Süper Kahraman** (Claude)
+   - Şaka: Uçma gücünü yıllar önce kaybetti ama pelerini hâlâ çıkarmıyor. Belinde fıtık kemeri var.
+   - Zıplama izi: Pelerin dramatik dalgalanır, inişte bel "çıt" eder.
+   - Düşüş: Ekrana pelerin yapışır.
+   - Replik: "Şehir yine kurtulmadı. Sen de."
+4. **Pandomimci** (Kıvılcım)
+   - Şaka: Görünmez merdivenini görünmez belediye sökünce işe çatılardan gitmeye başladı.
+   - Zıplama izi: Havada iki beyaz eldiven izi kalır.
+   - Düşüş: Görünmez bir cama tutunup aşağı kayar; parmakları oyunun gerçek cam çatlağında durur.
+   - Replik: "Merdiven dosyada hâlâ mevcut."
+5. **Kablolu Cadı** (Claude; kullanıcının örneğinin şakalı hâli)
+   - Şaka: Süpürgesi elektrikli; kablosu kuleden kuleye uzuyor.
+   - Zıplama izi: Arkada uzayan kablo kalır.
+   - Düşüş: Fiş prizden çıkıp ekrana çarpar.
+   - Replik: "Kablo yetti. Sen yetmedin."
+
+Yedekler:
+- Kendini toparlayamayan zombi: her zıplamada bir parçası kopar.
+- Sessiz ninja: her zıplamada gaz çıkarır, "Kimse seni görmedi. Herkes duydu."
+- Ahtapot: düşerken sekiz kol suçu birbirine atar.
+- Çamaşır makinesi: tek çorap yüzünden sekiyor.
+
+## Öneri
+Vampirle başlanmalı. İki editör ayrı ayrı onu seçti; ~70 px'te bile tanınıyor ve çatıda olmasının kendi gerekçesi var. Çizim ve kod, kullanıcı seçim yaptıktan sonra konuşulur. Kıvılcım ile görsel üretimi ayrıca onay ister.
+# Claude — ham liste (Kıvılcım'ın listesini görmeden)
+
+Eleme ölçütleri:
+- Tanınan bir tip olmalı (cadı örneği gibi).
+- Tek cümlelik bir şakası olmalı.
+- Zıplama izi ve düşüşü karakterin kendisinden çıkmalı.
+- Mahalle klişesi ya da daha önce reddedilen bir şey olmamalı.
+- ~70 px'te tanınmalı.
+- Dini figür (Azrail, cin, şeytan) yok, telifli tip yok.
+
+1. Kablolu cadı — elektrikli süpürgeye biner, kablosu kuleden kuleye uzar. ✔
+2. Gün doğmadan eve yetişmeye çalışan vampir — her zıplamada biraz tüter. ✔
+3. Kendini toparlayamayan zombi — her zıplamada bir parçası kopar. ✔
+4. Uçma gücünü kaybetmiş süper kahraman — pelerin + fıtık kemeri. ✔
+5. Gizli ninja — her zıplamada gaz çıkarır, herkes duyar. ✔ (Amca'nın gazına bağlanır)
+6. Kıllı bacaklı balerin amca — tütü, bale pabucu. (yedek)
+7. İçi boş şövalye zırhı — miğfer düşünce içinde kimse yok. (yedek)
+8. Gemisini park ettiği yeri unutan uzaylı. (yedek; ilk ikiden zayıf)
+9. Her zıplamada sargısı çözülen mumya. (zombiyle çakışıyor)
+10. Ayda bir dönüşen muhasebeci kurt adam. (vampirle çakışıyor)
+11. Kısa kollu dinozor — düşerken tutunamıyor. (çocuksu)
+12. Denize indiğini sanan tüplü dalgıç. (zayıf şaka)
+13. Evden kaçmış robot süpürge. (karakter değil, eşya)
+14. Şapkasından tavşan çıkaran sihirbaz. (klişe)
+15. Tahta bacaklı korsan + papağan. (klişe)
+16. Levitasyon iddia eden yoga hocası. (zayıf)
+17. Dikişli dev (boynunda vida). (görsel telif riski)
+18. Uçağını kaybetmiş pilot. (uzaylıyla aynı şaka)
+
+exec
+/bin/zsh -lc "sed -n '98,125p' codex-1.log && sed -n '14,19p' codex-soru.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SATIS-2026-12-11
+ succeeded in 0ms:
+1. **Vampir** — Kapıdan girmek için davet gerektiğinden apartmanlara çatıdan uğramayı usule uygun sayıyor.
+2. **Tek Paltoda Üç Fare** — Çatılarda tek kişi gibi dolaşıyorlar çünkü üçünden yalnızca biri düşme riskini kabul etti.
+3. **Ahtapot** — Düşerken korkuluğu tutma işini sekiz kolu da birbirine devrediyor.
+4. **Çamaşır Makinesi** — İçindeki tek çorabı dengeleyemediği için her sıkmada bir sonraki çatıya sekiyor.
+5. **Pandomimci** — Görünmez merdivenini görünmez belediye sökünce işe çatılardan gitmeye başladı.
+6. **Mumya** — Kendi sargısına her basışını planlı kalkış sayıyor.
+7. **İskelet** — Asansör onu boş sefer saydığı için evine çatıdan çıkıyor.
+8. **Kurtadam** — Kira sözleşmesi insan adına olduğu için dolunayda eve çatıdan giriyor.
+9. **Balon Balığı** — Yükseklikten korkup şiştikçe daha yükseğe çıkıyor.
+10. **Devekuşu** — İstanbul’da başını gömecek bir avuç toprak bulmak için her çatıya kafasını vuruyor.
+11. **T-Rex** — Her inişini alkışlamak istiyor ama elleri birbirine yetişmiyor.
+12. **Dalgıç** — Derinlik göstergesi bozulduğundan çatıları batık ilan edip üstlerine atlıyor.
+13. **Astronot** — Yere her çakılışını Dünya’yla başarılı ilk temas diye raporluyor.
+14. **Canlı Matruşka** — İçindeki kiracıları çıkarmak için her inişi tahliye işlemi sayıyor.
+15. **Kavanozdaki Beyin** — Bedeni istifa edince işe kavanozuyla gitmeye başladı.
+16. **Boksör** — Her düşüşte zeminin bel altı vurduğunu iddia ediyor.
+17. **Flamingo** — İkinci ayağını yere basmayı fazla mesai sayıyor.
+18. **Yengeç** — İleri gitmeye terfi ettiğinden beri yana zıplıyor.
+19. **Yürüyen Mıknatıs** — Başına topladığı antenlerden kurtulmak için her seferinde anteni daha büyük bir çatıya atlıyor.
+20. **Canlı Boy Aynası** — Her zıplayışta rakibini geçtiğini sanıyor, rakibi de aynı anda seviniyor.
+21. **Akrep** — Kuyruğunun kendisini takip ettiğini kanıtlamak için her sıçrayışta dönüp arkasına bakıyor.
+22. **Kâğıt Turna** — Her düşüşte kendini hasar dilekçesi olarak yeniden katlıyor.
+23. **Trafik Lambası** — Kendine yeşil yaktığı için boşluğa atlamayı geçiş hakkı sayıyor.
+24. **Kırkayak** — İlk ayağı karşı çatıya vardığında son ayağı hâlâ kalkışa itiraz ediyor.
+25. **Uzaylı** — Her çatı antenini Dünya’nın yetkili temsilcisi sanıp görüşmeye gidiyor.
+
+## En iyi 5
+
+
+## Kullanıcının REDDETTİKLERİ (bunları ve kılık değiştirmiş hâllerini önerme)
+- Tatlı mahalle, iyilik, aile, nostalji, kartpostal tonu. "Bu oyun absürt, ÇOCUK OYUNU DEĞİL."
+- Önceki zayıf liste (aynen tekrar etme): süpürgeli cadının "toz bulutu" çeşitlemesi, halı silken kapıcı, emekli vapur kaptanı, bıyıklı martı, örgü ören teyze, mühür basan muhtar, korna çalan taksici, zincirli hayalet. Sorunları: mahalle klişesi, hepsi "kostüm + ses + düşen eşya" şablonu, kendi şakası yok.
+
+## Kurallar
+
+codex
+Önceki ham listeleri de taradım. Beşli için özellikle iniş kaçınca önermenin beklenmedik ama kendi mantığına uygun bir sonuca vardığı fikirleri seçiyorum.
+codex
+## 30 ham fikir
+
+1. **İade Fişi** — Alışverişten memnun kalmayan bir fiş, kendisini satın alan müşteriyi iade etmeye gidiyor.
+2. **Sudan Korkan Deniz** — İki ayaklı bir deniz, ayakları ıslanmasın diye İstanbul’u çatılardan geçiyor.
+3. **Yarım Kalmış Bayılma** — Adam yere varmadan ayılınca bayılması işi tek başına bitirmeye gidiyor.
+4. **Kırılmaz Cam** — Ömrü boyunca telefon uğruna kırılan ekran koruyucu, bu kez darbeyi telefonun karşılamasını istiyor.
+5. **Kendi İçine Kargo** — Alıcı adresine kendi içini yazan bir kutu, kendisini teslim etmek için çatılarda dolaşıyor.
+6. **Alt Komşunun Tavanı** — Bir tavan, üst komşusuna bir kere de yukarıdan gürültü yapmak için binadan sökülüp çatılara çıkıyor.
+7. **Kaldırım Taşı** — Herkes üstüne basıyor diye çatıya kaçan kaldırım taşı, hayatında ilk kez birinin üstüne kendisi düşüyor.
+8. **Yarınki Leke** — Yarın dökülecek kahvenin lekesi, halı daha serilmeden gelip yer tutuyor.
+9. **Son Kullanma Tarihi** — Kavanozundan kazınıp atılan son kullanma tarihi, çatılardaki betonu ekşiterek geçiniyor.
+10. **Yapboz Deliği** — Kayıp bir parçanın bıraktığı delik, bir tek kendisinin eksik kalmasına içerleyip karşısına çıkan her şeyden bir parça çıkarıyor.
+11. **Pazartesi** — Pazartesi, pazarı ortasından kesip son üç saatini iş günü olarak kendi hanesine yazıyor.
+12. **Sıfır** — Değer kazanmak için apartman numaralarının sağına atlayan sıfır, her defasında soluna düşüyor.
+13. **Tek El** — Alkışın öteki eli işi bırakınca kalan el, ses çıkarmak için kendini asfalta vuruyor.
+14. **Gömlek Düğmesi** — Gömleğinden kopan düğme, adamı kendi deliğinden geçirip üstüne giyiyor.
+15. **Kavanoz Kapağı** — Bir kapak, açılırken çıkardığı sesi fazla yüksek bulunca çatılara sıçrayıp yankılarını tek tek geri topluyor.
+16. **Ütü Yanığı** — Bir ütü yanığı, altındaki halı değiştirildikçe yeni halıya kendisi taşınıyor.
+17. **Dipnot** — Bir dipnot, ana metne terfi edebilmek için bütün İstanbul’u sayfanın altına itiyor.
+18. **Geri Al Oku** — Kendi doğumunu geri almak isteyen ok, her düşüşten sonra yanlışlıkla bir önceki düşüşünü geri getiriyor.
+19. **Çalar Saat** — Ertele tuşuna her basıldığında kendi ömründen dokuz dakika veren saat, son dokuz dakikasını alıp kaçıyor.
+20. **Çift Taraflı Bant** — İki çatıya birden yapışan çift taraflı bant, ayrılığı kimin başlattığına karar veremeyince ortadan boşanıyor.
+21. **Buzdolabı Lambası** — Kapı kapanınca söndüğü iddia edilen buzdolabı lambası, kendi davasına tek görgü tanığı olarak gidiyor.
+22. **Yankı** — Yıllarca başkalarının sözünü tekrarlayan yankı, ilk defa laf sokmak için cümleden önce geri dönüyor.
+23. **Gecikme Zammı** — Bir gecikme zammı, gecikecek borç bulamayınca kendi gelişini erteliyor ve şiştikçe şişiyor.
+24. **Mezar Taşı** — Sipariş tarihi ölüm tarihi diye kazınınca mezar taşı, sahibini yirmi yıl önce öldüğüne ikna etmeye çalışıyor.
+25. **Son Yüzde Bir** — Telefonun son yüzde biri, kendisinden önce telefon kapansın diye her zıplayışta bir titreşimi geri yutuyor.
+26. **Çivi** — Yıllarca duvara çakılan bir çivi, ilk fırsatta bütün şehri duvara asmaya çalışıyor.
+27. **Muz Kabuğu** — Başkalarını düşürmekten sıkılan muz kabuğu, bir kere de kendi üstüne basabilmek için ayakkabı alıyor.
+28. **Yan Etki** — İlacından istifa eden yan etki, çatılarda kendi başına mide bulandırıp prospektüsüne «bağımsız çalışıyor» yazıyor.
+29. **Kapanış Parantezi** — Kendi cümlesinden kaçan kapanış parantezi, açık bulduğu ilk şeyi kapatıyor ve o şey bütün İstanbul.
+30. **Fren İzi** — Fren izi, durduramadığı arabayı yakalamak için kendini çatılara çize çize peşinden gidiyor.
+
+## En iyi beş
+
+**Sudan Korkan Deniz**  
+**Önerme.** Koca bir dalga iki kuru ayak bulup suya basmadan İstanbul’u geçmeye çalışıyor.  
+**İz.** Havada iki kuru ayak izi beliriyor, etraflarında damlalar şapırdıyor.  
+**Düşüş.** Altta küçücük bir su birikintisi görüyor. Ayaklarını karnına çekip tepeüstü çakılıyor. Sessizlikte tek tek tabanlarını yokluyor.  
+**Sonuç.** “Deniz sudan çıkarıldı.” / “Ayaklar kuru.”
+
+**İade Fişi**  
+**Önerme.** Bir fiş, alışverişten memnun kalmayıp müşterisini iade ediyor.  
+**İz.** Arkasında kasa sesiyle havaya basılan bir barkod uzuyor.  
+**Düşüş.** Kasa bandına fişin arkasından takım elbiseli bir adam yanlamasına düşüyor. Okuyucu alnını tarayıp ötüyor. Bant adamı iade sepetine bırakıyor.  
+**Sonuç.** “Müşterinin ambalajı açılmış.” / “Müşteri reyonda değerlendirilecek.”
+
+**Yarım Kalmış Bayılma**  
+**Önerme.** Adam erken ayılınca bayılması onsuz devam ediyor.  
+**İz.** Ayaklı göz kararması, arkasında birer birer kapanan siyah halkalar bırakıyor.  
+**Düşüş.** Kadraj tamamen kararıyor. Bir el kolonya döküyor. Karanlık kendine gelip soruyor. “Adam nerede?”  
+**Sonuç.** “Bayılma tamamlandı.” / “Ayılan kişiye ulaşılamadı.”
+
+**Kırılmaz Cam**  
+**Önerme.** Ekran koruyucu, bir kere de telefonun kendisini korumasını istiyor.  
+**İz.** Her sıçrayışta geride kuru bir çıtırtıyla sönen üç hava kabarcığı kalıyor.  
+**Düşüş.** Koruyucu köşesinden soyulup yana çekiliyor. Telefonun camı çatlayınca geri dönüp çatlağın üstüne özenle yapışıyor.  
+**Sonuç.** “Koruyucu sağlam.” / “Telefon görevini yaptı.”
+
+**Kendi İçine Kargo**  
+**Önerme.** Bir kargo kutusunun teslimat adresi kendi içi.  
+**İz.** Her kalkışta havaya bir şerit koli bandı çekiliyor.  
+**Düşüş.** Altta kendi kapağı açılıyor. İçine düşüyor ve içeride yine kendi kapağı açılıyor. Üçüncü kapak kapandıktan sonra kutunun içinden kapı zili duyuluyor.  
+**Sonuç.** “Gönderi kendisine teslim edildi.” / “Alıcı kutudan çıkmadı.”
+
+**Sudan Korkan Deniz’le başlardım, çünkü koca bir dalganın su birikintisinden ayaklarını çekmesi tek karede şakayı anlatıyor.**
+
+
+tokens used
+34.668
+## 30 ham fikir
+
+1. **İade Fişi** — Alışverişten memnun kalmayan bir fiş, kendisini satın alan müşteriyi iade etmeye gidiyor.
+2. **Sudan Korkan Deniz** — İki ayaklı bir deniz, ayakları ıslanmasın diye İstanbul’u çatılardan geçiyor.
+3. **Yarım Kalmış Bayılma** — Adam yere varmadan ayılınca bayılması işi tek başına bitirmeye gidiyor.
+4. **Kırılmaz Cam** — Ömrü boyunca telefon uğruna kırılan ekran koruyucu, bu kez darbeyi telefonun karşılamasını istiyor.
+5. **Kendi İçine Kargo** — Alıcı adresine kendi içini yazan bir kutu, kendisini teslim etmek için çatılarda dolaşıyor.
+6. **Alt Komşunun Tavanı** — Bir tavan, üst komşusuna bir kere de yukarıdan gürültü yapmak için binadan sökülüp çatılara çıkıyor.
+7. **Kaldırım Taşı** — Herkes üstüne basıyor diye çatıya kaçan kaldırım taşı, hayatında ilk kez birinin üstüne kendisi düşüyor.
+8. **Yarınki Leke** — Yarın dökülecek kahvenin lekesi, halı daha serilmeden gelip yer tutuyor.
+9. **Son Kullanma Tarihi** — Kavanozundan kazınıp atılan son kullanma tarihi, çatılardaki betonu ekşiterek geçiniyor.
+10. **Yapboz Deliği** — Kayıp bir parçanın bıraktığı delik, bir tek kendisinin eksik kalmasına içerleyip karşısına çıkan her şeyden bir parça çıkarıyor.
+11. **Pazartesi** — Pazartesi, pazarı ortasından kesip son üç saatini iş günü olarak kendi hanesine yazıyor.
+12. **Sıfır** — Değer kazanmak için apartman numaralarının sağına atlayan sıfır, her defasında soluna düşüyor.
+13. **Tek El** — Alkışın öteki eli işi bırakınca kalan el, ses çıkarmak için kendini asfalta vuruyor.
+14. **Gömlek Düğmesi** — Gömleğinden kopan düğme, adamı kendi deliğinden geçirip üstüne giyiyor.
+15. **Kavanoz Kapağı** — Bir kapak, açılırken çıkardığı sesi fazla yüksek bulunca çatılara sıçrayıp yankılarını tek tek geri topluyor.
+16. **Ütü Yanığı** — Bir ütü yanığı, altındaki halı değiştirildikçe yeni halıya kendisi taşınıyor.
+17. **Dipnot** — Bir dipnot, ana metne terfi edebilmek için bütün İstanbul’u sayfanın altına itiyor.
+18. **Geri Al Oku** — Kendi doğumunu geri almak isteyen ok, her düşüşten sonra yanlışlıkla bir önceki düşüşünü geri getiriyor.
+19. **Çalar Saat** — Ertele tuşuna her basıldığında kendi ömründen dokuz dakika veren saat, son dokuz dakikasını alıp kaçıyor.
+20. **Çift Taraflı Bant** — İki çatıya birden yapışan çift taraflı bant, ayrılığı kimin başlattığına karar veremeyince ortadan boşanıyor.
+21. **Buzdolabı Lambası** — Kapı kapanınca söndüğü iddia edilen buzdolabı lambası, kendi davasına tek görgü tanığı olarak gidiyor.
+22. **Yankı** — Yıllarca başkalarının sözünü tekrarlayan yankı, ilk defa laf sokmak için cümleden önce geri dönüyor.
+23. **Gecikme Zammı** — Bir gecikme zammı, gecikecek borç bulamayınca kendi gelişini erteliyor ve şiştikçe şişiyor.
+24. **Mezar Taşı** — Sipariş tarihi ölüm tarihi diye kazınınca mezar taşı, sahibini yirmi yıl önce öldüğüne ikna etmeye çalışıyor.
+25. **Son Yüzde Bir** — Telefonun son yüzde biri, kendisinden önce telefon kapansın diye her zıplayışta bir titreşimi geri yutuyor.
+26. **Çivi** — Yıllarca duvara çakılan bir çivi, ilk fırsatta bütün şehri duvara asmaya çalışıyor.
+27. **Muz Kabuğu** — Başkalarını düşürmekten sıkılan muz kabuğu, bir kere de kendi üstüne basabilmek için ayakkabı alıyor.
+28. **Yan Etki** — İlacından istifa eden yan etki, çatılarda kendi başına mide bulandırıp prospektüsüne «bağımsız çalışıyor» yazıyor.
+29. **Kapanış Parantezi** — Kendi cümlesinden kaçan kapanış parantezi, açık bulduğu ilk şeyi kapatıyor ve o şey bütün İstanbul.
+30. **Fren İzi** — Fren izi, durduramadığı arabayı yakalamak için kendini çatılara çize çize peşinden gidiyor.
+
+## En iyi beş
+
+**Sudan Korkan Deniz**  
+**Önerme.** Koca bir dalga iki kuru ayak bulup suya basmadan İstanbul’u geçmeye çalışıyor.  
+**İz.** Havada iki kuru ayak izi beliriyor, etraflarında damlalar şapırdıyor.  
+**Düşüş.** Altta küçücük bir su birikintisi görüyor. Ayaklarını karnına çekip tepeüstü çakılıyor. Sessizlikte tek tek tabanlarını yokluyor.  
+**Sonuç.** “Deniz sudan çıkarıldı.” / “Ayaklar kuru.”
+
+**İade Fişi**  
+**Önerme.** Bir fiş, alışverişten memnun kalmayıp müşterisini iade ediyor.  
+**İz.** Arkasında kasa sesiyle havaya basılan bir barkod uzuyor.  
+**Düşüş.** Kasa bandına fişin arkasından takım elbiseli bir adam yanlamasına düşüyor. Okuyucu alnını tarayıp ötüyor. Bant adamı iade sepetine bırakıyor.  
+**Sonuç.** “Müşterinin ambalajı açılmış.” / “Müşteri reyonda değerlendirilecek.”
+
+**Yarım Kalmış Bayılma**  
+**Önerme.** Adam erken ayılınca bayılması onsuz devam ediyor.  
+**İz.** Ayaklı göz kararması, arkasında birer birer kapanan siyah halkalar bırakıyor.  
+**Düşüş.** Kadraj tamamen kararıyor. Bir el kolonya döküyor. Karanlık kendine gelip soruyor. “Adam nerede?”  
+**Sonuç.** “Bayılma tamamlandı.” / “Ayılan kişiye ulaşılamadı.”
+
+**Kırılmaz Cam**  
+**Önerme.** Ekran koruyucu, bir kere de telefonun kendisini korumasını istiyor.  
+**İz.** Her sıçrayışta geride kuru bir çıtırtıyla sönen üç hava kabarcığı kalıyor.  
+**Düşüş.** Koruyucu köşesinden soyulup yana çekiliyor. Telefonun camı çatlayınca geri dönüp çatlağın üstüne özenle yapışıyor.  
+**Sonuç.** “Koruyucu sağlam.” / “Telefon görevini yaptı.”
+
+**Kendi İçine Kargo**  
+**Önerme.** Bir kargo kutusunun teslimat adresi kendi içi.  
+**İz.** Her kalkışta havaya bir şerit koli bandı çekiliyor.  
+**Düşüş.** Altta kendi kapağı açılıyor. İçine düşüyor ve içeride yine kendi kapağı açılıyor. Üçüncü kapak kapandıktan sonra kutunun içinden kapı zili duyuluyor.  
+**Sonuç.** “Gönderi kendisine teslim edildi.” / “Alıcı kutudan çıkmadı.”
+
+**Sudan Korkan Deniz’le başlardım, çünkü koca bir dalganın su birikintisinden ayaklarını çekmesi tek karede şakayı anlatıyor.**
+
+
