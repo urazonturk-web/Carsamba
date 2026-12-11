@@ -12,3 +12,11 @@ Kusurlar:
 - Havadaki pozda keman kutusu yan hücreye taşıyor; kesimde dikkat edilmeli.
 - Düşüş ve simge tam profil değil (bilerek böyle istendi).
 - Oyunda kullanmak için daha çok kare gerekecek: şarj (9 poz) ve uçuş (6 kare), Amca'daki gibi tek sayfa yöntemiyle.
+
+## v2 — yüz değişti (kullanıcı: "bizim amcaya benzememiş mi?" → "Evet, yüzü değiştir")
+- Teşhis: `yuz-karsilastir.jpg`. Burun, göz kapakları, kaşlar, ten, kulak ve sakal gölgesi Amca'yla aynıydı. Sebep: üslup için Amca çizimi eklenmişti.
+- Kıvılcım 1 üretim; yalnız mafya-sayfa.png eklendi, Amca eklenmedi (`brief-v2.md`, `codex-v2.log`).
+- Sonuç: `mafya-sayfa-v2.png` (1536×1024, şeffaf), `onizleme-v2.jpg`.
+  - Yeni yüz: yuvarlak, etli, çift çeneli; küçük kalkık burun; amber camlı yuvarlak gözlük; açık ten; sakal gölgesi yok. Amca'dan açıkça ayrışıyor.
+  - Pozlar ve takım elbise korundu.
+- Kalan kusur: havadaki karede keman kutusu hücre sınırını aşıyor. Kıvılcım'a göre iki adamda küçük farklar oluştu; konsept için önemsiz.
