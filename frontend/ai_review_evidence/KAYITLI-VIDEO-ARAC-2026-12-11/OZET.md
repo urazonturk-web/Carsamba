@@ -72,3 +72,13 @@ Açıklamalar okundu, videolar oynatılmadı. Bağlantıların çoğu "yoruma ya
 ## Kurulum için yeni onay bekleyen
 1. App Store ret kontrolü skill'i. Önce iki aday repo okunacak, uygun olan seçilecek.
 2. Superpowers (isteğe bağlı, önce tek oturumda denenmeli).
+
+## App Store ret kontrolü — inceleme (2026-12-11)
+Kullanıcı isteği (diğer oturumdan aktarıldı): "App Store kontrolünü kur, Superpowers'ı kurma." Superpowers kurulmadı.
+
+| Aday | İçerik | Ağ ve komut | Karar |
+|---|---|---|---|
+| `ilan-uzan/app-store-preflight` (★77, MIT) | Tek skill. Apple metnini kelimesi kelimesine alıntılayan kontrol listesi, Python betikleri (`python3 -I`), isteğe bağlı App Store Connect tarayıcı denetimi. Expo ve React Native projelerini açıkça destekliyor. | Tek ağ çağrısı: `check_guidelines_version.py` Apple'ın kurallar sayfasının tarihine bakıyor. Betikler yalnız rapor dosyası yazıyor. Kurulum betiği yok. | **Seçildi** |
+| `cruisediary/apple-app-review-skills` (★21) | ~25 skill ve 5 ajan, yalnız markdown. Ağırlık Swift örneklerinde. | Ağ çağrısı yok. `install.sh` dosyaları `~/.claude` altına kopyalıyor. | Daha dağınık, RN desteği zayıf |
+
+Kurulum yapılmadı: dosyaları `frontend/.claude/skills/app-store-preflight` altına kopyalama komutu bu oturumun izin denetimine takıldı. Onay başka bir oturum üzerinden geldiği için kullanıcının doğrudan onayı bekleniyor.
