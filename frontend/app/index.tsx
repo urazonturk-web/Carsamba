@@ -1695,6 +1695,16 @@ export default function Game() {
     if (toastTimer.current) clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 2600);
   }, []);
+  // App Store (IAP iade kuralı): iade edilen ürün sessizce kaybolmasın, nedeni söylensin.
+  useEffect(() => {
+    const sub = GameCenter.onStoreUpdate((e) => {
+      if (!e.revoked) return;
+      const k = KARAKTERLER.find((x) => x.urun === e.id);
+      if (k) showToast(`${k.ad} iade edildi, Amca'ya dönüldü.`);
+      else if (CAY_IDLER.includes(e.id)) showToast("Çay iadesi işlendi, rozet kaldırıldı.");
+    });
+    return () => sub?.remove();
+  }, [showToast]);
   // EDITOR-DUZELTME-2: kural bildirimleri (sis, kurukafa, dar/geniş kuleler) üst-ortada büyük başlık bandı, ~2 sn.
   // Yalnız görünüş; oyun durmaz, dokunuşları almaz.
   const kuralDepo = useRef(depo<{ baslik: string; alt: string; k: number } | null>(null)).current;

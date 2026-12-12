@@ -4445,3 +4445,8 @@ Kullanıcı: "Koda geç" (KORSAN-POZ-2026-12-12 poz sayfaları kabul edildi). Ma
 - App Store Connect'te `byzantion.karakter.korsan` ürünü kullanıcı açacak (fiyat kararı yok); Sandbox/telefon denemesi yok.
 - Çatlağın beyaz merkezi haritadaki X'in üstüne biniyor; X yine seçiliyor.
 - Uçuş karelerinde yüz 3/4. Sonuç repliği ("Hazine burada değilmiş.") eklenmedi. Hayalet, düşünce başı, kömür izi Amca.
+
+## APPSTORE-IADE-MESAJI-2026-12-12 — iade edilen ürün için mesaj (IAP-68/84)
+- `app/index.tsx`: StoreKit `onStoreUpdate` olayında `revoked` gelirse kısa bildirim: karakter için "<ad> iade edildi, Amca'ya dönüldü.", çay için "Çay iadesi işlendi, rozet kaldırıldı." Sahiplik zaten yeniden hesaplanıyordu (rozet/karakter sessizce gidiyordu); şimdi nedeni yazılıyor. İşlem `tx.finish()` ile kapandığı için mesaj bir kez gelir.
+- Kanıt: `tsc` hatasız. Gerçek iade akışı denenmedi (Xcode StoreKit işlem yöneticisinden "Refund" ile denenebilir).
+- Açık: 1.5 iletişim yolu — oyunda ve depoda destek/gizlilik adresi yok; hangi adresin kullanılacağı kullanıcı kararı.
