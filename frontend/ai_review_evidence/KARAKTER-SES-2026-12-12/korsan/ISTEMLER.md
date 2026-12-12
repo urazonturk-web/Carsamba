@@ -30,3 +30,11 @@ Sorulanlar: oyun yöneticisi, kardeş ses oturumu, kitap serisi, çizgi film, Ch
 - ElevenLabs > Sound Effects > History: "December 5" altında A ("two quick ascending pizzicato notes, bright plucked strings, short happy game reward", v3, 4 x 2.0 s) ve B-E istemleri. Yani A3 bu hesapta, 5 Aralık'ta üretildi. Yerel dosyalar (TAM-ISABET-SES-2026-12-05/elevenlabs/*.mp3) 5 Aralık 22:38'de indirilmiş (karantina işareti var, kaynak adresi kaydı yok).
 - Faturalar: 28 Eylül $7,20 ödendi (Starter dönemi), 28 Ekim $0 (ücretsiz plana geçiş). 5 Aralık'ta hesap Free plandaydı.
 - Sonuç: tam isabet sesi Free planda üretildi; plan tablosuna göre Free ses efektleri "Personal use only". Ayrıca Free planda üretimler Explore sayfasında başkalarıyla paylaşılabiliyor (üretim kutusunun altındaki not). Hukuki görüş değildir; ElevenLabs koşullarının kesin metni okunmadı.
+
+## Starter ile üretim (2026-12-12, kullanıcı: "Starter'a geç, yeniden üret", aboneliği kendisi başlattı)
+- Plan: Starter aylık, 383,37 TL (KDV dahil), yenileme 12 Ocak 2027. Ses efektleri tabloda "Commercial".
+- Ayarlar: SFX v3, döngü kapalı, süre Auto, istem etkisi %30, istem iyileştirme açık. Her istem 4 aday, istem başına 68 kredi.
+- Tam isabet: aynı istem ("two quick ascending pizzicato notes, bright plucked strings, short happy game reward") -> tam-isabet/elevenlabs/A-1..4.wav. A-5.wav: aynı adla gelen fazladan bir indirme; ses diğerlerinden farklı ama kimliği bugünkü üretim (Starter). WAV 48 kHz.
+- Korsan: 5 istem (yukarıdaki tablo) x 4 aday -> korsan/elevenlabs/<kod>-1..4.wav (tahta 1 s, bot 2 s, papagan-taklit 4 s, papagan-kac 5 s, harita 2 s).
+- Dinleme: tam-isabet/dinle-tam-isabet.mp3 (ilk ses eski A3, karşılaştırma için) ve korsan/dinle-korsan.mp3; zamanlar yanındaki .txt dosyalarında. Baş/son sessizlik kırpıldı, tepe -1 dB.
+- Henüz oyuna bağlanmadı; kullanıcı seçimi bekleniyor.
