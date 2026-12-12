@@ -1,0 +1,14 @@
+Kıvılcım için — KORSAN-POZ-2026-12-12 / ucus (Byzantion)
+Kullanıcı onayı: "Evet, 3'ünü çizdir" (3 poz sayfası, 2026-12-12). Bu sayfa için TAM 1 görsel üretim çağrısı. Yeniden deneme YAPMA; sorun çıkarsa dur, tek satırla bildir.
+Ekli: karakter-ref.png (kabul edilen korsan), siluet-ucus.png (yalnız POZ referansı; gri siluet).
+Çıktı: bu klasöre korsan-ucus.png — 1536×1024, şeffaf. Şeffaflık olmazsa düz #FF00FF arka plan; dosyayı yine KAYDET.
+
+İstem (İngilizce, olduğu gibi kullan):
+A game sprite sheet, 1536×1024, 3 columns × 2 rows of equal cells (512×512 each), 6 frames of ONE continuous jump read left-to-right, top row then bottom row.
+CHARACTER (copy EXACTLY from the attached "karakter-ref.png", the old pirate captain in cells 1–5): comic-book caricature, thick black ink outlines, soft cel shading, oversized head (~45% of body height), short stubby barrel-chested body. Weathered ruddy sunburnt skin, huge bushy GINGER beard in two thick braids with brass rings, bushy ginger eyebrows, small squashed nose, black eye patch, one squinting eye, gold hoop earring, faded black tricorn hat with frayed gold trim (no skull), long shabby dark-red captain's coat with brass buttons, blue-and-white striped shirt, brown leather belt with big brass buckle, baggy grey trousers, ONE wooden peg leg (his right leg below the knee) and ONE black boot. A scruffy green parrot with a red head on his left shoulder. Same face, same proportions, same colours, same line weight and the SAME SCALE in every cell.
+POSE: the attached grey silhouette sheet shows the exact body tilt, limb positions and relative height for each cell. Match each silhouette's pose and proportions closely, but draw the pirate (not the silhouette's curly-haired man). Strict side profile facing RIGHT unless stated.
+Transparent background, no grid lines, no text, no letters, no numbers, no ground line, no shadow, no dust, no motion lines. Each figure fully inside its own cell with margin, nothing cropped, no object crossing into a neighbouring cell (keep coat tails and beard braids inside). No sword, no pistol, no hook, no weapon, no skull, no bottle, no blood.
+FRAMES: 1 push-off, 2 rising, 3 glide at the top, 4 starting to fall, 5 reaching for the ground, 6 landing crouch — match the silhouettes' body tilt and height. The peg leg and the boot are clearly visible in every frame. The parrot stays on (or just above) his left shoulder, flapping its wings in frames 2–5, exactly ONE parrot per frame, always inside the cell. The tricorn stays on his head; the coat tails and beard braids flutter backwards but stay inside the cell. Face: calm, grumpy, unimpressed in every frame.
+
+Kurallar: film/dizi/çizgi film/gerçek kişi göndermesi yok (tanınan bir korsana benzemesin); Arapça ünlem/dini motif yok. Oyun koduna dokunma.
+Bitince tek satır: dosya adı, boyut, sorun var mı.
