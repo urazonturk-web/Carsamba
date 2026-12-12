@@ -31,7 +31,8 @@ const HIT_STOP_MS = 120; // çarpmada terlik camda kısa durur
 const SIYRIL_MS = 160; // camda yapışık yavaş kayma
 
 // MAFYA (2026-12-11): Mafya Babası seçiliyse terlik yerine keman kutusu fırlar (img/oran); boy aynı.
-export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, oran = ORAN, boy = BOY, silinir = false }: { startX: number; W: number; H: number; img?: number; oran?: number; boy?: number; silinir?: boolean }) {
+// KORSAN (2026-12-12): `yapisir` -> harita camdan düşmez, yapışık kalır (X çatlağın ortasında), kart açılınca çatlakla birlikte solar.
+export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, oran = ORAN, boy = BOY, silinir = false, yapisir = false }: { startX: number; W: number; H: number; img?: number; oran?: number; boy?: number; silinir?: boolean; yapisir?: boolean }) {
   const t = useSharedValue(0); // 0..1 uçuş
   const cat = useSharedValue(0); // çatlak görünürlüğü
   const sars = useSharedValue(0); // çarpma sarsıntısı (terlik + cam birlikte)
@@ -50,11 +51,11 @@ export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, oran = ORAN, boy 
     flas.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(0.5, { duration: 30 }), withTiming(0, { duration: 200 })));
     sars.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 40 }), withTiming(-0.7, { duration: 60 }), withTiming(0.4, { duration: 60 }), withTiming(0, { duration: 80 })));
     ez.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 35 }), withTiming(0, { duration: 90, easing: Easing.out(Easing.quad) })));
-    dus.value = withDelay(TERLIK_UCUS_MS + HIT_STOP_MS, withSequence(
+    if (!yapisir) dus.value = withDelay(TERLIK_UCUS_MS + HIT_STOP_MS, withSequence(
       withTiming(0.03, { duration: SIYRIL_MS, easing: Easing.linear }),
       withTiming(1, { duration: 620, easing: Easing.in(Easing.quad) }),
     ));
-  }, [t, cat, sars, ez, dus, flas]);
+  }, [t, cat, sars, ez, dus, flas, silinir, yapisir]);
 
   const terlikStil = useAnimatedStyle(() => {
     const u = t.value;
@@ -67,6 +68,7 @@ export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, oran = ORAN, boy 
     const d = dus.value;
     const e = ez.value;
     return {
+      opacity: yapisir && u >= 1 ? cat.value : 1,
       transform: [
         { translateX: x - (boy * oran) / 2 },
         { translateY: y - boy / 2 + d * H * 1.05 },

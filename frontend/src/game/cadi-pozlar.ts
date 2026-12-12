@@ -1,4 +1,4 @@
-// OTOMATİK: scripts/cadi-kes.py yazdı (elle düzeltme yapma; betiği yeniden çalıştır).
+// OTOMATİK: scripts/karakter-kes.py yazdı (elle düzeltme yapma; betiği yeniden çalıştır).
 // CADI-POZ-2026-12-12 (kullanıcı: "Koda geç"): Süpürgeli Cadı kareleri, Amca/Mafya ile aynı pivot kuralları.
 // Ölçek: şarj 2.3619, uçuş 2.0807, düşüş 1.8081 (sayfa pikseli -> oyun tuval pikseli).
 import type { MafyaPoz } from "./mafya-pozlar";
@@ -45,9 +45,8 @@ export const CADI_DUSUS: readonly MafyaPoz[] = [
 
 /** Bitiş ve paylaşım kartı etiketi (Amca charge-000 tuvaliyle aynı 516x1103 yerleşim). */
 export const CADI_ETIKET = require("@/assets/characters/cadi/cadi-etiket.png");
-/** Düşüşte ekrana çarpan süpürge (kameraya gelen görünüş). */
+/** Düşüş sahnesi parçaları. */
 export const CADI_SUPURGE = require("@/assets/characters/cadi/cadi-supurge.png");
 export const CADI_SUPURGE_ORAN = 463 / 329;
-/** Düşüşte süzülüp inen şapka. */
 export const CADI_SAPKA = require("@/assets/characters/cadi/cadi-sapka.png");
 export const CADI_SAPKA_ORAN = 342 / 414;

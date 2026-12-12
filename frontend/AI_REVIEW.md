@@ -4426,3 +4426,22 @@ Kullanıcı: "Koda geç" (CADI-POZ-2026-12-12 poz sayfaları kabul edildi). Mafy
 - Süpürge görselinin çalı kenarında ince açık saçak var (magenta ayıklaması); oyunda hızlı geçtiği için bırakıldı.
 - Bitiş kartı portresinde şapka büyük, yüzün yarısı görünüyor.
 - Sonuç repliği ("Süpürge bakıma gitti.") eklenmedi (Mafya'daki gibi). Hayalet, düşünce başı, kömür izi Amca.
+
+## KORSAN-KOD-2026-12-12 — Korsan oyuna bağlandı (seçim + kalıcı satın alma + düşüş sahnesi)
+### TASK
+Kullanıcı: "Koda geç" (KORSAN-POZ-2026-12-12 poz sayfaları kabul edildi). Mafya/Cadı ile aynı yol.
+### CHANGED
+- `scripts/cadi-kes.py` -> `scripts/karakter-kes.py <cadi|korsan> ...` (tek betik). Cadı çıktısı yeniden üretildi, görseller birebir aynı (yalnız ts yorumları değişti).
+  - Korsana özgü: güneş yanığı ten (r-g ~100) için ayrı ten eşiği, kızıl sakal mavi kanaldan ayrılır; uçuş ölçeği yüz yerine şapka genişliğinden (uçuşta yüz 3/4); düşüşte kel kafa yüzü şişirdiği için düşüş = uçuş ölçeği. Pivot kontrol sayfası incelendi.
+- `karakter.ts`: `"korsan"`, ürün `byzantion.karakter.korsan`.
+- `ChargePoses.tsx`: `mafya`/`cadi` bayrakları yerine `karakter` prop'u + kare tablosu (KARE).
+- `TerlikFirlat.tsx`: `yapisir` — nesne camdan düşmez, kart açılınca çatlakla birlikte solar.
+- `KorsanPapagan.tsx`: papağan iki kanat karesiyle ekranın üstünden geçer.
+- `app/index.tsx`: `ozel = karakter !== "amca"`; düşüşte harita cama yapışır (X çatlağın ortasında), papağan kaçar, çatlak izi kalır; bitiş/paylaşım portresi KORSAN_ETIKET; ön yükleme.
+### EVIDENCE
+- Simülatör (iPhone 17, Release, `EXPO_PUBLIC_MAFYA_ACIK=1`). `ai_review_evidence/KORSAN-KOD-2026-12-12/`: sim-1 karakter kartı (dört karakter), sim-2 menüde Korsan, sim-3 kayıttan kareler (zıplama, düşüş, harita uçuşu ve yapışması, papağan geçişi, bitiş kartı), sim-4 bitiş portresi, sim-kayit.mp4.
+- `tsc`: yalnız önceden var olan `src/theme.ts` hatası.
+### OPEN
+- App Store Connect'te `byzantion.karakter.korsan` ürünü kullanıcı açacak (fiyat kararı yok); Sandbox/telefon denemesi yok.
+- Çatlağın beyaz merkezi haritadaki X'in üstüne biniyor; X yine seçiliyor.
+- Uçuş karelerinde yüz 3/4. Sonuç repliği ("Hazine burada değilmiş.") eklenmedi. Hayalet, düşünce başı, kömür izi Amca.

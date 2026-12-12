@@ -15,8 +15,17 @@ import { HAT_BOX, HAT_SOURCE, SLIPPER_BOXES, SLIPPER_SOURCE } from "./pijama";
 import { RAIN_POSE_SOURCES, RAIN_CAP_SOURCE, RAIN_CAP_BOX, RAIN_SAYFA } from "./yagmur";
 import { KIS_SAYFA_ON, KIS_SAYFA, PIJAMA_SAYFA_ON, PIJAMA_SAYFA, SAPKA_SAYFA, CAMUR_SAYFA, sayfaGiyimUygun, type SayfaKare } from "./ucus-kiyafet";
 import { UMB_OPEN, UMB_CLOSED, UMB_FABRIC, UMB_FABRIC_LIGHT, UMB_LINE, UMB_WOOD } from "./semsiye";
-import { MAFYA_SARJ, MAFYA_TEPKI, MAFYA_DUSUS } from "./mafya-pozlar";
+import { MAFYA_SARJ, MAFYA_TEPKI, MAFYA_DUSUS, type MafyaPoz } from "./mafya-pozlar";
 import { CADI_SARJ, CADI_TEPKI, CADI_DUSUS } from "./cadi-pozlar";
+import { KORSAN_SARJ, KORSAN_TEPKI, KORSAN_DUSUS } from "./korsan-pozlar";
+import type { Karakter } from "./karakter";
+
+/** SATILIK KARAKTER kareleri (Amca dışındakiler); yoksa Amca tabloları. */
+const KARE: Partial<Record<Karakter, { sarj: readonly MafyaPoz[]; tepki: readonly MafyaPoz[]; dusus: readonly MafyaPoz[] }>> = {
+  mafya: { sarj: MAFYA_SARJ, tepki: MAFYA_TEPKI, dusus: MAFYA_DUSUS },
+  cadi: { sarj: CADI_SARJ, tepki: CADI_TEPKI, dusus: CADI_DUSUS },
+  korsan: { sarj: KORSAN_SARJ, tepki: KORSAN_TEPKI, dusus: KORSAN_DUSUS },
+};
 import { WINTER_HAT_BOX, WINTER_HAT_SOURCE, WINTER_SCARF_BOX, WINTER_SCARF_SOURCE, SNOW_A, SNOW_B, SNOW_C, SNOW_D, NOSE_RED, BREATH, type SnowBlob } from "./kis";
 
 type Props = {
@@ -76,10 +85,8 @@ type Props = {
   /** KÖMÜR AMCA (yalnız EXPO_PUBLIC_BULUT=1): 0..1, gövdenin kömür renkli kopyasının opaklığı. */
   komur?: SharedValue<number>;
   phase?: SharedValue<number>;
-  /** SATILIK KARAKTER: Mafya Babası kareleri (kıyafet/kömür katmanları çağıran tarafta verilmez). */
-  mafya?: boolean;
-  /** SATILIK KARAKTER: Süpürgeli Cadı kareleri (CADI-KOD-2026-12-12). */
-  cadi?: boolean;
+  /** SATILIK KARAKTER: Amca dışı karakterin kareleri (kıyafet/kömür katmanları çağıran tarafta verilmez). */
+  karakter?: Karakter;
   onLoad?: () => void;
   onLoadStart?: () => void;
   onError?: () => void;
@@ -107,11 +114,11 @@ const DIRT_SPOTS = [
 ];
 const DIRT_COLORS = ["rgba(150,104,48,0.92)", "rgba(126,86,40,0.92)", "rgba(171,124,62,0.9)"];
 
-function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, strain, dirty, pajama, winter, snow, nose, breath, rain, rainLayers, eventHat, umbrella, umbOpen, umbFlip, offsetX, offsetY, tepki, phase, dusus, ucusKol, komur, mafya, cadi, ...cb }: Props & { i: number }) {
+function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, strain, dirty, pajama, winter, snow, nose, breath, rain, rainLayers, eventHat, umbrella, umbOpen, umbFlip, offsetX, offsetY, tepki, phase, dusus, ucusKol, komur, karakter, ...cb }: Props & { i: number }) {
   const yagmurKatman = !!(rain && rainLayers); // UCUS-SAYFA-YAGMUR: ReactionLayer yağmurluklu sayfa karesini yalnız bu durumda çizer
   const kisKatman = !!(winter && KIS_SAYFA_ON && !(eventHat && !eventHat.keepCaps)); // HAVA-KARE: kışlık sayfa kareleri (özel gün şapkası bereyi örter -> eşofmanlı kare)
   const pijamaKatman = !!(pajama && PIJAMA_SAYFA_ON); // HAVA-KARE: gece sayfa kareleri
-  const pose = mafya ? MAFYA_SARJ[i] : cadi ? CADI_SARJ[i] : CHARGE_POSES[i];
+  const pose = (karakter && KARE[karakter]?.sarj[i]) || CHARGE_POSES[i];
   const style = useAnimatedStyle(() => {
     // Squash toward the FOOT line (feetHalf), not the sprite's own center,
     // so the compression reads as "sinking into the landing surface"
@@ -368,8 +375,8 @@ function SnowLump({ b, scale }: { b: SnowBlob; scale: number }) {
 
 // BEDEN DİLİ: tepki pozu katmanı (k = 1..3). PoseLayer ile aynı dönüşüm ve hale; kıyafet katmanı yok
 // (kıyafet görünürken reactionVisible false olur, tepki hiç çizilmez).
-function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay, komur, mafya, cadi }: Props & { k: number }) {
-  const pose = mafya ? MAFYA_TEPKI[k - 1] : cadi ? CADI_TEPKI[k - 1] : REACTION_POSES[k - 1];
+function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay, komur, karakter }: Props & { k: number }) {
+  const pose = (karakter && KARE[karakter]?.tepki[k - 1]) || REACTION_POSES[k - 1];
   // UCUS-SAYFA-YAGMUR: yağmurluklu sayfa karesi (k 12–17); eşofmanlı kare 1−yağmur, yağmurluklu kare yağmur opaklığında.
   const rs: SayfaKare | undefined = rain && rainLayers ? RAIN_SAYFA[k] : undefined;
   const rsVar = !!rs;
@@ -492,8 +499,8 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
 }
 
 // DÜŞÜŞ katmanı: düşüş kesinleşince iki kare sırayla (ölçek yok; pivot baş hizası).
-function FallLayer({ k, px, py, scale, feetCenterOffset, feetHalf, halo, pajama, winter, rain, eventHat, umbrella, offsetX, offsetY, dusus, mafya, cadi }: Props & { k: number }) {
-  const pose = mafya ? MAFYA_DUSUS[k - 1] : cadi ? CADI_DUSUS[k - 1] : FALL_POSES[k - 1];
+function FallLayer({ k, px, py, scale, feetCenterOffset, feetHalf, halo, pajama, winter, rain, eventHat, umbrella, offsetX, offsetY, dusus, karakter }: Props & { k: number }) {
+  const pose = (karakter && KARE[karakter]?.dusus[k - 1]) || FALL_POSES[k - 1];
   const style = useAnimatedStyle(() => {
     const d = dusus ? dusus.value : 0;
     const giysi = 0; // hiçbir kıyafet düşüşü engellemez
