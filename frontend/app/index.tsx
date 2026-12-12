@@ -125,6 +125,7 @@ import { CONFIG, DEBUG_MODE, EXPERIMENTAL_COURSE, PHASE, REFERENCE_TRIAL } from 
 import { makeStyles, useTheme } from "@/src/theme";
 import { storage } from "@/src/utils/storage";
 import * as GameCenter from "../modules/byzantion-gamecenter/src";
+import { oyunBittiPuan } from "@/src/game/puanIste";
 import { CAY_ON, CAY_IDLER, CAY_KEY, CAY_ONERI_MIN_OYUN, CAY_URUNLER, CAY_ROZET_MENU, cayKademe } from "../src/game/cay";
 import { CayKart } from "../src/game/CayKart";
 import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, KARAKTERLER, KARAKTER_URUNLER, MAFYA_TEST_ACIK, type Karakter } from "../src/game/karakter";
@@ -1179,6 +1180,8 @@ export default function Game() {
     });
   }, []);
   const [gameOver, setGameOver] = useState(false);
+  // PUAN İSTE: her yeni oyunda artar; puan penceresi gecikmeli istenirken oyuncu yeni oyuna geçtiyse sorulmaz.
+  const oyunNoRef = useRef(0);
   // DURAK OYUNU (Harem Bagaj İstifi): açıkken ana oyun durur (running = 0).
   const [bagaj, setBagaj] = useState(false);
   const bagajRef = useRef(false); // bu koşuda açıldı mı
@@ -2674,7 +2677,7 @@ export default function Game() {
         kurukafaTanitRef.current = true;
         tanitildi = true;
         storage.setItem(KURUKAFA_TANIT_KEY, 1);
-        setTimeout(() => showKural("Tavla zarı!", "Değersen kuleler büyür ya da küçülür."), 450);
+        setTimeout(() => (IKSIR_ON ? showKural("İksir!", "Kırmızıyken al: daralır. Maviyken al: genişler.") : showKural("Tavla zarı!", "Değersen kuleler büyür ya da küçülür.")), 450);
       }
     }
     // Hava satırı ilk inişten sonra (aynı anda tanıtım varsa bir sonraki inişe kalır).
@@ -2974,6 +2977,11 @@ export default function Game() {
       setDiagText(txt);
       console.log("[R068-DIAG]", txt);
     }
+    // PUAN İSTE: serbest modda rekor kırılınca (yeterince oyun oynanmışsa) Apple'ın puan penceresi. Bkz. src/game/puanIste.ts.
+    if (modeRef.current !== "daily") {
+      const buOyun = oyunNoRef.current;
+      oyunBittiPuan(scoreRef.current > bestRef.current && scoreRef.current > 0, () => oyunNoRef.current === buOyun).catch(() => {});
+    }
     if (scoreRef.current > bestRef.current) {
       bestRef.current = scoreRef.current;
       setBest(scoreRef.current);
@@ -3076,6 +3084,7 @@ export default function Game() {
     scoreRef.current = 0;
     setScore(0);
     setLastJump(null);
+    oyunNoRef.current += 1;
     setGameOver(false);
     if (goBekleTimer.current) clearTimeout(goBekleTimer.current);
     setGoBekle(false);

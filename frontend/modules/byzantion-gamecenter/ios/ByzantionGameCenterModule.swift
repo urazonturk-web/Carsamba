@@ -396,6 +396,19 @@ public class ByzantionGameCenterModule: Module {
       self.startStoreListener()
     }
 
+    // PUAN İSTE (2026-12-12): Apple'ın kendi puan penceresi. Apple yılda en çok 3 kez gösterir, TestFlight'ta
+    // hiç göstermez, ne zaman gösterileceğine kendisi karar verir; bu yüzden sonuç "istendi" demektir, "gösterildi" değil.
+    AsyncFunction("requestReview") { (promise: Promise) in
+      DispatchQueue.main.async {
+        let scene = UIApplication.shared.connectedScenes
+          .compactMap { $0 as? UIWindowScene }
+          .first { $0.activationState == .foregroundActive }
+        guard let scene else { promise.resolve(false); return }
+        AppStore.requestReview(in: scene)
+        promise.resolve(true)
+      }
+    }
+
     // Ekran Süresi vb. ile satın alma kapalıysa false (HIG: mağazayı gösterme ya da nedenini söyle).
     Function("storeCanPay") { () -> Bool in
       AppStore.canMakePayments

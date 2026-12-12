@@ -4479,3 +4479,28 @@ CHANGED: kod yok. 5 paralel web araştırması (ASO/App Store sayfası, kısa vi
 - Çalışma çıktısı: `ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md` — TR ve EN (U.K.) ad/alt başlık/anahtar kelime/tanıtım metni (sınırlar python ile ölçüldü), İngilizce App Review notu (4.3(b) savunması), görsel sırası. App Store Connect'e girilmedi.
 EVIDENCE: Ana bulgular: 4.3(b) "fart apps" en büyük ret riski; 79,99 TL satıştan ~56,7 TL net; %1 ödeyen varsayımıyla indirme başına ~0,57 TL gelir, Türkiye Apple Ads medyan indirme ~1,02 $ → sürekli ücretli reklam kârsız, yalnız 50–100 $ öğrenme testi; büyüme organik kısa video + ASO + öne çıkarma başvurusundan. Yaş derecesi büyük olasılıkla 13+ (Crude Humor "Frequent").
 OPEN_ISSUES: Dolar–TL kuru (~40) kaynaksız; m.23/A influencer kuralı Resmî Gazete'den doğrulanmadı; uygulamada gizlilik politikası linki ve puan isteme penceresi bulunamadı (anahtar kelime aramasıyla); destek/gizlilik adresi kullanıcı kararı bekliyor; uygulama adı değişikliği kullanıcı kararı.
+
+## PUAN-ISTE-2026-12-12 — App Store puan penceresi (yeni rekordan sonra)
+
+### TASK
+Kullanıcı: "Evet, ekle" (pazarlama raporunun lansman öncesi 8. maddesi: puan penceresi yeni rekordan sonra çıksın).
+
+### CHANGED
+- `modules/byzantion-gamecenter/ios/ByzantionGameCenterModule.swift`: `requestReview` — etkin UIWindowScene'de `AppStore.requestReview(in:)` (StoreKit).
+- `modules/byzantion-gamecenter/src/index.ts`: `requestReview()` JS sarmalayıcısı (iOS dışı / modül yoksa false).
+- `src/game/puanIste.ts` (yeni): oyun sayacı (`puan.oyunSayisi`), son istek tarihi (`puan.sonIstek`). Kural: yalnız yeni rekor, en az 8 oyun, iki istek arası en az 120 gün, 1,6 sn gecikme. Gecikme bitince oyuncu yeni oyuna geçtiyse sorulmaz ve tarih yazılmaz (bir sonraki rekorda yine denenir).
+- `app/index.tsx`: serbest modda oyun sonunda çağrı (günlük modda yok); `oyunNoRef` her yeni oyunda artar, oyun ortasında pencere açılmasın diye.
+- `app/index.tsx`: iksir açıkken ilk tanıtım yazısı eski "Tavla zarı!" yerine "İksir! Kırmızıyken al: daralır. Maviyken al: genişler."
+- `EXPO_PUBLIC_PUAN_TEST=1` yalnız simülatör kanıtı için (en az oyun 1); TestFlight paketinde tanımsız.
+
+### EVIDENCE
+- `ai_review_evidence/PUAN-ISTE-2026-12-12/test_puan_iste.cjs`: `node` → "gecti 20/20" (karar kuralları, sayaç, 120 gün, yeni oyuna geçince sormama ve tarih yazmama).
+- `npx tsc --noEmit -p .`: yeni hata yok (yalnız önceden var olan src/theme.ts hataları).
+- Simülatör (iPhone 17, Release, PUAN_TEST=1 + BULUT_OTO=1): ilk denemede pilot hemen yeni oyuna geçtiği için pencere oyun ortasında açıldı → koruma eklendi. Düzeltmeden sonra pencere sonuç ekranında açıldı (skor 24, önceki rekor 0): `sim-puan-sonuc-ekrani.png`.
+
+### OPEN_ISSUES
+- Apple pencereyi TestFlight'ta hiç göstermez; gerçek davranış yalnız App Store sürümünde görülür. Apple yılda en çok 3 kez gösterir, çağrı garanti değildir.
+- Gerçek cihazda denenmedi (simülatör kanıtı).
+
+### NEXT
+Bir sonraki TestFlight derlemesine girer; ek kullanıcı kararı yok.

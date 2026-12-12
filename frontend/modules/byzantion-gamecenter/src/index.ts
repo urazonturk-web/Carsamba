@@ -21,6 +21,7 @@ type Native = {
   istanbulWeather?(): Promise<AppleWeather>;
   shareSnapshot?(x: number, y: number, w: number, h: number, message: string): Promise<string>;
   storeCanPay?(): boolean;
+  requestReview?(): Promise<boolean>;
   storeProducts?(ids: string[]): Promise<StoreProduct[]>;
   storePurchase?(id: string): Promise<StorePurchaseResult>;
   storeOwned?(): Promise<string[]>;
@@ -164,6 +165,12 @@ export async function shareSnapshot(x: number, y: number, w: number, h: number, 
 // ÇAY (2026-11-25): "Amcaya çay ısmarla" — StoreKit 2 (Apple'ın ödeme sayfası). Modül yoksa sessizce boş döner.
 export type StoreProduct = { id: string; price: string; name: string };
 export type StorePurchaseResult = { status: "purchased" | "cancelled" | "pending" | "error"; id?: string; message?: string };
+
+/** Apple'ın puan penceresini ister. Apple yılda en çok 3 kez gösterir ve kararı kendisi verir; true = istendi. */
+export async function requestReview(): Promise<boolean> {
+  if (Platform.OS !== "ios" || !native?.requestReview) return false;
+  try { return await native.requestReview(); } catch { return false; }
+}
 
 /** Bu cihazda satın alma açık mı (Ekran Süresi kısıtı). Modül eskiyse true varsayar. */
 export function storeCanPay(): boolean {
