@@ -3,12 +3,14 @@
 // Ürün kimliği App Store Connect'te AYNEN oluşturulmalı (çay ürünleriyle aynı yol, ai_review_evidence/CAY-2026-11-25/APP-STORE-CONNECT.md).
 export const KARAKTER_ON = true as boolean;
 
-export type Karakter = "amca" | "mafya" | "cadi" | "korsan";
+export type Karakter = "amca" | "mafya" | "cadi" | "korsan" | "disko";
 export const MAFYA_URUN = "byzantion.karakter.mafya";
 // CADI-KOD-2026-12-12 (kullanıcı: Süpürgeli Cadı, "Koda geç"): ikinci satılık karakter, aynı yol.
 export const CADI_URUN = "byzantion.karakter.cadi";
 // KORSAN-KOD-2026-12-12 (kullanıcı: Korsan, "Koda geç"): üçüncü satılık karakter, aynı yol.
 export const KORSAN_URUN = "byzantion.karakter.korsan";
+// DISKO-KOD-2026-12-12 (kullanıcı: "Diskodan Çıkamayan Dansçı olsun", "işin tamamını yap"): dördüncü satılık karakter, aynı yol.
+export const DISKO_URUN = "byzantion.karakter.disko";
 /** Seçili karakter (yerel); sahiplik Apple kayıtlarından gelir, ama önbelleği de burada tutulur. */
 export const KARAKTER_KEY = "carsamba.karakter.v1";
 export const KARAKTER_SAHIP_KEY = "carsamba.karakter.sahip.v1";
@@ -20,6 +22,7 @@ export const KARAKTERLER: readonly { id: Karakter; ad: string; aciklama: string;
   { id: "mafya", ad: "Mafya Babası", aciklama: "Düşerse adamları camı siler. Kimse bir şey görmedi.", gorsel: require("@/assets/characters/mafya/mafya-sarj-0.png"), urun: MAFYA_URUN },
   { id: "cadi", ad: "Süpürgeli Cadı", aciklama: "Düşerse süpürgesi cama çakılır, şapkası süzülür.", gorsel: require("@/assets/characters/cadi/cadi-sarj-0.png"), urun: CADI_URUN },
   { id: "korsan", ad: "Korsan", aciklama: "Düşerse hazine haritası cama yapışır. X tam düştüğü yerde.", gorsel: require("@/assets/characters/korsan/korsan-sarj-0.png"), urun: KORSAN_URUN },
+  { id: "disko", ad: "Diskodan Çıkamayan Dansçı", aciklama: "Düşerse disko topu cama çakılır, camda ışıklar döner.", gorsel: require("@/assets/characters/disko/disko-sarj-0.png"), urun: DISKO_URUN },
 ];
 /** Satılık karakter ürünleri (sahiplik süzgeci). */
 export const KARAKTER_URUNLER: readonly string[] = KARAKTERLER.flatMap((k) => (k.urun ? [k.urun] : []));

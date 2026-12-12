@@ -18,6 +18,7 @@ import { UMB_OPEN, UMB_CLOSED, UMB_FABRIC, UMB_FABRIC_LIGHT, UMB_LINE, UMB_WOOD 
 import { MAFYA_SARJ, MAFYA_TEPKI, MAFYA_DUSUS, type MafyaPoz } from "./mafya-pozlar";
 import { CADI_SARJ, CADI_TEPKI, CADI_DUSUS } from "./cadi-pozlar";
 import { KORSAN_SARJ, KORSAN_TEPKI, KORSAN_DUSUS } from "./korsan-pozlar";
+import { DISKO_SARJ, DISKO_TEPKI, DISKO_DUSUS } from "./disko-pozlar";
 import type { Karakter } from "./karakter";
 
 /** SATILIK KARAKTER kareleri (Amca dışındakiler); yoksa Amca tabloları. */
@@ -25,6 +26,7 @@ const KARE: Partial<Record<Karakter, { sarj: readonly MafyaPoz[]; tepki: readonl
   mafya: { sarj: MAFYA_SARJ, tepki: MAFYA_TEPKI, dusus: MAFYA_DUSUS },
   cadi: { sarj: CADI_SARJ, tepki: CADI_TEPKI, dusus: CADI_DUSUS },
   korsan: { sarj: KORSAN_SARJ, tepki: KORSAN_TEPKI, dusus: KORSAN_DUSUS },
+  disko: { sarj: DISKO_SARJ, tepki: DISKO_TEPKI, dusus: DISKO_DUSUS },
 };
 import { WINTER_HAT_BOX, WINTER_HAT_SOURCE, WINTER_SCARF_BOX, WINTER_SCARF_SOURCE, SNOW_A, SNOW_B, SNOW_C, SNOW_D, NOSE_RED, BREATH, type SnowBlob } from "./kis";
 

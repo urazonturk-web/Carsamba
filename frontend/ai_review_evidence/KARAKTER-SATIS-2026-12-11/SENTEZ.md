@@ -137,3 +137,18 @@ Kural aynı: fizik ve çarpışma aynı kalır; değişen görünüş, zıplama 
 
 Aynı yönde yedekler: Viking (kalkanla kayar), Kovboy (kementle karşı kuleyi yakalamaya çalışır), Şövalye (zırhı her inişte tenekeler gibi tangırdar).
 Not: Mafya'da puro yok (yaş sınırı). Para simgesi yok. Gerçek kişi ya da film göndermesi yok.
+
+---
+
+# 5. tur — absürtlük karakterin kendisinde (2026-12-12)
+
+Mafya, Cadı ve Korsan satışa girdi. Kullanıcı "daha absürt" dedi; mumya, kıllı balerin, içi boş şövalye, korkuluk, dalgıç ve sumo için "Hiçbiri" dedi. Kalibrasyon sorusuna cevabı: "Karakterin kendisi" (meslek/kostüm değil, varlığı garip figür; örnek çaydanlık kafa).
+Kaynaklar: Claude `claude-ham-3.md` (12), Kıvılcım `codex-soru-3.md` / `codex-3.log` (25, metin, görsel üretim yok). Kıvılcım'ın fikirleri bedensel bozulma ağırlıklı (yüzü dizlerinde, kafası el); birçoğu 70 px'te okunmaz ya da itici kaçar.
+
+Kısa liste (6):
+1. Buzdolabı Adam (Claude) — zıplarken kapısı açılır, ışığı yanar; düşünce cama tek yumurta çarpar.
+2. Kafasını Koltuk Altında Taşıyan Adam (Claude) — düşünce gövde gider, ekrana yalnız kafa çarpar, bıkkın bakar.
+3. Ampul Kafa (Claude) — şarjda giderek parlar; düşünce sigorta atar, ekran kararır.
+4. Çaydanlık Kafa (kullanıcıya verilen örnek) — düdük öter, buhar; düşünce demlik çarpar.
+5. Burun Adam (Kıvılcım) — gövdesi yüzlü dev bir burun; gaz iki burun deliğinden; düşünce burun ucu camda ezilir.
+6. Omzunda Kendi Minyatürü (Kıvılcım) — düşünce minyatür omuzdan inip camdaki hasarı inceler.

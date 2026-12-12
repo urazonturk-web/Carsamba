@@ -4450,3 +4450,24 @@ Kullanıcı: "Koda geç" (KORSAN-POZ-2026-12-12 poz sayfaları kabul edildi). Ma
 - `app/index.tsx`: StoreKit `onStoreUpdate` olayında `revoked` gelirse kısa bildirim: karakter için "<ad> iade edildi, Amca'ya dönüldü.", çay için "Çay iadesi işlendi, rozet kaldırıldı." Sahiplik zaten yeniden hesaplanıyordu (rozet/karakter sessizce gidiyordu); şimdi nedeni yazılıyor. İşlem `tx.finish()` ile kapandığı için mesaj bir kez gelir.
 - Kanıt: `tsc` hatasız. Gerçek iade akışı denenmedi (Xcode StoreKit işlem yöneticisinden "Refund" ile denenebilir).
 - Açık: 1.5 iletişim yolu — oyunda ve depoda destek/gizlilik adresi yok; hangi adresin kullanılacağı kullanıcı kararı.
+
+## DISKO-KOD-2026-12-12 — Diskodan Çıkamayan Dansçı oyuna bağlandı (seçim + kalıcı satın alma + düşüş sahnesi)
+### TASK
+Kullanıcı: "Diskodan Çıkamayan Dansçı olsun" (Michael Jackson isteği gerçek kişi olduğu için özgün dansçıya çevrildi), "Evet, çizdir", "Evet, 3'ünü çizdir", ardından "işin tamamını yap" istemi (frontend/CLAUDE.md ile aynı) -> pozlar kabul beklemeden koda bağlandı.
+### CHANGED
+- `scripts/karakter-kes.py disko`: afro alanından uçuş ölçeği, 6. boş hücre atlanır.
+- `karakter.ts`: `"disko"`, ürün `byzantion.karakter.disko`.
+- `ChargePoses.tsx`: KARE tablosuna disko.
+- `TerlikFirlat.tsx`: `img2` -> çarpmadan sonra iki kare değişerek döner (disko topu), çatlağın arkasında kalır.
+- `DiskoIsik.tsx`: camda dönen renkli ışık lekeleri (%50), kart açılmadan söner.
+- `CadiSapka.tsx`: img/oran/gen verilebilir; dansçının gözlüğü aynı süzülmeyle iner.
+- `KarakterKart.tsx`: liste ScrollView içinde (beş satır %82 kart sınırını küçük ekranlarda aşabilir).
+- `app/index.tsx`: disko bayrağı, düşüş sahnesi, bitiş/paylaşım portresi, ön yükleme.
+### EVIDENCE
+- `ai_review_evidence/DISKO-CIZIM-2026-12-12/`, `DISKO-POZ-2026-12-12/` (NOT.md, pivot-kontrol.jpg).
+- Simülatör (iPhone 17, Release, `EXPO_PUBLIC_MAFYA_ACIK=1`) `DISKO-KOD-2026-12-12/`: sim-1 beş karakterli kart, sim-2 menüde dansçı, sim-3 kayıttan kareler (şarj, uçuş, düşüş, top çarpması, ışıklar, gözlük, bitiş kartı), sim-4 bitiş portresi, sim-5 çarpma yakın, sim-kayit.mp4.
+- `tsc`: yalnız önceden var olan `src/theme.ts` hataları.
+### OPEN
+- App Store Connect'te `byzantion.karakter.disko` ürünü kullanıcı açacak (fiyat kararı yok); Sandbox/telefon denemesi yok.
+- Küçük ekranda (iPhone SE) kart kaydırması denenmedi.
+- Uçuş karelerinde yüz 3/4. Hayalet, düşünce başı, kömür izi Amca.

@@ -1,7 +1,7 @@
 // SATILIK KARAKTER kartı (2026-12-11): menüden açılır. Amca her zaman seçilebilir; Mafya Babası kalıcı satın almayla açılır.
 // Ödeme Apple'ın kendi sayfasında (CayKart ile aynı yol). Yalnız görünüş; oyunu kolaylaştırmaz.
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Image, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from "react-native";
 import * as GameCenter from "../../modules/byzantion-gamecenter/src";
 import { KARAKTERLER, MAFYA_TEST_ACIK, type Karakter } from "./karakter";
 
@@ -56,6 +56,8 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
       <View style={styles.albumCard}>
         <Text style={styles.albumTitle}>Karakter</Text>
         <Text style={[styles.albumSub, { textAlign: "center" }]}>Yalnız görünüş değişir; zıplama ve puan aynı.</Text>
+        {/* DISKO-KOD (2026-12-12): beş karakter kartın %82 sınırını aşabilir; liste kayar, başlık ve Kapat sabit kalır. */}
+        <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
         {KARAKTERLER.map((k) => {
           const a = acik(k.urun);
           const sec = secili === k.id;
@@ -82,6 +84,7 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
             </View>
           );
         })}
+        </ScrollView>
         {!!not && <Text style={[styles.albumSub, { textAlign: "center", marginTop: 6 }]}>{not}</Text>}
         <Pressable onPress={geriYukle} hitSlop={8} testID="karakter-geri-yukle" style={{ alignSelf: "center", marginTop: 8 }}>
           {busy === "restore" ? <ActivityIndicator color="#6e4632" /> : <Text style={styles.goLink}>Satın alımları geri yükle</Text>}

@@ -2,7 +2,7 @@
 // büyüsün en sonunda ekranı çatlatsın"). Düşüşte amca terliğini ekrana fırlatır: terlik aşağıdan, amcanın
 // düştüğü yerden gelir, yaklaştıkça büyür, camı çatlatır, sonra kayıp düşer. Çatlak kart açıkken de kalır.
 // Yalnız ekran katmanında çizim; fizik/kamera/puan değişmez. Görseller: assets/terlik (Kıvılcım, kullanıcı kabulü 2026-12-05).
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Image } from "expo-image";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSequence, withTiming } from "react-native-reanimated";
@@ -32,7 +32,16 @@ const SIYRIL_MS = 160; // camda yapışık yavaş kayma
 
 // MAFYA (2026-12-11): Mafya Babası seçiliyse terlik yerine keman kutusu fırlar (img/oran); boy aynı.
 // KORSAN (2026-12-12): `yapisir` -> harita camdan düşmez, yapışık kalır (X çatlağın ortasında), kart açılınca çatlakla birlikte solar.
-export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, oran = ORAN, boy = BOY, silinir = false, yapisir = false }: { startX: number; W: number; H: number; img?: number; oran?: number; boy?: number; silinir?: boolean; yapisir?: boolean }) {
+// DISKO (2026-12-12): `img2` -> çarpmadan sonra iki kare değişerek döner (disko topu), kart açılınca durur.
+export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, img2, oran = ORAN, boy = BOY, silinir = false, yapisir = false }: { startX: number; W: number; H: number; img?: number; img2?: number; oran?: number; boy?: number; silinir?: boolean; yapisir?: boolean }) {
+  const [kare2, setKare2] = useState(false);
+  useEffect(() => {
+    if (!img2) return;
+    let iv: ReturnType<typeof setInterval> | undefined;
+    const bas = setTimeout(() => { iv = setInterval(() => setKare2((k) => !k), 140); }, TERLIK_UCUS_MS + HIT_STOP_MS);
+    const son = setTimeout(() => { if (iv) clearInterval(iv); }, TERLIK_KART_MS);
+    return () => { clearTimeout(bas); clearTimeout(son); if (iv) clearInterval(iv); };
+  }, [img2]);
   const t = useSharedValue(0); // 0..1 uçuş
   const cat = useSharedValue(0); // çatlak görünürlüğü
   const sars = useSharedValue(0); // çarpma sarsıntısı (terlik + cam birlikte)
@@ -87,7 +96,7 @@ export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, oran = ORAN, boy 
     <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, width: W, height: H, zIndex: 95 }}>
       <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, sarsStil]}>
         <Animated.View style={[{ position: "absolute", left: 0, top: 0 }, terlikStil]}>
-          <Image source={img} style={{ width: boy * oran, height: boy }} contentFit="contain" cachePolicy="memory-disk" transition={0} />
+          <Image source={kare2 && img2 ? img2 : img} style={{ width: boy * oran, height: boy }} contentFit="contain" cachePolicy="memory-disk" transition={0} />
         </Animated.View>
         <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, catlakStil]}>
           <Image source={CATLAK_IMG} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} contentFit="fill" cachePolicy="memory-disk" transition={0} />

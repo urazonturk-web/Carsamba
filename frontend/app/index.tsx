@@ -132,6 +132,8 @@ import { CadiSapka } from "../src/game/CadiSapka";
 import { CADI_SUPURGE, CADI_SUPURGE_ORAN, CADI_SAPKA, CADI_ETIKET } from "../src/game/cadi-pozlar";
 import { KorsanPapagan } from "../src/game/KorsanPapagan";
 import { KORSAN_HARITA, KORSAN_HARITA_ORAN, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, KORSAN_ETIKET } from "../src/game/korsan-pozlar";
+import { DiskoIsik } from "../src/game/DiskoIsik";
+import { DISKO_TOP_1, DISKO_TOP_1_ORAN, DISKO_TOP_2, DISKO_GOZLUK, DISKO_GOZLUK_ORAN, DISKO_ETIKET } from "../src/game/disko-pozlar";
 import { KarakterKart } from "../src/game/KarakterKart";
 import { MafyaAdamlar, MAFYA_ON_YUKLE } from "../src/game/MafyaAdamlar";
 import { MAFYA_KUTU, MAFYA_KUTU_ORAN, MAFYA_ETIKET } from "../src/game/mafya-pozlar";
@@ -606,7 +608,7 @@ const PRELOAD_MODULES: number[] = [
   ...(KIS_ON ? [WINTER_HAT_SOURCE, WINTER_SCARF_SOURCE] : []),
   ...(KURUKAFA_ON ? (IKSIR_ON ? [IKSIR_KIRMIZI, IKSIR_MAVI] : [SKULL_SOURCE]) : []),
   ...(TERLIK_FIRLAT_ON ? TERLIK_ON_YUKLE : []), // KASILMA-DUSUS: ilk düşüşte çözme olmasın
-  ...(KARAKTER_ON ? [...MAFYA_ON_YUKLE, MAFYA_KUTU, CADI_SUPURGE, CADI_SAPKA, KORSAN_HARITA, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2] : []), // MAFYA: düşüş sahnesi ilk seferde takılmasın (küçük görseller)
+  ...(KARAKTER_ON ? [...MAFYA_ON_YUKLE, MAFYA_KUTU, CADI_SUPURGE, CADI_SAPKA, KORSAN_HARITA, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, DISKO_TOP_1, DISKO_TOP_2, DISKO_GOZLUK] : []), // MAFYA: düşüş sahnesi ilk seferde takılmasın (küçük görseller)
   ...(KC_ARKA_ON ? [CARSI_UZAK, CARSI_SERIT, ...Object.values(KC_VARIANTS).flatMap((v) => [v.uzak, v.serit])] : []),
   ...(MARTI_ON && BOLUM_TEMA === "carsi" ? [CARSI_UZAK, CARSI_SERIT, ...CARSI_PARCA.map((q) => q.src)] : []),
 ];
@@ -1607,6 +1609,7 @@ export default function Game() {
   const mafya = KARAKTER_ON && karakter === "mafya";
   const cadi = KARAKTER_ON && karakter === "cadi";
   const korsan = KARAKTER_ON && karakter === "korsan";
+  const disko = KARAKTER_ON && karakter === "disko";
   /** Amca dışı karakter: Amca'ya özgü kıyafet/kömür/çamur katmanları çizilmez. */
   const ozel = KARAKTER_ON && karakter !== "amca";
   const [hanim, setHanim] = useState<string | null>(null);
@@ -6386,11 +6389,16 @@ export default function Game() {
         ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={CADI_SUPURGE} oran={1 / CADI_SUPURGE_ORAN} boy={110} />
         : korsan
         ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={KORSAN_HARITA} oran={1 / KORSAN_HARITA_ORAN} boy={90} yapisir />
+        : disko
+        ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={DISKO_TOP_1} img2={DISKO_TOP_2} oran={1 / DISKO_TOP_1_ORAN} boy={100} yapisir />
         : <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} />)}
       {/* CADI: süpürge camı çatlatır, şapka süzülüp çatlağın üstüne iner */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && cadi && <CadiSapka key={`cadi-${terlik.k}`} W={W} H={H} />}
       {/* KORSAN: harita cama yapışır (X çatlağın ortasında), papağan kaçar */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && korsan && <KorsanPapagan key={`korsan-${terlik.k}`} W={W} H={H} />}
+      {/* DİSKO: top cama yapışıp döner, camda renkli ışıklar döner, gözlük süzülür */}
+      {TERLIK_FIRLAT_ON && terlik && gameOver && disko && <DiskoIsik key={`disko-${terlik.k}`} W={W} H={H} />}
+      {TERLIK_FIRLAT_ON && terlik && gameOver && disko && <CadiSapka key={`disko-gozluk-${terlik.k}`} W={W} H={H} img={DISKO_GOZLUK} oran={DISKO_GOZLUK_ORAN} genOran={0.36} />}
       {/* MAFYA: adamlar camı siler -> kart arkasında çatlak izi kalmaz */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && mafya && <MafyaAdamlar key={`mafya-${terlik.k}`} W={W} H={H} />}
       {TERLIK_FIRLAT_ON && terlik && gameOver && !mafya && <TerlikCatlakIz key={`terlik-iz-${terlik.k}`} W={W} H={H} />}
@@ -6554,7 +6562,7 @@ export default function Game() {
               {(() => {
                 const sev = goInfo.newRecord ? "rec" : score === 0 || score < best * 0.3 ? "low" : "mid";
                 if (!goYagmur || ozel) return (
-                  <CachedImage source={mafya ? MAFYA_ETIKET : cadi ? CADI_ETIKET : korsan ? KORSAN_ETIKET : PC_STICKER[sev]} contentFit="fill"
+                  <CachedImage source={mafya ? MAFYA_ETIKET : cadi ? CADI_ETIKET : korsan ? KORSAN_ETIKET : disko ? DISKO_ETIKET : PC_STICKER[sev]} contentFit="fill"
                     style={{ position: "absolute", width: 84, height: 84 * 1103 / 516, left: -7, top: -5 }} />
                 );
                 // EDITOR-DUZELTME: koşudaki yağmur kıyafeti (kasket + mont) ile aynı Amca; mevcut poz + kasket görselleri.
@@ -6587,7 +6595,7 @@ export default function Game() {
             newRecord={goInfo.newRecord}
             place={reachedLine(k)}
             photo={POSTCARDS_ON && k >= 1 && k <= POSTCARDS.length ? POSTCARDS[k - 1].source : PC_STAMP}
-            sticker={mafya ? MAFYA_ETIKET : cadi ? CADI_ETIKET : korsan ? KORSAN_ETIKET : goInfo.newRecord ? PC_STICKER.rec : score === 0 || score < best * 0.3 ? PC_STICKER.low : PC_STICKER.mid}
+            sticker={mafya ? MAFYA_ETIKET : cadi ? CADI_ETIKET : korsan ? KORSAN_ETIKET : disko ? DISKO_ETIKET : goInfo.newRecord ? PC_STICKER.rec : score === 0 || score < best * 0.3 ? PC_STICKER.low : PC_STICKER.mid}
             stamp={shownWeather && !shownWeather.test ? weatherStamp(shownWeather, TR_MONTHS_TITLE) : `${trNow.getUTCDate()} ${TR_MONTHS_TITLE[trNow.getUTCMonth()]}, İstanbul`}
             time={`${hh}:${mm}`}
             lakap={LAKAP_ON ? lakapText : null}

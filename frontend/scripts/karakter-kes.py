@@ -7,7 +7,9 @@ Cadı: süpürgenin çalı ucu çizmelerin yanında yerde; ayak ortası yalnız 
   Düşüş sayfası: 1-2 düşüş pozu, 3 kameraya gelen süpürge, 4 şapka (5-6 eğik şapkalar kullanılmıyor; sallanma kodla).
 Korsan: ayak = mafya-kes.py ayak (çizme + tahta bacak ucu).
   Düşüş sayfası: 1-2 düşüş pozu, 3 hazine haritası, 4-5 uçan papağan (iki kanat karesi), 6 şapka.
-Kullanım: python3 -I scripts/karakter-kes.py <cadi|korsan> <sarj.png> <ucus.png> <dusus.png>
+Disko (Diskodan Çıkamayan Dansçı): ayak = mafya-kes.py ayak (platform ayakkabılar); uçuş ölçeği afro alanından.
+  Düşüş sayfası: 1-2 düşüş pozu, 3-4 disko topu (iki dönme karesi), 5 gözlük (6 boş).
+Kullanım: python3 -I scripts/karakter-kes.py <cadi|korsan|disko> <sarj.png> <ucus.png> <dusus.png>
 """
 import importlib.util, json, os, sys
 import numpy as np
@@ -23,10 +25,12 @@ AD = sys.argv[1]
 B = AD.upper()
 CIKTI = os.path.join(KOK, f"assets/characters/{AD}")
 TS = os.path.join(KOK, f"src/game/{AD}-pozlar.ts")
-PARCA = {"cadi": [(2, "supurge"), (3, "sapka")], "korsan": [(2, "harita"), (3, "papagan-1"), (4, "papagan-2"), (5, "sapka")]}[AD]
+PARCA = {"cadi": [(2, "supurge"), (3, "sapka")], "korsan": [(2, "harita"), (3, "papagan-1"), (4, "papagan-2"), (5, "sapka")],
+         "disko": [(2, "top-1"), (3, "top-2"), (4, "gozluk")]}[AD]
 BASLIK = {
     "cadi": '// CADI-POZ-2026-12-12 (kullanıcı: "Koda geç"): Süpürgeli Cadı kareleri, Amca/Mafya ile aynı pivot kuralları.',
     "korsan": '// KORSAN-POZ-2026-12-12 (kullanıcı: "Koda geç"): Korsan kareleri, Amca/Mafya ile aynı pivot kuralları.',
+    "disko": '// DISKO-POZ-2026-12-12 (kullanıcı: "Evet, 3\'ünü çizdir" + "işin tamamını yap"): Dansçı kareleri, Amca/Mafya ile aynı pivot kuralları.',
 }[AD]
 
 
@@ -49,6 +53,14 @@ def sapka_gen(p):
     sz = ndimage.sum(np.ones_like(lbl), lbl, range(1, n + 1))
     xs = np.nonzero((lbl == int(np.argmax(sz)) + 1).any(axis=0))[0]
     return xs.max() - xs.min()
+
+
+def afro_boy(p):
+    """Dansçının afrosu: üst yarıdaki kahve piksellerin alanının karekökü (el/tarak afroyu bölse de alan sağlam kalır)."""
+    r, g, b, al = [p[:, :, i].astype(int) for i in range(4)]
+    m = (al > 128) & (r > 50) & (r < 190) & (g > 20) & (g < 110) & (b < 70) & (r - g > 30)
+    m[int(p.shape[0] * 0.5):] = False
+    return float(np.sqrt(m.sum()))
 
 
 def bas(p):
@@ -82,7 +94,7 @@ def main():
     os.makedirs(CIKTI, exist_ok=True)
     sarj = mk.hucreler(sarj_p, 5, 2, 9)
     ucus = mk.hucreler(ucus_p, 3, 2, 6)
-    dusus = mk.hucreler(dusus_p, 3, 2, 6)
+    dusus = mk.hucreler(dusus_p, 3, 2, 5 if AD == "disko" else 6)  # disko: 6. hücre boş
 
     s_c = mk.DURUS_BOY / sarj[0].shape[0]
     bw0 = bas(sarj[0])[0] * s_c
@@ -90,6 +102,10 @@ def main():
         # Uçuşta yüz 3/4 (yüz genişliği şişer) -> şapka genişliği eşlenir (ayakta kalkış karesi ile duruş).
         # Düşüşte kel (tüm kafa ten) -> uçuş ölçeği (aynı 512 px hücre, aynı çizim boyu).
         s_u = s_c * sapka_gen(sarj[0]) / sapka_gen(ucus[0])
+        s_d = s_u
+    elif AD == "disko":
+        # Afro her karede aynı büyüklükte; yüz bazı karelerde 3/4. Düşüşte afro dağınık -> uçuş ölçeği.
+        s_u = s_c * np.median([afro_boy(x) for x in sarj]) / np.median([afro_boy(x) for x in ucus])
         s_d = s_u
     else:
         s_u = bw0 / bas(ucus[5])[0]

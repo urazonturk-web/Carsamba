@@ -10,13 +10,14 @@ import { CADI_SAPKA, CADI_SAPKA_ORAN } from "./cadi-pozlar";
 const BASLA = TERLIK_UCUS_MS + 200; // çarpmadan hemen sonra
 const SUZUL_MS = 1800;
 
-export function CadiSapka({ W, H }: { W: number; H: number }) {
+// DISKO (2026-12-12): aynı süzülme dansçının gözlüğü için (img/oran/gen verilir).
+export function CadiSapka({ W, H, img = CADI_SAPKA, oran = CADI_SAPKA_ORAN, genOran = 0.42 }: { W: number; H: number; img?: number; oran?: number; genOran?: number }) {
   const t = useSharedValue(0);
   useEffect(() => {
     t.value = withDelay(BASLA, withTiming(1, { duration: SUZUL_MS, easing: Easing.out(Easing.quad) }));
   }, [t]);
-  const gen = W * 0.42;
-  const boy = gen * CADI_SAPKA_ORAN;
+  const gen = W * genOran;
+  const boy = gen * oran;
   const hedefY = H * 0.383 - boy * 0.9; // çatlak merkezinin (TerlikFirlat CAT_MY) hemen üstünde durur
   const stil = useAnimatedStyle(() => {
     const v = t.value;
@@ -33,7 +34,7 @@ export function CadiSapka({ W, H }: { W: number; H: number }) {
   });
   return (
     <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, zIndex: TERLIK_IZ_Z }, stil]}>
-      <Image source={CADI_SAPKA} style={{ width: gen, height: boy }} contentFit="contain" transition={0} cachePolicy="memory-disk" />
+      <Image source={img} style={{ width: gen, height: boy }} contentFit="contain" transition={0} cachePolicy="memory-disk" />
     </Animated.View>
   );
 }
