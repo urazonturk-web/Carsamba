@@ -1,0 +1,14 @@
+Kıvılcım için — CADI-POZ-2026-12-12 / sarj (Byzantion)
+Kullanıcı onayı: "Evet, 3'ünü çizdir" (3 poz sayfası, 2026-12-12). Bu sayfa için TAM 1 görsel üretim çağrısı. Yeniden deneme YAPMA; sorun çıkarsa dur, tek satırla bildir.
+Ekli: karakter-ref.png (kabul edilen cadı), siluet-sarj.png (yalnız POZ referansı; gri siluet).
+Çıktı: bu klasöre cadi-sarj.png — 1536×1024, şeffaf. Şeffaflık olmazsa düz #FF00FF arka plan; dosyayı yine KAYDET.
+
+İstem (İngilizce, olduğu gibi kullan):
+A game sprite sheet, 1536×1024, 5 columns × 2 rows of equal cells (307×512 each); 9 frames in cells 1–9 read left-to-right, top row then bottom row; cell 10 stays EMPTY.
+CHARACTER (copy EXACTLY from the attached "karakter-ref.png", the old witch in cells 1–5): comic-book caricature, thick black ink outlines, soft cel shading, oversized head (~45% of body height), short stubby hunched body. Very old grumpy crone: normal pale wrinkled human skin (NOT green), long thin hooked nose with one wart, sharp chin, ONE long lower tooth, small squinting eyes, thick bushy grey unibrow, wild frizzy white hair, tall crooked dented black pointed hat with a faded purple band and a brown patch, ragged black dress, moss-green fringed shawl, black-and-purple striped stockings, pointy black boots with curled toes, an old wooden besom broom (straight handle, bundled twig head tied with rope). Same face, same proportions, same colours, same line weight and the SAME SCALE in every cell.
+POSE: the attached grey silhouette sheet shows the exact body tilt, limb positions and relative height for each cell. Match each silhouette's pose and proportions closely, but draw the witch (not the silhouette's curly-haired man). Strict side profile facing RIGHT unless stated.
+Transparent background, no grid lines, no text, no letters, no numbers, no ground line, no shadow, no dust, no motion lines. Each figure fully inside its own cell with margin, nothing cropped, no object crossing into a neighbouring cell. No cauldron, no spell book, no potion, no blood.
+FRAMES: a 9-step crouch building up power before a jump, from standing upright (1) to the deepest squat (9), each a small step from the previous; all boot soles on the same invisible baseline at the bottom of the cells, the figure gets shorter exactly as the silhouettes do. EXACTLY ONE broom in every frame: she holds it in her front hand, held upright, its twig head on the ground beside her boots, the handle sloping forward a little more as she crouches lower. Frames 1–3: free hand on her lower back, scowling, bored. Frames 4–9: free hand presses the pointed hat down, face increasingly strained (lips pressed, unibrow tight, cheeks puffing). The hat stays on. Nothing touches a neighbouring cell.
+
+Kurallar: film/dizi/çizgi film/gerçek kişi göndermesi yok (tanınan bir cadıya benzemesin); Arapça ünlem/dini motif yok. Oyun koduna dokunma.
+Bitince tek satır: dosya adı, boyut, sorun var mı.
