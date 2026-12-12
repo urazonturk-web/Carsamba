@@ -4512,3 +4512,5 @@ Bir sonraki TestFlight derlemesine girer; ek kullanıcı kararı yok.
 - `app/index.tsx`: `DESTEK_URL` + menünün en altında "Destek ve gizlilik" bağlantısı (`menu-destek`). `tsc` hatasız; simülatörde görülmedi.
 - E-posta bu depoya girmez; sayfa kaynağı `~/Projeler/byzantion-destek`.
 - Kalan (kullanıcı): App Store Connect'te Support URL ve Privacy Policy URL alanlarına aynı adres.
+- 2026-12-12 App Store Connect (kullanıcı: "URL alanlarını sen doldur"; Chrome): sürüm 1.0 sayfasında Support URL = https://urazonturk-web.github.io/byzantion-destek/ ; App Privacy → Privacy Policy URL = …/byzantion-destek/#gizlilik. İkisi de kaydedilip sayfa yeniden açılınca okundu. Başka alana dokunulmadı, incelemeye gönderilmedi.
+- Görülen eksik: App Privacy veri toplama anketi başlanmamış ("Get Started"); başvurudan önce doldurulmalı.
