@@ -1,0 +1,446 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0-alpha.4.1
+--------
+workdir: /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SES-2026-12-12
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a269ce-8286-7512-aaf1-a05f7c92ec72
+--------
+user
+# Byzantion — karaktere özel ses fikri: bağımsız editör değerlendirmesi (2026-12-12)
+
+Bağımsız editörsün. Türkçe, kısa ve düz yaz. Dosya yazma, kod değiştirme; yalnız metin cevap.
+
+## Oyun
+iPhone, tek dokunuş: basılı tut (şarj), bırak, zıpla. Bıyıklı huysuz Amca İstanbul çatılarında kuleden kuleye zıplar. Yetişkin, kuru, ciddi yüzlü mizah; "çocuk oyunu değil". Satılık karakterler (kalıcı satın alma, 79,99 TL): Mafya Babası (düşünce adamları camı siler), Süpürgeli Cadı (süpürge cama çakılır, şapka süzülür), Korsan (tahta bacak, omzunda papağan; harita cama yapışır, papağan kaçar), Diskodan Çıkamayan Dansçı (altın pullu takım, dev afro; disko topu cama çakılıp döner, camda ışıklar döner). Karakter yalnız görünüşü değiştirir; zıplama ve puan aynı.
+
+## Şu anki ses olayları (hepsi tüm karakterlerde aynı)
+- charge: basılı tutarken şarj sesi
+- fart_s/m/l: her zıplamada gaz (şarj gücüne göre kısa/orta/uzun; oyunun imza şakası)
+- land: çatıya iniş
+- tam_1..8: art arda tam isabet merdiveni (iki yükselen nota + kuru tahta tık; kullanıcının uzun aramadan sonra kabul ettiği ses — beceri geri bildirimi)
+- multi, record: çoklu bonus, rekor
+- fall: düşüş
+- terlik: terlik/eşya cama çarpınca şaplak + cam çatırtısı
+- mahalle sesleri (ıslık, alkış, panjur, karga) şu an kapalı.
+
+## Geçmiş redler (tekrar önerme)
+- Tam isabet için çay bardağı ting, tavla pulu, zar, Amca "Hah" sesi reddedildi; 18 aday ses örneği toplu reddedildi. Kullanıcı sentetik/ucuz duran seslerden hoşlanmıyor; kabul ettiği ses ElevenLabs ile üretildi.
+- Tatlı mahalle, iyilik, kartpostal tonu reddedildi. Hazır şablon fikir listeleri reddedildi.
+
+## Kullanıcının fikri
+"Her yeni karakterin ses efektleri farklı olsun, oyun ses açısından karaktere uygun hale gelsin." Bunu değerlendir ve DAHA YARATICI hale getir.
+
+## İste
+1. Değerlendirme (5–8 madde): hangi olaylar karaktere göre değişmeli, hangileri ASLA değişmemeli (oyuncunun beceri geri bildirimi, kas hafızası), satışa etkisi, iOS'ta bellek/yükleme riski (yalnız seçili karakterin seslerini yüklemek gibi), üretim yükü.
+2. Fikri büyüten 12 ham yaratıcı öneri — tek satır, her biri tek cümlelik bir şaka taşısın; "aynı sesi başka çalgıyla çal" gibi düz kopyalar değil. Örn. gazın karaktere göre ne olduğu, sessizlik/ters beklenti şakaları, sesin görselle birleştiği anlar, karakterin sesle "kendini ele vermesi".
+3. Her mevcut karakter için (Mafya, Cadı, Korsan, Dansçı) en iyi tek ses paketi önerisi: gaz, iniş, düşüş/çarpma — üçer kısa satır. Gerçek şarkı/melodi, marka, gerçek kişi, silah sesi, dini/Arapça ünlem yok; telifli tanınan melodilere benzemesin.
+4. En güçlü 3 fikir ve neden (oyuncu neden para verir / neden ekran kaydı paylaşır).
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Ses tasarımı becerisini kullanacağım. Önceki kabul ve redleri hızlıca kontrol edip karakter şakalarını oyunun ritmiyle birlikte değerlendireceğim.
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Projeler/Carsamba/frontend/.claude/skills/audio-design/SKILL.md' in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SES-2026-12-12
+ succeeded in 0ms:
+---
+name: audio-design
+description: >
+  Engine-neutral game audio technique: bus layout, volume sliders in decibels, loudness, ducking
+  music under dialogue, adaptive music and SFX variation, with Godot, Unity and FMOD/Wwise
+  mappings. Use when mixing a game, making music react to combat, fixing repetitive footsteps or
+  beat sync, or a mix that clips or pumps. Not for the Godot audio API (`godot-audio`).
+---
+
+# Audio design
+
+Game audio is a mixing graph plus a music system. Every sound plays into a small set of buses
+that the settings sliders and ducking act on, and music reacts to play through layers and
+segments instead of one loop. This skill owns those decisions; `godot-audio`, Unity's
+AudioMixer or FMOD/Wwise supply the API.
+
+## When to use
+
+- Design a bus layout, volume sliders, group effects and a loudness target.
+- Duck music and ambience under voice or big impacts.
+- Build adaptive music, SFX variation, or beat-quantized gameplay.
+
+**Not this skill:** Godot node, bus and stream API questions go to `godot-audio`; settings menu
+layout goes to `game-ui-ux`; triggering sounds from hits goes through `game-feel`'s feedback
+bundle.
+
+## Workflow
+
+1. **Inventory first.** List every player or `AudioSource` and the bus or mixer group it
+   outputs to; anything on Master or with no group bypasses the sliders.
+2. **Lay out buses**: `Master ← Music ← MusicDuck`, `SFX`, `Ambience`, `UI`, `Voice`. Sliders map
+   to bus gain; nobody sets per-clip volumes by hand.
+3. **Map sliders to decibels**: square the 0..1 slider, convert with `linear_to_db`, mute at 0.
+4. **Set headroom and a loudness target**: true peak at or below -1 dBTP; integrated loudness
+   about -24 LUFS (±2) for console/PC on TV or speakers and about -18 LUFS (±2) for handheld and
+   mobile. Streaming-music targets such as -14 LUFS are not game targets.
+5. **Duck** music under voice with a sidechain compressor or by tweening a dedicated duck bus.
+6. **Make music adaptive**: vertical layers for intensity, horizontal segments switched on bar
+   lines for state changes, stingers for one-off events (see the reference).
+7. **Vary repeated SFX** with sample pools and small pitch and volume offsets.
+8. **Measure, then listen.** Capture a representative 2-5 minute session and meter it:
+   - Godot: `xvfb-run -a godot --path . --write-movie capture.avi --fixed-fps 60 --quit-after 9000`
+     (needs a renderer; Movie Maker crashes under `--headless`). Other engines: ask the user to
+     record the game's output to a WAV and share the path.
+   - `ffmpeg -hide_banner -nostats -i capture.avi -vn -af ebur128=peak=true:framelog=quiet -f null -`
+     prints integrated loudness (`I:`) and true peak (`Peak:`). Compare with step 4.
+   - Then ask the user to listen on headphones and speakers and report whether ducking is
+     audible but not pumping and whether music transitions land on the beat.
+
+## Patterns
+
+Snippets are Godot 4.7 GDScript; the Unity 6.3 LTS and middleware equivalents follow each one.
+
+### 1. Bus routing and slider-to-gain mapping
+
+```gdscript
+# Route sounds to named buses; control GROUPS, not individual clips.
+sfx_player.bus = &"SFX"
+music_player.bus = &"Music"
+
+# Map a 0..1 settings slider to bus gain. Squaring the slider first spreads the
+# audible change over the whole travel; a raw linear-amplitude slider puts most of
+# the change in the bottom fifth.
+func set_bus_volume(bus_name: StringName, slider01: float) -> void:
+    var idx := AudioServer.get_bus_index(bus_name)
+    var gain := clampf(slider01, 0.0, 1.0)
+    AudioServer.set_bus_mute(idx, gain <= 0.0)             # true silence at 0
+    AudioServer.set_bus_volume_linear(idx, gain * gain)    # = set_bus_volume_db(idx, linear_to_db(gain * gain))
+# WRONG: AudioServer.set_bus_volume_db(idx, slider01): "0.5" is +0.5 dB (no audible
+# change) and 0 is 0 dB (full volume).
+```
+
+Unity 6.3 LTS: expose the group's Volume as a mixer parameter, then
+`mixer.SetFloat("MusicVolume", 20f * Mathf.Log10(Mathf.Max(gain * gain, 0.0001f)))` (the mixer
+floor is -80 dB). An `AudioSource` whose Output group is empty plays outside your mixer groups,
+so no category slider or snapshot affects it: route every source.
+
+### 2. Ducking via sidechain (music dips under voice)
+
+A compressor on the music bus, keyed by the voice bus, lowers the music while dialogue plays and
+releases afterwards. Starting values: threshold about -30 dB on the voice signal, ratio 4:1 to
+8:1, attack as fast as the effect allows (up to ~10 ms), release 300-500 ms.
+
+```gdscript
+# Godot 4.7: AudioEffectCompressor reads its sidechain bus for threshold detection.
+func _ready() -> void:
+    var duck := AudioEffectCompressor.new()
+    duck.sidechain = &"Voice"      # the bus that triggers the dip
+    duck.threshold = -30.0         # dB, range -60..0
+    duck.ratio = 8.0               # range 1..48
+    duck.attack_us = 2000.0        # MICROseconds, range 20..2000 (2 ms is the maximum)
+    duck.release_ms = 400.0        # milliseconds, range 20..2000
+    AudioServer.add_bus_effect(AudioServer.get_bus_index(&"Music"), duck)
+
+# No-compressor alternative: tween a dedicated "MusicDuck" bus that sits between
+# Music and Master, so ducking never overwrites the player's Music slider.
+func duck_music(active: bool) -> void:
+    var idx := AudioServer.get_bus_index(&"MusicDuck")
+    var from := AudioServer.get_bus_volume_db(idx)
+    var to := -12.0 if active else 0.0
+    create_tween().tween_method(
+        func(db: float) -> void: AudioServer.set_bus_volume_db(idx, db), from, to, 0.25)
+```
+
+Unity 6.3 LTS: add a **Duck Volume** effect to the Music group and a **Send** effect on the Voice
+group targeting it. FMOD Studio and Wwise have sidechain/auto-ducking on buses; prefer those over
+script tweens when the project already uses middleware.
+
+### 3. SFX variation (kill the "machine gun" repeat)
+
+```gdscript
+# Godot 4.7: AudioStreamRandomizer picks a take (no immediate repeats by default)
+# and randomizes pitch and volume on every play. No per-shot node allocation.
+func make_footsteps(samples: Array[AudioStream]) -> void:
+    var rnd := AudioStreamRandomizer.new()
+    for s in samples:
+        rnd.add_stream(-1, s)                 # -1 appends; optional third arg = weight
+    rnd.random_pitch_semitones = 1.0          # up to +/-1 semitone (about 6%)
+    rnd.random_volume_offset_db = 2.0         # up to +/-2 dB
+    $Footsteps.stream = rnd
+    $Footsteps.max_polyphony = 4              # overlapping steps without new players
+```
+
+Unity 6.3 LTS: put the takes in an **Audio Random Container** asset (Random or Shuffle playback,
+Avoid Repeating Last, volume and pitch randomization) and assign it to the `AudioSource`'s
+Audio Resource (`AudioSource.resource`); with Manual trigger each `Play()` picks a new take. For
+full script control, keep an array of clips, pick one that differs from the last, set `pitch` in
+a small range, and call `PlayOneShot` on a pooled `AudioSource`.
+
+### 4. Beat-synced events (quantize to the music grid)
+
+```gdscript
+# Schedule gameplay/visuals on musical time, not frame time, so they land on beat.
+const BPM := 120.0
+const SECONDS_PER_BEAT := 60.0 / BPM
+
+# What the player HEARS now: playback position, plus time since the last mix
+# (the position only updates once per mixed chunk), minus output latency.
+func song_time() -> float:
+    return ($Music.get_playback_position() + AudioServer.get_time_since_last_mix()
+            - AudioServer.get_output_latency())
+
+func current_beat() -> int:
+    return floori(song_time() / SECONDS_PER_BEAT)  # negative means beat 0 is not audible yet
+
+# Quantize an action to the NEXT beat boundary instead of firing immediately.
+func time_until_next_beat() -> float:
+    var time := song_time()
+    if time < 0.0:
+        return -time                             # pre-roll: wait for the first audible beat
+    return SECONDS_PER_BEAT - fposmod(time, SECONDS_PER_BEAT)
+# At an exact non-negative beat boundary, NEXT means one full beat later.
+```
+
+Unity 6.3 LTS: read `AudioSettings.dspTime` and schedule with `AudioSource.PlayScheduled(dspTime)`
+for sample-accurate starts.
+
+## Gotchas
+
+- **Slider values used as dB.** `set_bus_volume_db(idx, 0.5)` is +0.5 dB, and 0 is full volume.
+  Convert, and square or cube the slider first: a raw linear-amplitude slider barely changes over
+  most of its travel and then drops off at the bottom.
+- **Sources that bypass the mix.** A Unity `AudioSource` with an empty Output, or a Godot player
+  left on `Master`, ignores the category sliders and snapshots.
+- **Ducking that overwrites the player's slider.** Tweening the Music bus back to 0 dB discards
+  their setting. Duck a separate bus between Music and Master, or use the compressor.
+- **Godot `attack_us` is in microseconds** (20-2000), while `release_ms` is milliseconds; a value
+  of 10 means 10 µs, not 10 ms.
+- **Pumping.** A fast release or high ratio makes the music audibly breathe after every line.
+  Lengthen release (300-500 ms) or lower the ratio.
+- **Clipping the master.** Summed sounds pass 0 dBFS and distort. Leave headroom; a limiter on
+  Master is a safety net, not the mixer.
+- **Beat sync from frame time** drifts within seconds. Use the playback position, plus time since
+  the last mix, minus output latency (Unity: `AudioSettings.dspTime` and `PlayScheduled`).
+- **Stems started by separate players** drift apart over a long loop. Use one synchronized
+  stream (Godot `AudioStreamSynchronized`) or middleware.
+- **Bar-quantized switches on `AudioStreamWAV`** never quantize: only Ogg Vorbis and MP3 streams
+  carry `bpm` and `bar_beats` for `AudioStreamInteractive`.
+- **Unbounded one-shot players** leak and stack. Use `max_polyphony`, a randomizer stream, or a
+  pool; free on `finished`.
+- **Measuring in the editor** with the meters alone. Editor meters show peak per bus, not
+  integrated loudness over a session; meter a capture as in step 8.
+
+## References
+
+- `references/adaptive-music.md`: read when building layered or segmented music (stem sync,
+  bar-quantized switches, `AudioStreamSynchronized`, `AudioStreamInteractive`, stingers, an
+  intensity value with hysteresis).
+
+## Related skills
+
+- `godot-audio`: Godot players, buses, effects and import settings.
+- `game-feel`: the feedback bundles that trigger impact sounds.
+- `game-ui-ux`: the settings screen that holds the volume sliders.
+
+## Version notes
+
+Last verified: 2026-11-11.
+
+- Loudness targets: Sony ASWG-R001 (2013), -24 LUFS home and -18 LUFS portable, measured to
+  ITU-R BS.1770; summarised at
+  https://audiomediainternational.com/mobile-loudness-an-adaptive-approach (the original PDF is
+  not publicly hosted by Sony).
+- Godot 4.7: `AudioServer.set_bus_volume_linear`, `AudioEffectCompressor.sidechain`/`attack_us`/
+  `release_ms`, `AudioStreamRandomizer`, `AudioStreamSynchronized` (`MAX_STREAMS` = 32),
+  `AudioStreamInteractive` with `TRANSITION_FROM_TIME_NEXT_BAR`; `bpm`/`bar_beats` exist on
+  `AudioStreamOggVorbis` and `AudioStreamMP3` only (Godot 4.7.2 class reference). Movie Maker
+  under `--headless` crashed in a local 4.7.2 test; it worked under `xvfb-run`.
+- Unity 6.3 LTS: Audio Random Container assigned via `AudioSource.resource`; mixer floor -80 dB;
+  `AudioSettings.dspTime` with `AudioSource.PlayScheduled`.
+- ffmpeg `ebur128` filter with `peak=true` reports BS.1770 integrated loudness and true peak
+  (https://ffmpeg.org/ffmpeg-filters.html#ebur128); tested with ffmpeg 6.1.
+
+exec
+/bin/zsh -lc "pwd; rg --files --hidden -g AGENTS.md -g '"'!node_modules'"' -g '"'!.git'"'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SES-2026-12-12
+exec
+/bin/zsh -lc "rg -n -i 'pizzicato|tam isabet|elevenlabs|karakter.ses|iniş sesi' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SES-2026-12-12
+ succeeded in 0ms:
+718:- build 29, TestFlight, Arkadaşlar, Kapalıçarşı, 04fa462, GAME_STUDIO.md, yağmur, tahta tıklı tam isabet sesi
+903:## Task 1: Perfect-hit sound prototypes and pizzicato finalists
+915:- Byzantion, tam isabet sesi, pizzicato, ElevenLabs, Stable Audio Open, Gemini, Candy Crush, Gardenscapes
+919:- The user rejected a high-pitched musical note ladder and multiple other effects, and favored four pizzicato examples: short, punchy and comfortable when repeated. Listen alongside the landing sound before choosing. [Task 1] [skysight memory]
+
+ exited 1 in 0ms:
+/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SES-2026-12-12
+
+exec
+/bin/zsh -lc "sed -n '707,722p;897,923p' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SES-2026-12-12
+ succeeded in 0ms:
+applies_to: cwd=Carsamba game project; reuse_rule=observed 2026-12-07; check current device and repository.
+
+## Task 1: Build 29 Testing and push
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-07T08-20-00-ANEe-10min-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-12-07T08-20-00-ANEe-10min-memory-summary.md, updated_at=2026-12-07T08:20:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-07T08-10-00-BwTV-10min-memory-summary.md (cwd=Carsamba game project, rollout_path=extensions/skysight/resources/2026-12-07T08-10-00-BwTV-10min-memory-summary.md, updated_at=2026-12-07T08:10:00+00:00) [skysight memory]
+
+### keywords
+
+- build 29, TestFlight, Arkadaşlar, Kapalıçarşı, 04fa462, GAME_STUDIO.md, yağmur, tahta tıklı tam isabet sesi
+
+## Reusable knowledge
+
+- Claude reported build 29 in TestFlight Arkadaşlar, beta reviewed and Testing; seasonal Kapalıçarşı needs phone review, rain was not seen in the winter simulator, and the perfect-hit sound needs a decision. Later Claude reported seven commits pushed and remote main matching `04fa462`; 19 untracked files were not sent. Verify git and phone. [Task 1] [skysight memory]
+
+# Task Group: Byzantion perfect-hit sound selection
+
+scope: Game sound candidate listening, TestFlight rollout and phone feedback; verify the current build.
+applies_to: cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend; reuse_rule=observed creative feedback; inspect current code and sound assets before acting.
+
+## Task 1: Perfect-hit sound prototypes and pizzicato finalists
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-06T06-00-00-ydQk-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-06T06-00-00-ydQk-6h-memory-summary.md, updated_at=2026-12-06T06:00:00+00:00) [skysight memory]
+
+- extensions/skysight/resources/2026-12-06T06-10-00-zrzq-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-06T06-10-00-zrzq-10min-memory-summary.md, updated_at=2026-12-06T06:10:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-05T18-00-00-hJbU-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-05T18-00-00-hJbU-6h-memory-summary.md, updated_at=2026-12-05T18:00:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-05T12-00-00-WzlE-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-05T12-00-00-WzlE-6h-memory-summary.md, updated_at=2026-12-05T12:00:00+00:00) [skysight memory]
+
+### keywords
+
+- Byzantion, tam isabet sesi, pizzicato, ElevenLabs, Stable Audio Open, Gemini, Candy Crush, Gardenscapes
+
+## User preferences
+
+- The user rejected a high-pitched musical note ladder and multiple other effects, and favored four pizzicato examples: short, punchy and comfortable when repeated. Listen alongside the landing sound before choosing. [Task 1] [skysight memory]
+
+## Reusable knowledge
+
+- User selected A3 rising through the fifth consecutive hit, then steady; build 27 was Testing in Arkadaşlar. Phone recording showed levels 1–4 and reset on miss, but not the fifth. Later the user chose a short dry wood click before the reward; build 28 was reported Testing. Recheck current build and device result. [Task 1] [skysight memory]
+
+exec
+/bin/zsh -lc "rg --files -g 'AGENTS.md' -g '"'!node_modules'"' -g '"'!ai_review_evidence/**'"' /Users/bekirurazonturk/Projeler/Carsamba/frontend; ls -a" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SES-2026-12-12
+ succeeded in 0ms:
+.
+..
+codex-1.log
+codex-soru-1.md
+
+web search: 
+web search: site:developer.apple.com AVAudioPCMBuffer frameCapacity memory audio prepare preload sound effects latency iOS Apple
+codex
+Karaktere özel ses fikrini destekliyorum. İlk zıplayışta karakteri kulağından tanıyalım, düştüğünde de o karaktere özgü bir şaka duyalım. Mafya Babası’nın camı sildirmesi bu fikrin en iyi örneği.
+
+### 1. Değerlendirme
+
+- **`charge`, `tam_1..8`, `multi` ve `record` aynen kalmalı.** Şarjın yükselişi ve ödül seslerinin zamanlaması karakter değişince de aynı beceriyi aynı biçimde haber vermeli.
+- **Gaz karaktere göre değişsin.** Bırakışla aynı anda gelsin, kısa–orta–uzun farkı kulaktan seçilsin, pırt hâlâ tanınsın. Karakteri ele veren şey, gazın nereden kaçtığı veya yanında neyin duyulduğu olsun.
+- **İnişin ilk vuruşu ortak kalsın.** Kundura, tahta bacak veya süpürge sesi hemen arkasına eklenebilir. Tam isabette bu ek sesi kıs ki kuru tahta tık temiz duyulsun.
+- **Düşüş ve cam çarpması en geniş şaka alanı.** `fall` düşüşü, `terlik` teması aynı anda bildirsin. Çarpmanın ardından bez, şapka, papağan veya disko topu sahneyi bitirsin. Mahalle sesleri kapalı kalsın.
+- **79,99 TL’lik karakteri mağazada sesli göster.** Tek zıplayış ve tek düşüş, oyuncuya satın aldığında her turda neyi farklı duyacağını anlatır. Satış etkisi bir hipotez, önizlemeden satın almaya geçişle ölçülür.
+- **iPhone’da ortak sesleri ve yalnız seçili paketi turdan önce hazırla.** Karakter değişince eski paketin tamponlarını bırak. İlk zıplayışta çözümleme gecikmesini ve açılmış seslerin bellek maliyetini desteklenen en eski iPhone’da ölç. [Apple’ın PCM tampon belgeleri](https://developer.apple.com/documentation/avfaudio/avaudiopcmbuffer)
+- **İlk turda karakter başına beş kısa klip yeter.** Üç gaz boyu, bir iniş eki, bir düşüş ve çarpma dizisi. Bez, keçe ve tahta gibi gerçek nesne kayıtlarıyla başlar, her paketi iPhone hoparlöründe art arda zıplayarak dinlerdim.
+
+### 2. On iki ham fikir
+
+1. Mafya Babası her pırtı öksürükle örter, öksürük her seferinde azıcık geç kalır.
+2. Mafya Babası camdan kayarken adamı bezi bir sağa bir sola çeker, çatlağa gelince aynı yeri daha sert ovalar.
+3. Mafya Babası’nın uzun zıplayışında cebindeki banknotlar hışırdar, adam daha havadayken onları susturur.
+4. Cadı’nın süpürgesi kalkışta gazı içine çeker, sapın ucundan incecik bir pırt kaçar.
+5. Cadı düşünce süpürge cama küt diye saplanır, şapka bütün o gürültünün ardından bir keçe terlik kadar sessiz konar.
+6. Cadı çatıya inince süpürge bir kere daha sürtünür, sanki düşürdüğü son kırıntıyı da alıyordur.
+7. Korsan’ın gazını papağan bir kez kusursuz taklit eder, sonra başını çevirip Korsan’a bakar.
+8. Korsan’ın tahta bacağı çatıya oturunca içinden gevşek bir tapa pıt diye yerine girer.
+9. Korsan’ın haritası cama yapışırken son köşesi gecikmeli şaplar, sanki kâğıt da kaçmayı denemiştir.
+10. Dansçı’nın uzun gazı sırasında pullu ceketin dikişi bir an sökülür gibi cızırdar, adam pozunu bozmaz.
+11. Dansçı çatıya basınca tabanı minicik bir gıcırtıyla kayar, son yarım adımı bilerek atmış gibi ayağını toplar.
+12. Disko topu cama saplanınca kısa bir sessizlik olur, sonra top her dönüşte çatlağın aynı yerine sürtüp aynı kuru sesi çıkarır.
+
+### 3. Karakter başına tek paket
+
+**Mafya Babası**  
+Gaz — Kuru pırtın üstüne yarım vuruş gecikmiş boğaz temizleme.  
+İniş — Ortak vuruşun ardından kundura derisinin kısa gerilmesi.  
+Düşüş/çarpma — Cam çatırtısından sonra iki bez sürtüşü, ikincisi çatlakta takılır.
+
+**Süpürgeli Cadı**  
+Gaz — Süpürge telleri havayı emer gibi hışırdar, sap ucundan pırt kaçar.  
+İniş — Ortak vuruşun ardından kıl uçları çatıya bir kez sürtünür.  
+Düşüş/çarpma — Sap cama küt diye saplanır, süzülen şapka indiğinde tok bir keçe sesi gelir.
+
+**Korsan**  
+Gaz — Tahta bacakta titreşen gevşek tapayla birlikte boğuk bir pırt.  
+İniş — Ortak vuruşun ardından tahta bacağın pes, kısa oturuşu.  
+Düşüş/çarpma — Harita cama şaplar, papağan aynı pırtı bir kez taklit edip kanat çırparak kaçar.
+
+**Diskodan Çıkamayan Dansçı**  
+Gaz — Pırtın ucunda pullu ceketin kısa dikiş cızırtısı.  
+İniş — Ortak vuruşun ardından tabanın ince sürtüşü.  
+Düşüş/çarpma — Cam çatırtısı, kısa sessizlik, dönen topun her turunda aynı kuru sürtüş.
+
+### 4. En güçlü üç fikir
+
+1. **Mafya’nın çatlağı sildirmesi.** Karakteri satın alan oyuncu her düşüşünde adamlarının hâlâ iş başında olduğunu duyar. Bezin çatlağa takıldığı an, birkaç saniyelik kayıtta bile şakayı anlatır.
+2. **Disko topunun dönüşü.** Dansçı kendi düşüş sahnesini getirir. Camda dönen ışık her kuru sürtüşle buluştuğunda görüntü ve ses birlikte çalışır, klip doğal biçimde döngüye girer.
+3. **Papağanın gazı taklit etmesi.** Korsan’a bir suç ortağı kazandırır. İlk pırtı duyan oyuncu, kuşun kaçarken aynı sesi çıkarmasıyla şakanın ikinci vuruşunu alır.
+
+
+tokens used
+25.160
+Karaktere özel ses fikrini destekliyorum. İlk zıplayışta karakteri kulağından tanıyalım, düştüğünde de o karaktere özgü bir şaka duyalım. Mafya Babası’nın camı sildirmesi bu fikrin en iyi örneği.
+
+### 1. Değerlendirme
+
+- **`charge`, `tam_1..8`, `multi` ve `record` aynen kalmalı.** Şarjın yükselişi ve ödül seslerinin zamanlaması karakter değişince de aynı beceriyi aynı biçimde haber vermeli.
+- **Gaz karaktere göre değişsin.** Bırakışla aynı anda gelsin, kısa–orta–uzun farkı kulaktan seçilsin, pırt hâlâ tanınsın. Karakteri ele veren şey, gazın nereden kaçtığı veya yanında neyin duyulduğu olsun.
+- **İnişin ilk vuruşu ortak kalsın.** Kundura, tahta bacak veya süpürge sesi hemen arkasına eklenebilir. Tam isabette bu ek sesi kıs ki kuru tahta tık temiz duyulsun.
+- **Düşüş ve cam çarpması en geniş şaka alanı.** `fall` düşüşü, `terlik` teması aynı anda bildirsin. Çarpmanın ardından bez, şapka, papağan veya disko topu sahneyi bitirsin. Mahalle sesleri kapalı kalsın.
+- **79,99 TL’lik karakteri mağazada sesli göster.** Tek zıplayış ve tek düşüş, oyuncuya satın aldığında her turda neyi farklı duyacağını anlatır. Satış etkisi bir hipotez, önizlemeden satın almaya geçişle ölçülür.
+- **iPhone’da ortak sesleri ve yalnız seçili paketi turdan önce hazırla.** Karakter değişince eski paketin tamponlarını bırak. İlk zıplayışta çözümleme gecikmesini ve açılmış seslerin bellek maliyetini desteklenen en eski iPhone’da ölç. [Apple’ın PCM tampon belgeleri](https://developer.apple.com/documentation/avfaudio/avaudiopcmbuffer)
+- **İlk turda karakter başına beş kısa klip yeter.** Üç gaz boyu, bir iniş eki, bir düşüş ve çarpma dizisi. Bez, keçe ve tahta gibi gerçek nesne kayıtlarıyla başlar, her paketi iPhone hoparlöründe art arda zıplayarak dinlerdim.
+
+### 2. On iki ham fikir
+
+1. Mafya Babası her pırtı öksürükle örter, öksürük her seferinde azıcık geç kalır.
+2. Mafya Babası camdan kayarken adamı bezi bir sağa bir sola çeker, çatlağa gelince aynı yeri daha sert ovalar.
+3. Mafya Babası’nın uzun zıplayışında cebindeki banknotlar hışırdar, adam daha havadayken onları susturur.
+4. Cadı’nın süpürgesi kalkışta gazı içine çeker, sapın ucundan incecik bir pırt kaçar.
+5. Cadı düşünce süpürge cama küt diye saplanır, şapka bütün o gürültünün ardından bir keçe terlik kadar sessiz konar.
+6. Cadı çatıya inince süpürge bir kere daha sürtünür, sanki düşürdüğü son kırıntıyı da alıyordur.
+7. Korsan’ın gazını papağan bir kez kusursuz taklit eder, sonra başını çevirip Korsan’a bakar.
+8. Korsan’ın tahta bacağı çatıya oturunca içinden gevşek bir tapa pıt diye yerine girer.
+9. Korsan’ın haritası cama yapışırken son köşesi gecikmeli şaplar, sanki kâğıt da kaçmayı denemiştir.
+10. Dansçı’nın uzun gazı sırasında pullu ceketin dikişi bir an sökülür gibi cızırdar, adam pozunu bozmaz.
+11. Dansçı çatıya basınca tabanı minicik bir gıcırtıyla kayar, son yarım adımı bilerek atmış gibi ayağını toplar.
+12. Disko topu cama saplanınca kısa bir sessizlik olur, sonra top her dönüşte çatlağın aynı yerine sürtüp aynı kuru sesi çıkarır.
+
+### 3. Karakter başına tek paket
+
+**Mafya Babası**  
+Gaz — Kuru pırtın üstüne yarım vuruş gecikmiş boğaz temizleme.  
+İniş — Ortak vuruşun ardından kundura derisinin kısa gerilmesi.  
+Düşüş/çarpma — Cam çatırtısından sonra iki bez sürtüşü, ikincisi çatlakta takılır.
+
+**Süpürgeli Cadı**  
+Gaz — Süpürge telleri havayı emer gibi hışırdar, sap ucundan pırt kaçar.  
+İniş — Ortak vuruşun ardından kıl uçları çatıya bir kez sürtünür.  
+Düşüş/çarpma — Sap cama küt diye saplanır, süzülen şapka indiğinde tok bir keçe sesi gelir.
+
+**Korsan**  
+Gaz — Tahta bacakta titreşen gevşek tapayla birlikte boğuk bir pırt.  
+İniş — Ortak vuruşun ardından tahta bacağın pes, kısa oturuşu.  
+Düşüş/çarpma — Harita cama şaplar, papağan aynı pırtı bir kez taklit edip kanat çırparak kaçar.
+
+**Diskodan Çıkamayan Dansçı**  
+Gaz — Pırtın ucunda pullu ceketin kısa dikiş cızırtısı.  
+İniş — Ortak vuruşun ardından tabanın ince sürtüşü.  
+Düşüş/çarpma — Cam çatırtısı, kısa sessizlik, dönen topun her turunda aynı kuru sürtüş.
+
+### 4. En güçlü üç fikir
+
+1. **Mafya’nın çatlağı sildirmesi.** Karakteri satın alan oyuncu her düşüşünde adamlarının hâlâ iş başında olduğunu duyar. Bezin çatlağa takıldığı an, birkaç saniyelik kayıtta bile şakayı anlatır.
+2. **Disko topunun dönüşü.** Dansçı kendi düşüş sahnesini getirir. Camda dönen ışık her kuru sürtüşle buluştuğunda görüntü ve ses birlikte çalışır, klip doğal biçimde döngüye girer.
+3. **Papağanın gazı taklit etmesi.** Korsan’a bir suç ortağı kazandırır. İlk pırtı duyan oyuncu, kuşun kaçarken aynı sesi çıkarmasıyla şakanın ikinci vuruşunu alır.
+
+
