@@ -3,18 +3,23 @@
 // Ürün kimliği App Store Connect'te AYNEN oluşturulmalı (çay ürünleriyle aynı yol, ai_review_evidence/CAY-2026-11-25/APP-STORE-CONNECT.md).
 export const KARAKTER_ON = true as boolean;
 
-export type Karakter = "amca" | "mafya";
+export type Karakter = "amca" | "mafya" | "cadi";
 export const MAFYA_URUN = "byzantion.karakter.mafya";
+// CADI-KOD-2026-12-12 (kullanıcı: Süpürgeli Cadı, "Koda geç"): ikinci satılık karakter, aynı yol.
+export const CADI_URUN = "byzantion.karakter.cadi";
 /** Seçili karakter (yerel); sahiplik Apple kayıtlarından gelir, ama önbelleği de burada tutulur. */
 export const KARAKTER_KEY = "carsamba.karakter.v1";
 export const KARAKTER_SAHIP_KEY = "carsamba.karakter.sahip.v1";
-/** Test: paketi EXPO_PUBLIC_MAFYA_ACIK=1 ile üretince satın almadan seçilebilir (simülatörde mağaza yok). */
+/** Test: paketi EXPO_PUBLIC_MAFYA_ACIK=1 ile üretince satılık karakterlerin hepsi satın almadan seçilebilir (simülatörde mağaza yok). */
 export const MAFYA_TEST_ACIK = process.env.EXPO_PUBLIC_MAFYA_ACIK === "1";
 
 export const KARAKTERLER: readonly { id: Karakter; ad: string; aciklama: string; gorsel: number; urun?: string }[] = [
   { id: "amca", ad: "Amca", aciklama: "Bildiğin Amca. Eşofman, bıyık, gaz.", gorsel: require("@/assets/characters/charge-000-r12.png") },
   { id: "mafya", ad: "Mafya Babası", aciklama: "Düşerse adamları camı siler. Kimse bir şey görmedi.", gorsel: require("@/assets/characters/mafya/mafya-sarj-0.png"), urun: MAFYA_URUN },
+  { id: "cadi", ad: "Süpürgeli Cadı", aciklama: "Düşerse süpürgesi cama çakılır, şapkası süzülür.", gorsel: require("@/assets/characters/cadi/cadi-sarj-0.png"), urun: CADI_URUN },
 ];
+/** Satılık karakter ürünleri (sahiplik süzgeci). */
+export const KARAKTER_URUNLER: readonly string[] = KARAKTERLER.flatMap((k) => (k.urun ? [k.urun] : []));
 
 /** Düşüşte iki adamın repliği. */
 export const MAFYA_REPLIK = "Biz bir şey görmedik.";

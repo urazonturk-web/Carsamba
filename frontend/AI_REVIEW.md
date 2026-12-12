@@ -4403,3 +4403,26 @@ Kullanıcı: "Kutuyu düzelt, sonra koda geç". Şarj sayfası tek kutuyla yenid
 - Mafya'da Amca'nın ara tepki pozları için en yakın uçuş karesi kullanılıyor.
 - Hayalet yarış rakibi, düşünce balonu ve kömür izi hâlâ Amca çizimini kullanıyor.
 - "Bu düşüş hiç yaşanmadı." sonuç satırı eklenmedi.
+
+## CADI-KOD-2026-12-12 — Süpürgeli Cadı oyuna bağlandı (seçim + kalıcı satın alma + düşüş sahnesi)
+### TASK
+Kullanıcı: "Koda geç" (CADI-POZ-2026-12-12 poz sayfaları kabul edildi). Mafya ile aynı yol.
+### CHANGED
+- `scripts/cadi-kes.py`: mafya-kes.py yardımcılarıyla sayfaları keser, `assets/characters/cadi/*` ve `src/game/cadi-pozlar.ts` yazar.
+  - Cadıya özgü: ayak ortası yalnız koyu çizme dolgusundan (süpürge çalısı yerde duruyor); yüz figürün üst %60'ında aranır (çalı ve şapka yaması ten rengine yakın). Pivot kontrol sayfası incelendi.
+- `karakter.ts`: `"cadi"`, ürün `byzantion.karakter.cadi`, `KARAKTER_URUNLER`. Test bayrağı (`EXPO_PUBLIC_MAFYA_ACIK=1`) artık tüm satılık karakterleri açar. `KarakterKart` değişmedi (listeden çiziyor).
+- `ChargePoses.tsx`: `cadi` prop'u; üç katman CADI_SARJ/TEPKI/DUSUS seçer.
+- `app/index.tsx`:
+  - Sahiplik süzgeci ve iade dönüşü tüm satılık karakterler için (önce yalnız Mafya).
+  - Amca'ya özgü katmanlar `ozel` (Amca dışı) ile kapanır; dünya önbelleği bağımlılığı `mafya` yerine `karakter`.
+  - Düşüş: terlik yerine süpürge çarpar (TerlikFirlat img/oran, boy 110); çatlak izi kalır. `CadiSapka.tsx`: şapka tepeden sallanarak süzülür, çatlağın üstünde durur (kart örtüsünün arkasında).
+  - Menü yazısı "Karakter: Süpürgeli Cadı"; bitiş/paylaşım portresi CADI_ETIKET.
+### EVIDENCE
+- Simülatör (iPhone 17, Release, `EXPO_PUBLIC_MAFYA_ACIK=1`). `ai_review_evidence/CADI-KOD-2026-12-12/`:
+  - sim-1 karakter kartı (üç karakter), sim-2 menüde Cadı, sim-3 kayıttan kareler (çömelme, süpürgeyle uçuş, düşüş, süpürge çarpması, çatlak, şapka süzülmesi, bitiş kartı), sim-4 bitiş kartı portresi, sim-kayit.mp4.
+- `tsc`: yalnız önceden var olan `src/theme.ts` hatası.
+### OPEN
+- App Store Connect'te `byzantion.karakter.cadi` ürünü kullanıcı açacak; Sandbox/telefon denemesi yok.
+- Süpürge görselinin çalı kenarında ince açık saçak var (magenta ayıklaması); oyunda hızlı geçtiği için bırakıldı.
+- Bitiş kartı portresinde şapka büyük, yüzün yarısı görünüyor.
+- Sonuç repliği ("Süpürge bakıma gitti.") eklenmedi (Mafya'daki gibi). Hayalet, düşünce başı, kömür izi Amca.
