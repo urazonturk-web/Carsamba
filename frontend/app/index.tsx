@@ -143,6 +143,8 @@ import { MAFYA_KUTU, MAFYA_KUTU_ORAN, MAFYA_ETIKET } from "../src/game/mafya-poz
 // arkadaş sıralaması. Kimlik App Store Connect'teki skor tablosuyla aynı olmalı.
 const GAME_CENTER_ON = true;
 const LEADERBOARD_ID = "byzantion.rekor";
+/** Destek ve gizlilik sayfası (GitHub Pages; kaynak: ~/Projeler/byzantion-destek). App Store Connect Support/Privacy URL ile aynı. */
+const DESTEK_URL = "https://urazonturk-web.github.io/byzantion-destek/";
 // HAFTALIK SIRALAMA (2026-12-03, kullanıcı: "Evet, 1 ve 2"): her pazartesi sıfırlanan yinelenen tablo.
 // Skor iki tabloya birden gider; "Sıralama" düğmesi haftalık tabloyu açar.
 const HAFTALIK_ID = "byzantion.haftalik";
@@ -6738,6 +6740,10 @@ export default function Game() {
                       <Text style={[styles.goLink, { marginTop: 0, color: "#b5482c" }]}>{cayKademe(cayOwned) > 0 ? "Çayın için sağ ol" : "Amcaya çay ısmarla"}</Text>
                     </Pressable>
                   )}
+                  {/* App Store 1.5 + 5.1.1: iletişim ve gizlilik politikası oyunun içinden açılabilsin. */}
+                  <Pressable testID="menu-destek" onPress={() => Linking.openURL(DESTEK_URL).catch(() => {})} hitSlop={8} style={{ alignSelf: "center", marginTop: 10 }}>
+                    <Text style={[styles.goLink, { marginTop: 0, fontSize: 13, color: "#9a7a66" }]}>Destek ve gizlilik</Text>
+                  </Pressable>
                 </View>
               </View>
               <View pointerEvents="none" style={styles.pcStamp}>

@@ -4504,3 +4504,11 @@ Kullanıcı: "Evet, ekle" (pazarlama raporunun lansman öncesi 8. maddesi: puan 
 
 ### NEXT
 Bir sonraki TestFlight derlemesine girer; ek kullanıcı kararı yok.
+
+## APPSTORE-DESTEK-SAYFASI-2026-12-12 — destek ve gizlilik sayfası yayında (1.5 + 5.1.1)
+- Kullanıcı: "Basit sayfa kur" → GitHub Pages, hesaptaki e-posta. Yeni herkese açık depo `urazonturk-web/byzantion-destek` (yalnız `index.html`; oyun kodu yok), Pages `main` kökünden.
+- Adres: https://urazonturk-web.github.io/byzantion-destek/ — `curl` 200, başlık ve e-posta bağlantısı doğru.
+- İçerik koddan doğrulandı: hesap yok, reklam/takip yok (PrivacyInfo NSPrivacyTracking=false), Game Center isteğe bağlı, hava için sabit İstanbul koordinatı (WeatherKit, Open-Meteo), ödemeler Apple'da, kayıtlar cihazda.
+- `app/index.tsx`: `DESTEK_URL` + menünün en altında "Destek ve gizlilik" bağlantısı (`menu-destek`). `tsc` hatasız; simülatörde görülmedi.
+- E-posta bu depoya girmez; sayfa kaynağı `~/Projeler/byzantion-destek`.
+- Kalan (kullanıcı): App Store Connect'te Support URL ve Privacy Policy URL alanlarına aynı adres.
