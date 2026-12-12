@@ -4471,3 +4471,11 @@ Kullanıcı: "Diskodan Çıkamayan Dansçı olsun" (Michael Jackson isteği ger�
 - App Store Connect'te `byzantion.karakter.disko` ürünü kullanıcı açacak (fiyat kararı yok); Sandbox/telefon denemesi yok.
 - Küçük ekranda (iPhone SE) kart kaydırması denenmedi.
 - Uçuş karelerinde yüz 3/4. Hayalet, düşünce başı, kömür izi Amca.
+
+## PAZARLAMA-2026-12-12 — oyun reklamı, pazarlama ve oyun içi satış araştırması
+TASK: Kullanıcı "oyun reklam pazarlama ve oyun içi alışveriş için de bir araştırmaya ve çalışmaya başlayalım" dedi.
+CHANGED: kod yok. 5 paralel web araştırması (ASO/App Store sayfası, kısa video, ücretli edinme + Türkiye pazarı, kozmetik satış/mağaza, Apple kuralları + Türk hukuku) ve tek rapor.
+- Rapor: `reports/Oyun pazarlaması ve oyun içi satış.md` (kopyası `ai_review_evidence/PAZARLAMA-2026-12-12/RAPOR.md`), notlar `research_notes/Oyun pazarlaması ve oyun içi satış/`.
+- Çalışma çıktısı: `ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md` — TR ve EN (U.K.) ad/alt başlık/anahtar kelime/tanıtım metni (sınırlar python ile ölçüldü), İngilizce App Review notu (4.3(b) savunması), görsel sırası. App Store Connect'e girilmedi.
+EVIDENCE: Ana bulgular: 4.3(b) "fart apps" en büyük ret riski; 79,99 TL satıştan ~56,7 TL net; %1 ödeyen varsayımıyla indirme başına ~0,57 TL gelir, Türkiye Apple Ads medyan indirme ~1,02 $ → sürekli ücretli reklam kârsız, yalnız 50–100 $ öğrenme testi; büyüme organik kısa video + ASO + öne çıkarma başvurusundan. Yaş derecesi büyük olasılıkla 13+ (Crude Humor "Frequent").
+OPEN_ISSUES: Dolar–TL kuru (~40) kaynaksız; m.23/A influencer kuralı Resmî Gazete'den doğrulanmadı; uygulamada gizlilik politikası linki ve puan isteme penceresi bulunamadı (anahtar kelime aramasıyla); destek/gizlilik adresi kullanıcı kararı bekliyor; uygulama adı değişikliği kullanıcı kararı.
