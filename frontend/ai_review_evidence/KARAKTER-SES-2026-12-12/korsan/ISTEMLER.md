@@ -25,3 +25,8 @@ Sorulanlar: oyun yöneticisi, kardeş ses oturumu, kitap serisi, çizgi film, Ch
 - Ses efektleri, plan karşılaştırma tablosu: Free = ayda 50 üretim, ek üretim $0.07, ticari kullanım "Personal use only", iptalden sonra haklar sürmez, yalnız MP3. Starter ($6/ay) ve üstü = "Commercial", WAV 48 kHz.
 - Sonuç: Free planda üretilen ses efekti satılan bir uygulamada kullanılamayabilir (hukuki görüş değil, sitedeki tabloya göre). Starter 31 Ekim'de iptal edildiyse, 6 Aralık'ta üretilen tam isabet sesi (A3) da bu durumda olabilir: ayrıca kontrol edilmeli.
 - Hiçbir şey üretilmedi, ödeme yapılmadı.
+
+## Tam isabet sesinin kaynağı (2026-12-12, kullanıcı: "ilk önce ilk seslerin nerede üretildiğini kontrol et")
+- ElevenLabs > Sound Effects > History: "December 5" altında A ("two quick ascending pizzicato notes, bright plucked strings, short happy game reward", v3, 4 x 2.0 s) ve B-E istemleri. Yani A3 bu hesapta, 5 Aralık'ta üretildi. Yerel dosyalar (TAM-ISABET-SES-2026-12-05/elevenlabs/*.mp3) 5 Aralık 22:38'de indirilmiş (karantina işareti var, kaynak adresi kaydı yok).
+- Faturalar: 28 Eylül $7,20 ödendi (Starter dönemi), 28 Ekim $0 (ücretsiz plana geçiş). 5 Aralık'ta hesap Free plandaydı.
+- Sonuç: tam isabet sesi Free planda üretildi; plan tablosuna göre Free ses efektleri "Personal use only". Ayrıca Free planda üretimler Explore sayfasında başkalarıyla paylaşılabiliyor (üretim kutusunun altındaki not). Hukuki görüş değildir; ElevenLabs koşullarının kesin metni okunmadı.
