@@ -1,0 +1,536 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.1
+--------
+workdir: /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a26ebb-b216-7b53-b820-fbbc3e2ca99c
+--------
+user
+# Byzantion — üç satılık karakter için zıplama senaryoları (bağımsız editör, 2026-12-13)
+
+Oyun: iOS, tek dokunuş. İstanbul çatılarında kuleden kuleye zıplanır: basılı tut, bırak. Uzun basış uzağa atar; çok uzun basınca karakter "dayanamaz" ve zorla fırlar (aşırı basış). Ton: absürt, yetişkin mizahı, ÇOCUK OYUNU DEĞİL; ciddi yüzle sonuna kadar uygulanan saçma bir önerme.
+
+Asıl karakter Amca: zıplarken osurur (şarjla büyür), aşırı basışta pislenir. Satılık karakterler (79,99 TL) kendi şeylerini yapmalı. Kullanıcı Korsan'ın ilk seslerini reddetti: "amcayı taklit etmesine gerek yok, daha orijinal olsun". GAZ/OSURUK TAKLİDİ YOK.
+
+Kabul edilen örnek (Korsan):
+- Zıplama ölçüsü: omzundaki papağan bağırır; ne kadar basarsan o kadar uzun/yüksek bağırır.
+- Aşırı basış: papağanın sesi kısılır ("Sesi kısıldı! 🦜").
+- Uçuş: papağan omuzdan kalkıp yanında uçar, kuleye inince omzuna konar.
+- Düşüş: papağan omzundan ayrılıp uçup gider, Korsan yalnız düşer.
+
+Bugünkü düşüş sahneleri (değişmeyebilir): Mafya Babası — keman kutusu cama çakılır, adamları camı siler ("Kimse bir şey görmedi"). Süpürgeli Cadı — süpürge cama çakılır, şapka süzülür. Diskodan Çıkamayan Dansçı — disko topu cama çakılır, camda ışıklar döner; gözlüğü var, pullu ceket, afro, platform ayakkabı.
+Mafya Babası görünüşü: takım elbise, kasket/fötr, karanfil, güneş gözlüğü, elinde keman kutusu; düşüşte camı silen iki adamı var.
+
+İstenen: Her karakter için 8 senaryo (toplam 24). Her senaryo dört satır:
+1. Şaka (tek cümle).
+2. Zıplama ölçüsü: şarjla büyüyen ne (görsel + ses), oyuncu kısa/orta/uzunu ayırt edebilmeli.
+3. Aşırı basış: pislenme kadar akılda kalan, görünür ceza.
+4. Uçuş/düşüş: eşlikçi ya da eşya ne yapar.
+Sonunda her karakter için en güçlü 2'ni seç ve nedenini bir cümleyle yaz.
+Kısıtlar: avantaj yok (fizik aynı); ~70 px karakterde okunmalı; dini figür, gerçek marka, telifli karakter yok; Arapça/dini ünlem yok; mahalle klişesi (teyze, kapıcı, muhtar, martı, vapur) yok. Türkçe, kısa yaz.
+
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Brainstorm becerisini kullanarak üç karakter için bağımsız bir editör seçkisi hazırlıyorum. Şarjın üç kademede okunmasına ve aşırı basışın tek bakışta anlaşılmasına odaklanacağım.
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Projeler/Carsamba/frontend/.claude/skills/brainstorm/SKILL.md' in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+ succeeded in 0ms:
+---
+name: brainstorm
+description: "Guides the user through finding and choosing a game concept. Use when the user wants game ideas, a new concept, a game jam idea, or to explore other directions, including dropping the current idea and starting over."
+argument-hint: "[genre or theme hint, or 'open'] [--review full|lean|solo]"
+user-invocable: true
+allowed-tools: Read, Glob, Grep, Write, WebSearch, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/brainstorm/../../hooks/yaml-helper.sh" resolve_config *)
+model: sonnet
+---
+
+!`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,docs.density,workflow`
+
+Resolved above; use as-is. No block → the defaults in `.claude/docs/config-resolution.md`
+(`workflow: minimal`, `review_mode: solo`, `automation: collaborative`, `docs.density: terse`), and
+say that the settings were not read.
+
+# Brainstorm
+
+Turns no idea, or a rough one, into a written design the next step builds from. How much it writes
+depends on `workflow`:
+
+- **`minimal`:** the Lean Brief flow below: a one-page `design/game-brief.md`, then stop. No
+  discovery questions, pillars, director gates or `game-concept.md`, and do not load
+  `references/full-concept.md`.
+- **`standard` or `full`:** read `references/full-concept.md` and follow it. It writes
+  `design/gdd/game-concept.md` from `.claude/docs/templates/game-concept.md`. Its gates follow
+  `.claude/docs/director-gates.md`; each director agent is given its own gate file,
+  `.claude/docs/director-gates/<gate-id in lower case>.md` (`cd-pillars.md`,
+  `ad-concept-visual.md`, `td-feasibility.md`, `pr-scope.md`), and you do not read those files
+  yourself.
+
+`--review` in the text typed after the skill name overrides `review_mode` for this run.
+`docs.density` sets each section's depth: `terse` = bullets; `balanced` = with brief rationale;
+`thorough` = rationale and alternatives. Questions follow `.claude/docs/automation-modes.md`
+(collaborative asks, guided asks only for major decisions, autonomous logs and proceeds; the
+always-ask categories always ask).
+
+Ask with the question tool. Without one, list the options numbered and end your turn to wait. The
+question is the last thing in the reply: no advice or lean after it. A skipped or dismissed
+question is not an answer: ask again in plain text.
+
+## Lean Brief flow (`workflow: minimal`)
+
+A few exchanges, not fifteen: capture the thinking that carries the game on one page, then get to
+a playable game. Write from the template `.claude/docs/templates/game-brief.md` (six required
+fields, the rest one line each). If `design/game-brief.md` exists, read it and refine it instead
+of starting over; its In your words section is never rewritten, only added to.
+
+1. **Concept.** From the hint typed after the skill name (or one quick open question if there is
+   none), propose **2 or 3 one-line concepts** (verb-first or a mashup of genre and theme), not
+   full concept cards. Ask the user to pick or combine them. This is the one creative question
+   every run asks.
+
+   **No engine set, at this tier:** the pick is the only question. (`engine.name` in
+   `project.yaml` absent, empty or `web`.) On the pick, write nothing and say, with the picked
+   concept and their hint in the brackets:
+   "Type `/prototype <the picked concept, in their words>` to build it: it asks one round of
+   questions, writes the one-page brief from the genre's sheet and builds a playable browser
+   game." End with `Verdict: COMPLETE — concept picked; /prototype writes
+   the brief.` Go on to step 2 only when they ask to write the brief here first ("write it
+   down", "formalize it", or `/start`'s `Formalize it first`).
+2. **Fill the brief** in conversation, several fields per exchange:
+   - **In your words:** everything the user writes about the game, word for word: the hint, their
+     descriptions, their changes. Never your concept lines; when they only picked one, it holds
+     their hint and which concept they picked.
+   - **Working title:** the brief's title line. Offer one from the chosen concept and let the user
+     change it; `/create-stories` names the epic folder after it.
+   - **Pitch:** the excited one-liner.
+   - **Genre**, **Controls** (how you play) and **Look** (how it looks and sounds, in their
+     words, under Look and references): one line each.
+   - **Question** (what a first playable build must answer) and **Hooks** (what makes it this
+     game and not its genre): propose them from the concept; the user changes them.
+   - **Core loop:** the 2 to 4 steps the player repeats.
+   - **Goal & fail state**: what the player tries to do, and how they lose. `/create-stories` turns
+     it into acceptance criteria.
+   - **Features:** the short list that makes it the game, each `[ ]` (not built yet); each becomes
+     a story. **More than 7 items: push back.** Say it is too long for an MVP, propose which items
+     to cut (the ones the core loop works without), and keep the brief to 7 or fewer.
+   - **Out of scope:** what they are deliberately not building (the cut items go here).
+   - **Avoid:** every removal in their words ("no combat", "no waiting"), and anything they reject.
+   - **Build order:** the riskiest or least proven part first.
+   - **Intent:** only from their words or a game they name ("no game over", "a toy, no goal");
+     usually empty.
+   - **Kill condition** (when to drop it), **Who it's for / what they feel**, **Games you love /
+     don't** (any number, a word on why each): one line each; offer, don't force.
+
+   Mark each field the user did not give *(guessed)*, or *(provisional)* when they said "you
+   pick". **Keep** stays empty: it fills after they play.
+3. **Show the filled brief in full.** Then ask, as its own question: "Brief is ready. May I write it
+   to `design/game-brief.md`?" `Yes — write it` / `Revise a field first`. Write only on an explicit
+   yes to this question; agreeing to a cut or saying "go on" is not a yes to the write. On a
+   revision, change the named field, show it before and after, and ask again. Then write
+   `design/game-brief.md`, creating folders as needed. Never write `design/gdd/game-concept.md`
+   at this tier.
+4. **Next steps.** Read `engine.name` in `project.yaml`:
+   - **Absent, empty or `web`:** one step, `/prototype`: it builds the brief as a playable
+     browser game, after a card of what it will build. Say "Type `/prototype` to build
+     it." and do not start it yourself: a typed `/brainstorm` runs its turn on this skill's model,
+     and the build must run on the session's.
+   - **An engine set:**
+     1. `/create-stories`: turn the Features list into stories. At `minimal` there is no separate
+        `/create-epics` or `/sprint-plan`; the build order is the plan.
+     2. `/dev-story`: the first line of game code.
+
+     Then one line: "`/prototype --path html` makes a browser sketch first; not recommended, since
+     the game is rebuilt in [engine]."
+
+   Then one summary line: the pitch, the number of Features, and `design/game-brief.md`. End with
+   the line `Verdict: COMPLETE — game brief written; next stop is code.`
+
+If the user stops before the write, say the brief was not written, so it lives only in this
+conversation.
+
+exec
+/bin/zsh -lc "rg -n -i 'Korsan|Diskodan|Mafya Babası|Süpürgeli Cadı|absürt|KARAKTER-SENARYO' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+ succeeded in 0ms:
+6:## Task 1: Süpürgeli Cadı, Korsan and Diskodan Çıkamayan Dansçı
+17:- Süpürgeli Cadı, Korsan, Diskodan Çıkamayan Dansçı, 79,99 TL, CADI-POZ, papağan, Sandbox
+30:- KARAKTER-SES-2026-12-12/korsan/ISTEMLER.md, ElevenLabs, Runway, Chatterbox, c26f002, d8138fa, puan penceresi, App Store
+34:- For character ideation the user asked for more absurd ideas and chose absurdity in the character itself; after rejecting a list, selected the original Diskodan Çıkamayan Dansçı. [Task 1] [skysight memory]
+35:- User wants each character to have distinct fitting sound effects, requested independent input and chose Korsan for a one-character prototype; check existing access across sessions before selecting a production method. [Task 2] [skysight memory]
+39:- User selected Cadı and Korsan, approved pose work and coding, and chose 79.99 TL for each; App Store Connect product creation/pricing was not observed. Claude reported integration with unresolved visual edges, missing lines and no phone/Sandbox purchase test. The disco dancer was selected and integration was still in progress. [Task 1] [skysight memory]
+40:- Claude reported five pirate sounds and 15 proposed generations in `KARAKTER-SES-2026-12-12/korsan/ISTEMLER.md`; ElevenLabs login, plan and completed audio were not verified. Parallel duplicate assessment was stopped without edits. [Task 2] [skysight memory]
+145:# Task Group: Carsamba Mafya Babası character and sprite review
+150:## Task 1: Mafya Babası art and three pose sheets
+160:- Mafya Babası, İtalyan mafyası, Amca, hazırlık, uçuş, düşüş, keman kutusu, SENTEZ.md
+164:- User wanted characters “daha absürt, komik ve satın alma isteği uyandıran”; rejected multiple lists, then selected Mafya Babası. They wanted an Italian mafia look and a face distinct from existing Amca. [Task 1] [skysight memory]
+475:- Byzantion gelir planı, yaratıcı fikirler, absürt, sunucu gerektirmeyen, VAR tekrar kamerası, sadece kendi telefonumda, Metro
+
+exec
+/bin/zsh -lc "sed -n '1,41p;145,173p' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+ succeeded in 0ms:
+# Task Group: Carsamba character art, sound and marketing December 12
+
+scope: Witch, pirate and disco character direction, sound prototype and marketing follow-up.
+applies_to: cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend; reuse_rule=December 12 assistant reports and user choices; verify current code, account and device.
+
+## Task 1: Süpürgeli Cadı, Korsan and Diskodan Çıkamayan Dansçı
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-12T10-00-00-tFvt-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T10-00-00-tFvt-10min-memory-summary.md, updated_at=2026-12-12T10:00:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-12T09-40-00-UjbD-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T09-40-00-UjbD-10min-memory-summary.md, updated_at=2026-12-12T09:40:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-12T09-30-00-PdYu-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T09-30-00-PdYu-10min-memory-summary.md, updated_at=2026-12-12T09:30:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-12T10-20-00-sjAr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T10-20-00-sjAr-10min-memory-summary.md, updated_at=2026-12-12T10:20:00+00:00) [skysight memory]
+
+### keywords
+
+- Süpürgeli Cadı, Korsan, Diskodan Çıkamayan Dansçı, 79,99 TL, CADI-POZ, papağan, Sandbox
+
+## Task 2: Character-specific sound prototype and marketing
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-12T11-40-00-KkAg-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T11-40-00-KkAg-10min-memory-summary.md, updated_at=2026-12-12T11:40:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-12T10-50-00-GMql-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T10-50-00-GMql-10min-memory-summary.md, updated_at=2026-12-12T10:50:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-12T10-40-00-SlNM-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T10-40-00-SlNM-10min-memory-summary.md, updated_at=2026-12-12T10:40:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-12T10-30-00-FnWq-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T10-30-00-FnWq-10min-memory-summary.md, updated_at=2026-12-12T10:30:00+00:00) [skysight memory]
+
+### keywords
+
+- KARAKTER-SES-2026-12-12/korsan/ISTEMLER.md, ElevenLabs, Runway, Chatterbox, c26f002, d8138fa, puan penceresi, App Store
+
+## User preferences
+
+- For character ideation the user asked for more absurd ideas and chose absurdity in the character itself; after rejecting a list, selected the original Diskodan Çıkamayan Dansçı. [Task 1] [skysight memory]
+- User wants each character to have distinct fitting sound effects, requested independent input and chose Korsan for a one-character prototype; check existing access across sessions before selecting a production method. [Task 2] [skysight memory]
+
+## Reusable knowledge
+
+- User selected Cadı and Korsan, approved pose work and coding, and chose 79.99 TL for each; App Store Connect product creation/pricing was not observed. Claude reported integration with unresolved visual edges, missing lines and no phone/Sandbox purchase test. The disco dancer was selected and integration was still in progress. [Task 1] [skysight memory]
+- Claude reported five pirate sounds and 15 proposed generations in `KARAKTER-SES-2026-12-12/korsan/ISTEMLER.md`; ElevenLabs login, plan and completed audio were not verified. Parallel duplicate assessment was stopped without edits. [Task 2] [skysight memory]
+- Marketing and Turkish/English App Store copy were reportedly saved in `c26f002`, not entered into App Store Connect. User approved a rating prompt; `d8138fa` was reportedly tested on simulator after a new free-mode record, not pushed or tested on device. [Task 2] [skysight memory]
+# Task Group: Carsamba Mafya Babası character and sprite review
+
+scope: User-selected character direction, visual feedback and animation handoff.
+applies_to: cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend; reuse_rule=December 11 observed work in progress; inspect current assets and integration.
+
+## Task 1: Mafya Babası art and three pose sheets
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-11T18-20-00-hUUq-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-11T18-20-00-hUUq-10min-memory-summary.md, updated_at=2026-12-11T18:20:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-11T18-10-00-kUZb-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-11T18-10-00-kUZb-10min-memory-summary.md, updated_at=2026-12-11T18:10:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-11T17-30-00-SWEW-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-11T17-30-00-SWEW-10min-memory-summary.md, updated_at=2026-12-11T17:30:00+00:00) [skysight memory]
+
+### keywords
+
+- Mafya Babası, İtalyan mafyası, Amca, hazırlık, uçuş, düşüş, keman kutusu, SENTEZ.md
+
+## User preferences
+
+- User wanted characters “daha absürt, komik ve satın alma isteği uyandıran”; rejected multiple lists, then selected Mafya Babası. They wanted an Italian mafia look and a face distinct from existing Amca. [Task 1] [skysight memory]
+- User approved three pose sheets and chose to correct the duplicated violin case before proceeding to code; preserve art-review and integration gates. [Task 1] [skysight memory]
+
+## Failures and how to do differently
+
+- Preparation frames 4–9 reportedly showed a duplicate violin case; correction, coding and phone testing were not confirmed. Inspect the current sheet and integration. [Task 1] [skysight memory]
+
+# Task Group: Adel–Alpi BOOK-02 v13 translations and back covers
+
+scope: Reported five-language reading proofs, back-cover text and outstanding publication gates.
+
+exec
+/bin/zsh -lc "rg -n -i 'absürt|keman kutusu|karanfil' /Users/bekirurazonturk/.codex/memories/extensions/skysight/resources/2026-12-11T17-30-00-SWEW-10min-memory-summary.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+exec
+/bin/zsh -lc "rg -n -i 'absürt|karakter|ses' /Users/bekirurazonturk/.codex/memories/extensions/skysight/resources/2026-12-12T11-40-00-KkAg-10min-memory-summary.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+ succeeded in 0ms:
+3:description: Instagram ve Facebook kayıtlarınızın Claude tarafından incelenmesini takip ettiniz; Instagram’daki 210 kaydın açıklamaları özete eklendi. Oyun için daha absürt ve satın alma isteği uyandıran karakter fikirleri üzerinde de çalıştınız.
+9:Kullanıcı, sosyal medyada kaydettiği içeriklerin araştırmasını ve oyun karakteri fikirlerini Claude’da takip etti. Instagram’a giriş yaptığını bildirmesinin ardından Claude, 210 kaydın açıklamalarını okuyup bulguları OZET.md dosyasına eklediğini bildirdi; videolar oynatılmamıştı. Ayrı bir oyun fikri çalışmasında kullanıcı daha absürt, komik ve insanların almak isteyeceği karakterler istedi; adayların değerlendirilmesi sürüyordu.
+30:- Kullanıcı, mevcut önerilerden daha absürt ve komik, insanların almak isteyeceği fikirler beklediğini yazdı. Görüşmede cadı örneğinde sevdiği yönün karakterin kendisi olduğu belirtilmişti.
+
+ exited 1 in 0ms:
+codex
+Üç karaktere ayrı bir ses yönü verdim. Mafya Babası’nda kutu ve tören sesleri, Cadı’da süpürge ve ev eşyaları, Dansçı’da ritim ve kulüp sesleri öne çıkıyor. Şimdi her aşırı basışın karakterin siluetinde görünür bir değişiklik yaratmasını kontrol ediyorum.
+codex
+# Byzantion · Bağımsız editör seçkisi
+
+Ölçüler kısa → orta → uzun sırasıyla yazıldı. Üç kademe de yaklaşık 70 px’de seçilecek hareketler ve seslerle tarif edildi. Bütün efektler kozmetik, zıplama fiziği ortak.
+
+## Mafya Babası
+
+**1. Kutunun sözü** — Ailede patronun sözünü kesebilen tek kişi keman kutusudur.  
+**Ölçü** — Kapak aralanır → yarıya açılır → dimdik açılır. Tek tok vuruş → çift vuruş → hızlı takırtı.  
+**Aşırı basış** — Kutu patronu içine katlayıp kapanır, kırmızı kravatı dışarıda kalır.  
+**Uçuş/düşüş** — Normal uçuşta patron kutuyu taşır, zorla fırlamada kutu patronu taşır. Kutu cama vurur, adamlar camı siler.
+
+**2. Erken cenaze** — Patron kendi cenazesine her kalkışta erkenden çelenk yollar.  
+**Ölçü** — Karanfil → buket → iri çelenk. Tek trombon notası → iki nota → kısa cenaze marşı.  
+**Aşırı basış** — Çelenk boynuna geçer, fötrü ve gözlüğü çiçeklerin ortasında kalır.  
+**Uçuş/düşüş** — Çelenk yanında döner. Düşüşte adamlar çelengi cama düz asar.
+
+**3. Tanık koruma** — Patronu kendi adamları bile tanık koruma programından tanır.  
+**Ölçü** — Gözlük şak diye kapanır → yan siperler açılır → yüzü geniş bir sansür bandı kaplar. Bir → iki → üç deklanşör sesi.  
+**Aşırı basış** — Bant kopar, altında kocaman pembe uyku maskesi çıkar.  
+**Uçuş/düşüş** — Bant peşinde savrulur. Düşüşte adamlar bandı cama yapıştırıp görüntüyü kapatır.
+
+**4. Toplantıyı terk etme** — Patron bir çatıyı terk etmek için önce orada toplantı açar.  
+**Ölçü** — Kutudan tabla → ayaklar → kırmızı örtülü masa açılır. Klik → çift klik → tok tahta vuruşu.  
+**Aşırı basış** — Masa katlanıp patronu belinden sıkıştırır, örtü önlük gibi sarkar.  
+**Uçuş/düşüş** — Masa yana doğru takla atar. Düşüşte cama dik çakılır, örtü aşağı kayar.
+
+**5. Kırmızı halı** — Patron iki adımlık mesafeye bile törenle gider.  
+**Ölçü** — Halı ayakkabı → bacak → boy hizasına kadar açılır. Tek trampet → üç vuruş → tören rulosu.  
+**Aşırı basış** — Halı geri sarıp patronu paketler, rulonun ucunda fötr kalır.  
+**Uçuş/düşüş** — Halı arkasında şerit gibi dalgalanır. Düşüşte adamlar ruloyu cam boyunca toplar.
+
+**6. Reddedildi** — Patron kendi düşüşünü bile mühürle reddeder.  
+**Ölçü** — Kırmızı damga avuç → yüz → gövde boyuna çıkar. Mühür her kademede daha tok vurur.  
+**Aşırı basış** — Mühür ters döner, takım elbisenin tamamına kocaman kırmızı bir çarpı basar.  
+**Uçuş/düşüş** — Mühür yanında döner. Cama önce kırmızı iz çıkar, ardından iki bez kadraja girer.
+
+**7. Gölge mesaisi** — Patronun gölgesi, kendisinden daha erken paydos eder.  
+**Ölçü** — Gölgenin eli → kolu → bütün gövdesi çatıdan doğrulur. Bir → iki → üç rugan topuk sesi.  
+**Aşırı basış** — Gölge fötrü alıp gider, patron parlak kel tepesiyle fırlar.  
+**Uçuş/düşüş** — Gölge normalde altında süzülür. Düşüşte fötrle birlikte camın yanından yürüyüp çıkar.
+
+**8. Vekâleten selam** — Patron el sallamayı bile adamlarına devretmiştir.  
+**Ölçü** — Beyaz eldiven bilekten → dirsekten → bütün kolla sallar. Bir → iki → üç kumaş şaklaması.  
+**Aşırı basış** — Eldiven patronu ceketinden kaldırıp onu el gibi sallar.  
+**Uçuş/düşüş** — Eldiven yanında ağır ağır selam verir. Düşüşte bir bez kapıp öbür adamlara katılır.
+
+## Süpürgeli Cadı
+
+**1. Çırak cadı** — Süpürge, cadıyı kendi çırağı sayar.  
+**Ölçü** — Kıllar uca doğru eğilir → yay çizer → yelpaze gibi açılır. Tek fırça sesi → çift sürtüş → sert tarama.  
+**Aşırı basış** — Süpürge dönüp cadının sırtına biner, cadı dört uzvu açık fırlar.  
+**Uçuş/düşüş** — Normalde cadı süpürgeye biner. Düşüşte süpürge cama saplanır, şapka süzülür.
+
+**2. Bulut ütüsü** — Cadı gök gürültüsünü ütüleyip dolaba kaldırır.  
+**Ölçü** — Katlı bulut → geniş bulut → iki yana taşan bulut. Çıtırtı → kısa gümbürtü → derin gök gürültüsü.  
+**Aşırı basış** — Bulut cadıyı ütüler, şapkasıyla birlikte kâğıt gibi yassı fırlar.  
+**Uçuş/düşüş** — Bulut yanında çarşaf gibi çırpınır. Düşüşte cama yapışıp perde olur.
+
+**3. Şapka asansörü** — Cadı sivri şapkasında ruhsatsız bir asansör işletir.  
+**Ölçü** — Şapka bir → iki → üç iri kat uzar. Her katta daha tiz bir zil çalar.  
+**Aşırı basış** — Kabin şapkadan ayaklarına iner, cadı çelik kapıların arasından şapkası dışarıda fırlar.  
+**Uçuş/düşüş** — Kabin yanında dik süzülür. Cama vurunca kapılar açılır, boş kabinden son bir zil gelir.
+
+**4. Kahve molası** — Süpürge kahvesini bitirmeden işe çıkmaz.  
+**Ölçü** — Fincan yatay → eğik → baş aşağı döner. Tek porselen tıkı → çift tık → tabak takırtısı.  
+**Aşırı basış** — Fincan cadının başına kask gibi geçer, şapka tabağa düşer.  
+**Uçuş/düşüş** — Tabak yanında döner. Düşüşte şapka tabağın üstünde ağır ağır süzülür.
+
+**5. İade garantisi** — Cadı bütün lanetlerine koşulsuz iade garantisi verir.  
+**Ölçü** — Süpürge ucunda kırmızı mühür pul → avuç → tabak boyuna çıkar. Tek şak → çift şak → tok bir gümbürtü.  
+**Aşırı basış** — Mühür geri döner, cadı kendi şapkasını takan iri bir kurbağaya dönüşür.  
+**Uçuş/düşüş** — Mühür süpürgenin ucunda salınır. Süpürge cama vurur, şapka kurbağadan ayrılıp süzülür.
+
+**6. Geceyi kapat** — Cadı geceyi şapkasında fermuarla saklar.  
+**Ölçü** — Fermuar açıldıkça yıldızlı kumaş avuç → omuz → boy hizasına yayılır. Kısa → orta → uzun metal diş sesi.  
+**Aşırı basış** — Fermuar kopar, gece cadıyı baştan ayağa sarar. Yalnız şapkası ve iki iri gözü görünür.  
+**Uçuş/düşüş** — Gece pelerin gibi peşinden gelir. Düşüşte camı bir hamlede karartır.
+
+**7. Hacizli süpürge** — Cadı süpürgesini icra dairesiyle dönüşümlü kullanır.  
+**Ölçü** — Sapa bir → iki → üç iri asma kilit biner. Tek metal çınlaması → çift çınlama → zincir takırtısı.  
+**Aşırı basış** — Süpürge elinden kayar, cadı dev asma kilide ata biner gibi oturup fırlar.  
+**Uçuş/düşüş** — Kilitler süpürgenin altında çan gibi sallanır. Düşüşte camda üst üste kapanır.
+
+**8. Evden çalışma** — Cadı evden çalıştığı için işe giderken evi de götürür.  
+**Ölçü** — Süpürgede dam → duvarlar → bacalı ev açılır. Tek tahta gıcırtısı → çift menteşe → tok kapı sesi.  
+**Aşırı basış** — Ev ters kapanır, cadı bacadan bornozla fırlar.  
+**Uçuş/düşüş** — Ev yanında bütün hâlde döner. Düşüşte çatı cama değer, şapka bacadan süzülür.
+
+## Diskodan Çıkamayan Dansçı
+
+**1. Platform orkestrası** — Disko kapandığından beri müzik dansçının ayakkabılarından geliyor.  
+**Ölçü** — Platformlar bir → iki → üç kat yükselir. Bas davula sırayla trampet ve zil eklenir.  
+**Aşırı basış** — Tabanlar kopup avuçlarına yapışır, dansçı platformları ellerinde takılı biçimde baş aşağı fırlar.  
+**Uçuş/düşüş** — Tabanlar havada ritim tutar. Disko topu cama yapışır, son vuruşta ışıklar döner.
+
+**2. Ceket istifa etti** — Dansçı çıkmak ister, pullu ceketi kapanış vardiyasını bırakmaz.  
+**Ölçü** — Bir omuz → iki omuz → bütün ceket oynamaya başlar. Tek çıt → çift çıt → kısa el çırpma ritmi.  
+**Aşırı basış** — Ceket üstünden atlayıp dansa devam eder, adam beyaz fanilayla fırlar.  
+**Uçuş/düşüş** — Ceket yanında omuz atar. Top cama vurunca ışıkların önünde tek başına reverans yapar.
+
+**3. Kapanış remiksi** — Dansçı kapanış anonsunu yıllardır remiksliyor.  
+**Ölçü** — Yanındaki plak bir → iki → üç parlak halka kazanır. Anons tek parça → iki vuruş → hızlı kesik ritimle çalar.  
+**Aşırı basış** — Plak yamulup beline yapışır, dansçı kocaman vinil etekle fırlar.  
+**Uçuş/düşüş** — Plak yanında döner. Top cama vurunca iğne kayar ve anons yarıda kesilir.
+
+**4. Son spot** — Işıkçı eve gittiğinden beri dansçının peşindeki spot kendi kararlarını veriyor.  
+**Ölçü** — Işık gözlük → gövde → bütün silueti kaplar. Tek → çift → üç yükselen synth notası.  
+**Aşırı basış** — Spot aniden topa döner, dansçı karanlıkta kalıp parlak topa doğru çaresizce reverans yaparak fırlar.  
+**Uçuş/düşüş** — Spot ikisinin arasında gidip gelir. Düşüşte camdaki topu solist gibi aydınlatır.
+
+**5. Pisti zimmetine geçirdi** — Dansçı kulüpten çıkarken pisti de yanında götürür.  
+**Ölçü** — Elindeki katlanır pistten bir → iki → üç iri kare açılır. Her karede ritme bir nota eklenir.  
+**Aşırı basış** — Pist toparlanıp dansçıyı iki ışıklı pano arasına sıkıştırır, afro ve platformlar dışarıda kalır.  
+**Uçuş/düşüş** — Kareler arkasında katlanıp açılır. Top cama vurunca panolar birer birer söner.
+
+**6. Ayna kadrosu** — Dansçı aynadaki yansımalarını üç ayrı dansçı diye faturalandırır.  
+**Ölçü** — Yanında bir → iki → üç iri ayna paneli açılır. Tek parmak şıklatması → çift şıklatma → üçlü ritim.  
+**Aşırı basış** — Yansımalar topluca arkasını döner, paneller dansçının yüzüne kapanır ve adam aynalı bir dolap gibi fırlar.  
+**Uçuş/düşüş** — Yansımalar yanında hareketi tekrarlar. Düşüşte üçü birden camdan kendine bakar.
+
+**7. Açık hesap** — Kulübün son müşterisi olduğu için kapanıştan beri bütün hesap ona yazılıyor.  
+**Ölçü** — Fiş cepten dize → ayağa → boyunun iki katına uzar. Tek yazıcı tıkı → çift tık → seri yazdırma sesi.  
+**Aşırı basış** — Fiş geri dolanıp pullu ceketi beyaz bir kâğıt takım elbiseye çevirir.  
+**Uçuş/düşüş** — Fiş arkasında uzun bir şerit olur. Düşüşte cama çarpan topun üstüne hesap diye serilir.
+
+**8. Ortağımla geldim** — Dansçı disko topunu eski dans partneri olduğu için kapıda bırakamaz.  
+**Ölçü** — Top kalça → omuz → baş hizasına yükselir. Tek bas notası → bas oktavı → kısa funk cümlesi.  
+**Aşırı basış** — Top kafasına geçer, dansçı gözlüğünü çıkarıp topun üstüne takar.  
+**Uçuş/düşüş** — Top normalde elinin çevresinde döner. Düşüşte cama yapışır, gözlük ışıkların arasından aşağı kayar.
+
+## En güçlü ikililer
+
+- **Mafya Babası — 1. Kutunun sözü ve 2. Erken cenaze.** Kutu, patronu tek hamlede kendi yüküne çeviriyor, çelenk ise düşmeden önce kendi cenazesini ayarlayan adamı tek karede anlatıyor.
+- **Süpürgeli Cadı — 1. Çırak cadı ve 2. Bulut ütüsü.** Süpürgenin cadıya binmesi ilişkiyi tek pozda tersine çeviriyor, ütülenen cadının yassı silueti ise konuşma gerektirmeden okunuyor.
+- **Diskodan Çıkamayan Dansçı — 1. Platform orkestrası ve 2. Ceket istifa etti.** Platformlar üç şarj kademesini hem boyla hem ritimle ayırıyor, ceketin fanilalı sahibini bırakıp dansa devam etmesi karakterin bütün derdini görünür kılıyor.
+
+
+tokens used
+24.524
+# Byzantion · Bağımsız editör seçkisi
+
+Ölçüler kısa → orta → uzun sırasıyla yazıldı. Üç kademe de yaklaşık 70 px’de seçilecek hareketler ve seslerle tarif edildi. Bütün efektler kozmetik, zıplama fiziği ortak.
+
+## Mafya Babası
+
+**1. Kutunun sözü** — Ailede patronun sözünü kesebilen tek kişi keman kutusudur.  
+**Ölçü** — Kapak aralanır → yarıya açılır → dimdik açılır. Tek tok vuruş → çift vuruş → hızlı takırtı.  
+**Aşırı basış** — Kutu patronu içine katlayıp kapanır, kırmızı kravatı dışarıda kalır.  
+**Uçuş/düşüş** — Normal uçuşta patron kutuyu taşır, zorla fırlamada kutu patronu taşır. Kutu cama vurur, adamlar camı siler.
+
+**2. Erken cenaze** — Patron kendi cenazesine her kalkışta erkenden çelenk yollar.  
+**Ölçü** — Karanfil → buket → iri çelenk. Tek trombon notası → iki nota → kısa cenaze marşı.  
+**Aşırı basış** — Çelenk boynuna geçer, fötrü ve gözlüğü çiçeklerin ortasında kalır.  
+**Uçuş/düşüş** — Çelenk yanında döner. Düşüşte adamlar çelengi cama düz asar.
+
+**3. Tanık koruma** — Patronu kendi adamları bile tanık koruma programından tanır.  
+**Ölçü** — Gözlük şak diye kapanır → yan siperler açılır → yüzü geniş bir sansür bandı kaplar. Bir → iki → üç deklanşör sesi.  
+**Aşırı basış** — Bant kopar, altında kocaman pembe uyku maskesi çıkar.  
+**Uçuş/düşüş** — Bant peşinde savrulur. Düşüşte adamlar bandı cama yapıştırıp görüntüyü kapatır.
+
+**4. Toplantıyı terk etme** — Patron bir çatıyı terk etmek için önce orada toplantı açar.  
+**Ölçü** — Kutudan tabla → ayaklar → kırmızı örtülü masa açılır. Klik → çift klik → tok tahta vuruşu.  
+**Aşırı basış** — Masa katlanıp patronu belinden sıkıştırır, örtü önlük gibi sarkar.  
+**Uçuş/düşüş** — Masa yana doğru takla atar. Düşüşte cama dik çakılır, örtü aşağı kayar.
+
+**5. Kırmızı halı** — Patron iki adımlık mesafeye bile törenle gider.  
+**Ölçü** — Halı ayakkabı → bacak → boy hizasına kadar açılır. Tek trampet → üç vuruş → tören rulosu.  
+**Aşırı basış** — Halı geri sarıp patronu paketler, rulonun ucunda fötr kalır.  
+**Uçuş/düşüş** — Halı arkasında şerit gibi dalgalanır. Düşüşte adamlar ruloyu cam boyunca toplar.
+
+**6. Reddedildi** — Patron kendi düşüşünü bile mühürle reddeder.  
+**Ölçü** — Kırmızı damga avuç → yüz → gövde boyuna çıkar. Mühür her kademede daha tok vurur.  
+**Aşırı basış** — Mühür ters döner, takım elbisenin tamamına kocaman kırmızı bir çarpı basar.  
+**Uçuş/düşüş** — Mühür yanında döner. Cama önce kırmızı iz çıkar, ardından iki bez kadraja girer.
+
+**7. Gölge mesaisi** — Patronun gölgesi, kendisinden daha erken paydos eder.  
+**Ölçü** — Gölgenin eli → kolu → bütün gövdesi çatıdan doğrulur. Bir → iki → üç rugan topuk sesi.  
+**Aşırı basış** — Gölge fötrü alıp gider, patron parlak kel tepesiyle fırlar.  
+**Uçuş/düşüş** — Gölge normalde altında süzülür. Düşüşte fötrle birlikte camın yanından yürüyüp çıkar.
+
+**8. Vekâleten selam** — Patron el sallamayı bile adamlarına devretmiştir.  
+**Ölçü** — Beyaz eldiven bilekten → dirsekten → bütün kolla sallar. Bir → iki → üç kumaş şaklaması.  
+**Aşırı basış** — Eldiven patronu ceketinden kaldırıp onu el gibi sallar.  
+**Uçuş/düşüş** — Eldiven yanında ağır ağır selam verir. Düşüşte bir bez kapıp öbür adamlara katılır.
+
+## Süpürgeli Cadı
+
+**1. Çırak cadı** — Süpürge, cadıyı kendi çırağı sayar.  
+**Ölçü** — Kıllar uca doğru eğilir → yay çizer → yelpaze gibi açılır. Tek fırça sesi → çift sürtüş → sert tarama.  
+**Aşırı basış** — Süpürge dönüp cadının sırtına biner, cadı dört uzvu açık fırlar.  
+**Uçuş/düşüş** — Normalde cadı süpürgeye biner. Düşüşte süpürge cama saplanır, şapka süzülür.
+
+**2. Bulut ütüsü** — Cadı gök gürültüsünü ütüleyip dolaba kaldırır.  
+**Ölçü** — Katlı bulut → geniş bulut → iki yana taşan bulut. Çıtırtı → kısa gümbürtü → derin gök gürültüsü.  
+**Aşırı basış** — Bulut cadıyı ütüler, şapkasıyla birlikte kâğıt gibi yassı fırlar.  
+**Uçuş/düşüş** — Bulut yanında çarşaf gibi çırpınır. Düşüşte cama yapışıp perde olur.
+
+**3. Şapka asansörü** — Cadı sivri şapkasında ruhsatsız bir asansör işletir.  
+**Ölçü** — Şapka bir → iki → üç iri kat uzar. Her katta daha tiz bir zil çalar.  
+**Aşırı basış** — Kabin şapkadan ayaklarına iner, cadı çelik kapıların arasından şapkası dışarıda fırlar.  
+**Uçuş/düşüş** — Kabin yanında dik süzülür. Cama vurunca kapılar açılır, boş kabinden son bir zil gelir.
+
+**4. Kahve molası** — Süpürge kahvesini bitirmeden işe çıkmaz.  
+**Ölçü** — Fincan yatay → eğik → baş aşağı döner. Tek porselen tıkı → çift tık → tabak takırtısı.  
+**Aşırı basış** — Fincan cadının başına kask gibi geçer, şapka tabağa düşer.  
+**Uçuş/düşüş** — Tabak yanında döner. Düşüşte şapka tabağın üstünde ağır ağır süzülür.
+
+**5. İade garantisi** — Cadı bütün lanetlerine koşulsuz iade garantisi verir.  
+**Ölçü** — Süpürge ucunda kırmızı mühür pul → avuç → tabak boyuna çıkar. Tek şak → çift şak → tok bir gümbürtü.  
+**Aşırı basış** — Mühür geri döner, cadı kendi şapkasını takan iri bir kurbağaya dönüşür.  
+**Uçuş/düşüş** — Mühür süpürgenin ucunda salınır. Süpürge cama vurur, şapka kurbağadan ayrılıp süzülür.
+
+**6. Geceyi kapat** — Cadı geceyi şapkasında fermuarla saklar.  
+**Ölçü** — Fermuar açıldıkça yıldızlı kumaş avuç → omuz → boy hizasına yayılır. Kısa → orta → uzun metal diş sesi.  
+**Aşırı basış** — Fermuar kopar, gece cadıyı baştan ayağa sarar. Yalnız şapkası ve iki iri gözü görünür.  
+**Uçuş/düşüş** — Gece pelerin gibi peşinden gelir. Düşüşte camı bir hamlede karartır.
+
+**7. Hacizli süpürge** — Cadı süpürgesini icra dairesiyle dönüşümlü kullanır.  
+**Ölçü** — Sapa bir → iki → üç iri asma kilit biner. Tek metal çınlaması → çift çınlama → zincir takırtısı.  
+**Aşırı basış** — Süpürge elinden kayar, cadı dev asma kilide ata biner gibi oturup fırlar.  
+**Uçuş/düşüş** — Kilitler süpürgenin altında çan gibi sallanır. Düşüşte camda üst üste kapanır.
+
+**8. Evden çalışma** — Cadı evden çalıştığı için işe giderken evi de götürür.  
+**Ölçü** — Süpürgede dam → duvarlar → bacalı ev açılır. Tek tahta gıcırtısı → çift menteşe → tok kapı sesi.  
+**Aşırı basış** — Ev ters kapanır, cadı bacadan bornozla fırlar.  
+**Uçuş/düşüş** — Ev yanında bütün hâlde döner. Düşüşte çatı cama değer, şapka bacadan süzülür.
+
+## Diskodan Çıkamayan Dansçı
+
+**1. Platform orkestrası** — Disko kapandığından beri müzik dansçının ayakkabılarından geliyor.  
+**Ölçü** — Platformlar bir → iki → üç kat yükselir. Bas davula sırayla trampet ve zil eklenir.  
+**Aşırı basış** — Tabanlar kopup avuçlarına yapışır, dansçı platformları ellerinde takılı biçimde baş aşağı fırlar.  
+**Uçuş/düşüş** — Tabanlar havada ritim tutar. Disko topu cama yapışır, son vuruşta ışıklar döner.
+
+**2. Ceket istifa etti** — Dansçı çıkmak ister, pullu ceketi kapanış vardiyasını bırakmaz.  
+**Ölçü** — Bir omuz → iki omuz → bütün ceket oynamaya başlar. Tek çıt → çift çıt → kısa el çırpma ritmi.  
+**Aşırı basış** — Ceket üstünden atlayıp dansa devam eder, adam beyaz fanilayla fırlar.  
+**Uçuş/düşüş** — Ceket yanında omuz atar. Top cama vurunca ışıkların önünde tek başına reverans yapar.
+
+**3. Kapanış remiksi** — Dansçı kapanış anonsunu yıllardır remiksliyor.  
+**Ölçü** — Yanındaki plak bir → iki → üç parlak halka kazanır. Anons tek parça → iki vuruş → hızlı kesik ritimle çalar.  
+**Aşırı basış** — Plak yamulup beline yapışır, dansçı kocaman vinil etekle fırlar.  
+**Uçuş/düşüş** — Plak yanında döner. Top cama vurunca iğne kayar ve anons yarıda kesilir.
+
+**4. Son spot** — Işıkçı eve gittiğinden beri dansçının peşindeki spot kendi kararlarını veriyor.  
+**Ölçü** — Işık gözlük → gövde → bütün silueti kaplar. Tek → çift → üç yükselen synth notası.  
+**Aşırı basış** — Spot aniden topa döner, dansçı karanlıkta kalıp parlak topa doğru çaresizce reverans yaparak fırlar.  
+**Uçuş/düşüş** — Spot ikisinin arasında gidip gelir. Düşüşte camdaki topu solist gibi aydınlatır.
+
+**5. Pisti zimmetine geçirdi** — Dansçı kulüpten çıkarken pisti de yanında götürür.  
+**Ölçü** — Elindeki katlanır pistten bir → iki → üç iri kare açılır. Her karede ritme bir nota eklenir.  
+**Aşırı basış** — Pist toparlanıp dansçıyı iki ışıklı pano arasına sıkıştırır, afro ve platformlar dışarıda kalır.  
+**Uçuş/düşüş** — Kareler arkasında katlanıp açılır. Top cama vurunca panolar birer birer söner.
+
+**6. Ayna kadrosu** — Dansçı aynadaki yansımalarını üç ayrı dansçı diye faturalandırır.  
+**Ölçü** — Yanında bir → iki → üç iri ayna paneli açılır. Tek parmak şıklatması → çift şıklatma → üçlü ritim.  
+**Aşırı basış** — Yansımalar topluca arkasını döner, paneller dansçının yüzüne kapanır ve adam aynalı bir dolap gibi fırlar.  
+**Uçuş/düşüş** — Yansımalar yanında hareketi tekrarlar. Düşüşte üçü birden camdan kendine bakar.
+
+**7. Açık hesap** — Kulübün son müşterisi olduğu için kapanıştan beri bütün hesap ona yazılıyor.  
+**Ölçü** — Fiş cepten dize → ayağa → boyunun iki katına uzar. Tek yazıcı tıkı → çift tık → seri yazdırma sesi.  
+**Aşırı basış** — Fiş geri dolanıp pullu ceketi beyaz bir kâğıt takım elbiseye çevirir.  
+**Uçuş/düşüş** — Fiş arkasında uzun bir şerit olur. Düşüşte cama çarpan topun üstüne hesap diye serilir.
+
+**8. Ortağımla geldim** — Dansçı disko topunu eski dans partneri olduğu için kapıda bırakamaz.  
+**Ölçü** — Top kalça → omuz → baş hizasına yükselir. Tek bas notası → bas oktavı → kısa funk cümlesi.  
+**Aşırı basış** — Top kafasına geçer, dansçı gözlüğünü çıkarıp topun üstüne takar.  
+**Uçuş/düşüş** — Top normalde elinin çevresinde döner. Düşüşte cama yapışır, gözlük ışıkların arasından aşağı kayar.
+
+## En güçlü ikililer
+
+- **Mafya Babası — 1. Kutunun sözü ve 2. Erken cenaze.** Kutu, patronu tek hamlede kendi yüküne çeviriyor, çelenk ise düşmeden önce kendi cenazesini ayarlayan adamı tek karede anlatıyor.
+- **Süpürgeli Cadı — 1. Çırak cadı ve 2. Bulut ütüsü.** Süpürgenin cadıya binmesi ilişkiyi tek pozda tersine çeviriyor, ütülenen cadının yassı silueti ise konuşma gerektirmeden okunuyor.
+- **Diskodan Çıkamayan Dansçı — 1. Platform orkestrası ve 2. Ceket istifa etti.** Platformlar üç şarj kademesini hem boyla hem ritimle ayırıyor, ceketin fanilalı sahibini bırakıp dansa devam etmesi karakterin bütün derdini görünür kılıyor.
+
+
