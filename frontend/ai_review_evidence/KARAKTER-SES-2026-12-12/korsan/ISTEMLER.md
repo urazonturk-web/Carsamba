@@ -42,3 +42,9 @@ Sorulanlar: oyun yöneticisi, kardeş ses oturumu, kitap serisi, çizgi film, Ch
 ## Dinleme düzeni (2026-12-13, kullanıcı: "adayları ve hangi sesin yerine geçeceklerini tek tek ayrı ayrı düzenle")
 - Tek karışık dosya kaldırıldı. Yerine DINLE/ klasörü: her ses yuvası ayrı klasör (simdiki.mp3 + aday-N.mp3) ve DINLE/index.html (sesler gömülü, tarayıcıda açılır).
 - Yuvalar: 1 tam isabet (tam_1-8) | 2 Korsan iniş tahta bacak (land) | 3 Korsan iniş bot (land) | 4 papağan gaz taklidi (yeni) | 5 papağan kaçar (yeni, düşüşte) | 6 harita cama yapışır (terlik çarpma yerine).
+
+## Yeniden kontrol (2026-12-13, oyun yöneticisi iletti; kullanıcı: "e zaten starter plandayız")
+- Faturalar: 28 Eylül $7,20 (Starter) | 28 Ekim $0 (Free'ye geçiş) | 12 Aralık 16:43 $7,20 (Starter yeniden; kullanıcı 12 Aralık'ta bu oturumda başlattı). Abonelik sayfası: "Starter plan", yenileme 12 Ocak 2027.
+- Sonuç: Hesap bugün Starter'da, bu doğru. Ama 28 Ekim-12 Aralık arası Free'deydi; tam isabet A3 5 Aralık'ta bu aralıkta üretildi. Starter'a dönüş geriye dönük üretimleri kapsıyor mu, ElevenLabs koşulları okunmadan bilinmiyor (hukuki görüş değil).
+- 12 Aralık 16:43 sonrası üretilenler (tam isabet A-1..5, Korsan 1. ve 2. tur, papağan) Starter'da üretildi.
+- Ödeme ya da plan değişikliği yapılmadı.
