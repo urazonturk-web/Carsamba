@@ -131,7 +131,7 @@ import { CayKart } from "../src/game/CayKart";
 import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, KARAKTERLER, KARAKTER_URUNLER, MAFYA_TEST_ACIK, type Karakter } from "../src/game/karakter";
 import { CadiSapka } from "../src/game/CadiSapka";
 import { CADI_SUPURGE, CADI_SUPURGE_ORAN, CADI_SAPKA, CADI_ETIKET } from "../src/game/cadi-pozlar";
-import { KorsanPapagan, PapaganKacis } from "../src/game/KorsanPapagan";
+import { PapaganKacis } from "../src/game/KorsanPapagan";
 import { KORSAN_HARITA, KORSAN_HARITA_ORAN, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, KORSAN_ETIKET } from "../src/game/korsan-pozlar";
 import { DiskoIsik } from "../src/game/DiskoIsik";
 import { DISKO_TOP_1, DISKO_TOP_1_ORAN, DISKO_TOP_2, DISKO_GOZLUK, DISKO_GOZLUK_ORAN, DISKO_ETIKET } from "../src/game/disko-pozlar";
@@ -2169,7 +2169,9 @@ export default function Game() {
   const walkY = useSharedValue(0);
   const splat = useSharedValue(1); // 0..1 patlama animasyonu (1 = bitti)
   const papaganSV = useSharedValue(0); // 1 = Korsan: aşırı basışta pislenme yok, papağanın sesi kısılır
-  // KORSAN-YALNIZ: Korsan ıskalayıp düşerken papağan omzundan ayrılıp uçmaya devam eder; pg* uçan papağanın dünya konumu.
+  // KORSAN papağanı: her zıplayışta omuzdan kalkıp yanında uçar, inişte omza konar, düşüşte uçup gider.
+  // yalnizSV 1 = Korsan'ın uçuş kareleri papağansız; pgTakip 1 = papağan Korsan'ı izliyor (kare döngüsü), pgAz kalkış/konuş payı.
+  const yalnizSV = useSharedValue(0), pgTakip = useSharedValue(0), pgAz = useSharedValue(0);
   const pgX = useSharedValue(0), pgY = useSharedValue(0), pgT = useSharedValue(0), pgFaz = useSharedValue(0), pgYon = useSharedValue(-1);
   const splatX = useSharedValue(0);
   const splatY = useSharedValue(0);
@@ -2383,6 +2385,8 @@ export default function Game() {
       landPulse.value = 0;
       cancelAnimation(pgFaz);
       pgFaz.value = 0;
+      pgTakip.value = 0;
+      yalnizSV.value = 0;
       if (SEMSIYE_ON) { cancelAnimation(umbOpen); cancelAnimation(umbFlip); umbOpen.value = 0; umbFlip.value = 0; umbArmed.value = 0; }
       baseY.value = first.topY;
       kAmcaX.value = first.x + first.width * 0.55; // kargalar baştan amcaya dönük
@@ -3933,6 +3937,17 @@ export default function Game() {
         if (SFX_ON) runOnJS(playFart)(c, mode === 2);
       }
       overT.value = -1;
+      if (papaganSV.value === 1) {
+        yalnizSV.value = 1;
+        pgTakip.value = 1;
+        pgAz.value = 0;
+        pgT.value = 0;
+        pgYon.value = 1;
+        cancelAnimation(pgFaz);
+        pgFaz.value = 1;
+        pgX.value = px.value + PAPAGAN_OMUZ_DX;
+        pgY.value = py.value + PH / 2 - PAPAGAN_OMUZ_Y;
+      }
       if (SPLAT_ON && mode === 2 && papaganSV.value === 0) {
         splatX.value = px.value + FART_FEET_DX;
         splatY.value = py.value + PH / 2 - FART_CHAR_H * 0.35;
@@ -4453,6 +4468,17 @@ export default function Game() {
     }
 
     if (puffAge.value < 1) puffAge.value = Math.min(1, puffAge.value + dt);
+    // Başka yoldan yere inerse de (taşınma vb.) papağan omza konar.
+    if (pgTakip.value === 1 && (phase.value === PHASE.IDLE || phase.value === PHASE.CHARGING)) { pgTakip.value = 0; yalnizSV.value = 0; pgFaz.value = 0; }
+    if (pgTakip.value === 1) {
+      // Çıkışta omuzdan yukarı-geriye kalkar; Korsan inişe geçince (vy > 0) yavaşça omza yaklaşır, inişte konar.
+      pgT.value += dt * 1000;
+      const hedef = vy.value > 0 ? 0 : 1;
+      pgAz.value += (hedef - pgAz.value) * Math.min(1, (hedef ? 8 : 4) * dt);
+      const a = pgAz.value;
+      pgX.value = px.value + PAPAGAN_OMUZ_DX - FART_CHAR_H * 0.35 * a;
+      pgY.value = py.value + PH / 2 - PAPAGAN_OMUZ_Y - FART_CHAR_H * 0.45 * a + Math.sin(pgT.value / 90) * 4 * a;
+    }
     if (phase.value === PHASE.CHARGING && charge.value >= 1 && jacketPopped.value === 0) {
       jacketPopped.value = 1;
       puffAge.value = 0;
@@ -4663,6 +4689,7 @@ export default function Game() {
             inisCok.value = withDelay(INIS_TUT, withTiming(0, { duration: INIS_SURE, easing: Easing.out(Easing.quad) }));
             telafi.value = 0;
           }
+          if (pgTakip.value === 1) { pgTakip.value = 0; yalnizSV.value = 0; pgFaz.value = 0; } // papağan omza kondu
           landPulse.value = withSequence(
             withTiming(HAREKET_ON ? sert * 0.6 : sert, { duration: HAREKET_ON ? 45 : 35 }),
             withTiming(-0.2 * sert, { duration: HAREKET_ON ? 85 : 75 }),
@@ -4756,7 +4783,9 @@ export default function Game() {
             // Düşüş kareleri papağansız; papağan omuz noktasından ayrılır.
             // Zamanlı animasyon: oyun bitince kare döngüsü durur, papağan yine uçmaya devam eder.
             if (papaganSV.value === 1) {
-              const x0 = px.value + PAPAGAN_OMUZ_DX, y0 = py.value + PH / 2 - PAPAGAN_OMUZ_Y;
+              const x0 = pgTakip.value === 1 ? pgX.value : px.value + PAPAGAN_OMUZ_DX;
+              const y0 = pgTakip.value === 1 ? pgY.value : py.value + PH / 2 - PAPAGAN_OMUZ_Y;
+              pgTakip.value = 0;
               pgYon.value = 1;
               pgX.value = x0;
               pgY.value = y0;
@@ -6026,6 +6055,7 @@ export default function Game() {
           dalisKay={HAREKET_ON && BEDEN_ON ? dalisKay : undefined}
           dusus={DUSUS_ON ? dusus : undefined}
           komur={BULUT_ON && !ozel ? komur : undefined}
+          yalniz={ozel && karakter === "korsan" ? yalnizSV : undefined}
           phase={phase}
           onLoadStart={() => markArtStarted("character")}
           onLoad={() => { poseLoads.current += 1; if (poseLoads.current >= CHARGE_POSES.length) markArtLoaded("character"); }}
@@ -6478,7 +6508,6 @@ export default function Game() {
       {/* CADI: süpürge camı çatlatır, şapka süzülüp çatlağın üstüne iner */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && cadi && <CadiSapka key={`cadi-${terlik.k}`} W={W} H={H} />}
       {/* KORSAN: harita cama yapışır (X çatlağın ortasında), papağan kaçar */}
-      {TERLIK_FIRLAT_ON && terlik && gameOver && korsan && <KorsanPapagan key={`korsan-${terlik.k}`} W={W} H={H} />}
       {/* DİSKO: top cama yapışıp döner, camda renkli ışıklar döner, gözlük süzülür */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && disko && <DiskoIsik key={`disko-${terlik.k}`} W={W} H={H} />}
       {TERLIK_FIRLAT_ON && terlik && gameOver && disko && <CadiSapka key={`disko-gozluk-${terlik.k}`} W={W} H={H} img={DISKO_GOZLUK} oran={DISKO_GOZLUK_ORAN} genOran={0.36} />}

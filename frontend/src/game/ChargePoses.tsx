@@ -18,6 +18,7 @@ import { UMB_OPEN, UMB_CLOSED, UMB_FABRIC, UMB_FABRIC_LIGHT, UMB_LINE, UMB_WOOD 
 import { MAFYA_SARJ, MAFYA_TEPKI, MAFYA_DUSUS, type MafyaPoz } from "./mafya-pozlar";
 import { CADI_SARJ, CADI_TEPKI, CADI_DUSUS } from "./cadi-pozlar";
 import { KORSAN_SARJ, KORSAN_TEPKI, KORSAN_DUSUS } from "./korsan-pozlar";
+import { KORSAN_TEPKI_YALNIZ } from "./korsan-yalniz";
 import { DISKO_SARJ, DISKO_TEPKI, DISKO_DUSUS } from "./disko-pozlar";
 import type { Karakter } from "./karakter";
 
@@ -87,6 +88,8 @@ type Props = {
   /** KÖMÜR AMCA (yalnız EXPO_PUBLIC_BULUT=1): 0..1, gövdenin kömür renkli kopyasının opaklığı. */
   komur?: SharedValue<number>;
   phase?: SharedValue<number>;
+  /** KORSAN-YALNIZ (2026-12-13): 1 = papağan uçtu, uçuş kareleri papağansız sayfadan. */
+  yalniz?: SharedValue<number>;
   /** SATILIK KARAKTER: Amca dışı karakterin kareleri (kıyafet/kömür katmanları çağıran tarafta verilmez). */
   karakter?: Karakter;
   onLoad?: () => void;
@@ -377,8 +380,9 @@ function SnowLump({ b, scale }: { b: SnowBlob; scale: number }) {
 
 // BEDEN DİLİ: tepki pozu katmanı (k = 1..3). PoseLayer ile aynı dönüşüm ve hale; kıyafet katmanı yok
 // (kıyafet görünürken reactionVisible false olur, tepki hiç çizilmez).
-function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay, komur, karakter }: Props & { k: number }) {
-  const pose = (karakter && KARE[karakter]?.tepki[k - 1]) || REACTION_POSES[k - 1];
+function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay, komur, karakter, yalniz, yalnizKat = 0 }: Props & { k: number; yalnizKat?: 0 | 1 | 2 }) {
+  // yalnizKat: 0 yok, 1 papağanlı kare (1 − yalniz), 2 papağansız kare (yalniz).
+  const pose = (yalnizKat === 2 && KORSAN_TEPKI_YALNIZ[k - 1]) || (karakter && KARE[karakter]?.tepki[k - 1]) || REACTION_POSES[k - 1];
   // UCUS-SAYFA-YAGMUR: yağmurluklu sayfa karesi (k 12–17); eşofmanlı kare 1−yağmur, yağmurluklu kare yağmur opaklığında.
   const rs: SayfaKare | undefined = rain && rainLayers ? RAIN_SAYFA[k] : undefined;
   const rsVar = !!rs;
@@ -416,8 +420,9 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
     const SX = bulge * (1.04 - 0.04 * tp);
     const SY = sq * (0.94 + 0.06 * tp);
     const fix = reactionPivotFix(pose.pivotX, pose.pivotY, pose.w, pose.h, scale, SX, SY);
+    const y = yalniz ? yalniz.value : 0;
     return {
-      opacity: on ? 1 : 0,
+      opacity: on ? (yalnizKat === 1 ? 1 - y : yalnizKat === 2 ? y : 1) : 0,
       transform: [
         { translateX: px.value + feetCenterOffset - pose.pivotX * scale + fix.dx + (offsetX ? offsetX.value : 0) },
         { translateY: py.value + feetHalf - pose.pivotY * scale + fix.dy + (offsetY ? offsetY.value : 0) + (k === 6 && dalisKay ? dalisKay.value * scale : 0) },
@@ -567,7 +572,10 @@ export function ChargePoses(props: Props) {
       {CHARGE_POSES.map((_, i) => (
         <PoseLayer key={i} i={i} {...props} />
       ))}
-      {props.tepki ? REACTION_POSES.map((_, j) => <ReactionLayer key={`t${j}`} k={j + 1} {...props} />) : null}
+      {props.tepki ? REACTION_POSES.map((_, j) => <ReactionLayer key={`t${j}`} k={j + 1} {...props} yalnizKat={props.yalniz && props.karakter === "korsan" && KORSAN_TEPKI_YALNIZ[j] ? 1 : 0} />) : null}
+      {props.tepki && props.yalniz && props.karakter === "korsan"
+        ? KORSAN_TEPKI_YALNIZ.map((q, j) => (q ? <ReactionLayer key={`y${j}`} k={j + 1} {...props} yalnizKat={2} /> : null))
+        : null}
       {props.dusus ? FALL_POSES.map((_, j) => <FallLayer key={`d${j}`} k={j + 1} {...props} />) : null}
     </>
   );

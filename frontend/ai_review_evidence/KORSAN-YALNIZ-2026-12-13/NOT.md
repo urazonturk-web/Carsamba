@@ -20,3 +20,10 @@ Kullanıcı: "korsan papağanla beraber zıplasın ama kuleye varamayıp aşağ�
 - Düşüş kareleri zaten papağansız; papağansız uçuş kareleri gereksiz kaldı: korsan-yalniz-ucus-*.png ve korsan-yalniz.ts kaldırıldı, ChargePoses eski hâline döndü. Kıvılcım sayfası (korsan-ucus-yalniz.png) ve scripts/korsan-yalniz-kes.py burada duruyor; gerekirse betik yeniden keser.
 - Kanıt: sim-kayit-2.mp4, mozaik-2.jpg, dusus-an.jpg (19,8–22,8 sn: Korsan düşer, küçük papağan ayrılıp uçar, sonra düşüş sahnesinin büyük papağanı geçer).
 - Not: düşüş sahnesinin büyük papağanı (KorsanPapagan) duruyor; ayrılan papağanın kameranın önünden geçişi gibi okunuyor.
+
+## Değişiklik 2 (aynı gün) — her zıplayışta papağan uçar, inişte konar
+Kullanıcı: "büyük papağan geçişini kaldır / korsan zıplarken de papağan da uçsun kulenin üstüne varınca omzuna konsun".
+- Her zıplayışta (aşırı basış dahil) papağan omuzdan kalkar, Korsan'ın arka-üstünde kanat çırparak izler; Korsan inişe geçince (vy > 0) omza yaklaşır, kuleye inince konar. Uçuşta Korsan papağansız kareler (korsan-yalniz-ucus-1..6, ChargePoses yalniz katmanı geri alındı).
+- Düşüş başlarsa papağan bulunduğu yerden 2,2 sn ileri/yukarı uçup söner.
+- Oyun sonundaki büyük papağan geçişi (KorsanPapagan) kaldırıldı.
+- Kanıt: sim-kayit-3.mp4, mozaik-3.jpg, ucus-an.jpg (12,6–14,9 sn: iki zıplayış, uçuş ve omza konma), dusus-an-3.jpg (20,3–23,3 sn: düşüş, papağan uçup gider, büyük geçiş yok).
