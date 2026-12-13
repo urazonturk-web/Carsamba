@@ -4576,3 +4576,10 @@ Kanıt: ai_review_evidence/MAFYA-CANTA-2026-12-13/ (NOT.md, sim-kayit-1/2.mp4, a
 - Açık: "adamlar parayı toplar" çizimi yok, silme karesi kullanılıyor.
 - MAFYA-TOPLA (2026-12-13): düşüş sahnesinde adamlar camı silmez, parayı toplar (Kıvılcım 1 görsel, kullanıcı "Evet, para toplama görselini üret"). Kanıt: ai_review_evidence/MAFYA-TOPLA-2026-12-13/ (sim-kayit-1.mp4, topla-yakin.jpg). Yukarıdaki "açık" madde kapandı.
 
+## CADI-CALI (2026-12-13) — Cadı "Dönen çalı"
+
+Kanıt: ai_review_evidence/CADI-CALI-2026-12-13/ (NOT.md, sarj-elle.jpg, alev-yakin.jpg, inis-yanik.png, sim-kayit-1/2.mp4).
+- Gömülü çalı 15 kareden betikle silindi, sap ucu kare başına; çalı ayrı parça, sapa bağlı (kazan hatası yok).
+- Sim: şarjda açılma kademeleri, aşırı basışta dik alev ve dizler karında, inişte yanık gri, düşüşte çalı cama çakılıyor. tsc temiz (eski theme.ts hataları hariç).
+- Açık: düşüşte elde çıplak sap yok (düşüş karelerinde eller açık; yeni çizim gerekir).
+

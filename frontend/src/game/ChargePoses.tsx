@@ -20,12 +20,14 @@ import { CADI_SARJ, CADI_TEPKI, CADI_DUSUS } from "./cadi-pozlar";
 import { KORSAN_SARJ, KORSAN_TEPKI, KORSAN_DUSUS } from "./korsan-pozlar";
 import { KORSAN_TEPKI_YALNIZ } from "./korsan-yalniz";
 import { MAFYA_TEPKI_CANTASIZ } from "./mafya-canta";
+import { CADI_TEPKI_DIZ } from "./cadi-cali";
+import { CaliKatman, type CaliDurum } from "./CadiCali";
 import { DISKO_SARJ, DISKO_TEPKI, DISKO_DUSUS } from "./disko-pozlar";
 import type { Karakter } from "./karakter";
 
 /** SATILIK KARAKTER kareleri (Amca dışındakiler); yoksa Amca tabloları. */
 // Eşlikçisi/eşyası gidince kullanılan uçuş kareleri (Korsan papağansız, Mafya çantasız); null = normal kare.
-const YALNIZ: Partial<Record<Karakter, readonly (MafyaPoz | null)[]>> = { korsan: KORSAN_TEPKI_YALNIZ, mafya: MAFYA_TEPKI_CANTASIZ };
+const YALNIZ: Partial<Record<Karakter, readonly (MafyaPoz | null)[]>> = { korsan: KORSAN_TEPKI_YALNIZ, mafya: MAFYA_TEPKI_CANTASIZ, cadi: CADI_TEPKI_DIZ };
 const KARE: Partial<Record<Karakter, { sarj: readonly MafyaPoz[]; tepki: readonly MafyaPoz[]; dusus: readonly MafyaPoz[] }>> = {
   mafya: { sarj: MAFYA_SARJ, tepki: MAFYA_TEPKI, dusus: MAFYA_DUSUS },
   cadi: { sarj: CADI_SARJ, tepki: CADI_TEPKI, dusus: CADI_DUSUS },
@@ -93,6 +95,8 @@ type Props = {
   phase?: SharedValue<number>;
   /** KORSAN-YALNIZ (2026-12-13): 1 = papağan uçtu, uçuş kareleri papağansız sayfadan. */
   yalniz?: SharedValue<number>;
+  /** CADI-CALI (2026-12-13): Cadı'nın ayrı çizilen dönen çalısı (yalnız Cadı). */
+  cali?: CaliDurum;
   /** SATILIK KARAKTER: Amca dışı karakterin kareleri (kıyafet/kömür katmanları çağıran tarafta verilmez). */
   karakter?: Karakter;
   onLoad?: () => void;
@@ -122,7 +126,7 @@ const DIRT_SPOTS = [
 ];
 const DIRT_COLORS = ["rgba(150,104,48,0.92)", "rgba(126,86,40,0.92)", "rgba(171,124,62,0.9)"];
 
-function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, strain, dirty, pajama, winter, snow, nose, breath, rain, rainLayers, eventHat, umbrella, umbOpen, umbFlip, offsetX, offsetY, tepki, phase, dusus, ucusKol, komur, karakter, ...cb }: Props & { i: number }) {
+function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, strain, dirty, pajama, winter, snow, nose, breath, rain, rainLayers, eventHat, umbrella, umbOpen, umbFlip, offsetX, offsetY, tepki, phase, dusus, ucusKol, komur, karakter, cali, ...cb }: Props & { i: number }) {
   const yagmurKatman = !!(rain && rainLayers); // UCUS-SAYFA-YAGMUR: ReactionLayer yağmurluklu sayfa karesini yalnız bu durumda çizer
   const kisKatman = !!(winter && KIS_SAYFA_ON && !(eventHat && !eventHat.keepCaps)); // HAVA-KARE: kışlık sayfa kareleri (özel gün şapkası bereyi örter -> eşofmanlı kare)
   const pijamaKatman = !!(pajama && PIJAMA_SAYFA_ON); // HAVA-KARE: gece sayfa kareleri
@@ -318,6 +322,7 @@ function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, l
           <Image source={KOMUR_POZ_SOURCES[i]} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", width: "100%", height: "100%" }} />
         </Animated.View>
       ) : null}
+      {cali && karakter === "cadi" ? <CaliKatman source={pose.source} scale={scale} cali={cali} /> : null}
     </Animated.View>
   );
 }
@@ -383,7 +388,7 @@ function SnowLump({ b, scale }: { b: SnowBlob; scale: number }) {
 
 // BEDEN DİLİ: tepki pozu katmanı (k = 1..3). PoseLayer ile aynı dönüşüm ve hale; kıyafet katmanı yok
 // (kıyafet görünürken reactionVisible false olur, tepki hiç çizilmez).
-function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay, komur, karakter, yalniz, yalnizKat = 0 }: Props & { k: number; yalnizKat?: 0 | 1 | 2 }) {
+function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay, komur, karakter, yalniz, yalnizKat = 0, cali }: Props & { k: number; yalnizKat?: 0 | 1 | 2 }) {
   // yalnizKat: 0 yok, 1 papağanlı kare (1 − yalniz), 2 papağansız kare (yalniz).
   const pose = (yalnizKat === 2 && karakter && YALNIZ[karakter]?.[k - 1]) || (karakter && KARE[karakter]?.tepki[k - 1]) || REACTION_POSES[k - 1];
   // UCUS-SAYFA-YAGMUR: yağmurluklu sayfa karesi (k 12–17); eşofmanlı kare 1−yağmur, yağmurluklu kare yağmur opaklığında.
@@ -504,6 +509,7 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
           <Image source={komurCizim} resizeMode="stretch" fadeDuration={0} style={{ position: "absolute", width: "100%", height: "100%" }} />
         </Animated.View>
       ) : null}
+      {cali && karakter === "cadi" ? <CaliKatman source={pose.source} scale={scale} cali={cali} /> : null}
     </Animated.View>
   );
 }

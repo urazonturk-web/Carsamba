@@ -2491,3 +2491,5 @@ KARAR: KARAKTER-GAZ-YOK (2026-12-13) — Gaz bulutu ve pislenme yalnız Amca'da.
 KARAR: MAFYA-CANTA (2026-12-13) — Mafya'nın bileğine kelepçeli çanta; şarjda mavi-kırmızı halka, aşırı basışta çanta patlar ve çok para arkaya dökülür ("Mallar gitti!"), düşüşte camda banknot. Kullanıcı: "Evet, ilerle", "Evet, 3 görsel üret", "çantadan çok para dökülsün bir iki tane değil". Fizik değişmedi. Kanıt: ai_review_evidence/MAFYA-CANTA-2026-12-13/.
 KARAR: MAFYA-TOPLA (2026-12-13) — Mafya düşüş sahnesinde adamlar camdaki parayı toplar (biri koparıp cebine sokar, öbürü tomar sayar). Kullanıcı: "Evet, para toplama görselini üret". Kanıt: ai_review_evidence/MAFYA-TOPLA-2026-12-13/.
 
+KARAR: CADI-CALI (2026-12-13) — Cadı'nın çalısı ayrı parça: şarjda döner ve açılır (kapalı/yarım etek/disk), aşırı basışta tutuşur ("Yaktın süpürgeyi!"), inişte yanık kalır, düşüşte cama çalı çakılır. Kullanıcı: senaryo "Evet, ilet", görsel "Evet, üret". Fizik değişmedi. Kanıt: ai_review_evidence/CADI-CALI-2026-12-13/.
+
