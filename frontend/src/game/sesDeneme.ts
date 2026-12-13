@@ -52,7 +52,7 @@ function kanca(name: SfxName): boolean {
   const a = y.adaylar[secim.aday - 1];
   if (y.tur === "tam" && name.startsWith("tam_")) { cal((a as number[])[Number(name.slice(4)) - 1]); return true; }
   // gaz: osuruk yerine papağan; fart_s* kısa, fart_m* orta, fart_l* uzun
-  if (y.tur === "gaz" && name.startsWith("fart_")) { cal((a as number[])["sml".indexOf(name[5])]); return true; }
+  if (y.tur === "gaz" && (name.startsWith("fart_") || name.startsWith("papagan_"))) { cal((a as number[])["sml".indexOf(name.split("_")[1][0])]); return true; }
   if (y.tur === "inis" && name === "land") { cal(a as number); return true; }
   if (y.tur === "cama" && name === "terlik") { cal(a as number); return true; }
   if (y.tur === "dusus" && (name === "fall" || name === "record")) { cal(a as number, 250); return false; }

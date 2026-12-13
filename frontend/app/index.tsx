@@ -53,7 +53,7 @@ import { POSTCARDS, POSTCARDS_KEY, POSTCARDS_ON, parseUnlocked } from "../src/ga
 import { DAILY_KEY, DAILY_MAP, dailySeed, todayKey, todayLabel, type DailyRecord } from "../src/game/daily";
 import { DURAK_SEFER, nextStopLine, reachedLine, stopName, stopTowerId, stopsPassed, NIGHT_STOP, FINAL_STOP, bridgeAt, bridgeFromFoot, bridgeArrivingAt, skyStepForStops, FIRST_STOP, GUNUN_HEDEFI_KEY, gununHedefDuragi, type GununHedefi } from "../src/game/stops";
 const START_SKY = DURAK_SEFER ? skyStepForStops(stopsPassed(TEST_START_TOWER)) : 0;
-import { SFX_ON, initSfx, playFart, playSfx, playTam, setSfxMuted, stopFart, stopSfx } from "../src/game/sfx";
+import { SFX_ON, initSfx, playFart, playSfx, playTam, setGazPapagan, setSfxMuted, stopFart, stopSfx } from "../src/game/sfx";
 import { GAME_OVER_LINE, QUIP_ON, multiJumpShout, oyunSonuSozu } from "../src/game/copy";
 import { mahalleSes } from "../src/game/mahalleSes";
 import { KARGA_ON, KARGA_TUNEMIS, KARGA_BAKIS, KARGA_YEM, KARGA_HAVALANMA, KARGA_FOOT_Y, KARGA_BOX_K, KARGA_MAX_Y, kargaSayisi, kargaTunek, kargaTunekAny, kargaBekle, kargaHedefTuru, kargaRngYap, kargaUcus, KARGA_TEST, KARGA_HAVUZ, KARGA_UCUS_MS } from "../src/game/karga";
@@ -3992,6 +3992,10 @@ export default function Game() {
       doLaunch(cc * CONFIG.maxChargeDuration * 1000, 0);
     })(c);
   };
+  // Korsan: zıplama gazının sesi papağan (sfx.ts setGazPapagan).
+  const karakterRef = useRef(karakter);
+  karakterRef.current = karakter;
+  useEffect(() => { setGazPapagan(KARAKTER_ON && karakter === "korsan"); }, [karakter]);
   // SES DENEME otomatik oyun (yalnız EXPO_PUBLIC_SES_DENEME paketi): kullanıcı paneli değiştirirken oyun kendi oynar.
   // Kulenin ortasına zıplar (tam isabet merdiveni duyulsun), her 6. zıplayışta bilerek ıskalar (cama çarpma/düşüş),
   // düşünce 3,5 sn sonra yeniden başlar. Menü ve karakter kartı açıkken beklemede.
@@ -4055,7 +4059,7 @@ export default function Game() {
     if (ustunde) {
       yildirimSayRef.current += 1;
       dikenKalanRef.current = BULUT_DIKEN_ZIPLAMA;
-      if (SFX_ON) setTimeout(() => playSfx("y_pit"), 250);
+      if (SFX_ON) setTimeout(() => playSfx(KARAKTER_ON && karakterRef.current === "korsan" ? "papagan_s" : "y_pit"), 250); // Korsan'da osuruk "pıt"ı yerine papağan
     }
     // Gök gürültüsü kuyruğu; oyuncu şarj ediyorsa çalmaz (şarj sesi maskelenmesin).
     if (SFX_ON) setTimeout(() => { if (phase.value !== PHASE.CHARGING && running.value === 1) playSfx("y_gurultu"); }, 500);
