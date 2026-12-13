@@ -38,3 +38,7 @@ Sorulanlar: oyun yöneticisi, kardeş ses oturumu, kitap serisi, çizgi film, Ch
 - Korsan: 5 istem (yukarıdaki tablo) x 4 aday -> korsan/elevenlabs/<kod>-1..4.wav (tahta 1 s, bot 2 s, papagan-taklit 4 s, papagan-kac 5 s, harita 2 s).
 - Dinleme: tam-isabet/dinle-tam-isabet.mp3 (ilk ses eski A3, karşılaştırma için) ve korsan/dinle-korsan.mp3; zamanlar yanındaki .txt dosyalarında. Baş/son sessizlik kırpıldı, tepe -1 dB.
 - Henüz oyuna bağlanmadı; kullanıcı seçimi bekleniyor.
+
+## Dinleme düzeni (2026-12-13, kullanıcı: "adayları ve hangi sesin yerine geçeceklerini tek tek ayrı ayrı düzenle")
+- Tek karışık dosya kaldırıldı. Yerine DINLE/ klasörü: her ses yuvası ayrı klasör (simdiki.mp3 + aday-N.mp3) ve DINLE/index.html (sesler gömülü, tarayıcıda açılır).
+- Yuvalar: 1 tam isabet (tam_1-8) | 2 Korsan iniş tahta bacak (land) | 3 Korsan iniş bot (land) | 4 papağan gaz taklidi (yeni) | 5 papağan kaçar (yeni, düşüşte) | 6 harita cama yapışır (terlik çarpma yerine).
