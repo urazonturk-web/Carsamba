@@ -7,54 +7,68 @@
 // D6-2: the approved result-screen line.
 export const GAME_OVER_LINE = "Havada emindin, yerde şaşkındın.";
 
-// FAZ1 (2026-11-11, ANALIZ-2026-11-11): result-screen line pool, picked by
-// context and never the same line twice in a row (answers integration
-// question 5: rotation). APPROVED = user-approved lines (D6-2 + backup D6-4).
-// DRAFT lines come from dialog-mizah/taslak-uc-ton-karsilastirma.md (Ton A/B/C,
-// still TASLAK) plus two new record lines; they need the user's approval and
-// switch off with QUIP_DRAFTS=false (pool falls back to the approved lines).
-export const QUIP_DRAFTS = true as boolean;
-// 2026-11-11 user: every line read weak ("maybe we skip them"); the result
-// card shows no quip until a better-briefed writing round is approved.
-export const QUIP_ON = false as boolean;
+// OYUNSONU-IGNE (2026-12-12, kullanıcı: "güzel olmuş ... çeşitlendirelim, sürekli aynıları dönmesin").
+// Ton: sokak ağzı küçümseme; hakaret sözcüğü yok, imge/mahalle süsü yok, kısa ve düz.
+// Düşüşte iğne, rekorda ya da arkadaş geçince övgü. Deneme: yalnız EXPO_PUBLIC_IGNE=1 ile açılır.
+export const QUIP_ON = process.env.EXPO_PUBLIC_IGNE === "1";
 
-export type QuipContext = "record" | "near" | "early" | "any";
+export const IGNE: readonly string[] = [
+  "Bu skoru kimseye gösterme.",
+  "Sil bu oyunu. Sana göre değil.",
+  "Boşuna uğraşma kardeşim, sende yok.",
+  "Kimse senden bişey beklemiyodu zaten.",
+  "Bu oyun sana fazla gelir kanka.",
+  "Bırak kanka, olmuyo.",
+  "Yok yok, sende o iş yok.",
+  "Bunu da mı beceremedin?",
+  "Hiç zorlama kardeşim.",
+  "Bu muydu yani?",
+  "Sen başka bişeyle uğraş bence.",
+  "Ciddi ciddi denedin mi bunu?",
+  "Napıyosun kardeşim ya?",
+  "Hadi kanka, sil şunu.",
+  "Bu skorla bi daha gelme.",
+  "Kimseye söylemem, merak etme.",
+  "Telefonu ters mi tutuyosun?",
+  "Bunu ilk kez oynayan da yapar.",
+  "Emek vermişsin, belli. Olmamış ama.",
+  "Ben olsam utanırdım.",
+  "Kafana takma, herkes yapamaz.",
+  "Bi dene daha, belki şans döner.",
+];
 
-const APPROVED = [GAME_OVER_LINE, "Skorun rahat bir nefes aldı."];
+export const REKOR: readonly string[] = [
+  "Bak bu oldu işte.",
+  "Rekor kırdın kanka. Gösterebilirsin artık.",
+  "Sonunda be. Rekor.",
+  "Tamam, kabul. İyiydi.",
+  "Bunu herkese göster.",
+  "Kimse beklemiyodu. Yaptın.",
+];
 
-const DRAFT: Record<QuipContext, string[]> = {
-  // new personal best
-  record: [
-    "Yeni rekor. Bunu bir süre herkese anlatacaksın.",
-    "Rekor kırdın; bundan sonra senden \"bölgesel efsane\" diye bahsedilecek.",
-  ],
-  // 1-3 points short of the record (Ton A)
-  near: [
-    "\"Az kaldı\"nın tam olarak ne kadar az olduğunu tartışmaya açıksın.",
-    "Düştün; ama inişteki açının doğru olduğuna içten içe eminsin.",
-  ],
-  // very short run (Ton B / C)
-  early: [
-    "Düştün. Zaten bekliyordun.",
-    "Skor düşük, sen buna \"stratejik mola\" diyorsun.",
-    "Skor düşük ama beklenti daha düşüktü, o yüzden fena sayılmaz.",
-  ],
-  // everything else (Ton B)
-  any: ["Düştün ama bunu emeklilik olarak duyurmaya karar verdin."],
-};
+/** Arkadaşı geçince; ad eksiz kullanılır (Türkçe ek sorunu olmasın). */
+export const ARKADAS: readonly ((ad: string) => string)[] = [
+  (ad) => `${ad} geride kaldı kanka.`,
+  (ad) => `${ad} bunu görmesin, üzülür.`,
+  (ad) => `Söyle ${ad} da görsün.`,
+  (ad) => `${ad} şimdi düşünsün.`,
+];
 
-export function quipContext(score: number, prevBest: number): QuipContext {
-  if (score > prevBest && score > 0) return "record";
-  if (score <= 2) return "early";
-  if (prevBest - score >= 1 && prevBest - score <= 3) return "near";
-  return "any";
+// Son kullanılanlar: havuzun yarısı dolmadan aynı cümle tekrar gelmez.
+const son = new Map<string, number[]>();
+function sec(havuz: string, n: number): number {
+  const gecmis = son.get(havuz) ?? [];
+  const bos = Array.from({ length: n }, (_, i) => i).filter((i) => !gecmis.includes(i));
+  const i = bos[Math.floor(Math.random() * bos.length)];
+  son.set(havuz, [...gecmis, i].slice(-Math.floor(n / 2)));
+  return i;
 }
 
-export function pickQuip(ctx: QuipContext, previous: string): string {
-  const pool = [...(QUIP_DRAFTS ? DRAFT[ctx] : []), ...(ctx !== "record" || !QUIP_DRAFTS ? APPROVED : [])];
-  const choices = pool.filter((l) => l !== previous);
-  const list = choices.length > 0 ? choices : pool;
-  return list[Math.floor(Math.random() * list.length)];
+/** Oyun sonu sözü: arkadaş geçildiyse o, rekorsa övgü, yoksa iğne. */
+export function oyunSonuSozu(score: number, prevBest: number, gecilenAd?: string): string {
+  if (gecilenAd) return ARKADAS[sec("arkadas", ARKADAS.length)](gecilenAd);
+  if (score > prevBest && prevBest > 0) return REKOR[sec("rekor", REKOR.length)];
+  return IGNE[sec("igne", IGNE.length)];
 }
 
 // FAZ1: emoji under the "+N" of a multi-tower jump. 2026-11-11 user: the word

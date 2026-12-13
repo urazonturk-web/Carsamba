@@ -4515,3 +4515,10 @@ Bir sonraki TestFlight derlemesine girer; ek kullanıcı kararı yok.
 - 2026-12-12 App Store Connect (kullanıcı: "URL alanlarını sen doldur"; Chrome): sürüm 1.0 sayfasında Support URL = https://urazonturk-web.github.io/byzantion-destek/ ; App Privacy → Privacy Policy URL = …/byzantion-destek/#gizlilik. İkisi de kaydedilip sayfa yeniden açılınca okundu. Başka alana dokunulmadı, incelemeye gönderilmedi.
 - Görülen eksik: App Privacy veri toplama anketi başlanmamış ("Get Started"); başvurudan önce doldurulmalı.
 - 2026-12-12 App Privacy (kullanıcı: "Evet, doldur" → "Evet, yayınla"): "No, we do not collect data from this app" seçildi ve yayınlandı. Sayfa yeniden açılınca "Published a few seconds ago", ürün sayfası önizlemesi "Data Not Collected". Gerekçe: oyun kendi sunucusuna veri göndermiyor; reklam/takip yok; Game Center ve satın alma Apple'da; hava sorgusu sabit koordinat, yalnız anlık istek için (Apple tanımında "collect" değil). Veri kullanımı değişirse (analitik, sunucu, reklam) bu cevap güncellenmeli.
+
+## OYUNSONU-IGNE-UYGULAMA-2026-12-12 — oyun sonu sözleri (bayraklı deneme)
+- Kullanıcı: "güzel olmuş zaten ... bunları çeşitlendirelim, sürekli aynıları dönmemiş olur".
+- `src/game/copy.ts`: eski taslak havuz (reddedilmişti) yerine `IGNE` (22), `REKOR` (6), `ARKADAS` (4, ad eksiz) ve `oyunSonuSozu(score, prevBest, gecilenAd)`; son ⌊n/2⌋ seçim tekrar etmez. `QUIP_ON = EXPO_PUBLIC_IGNE === "1"`.
+- `app/index.tsx`: oyun sonunda geçilen arkadaşın adı söze verilir; mevcut kart balonu (`game-over-line`) kullanıldı.
+- Kanıt: `node scripts/test/oyunsonu-sozu.test.mjs` → "22 iğne, 6 rekor, 4 arkadaş; 500 seçimde 11 içinde tekrar yok"; `tsc` hatasız; simülatör Release (IGNE=1, BULUT_OTO=1) `ai_review_evidence/OYUNSONU-IGNE-2026-12-11/sim-igne-1.jpg`.
+- Görülmeyen: rekor ve arkadaş sözü simülatörde (pilot ikinci turda 80+ kule düşmedi, sonra simülatörü başka oturum aldı); yalnız testle doğrulandı.

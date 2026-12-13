@@ -78,3 +78,9 @@ Risk: sık kullanılırsa yaş derecesi 13+ (Profanity or Crude Humor, sık); k�
 ## Kullanıcı cevabı 6 (2026-12-11)
 "Salak mısın değil istediğim." Çıkarım: hakaret sözcüğü (salak) değil; kabul edilenler gibi küçümseme — "sende yok, bu oyun sana göre değil". Ağırlık sözcükten değil, umursamazlıktan gelsin.
 Deneme: "Boşuna uğraşma kardeşim, sende yok." / "Kimse senden bişey beklemiyodu zaten." / "Bu oyun sana fazla gelir kanka."
+
+## Kullanıcı cevabı 7 (2026-12-12) ve uygulama
+"Oyun sonu cümleleri güzel olmuş ... çeşitlendirelim, sürekli aynıları dönmesin."
+- `src/game/copy.ts`: 22 iğne (küçümseme, sokak ağzı), 6 rekor, 4 arkadaş-geçme cümlesi; havuzun yarısı dolmadan aynı cümle gelmez. Öncelik: arkadaş geçildiyse o, rekorsa övgü, değilse iğne. İlk oyun rekor sayılmaz.
+- Açma: `EXPO_PUBLIC_IGNE=1` (deneme bayrağı). Normal TestFlight paketinde kapalı.
+- Kanıt: `scripts/test/oyunsonu-sozu.test.mjs` (içerik kuralları, bağlam, 500 seçimde tekrar yok) geçti; simülatör `sim-igne-1.jpg` (bitiş kartında "Bunu ilk kez oynayan da yapar.").

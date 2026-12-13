@@ -54,7 +54,7 @@ import { DAILY_KEY, DAILY_MAP, dailySeed, todayKey, todayLabel, type DailyRecord
 import { DURAK_SEFER, nextStopLine, reachedLine, stopName, stopTowerId, stopsPassed, NIGHT_STOP, FINAL_STOP, bridgeAt, bridgeFromFoot, bridgeArrivingAt, skyStepForStops, FIRST_STOP, GUNUN_HEDEFI_KEY, gununHedefDuragi, type GununHedefi } from "../src/game/stops";
 const START_SKY = DURAK_SEFER ? skyStepForStops(stopsPassed(TEST_START_TOWER)) : 0;
 import { SFX_ON, initSfx, playFart, playSfx, playTam, setSfxMuted, stopFart, stopSfx } from "../src/game/sfx";
-import { GAME_OVER_LINE, QUIP_ON, multiJumpShout, pickQuip, quipContext } from "../src/game/copy";
+import { GAME_OVER_LINE, QUIP_ON, multiJumpShout, oyunSonuSozu } from "../src/game/copy";
 import { mahalleSes } from "../src/game/mahalleSes";
 import { KARGA_ON, KARGA_TUNEMIS, KARGA_BAKIS, KARGA_YEM, KARGA_HAVALANMA, KARGA_FOOT_Y, KARGA_BOX_K, KARGA_MAX_Y, kargaSayisi, kargaTunek, kargaTunekAny, kargaBekle, kargaHedefTuru, kargaRngYap, kargaUcus, KARGA_TEST, KARGA_HAVUZ, KARGA_UCUS_MS } from "../src/game/karga";
 import { CEPHE_HUCRE, CEPHE_DONEM_PX, CEPHE_BASLANGIC_PX } from "../src/game/cepheCesit";
@@ -2872,13 +2872,14 @@ export default function Game() {
       const prevBest = bestRef.current;
       const sc = scoreRef.current;
       setGoInfo({ prevBest, newRecord: sc > prevBest && sc > 0 });
+      let gecilenAd: string | undefined;
       if (ARKADAS_BAYRAK_ON) {
         // Bu koşuda yeni geçilen en güçlü arkadaş (önceki rekorun yetmediği) + sıradaki hedef.
         const rs = modeRef.current === "daily" || raceRef.current ? [] : rakiplerRef.current;
         const gecilen = rs.filter((r) => r.score < sc && r.score >= prevBest).sort((a, b) => b.score - a.score)[0];
         const sonraki = rs.filter((r) => r.score >= sc).sort((a, b) => a.score - b.score)[0];
         const parca: string[] = [];
-        if (gecilen) parca.push(`${adEki(gecilen.ad, "i")} geçtin!`);
+        if (gecilen) { parca.push(`${adEki(gecilen.ad, "i")} geçtin!`); gecilenAd = gecilen.ad; }
         if (sonraki) parca.push(sonraki.score === sc ? `${adEki(sonraki.ad, "le")} berabere!` : `${adEki(sonraki.ad, "e")} ${sonraki.score - sc + 1} kule kaldı`);
         setRakipSonuc(parca.length ? parca.join(" · ") : null);
         if (gecilen) bayraklariKur();
@@ -2891,7 +2892,7 @@ export default function Game() {
         if (goster) cayOneriRef.current = true;
         setCayOneri(goster);
       }
-      setQuip((prev) => pickQuip(quipContext(sc, prevBest), prev));
+      if (QUIP_ON) setQuip(oyunSonuSozu(sc, prevBest, gecilenAd));
       const rec = sc > prevBest && sc > 0;
       const stopsNow = DURAK_SEFER ? stopsPassed(lastTowerRef.current) : 0;
       setLakapText(LAKAP_ON ? lakap(runStatsRef.current, sc, stopsNow, rec) : null);
