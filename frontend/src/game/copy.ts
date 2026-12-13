@@ -9,8 +9,9 @@ export const GAME_OVER_LINE = "Havada emindin, yerde şaşkındın.";
 
 // OYUNSONU-IGNE (2026-12-12, kullanıcı: "güzel olmuş ... çeşitlendirelim, sürekli aynıları dönmesin").
 // Ton: sokak ağzı küçümseme; hakaret sözcüğü yok, imge/mahalle süsü yok, kısa ve düz.
-// Düşüşte iğne, rekorda ya da arkadaş geçince övgü. Deneme: yalnız EXPO_PUBLIC_IGNE=1 ile açılır.
-export const QUIP_ON = process.env.EXPO_PUBLIC_IGNE === "1";
+// Düşüşte iğne, rekorda ya da arkadaş geçince övgü.
+// 2026-12-13 kullanıcı: "Evet, aç" → normal sürümde açık; kapatmak için derlemede EXPO_PUBLIC_IGNE=0.
+export const QUIP_ON = process.env.EXPO_PUBLIC_IGNE !== "0";
 
 export const IGNE: readonly string[] = [
   "Bu skoru kimseye gösterme.",
