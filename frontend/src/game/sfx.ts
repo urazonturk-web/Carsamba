@@ -42,6 +42,7 @@ const SOURCES = {
   papagan_s: require("@/assets/sounds/papagan/papagan-kisa.wav"),
   papagan_m: require("@/assets/sounds/papagan/papagan-orta.wav"),
   papagan_l: require("@/assets/sounds/papagan/papagan-uzun.wav"),
+  papagan_k: require("@/assets/sounds/papagan/papagan-kisik.wav"), // aşırı basış: ses kısılır (Amca'nın pislenmesinin karşılığı)
   fart_s1: require("@/assets/sounds/fart-s1.wav"),
   fart_s2: require("@/assets/sounds/fart-s2.wav"),
   fart_m1: require("@/assets/sounds/fart-m1.wav"),
@@ -72,12 +73,12 @@ export type SfxName = keyof typeof SOURCES;
 const VOLUME: Record<SfxName, number> = {
   charge: 0.35, land: 0.7, multi: 0.6, record: 0.55, fall: 0.45, terlik: 0.7,
   tam_1: 0.7, tam_2: 0.7, tam_3: 0.7, tam_4: 0.7, tam_5: 0.7, tam_6: 0.7, tam_7: 0.7, tam_8: 0.7, horn_far: 0.14,
-  papagan_s: 0.5, papagan_m: 0.55, papagan_l: 0.6,
+  papagan_s: 0.5, papagan_m: 0.55, papagan_l: 0.6, papagan_k: 0.6,
   fart_s1: 0.55, fart_s2: 0.55, fart_m1: 0.55, fart_m2: 0.55, fart_l1: 0.6, fart_l2: 0.6,
   m_islik: 0.35, m_alkis: 0.35, m_panjur: 0.4, m_karga1: 0.3, m_karga2: 0.3, m_iiih: 0.35, m_hooyt: 0.3,
   y_catirti: 0.6, y_gurultu: 0.4, y_pit: 0.22, y_ciz: 0.4, y_ohu: 0.5,
 };
-const FARTS: SfxName[] = ["fart_s1", "fart_s2", "fart_m1", "fart_m2", "fart_l1", "fart_l2"];
+const FARTS: SfxName[] = ["fart_s1", "fart_s2", "fart_m1", "fart_m2", "fart_l1", "fart_l2", "papagan_s", "papagan_m", "papagan_l"];
 
 // 2026-11-11 phone test (ScreenRecording 14-39-15): ~1 in 4 landing/fall
 // sounds were silent. play() was called before the un-awaited seekTo(0) had
@@ -172,8 +173,8 @@ let gazPapagan = false;
 export function setGazPapagan(v: boolean) {
   gazPapagan = v;
 }
-export function playFart(charge: number) {
-  if (gazPapagan) return playSfx(charge < 0.35 ? "papagan_s" : charge < 0.85 ? "papagan_m" : "papagan_l");
+export function playFart(charge: number, asiri = false) {
+  if (gazPapagan) return playSfx(asiri ? "papagan_k" : charge < 0.35 ? "papagan_s" : charge < 0.85 ? "papagan_m" : "papagan_l");
   const group: SfxName[] = charge < 0.35 ? ["fart_s1", "fart_s2"] : charge < 0.85 ? ["fart_m1", "fart_m2"] : ["fart_l1", "fart_l2"];
   const choices = group.filter((n) => n !== lastFart);
   const pick = choices[Math.floor(Math.random() * choices.length)] ?? group[0];

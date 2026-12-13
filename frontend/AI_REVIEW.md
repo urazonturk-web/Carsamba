@@ -4543,3 +4543,14 @@ TASK: Kullanıcı: "papağan sesini beğendim ilk sesi ama osuruk sesi arkada za
 - **Dosya:** `assets/sounds/papagan/papagan-{kisa,orta,uzun}.wav` (deneme yuvası 2'nin 1. adayı; ElevenLabs Starter 2026-12-13; sessizlik kırpıldı, loudnorm -16/TP -1,5, 44,1 kHz mono). `sfx.ts`: papagan_s/m/l (ses 0.5/0.55/0.6), `setGazPapagan`; açıkken `playFart` osuruk yerine şarj <0,35 kısa, <0,85 orta, üstü uzun papağan çalar. `app/index.tsx`: karakter Korsan iken `setGazPapagan(true)`; bulutlu çatıdaki yıldırım "pıt"ı (y_pit = fart-s1.wav, arada duyulan osuruğun kaynağı) Korsan'da papagan_s.
 - **Not:** Görsel gaz bulutu değişmedi (yalnız ses istendi). Papağan inişte kesilmez (stopFart yalnız osuruk oynatıcılarını durdurur).
 - **Test:** tsc temiz (eski theme.ts hariç); Release sim derlemesi, papagan klasörü pakette; Korsan otomatik oyunda zıplıyor. Ses kulakla doğrulanmadı (ajan duyamıyor), kullanıcı dinliyor.
+
+## KORSAN-KISIK-KEDI — 2026-12-13
+- ElevenLabs Starter, 1 istem, 4 alım: "A parrot trying to scream very loudly but its voice cracks and goes hoarse ...". Kaynaklar: ai_review_evidence/KARAKTER-SES-2026-12-12/korsan/elevenlabs-2/papagan-kisik-1..4.wav.
+- Oyuna 1. aday girdi (assets/sounds/papagan/papagan-kisik.wav, sessizlik kırpıldı, loudnorm -16). Deneme panelinde "Papağan sesi kısılır" yuvası 4 adayla.
+- index.tsx: Korsan'da mode 2'de splat/kir yok, playFart(c, true) → papagan_k. Kedi yerleşimi Amca dışında atlanır. Otomatik oyun her 6 zıplayışın 3.'sünde aşırı basar.
+- Kontrol: tsc yalnız eski theme.ts hataları. Sim sonucu aşağıda.
+- Sim (ilk derleme): Korsan'la aşırı basışta deneme mp3'ü çaldı (log), gaz bulutu yok, "Sesi kısıldı! 🦜" görünüyor (ai_review_evidence/KORSAN-PAPAGAN-EDITOR-2026-12-13/kare/k-09, k-42).
+
+## KORSAN-PAPAGAN-EDITOR — 2026-12-13
+- 3 Claude editörü (görsel/oynanış/ses) 5/5/5. Codex komutu makinede yok, gönderilemedi. Rapor: ai_review_evidence/KORSAN-PAPAGAN-EDITOR-2026-12-13/RAPOR.md.
+- Doğrulanan hata: papagan-orta.wav iki bağırış + 1,28 sn sessizlik (silencedetect). Düzeltildi: 0,60/0,84/1,50/1,50 sn, -20/-18/-16/-18 LUFS; papagan_s/m/l inişte kesilir.

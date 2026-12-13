@@ -7,7 +7,7 @@ import { setSfxKanca, type SfxName } from "./sfx";
 
 export const SES_DENEME = process.env.EXPO_PUBLIC_SES_DENEME === "1";
 
-type Tur = "tam" | "gaz" | "inis" | "cama" | "dusus";
+type Tur = "tam" | "gaz" | "kisik" | "inis" | "cama" | "dusus";
 type Yuva = { ad: string; tur: Tur; adaylar: (number | number[])[] };
 
 export const YUVALAR: Yuva[] = [
@@ -24,6 +24,7 @@ export const YUVALAR: Yuva[] = [
       [require("@/assets/sounds/deneme/korsan-papagan-kisa-3.mp3"), require("@/assets/sounds/deneme/korsan-papagan-orta-3.mp3"), require("@/assets/sounds/deneme/korsan-papagan-uzun-3.mp3")],
       [require("@/assets/sounds/deneme/korsan-papagan-kisa-4.mp3"), require("@/assets/sounds/deneme/korsan-papagan-orta-4.mp3"), require("@/assets/sounds/deneme/korsan-papagan-uzun-4.mp3")],
     ] },
+  { ad: "Papağan sesi kısılır (aşırı basış)", tur: "kisik", adaylar: [require("@/assets/sounds/deneme/korsan-papagan-kisik-1.mp3"), require("@/assets/sounds/deneme/korsan-papagan-kisik-2.mp3"), require("@/assets/sounds/deneme/korsan-papagan-kisik-3.mp3"), require("@/assets/sounds/deneme/korsan-papagan-kisik-4.mp3")] },
   { ad: "Altın sikkeler", tur: "inis", adaylar: [require("@/assets/sounds/deneme/korsan-altin-1.mp3"), require("@/assets/sounds/deneme/korsan-altin-2.mp3"), require("@/assets/sounds/deneme/korsan-altin-3.mp3"), require("@/assets/sounds/deneme/korsan-altin-4.mp3")] },
   { ad: "Gemi tahtası", tur: "inis", adaylar: [require("@/assets/sounds/deneme/korsan-gemi-1.mp3"), require("@/assets/sounds/deneme/korsan-gemi-2.mp3"), require("@/assets/sounds/deneme/korsan-gemi-3.mp3"), require("@/assets/sounds/deneme/korsan-gemi-4.mp3")] },
   { ad: "Kanca", tur: "inis", adaylar: [require("@/assets/sounds/deneme/korsan-kanca-1.mp3"), require("@/assets/sounds/deneme/korsan-kanca-2.mp3"), require("@/assets/sounds/deneme/korsan-kanca-3.mp3"), require("@/assets/sounds/deneme/korsan-kanca-4.mp3")] },
@@ -52,7 +53,8 @@ function kanca(name: SfxName): boolean {
   const a = y.adaylar[secim.aday - 1];
   if (y.tur === "tam" && name.startsWith("tam_")) { cal((a as number[])[Number(name.slice(4)) - 1]); return true; }
   // gaz: osuruk yerine papağan; fart_s* kısa, fart_m* orta, fart_l* uzun
-  if (y.tur === "gaz" && (name.startsWith("fart_") || name.startsWith("papagan_"))) { cal((a as number[])["sml".indexOf(name.split("_")[1][0])]); return true; }
+  if (y.tur === "gaz" && (name.startsWith("fart_") || /^papagan_[sml]$/.test(name))) { cal((a as number[])["sml".indexOf(name.split("_")[1][0])]); return true; }
+  if (y.tur === "kisik" && name === "papagan_k") { cal(a as number); return true; }
   if (y.tur === "inis" && name === "land") { cal(a as number); return true; }
   if (y.tur === "cama" && name === "terlik") { cal(a as number); return true; }
   if (y.tur === "dusus" && (name === "fall" || name === "record")) { cal(a as number, 250); return false; }
