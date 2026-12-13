@@ -1,0 +1,493 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.1
+--------
+workdir: /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a26eea-8aac-7bc2-9471-8ea0ee6f9e31
+--------
+user
+# Tur 2 brifi — Cadı ve Dansçı için yeni zıplama senaryosu (2026-12-13)
+
+Byzantion bir iPhone oyunu. Absürt bir amca İstanbul çatılarında zıplıyor: ekrana basılı tutup bırakınca zıplıyor. Ek karakterler 79,99 TL'ye kalıcı olarak satılıyor. Karakter ekranda yaklaşık 70 px.
+
+## Her senaryonun 4 parçası
+1. Şarj ölçüsü: kısa, orta ve uzun basış sessiz oynayan için de görüntüde ayırt edilmeli.
+2. Aşırı basış cezası: görünür, akılda kalan, 2–6 sözcüklük ekran yazısıyla.
+3. Uçuşta eşlik eden şey.
+4. Düşüş anı.
+
+## Kabul edilen örnek: Korsan
+- Şarj: omzundaki papağan bağırır, basış uzadıkça bağırış uzar.
+- Aşırı basış: papağanın sesi kısılır.
+- Uçuş: papağan omzundan kalkıp yanında uçar, inişte omza konar.
+- Düşüş: papağan uçup gider.
+
+## Kullanıcının bu turdaki retleri ve dersleri
+- **Cadı "Ocakta kazan" reddedildi.** Sözü: "kazanın durduğu yer çok saçma olmuş". Ders: eşya karakterden kopuk durmamalı; kazan yerde ve uçuşta önündeydi. Şaka karakterin üstünde ya da elinde, bedene bağlı olmalı.
+- **Dansçı "Ceket istifa etti" reddedildi.** Kullanıcının itirazları:
+  - fikir komik değil,
+  - başın üstündeki renkli benekler kötü,
+  - diskoyla bağı yok.
+  Karakterin adı "Diskodan Çıkamayan Dansçı"; şaka diskodan çıkamamasına bağlanmalı.
+- **Cadı için kullanıcının seçimi:** şakanın kaynağı süpürgenin kendisi.
+- **Mafya "Kutunun sözü"** "çok alakasız" diye reddedildi.
+
+## Kesin kısıtlar
+- Gaz ya da osuruk taklidi yok. Arkadan duman ya da buhar da yok, gaz gibi okunuyor.
+- Fizik değişmez, avantaj yok. Ölçü kuleye doğru uzamaz. Ceza ekranı beyazlatmaz, kuleleri örtmez, düşüş sanılmaz.
+- Başın üstünde ya da karakterden kopuk duran ölçü göstergesi yok.
+- Din ve Arapça ünlem yok, marka yok. Film ve oyun adı ya da karakteri kullanılmaz.
+- Teyze, kapıcı, muhtar, martı, vapur yok.
+- Ton absürt, yetişkin işi; çocuk oyunu değil, tatlı değil. Ciddi yüzle sonuna kadar uygulanan saçma bir önerme olmalı.
+- Ekran yazısı 2–6 sözcük, düz sokak ağzı, benzetme yok.
+
+## Daha önce görülmüş adaylar
+Bunları tekrar etme; yalnız üstüne çıkabilirsin.
+- **Cadı:**
+  - Çırak cadı: süpürge cadının sırtına biner.
+  - Faraş: süpürge cadıyı faraşa süpürür.
+  - Benzinli süpürge: elendi, gaz gibi okunuyor.
+  - Lanet iade: cadı kurbağaya döner.
+  - Bel tutulması, bulut ütüsü, siğil.
+- **Dansçı:**
+  - Platform orkestrası, müzik durmuyor, disko topu partner, açık hesap.
+  - Işıklar yandı: kapanış floresanı.
+  - Spagat: pantolon düğmesi.
+  - Kadife ip: kulüp ipi bileğe bağlı.
+- **Mevcut Dansçı düşüşü:** dönen disko topu, ışıklar ve süzülen gözlük.
+
+## İstenen (Kıvılcım)
+Yalnız metin yaz; görsel üretme, dosya değiştirme. Önce kafanda çok sayıda fikir üret, sonra ele. Cadı için 4, Dansçı için 4 güçlü senaryo yaz. Her biri için: tek cümlelik şaka, 4 parça (şarj / aşırı basış + ekran yazısı / uçuş / düşüş), 70 px okunurluk notu, kaç yeni çizim gerektiği. Sonda her karakter için tek seçimin ve nedeni. Kısa, düz Türkçe.
+
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Beyin fırtınası becerisini kullanıp fikirleri önce şakanın gücüne, sonra sessiz oyunda 70 px’de okunmasına göre eleyeceğim.
+exec
+/bin/zsh -lc 'cat /Users/bekirurazonturk/Projeler/Carsamba/frontend/.claude/skills/brainstorm/SKILL.md' in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+ succeeded in 0ms:
+---
+name: brainstorm
+description: "Guides the user through finding and choosing a game concept. Use when the user wants game ideas, a new concept, a game jam idea, or to explore other directions, including dropping the current idea and starting over."
+argument-hint: "[genre or theme hint, or 'open'] [--review full|lean|solo]"
+user-invocable: true
+allowed-tools: Read, Glob, Grep, Write, WebSearch, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/brainstorm/../../hooks/yaml-helper.sh" resolve_config *)
+model: sonnet
+---
+
+!`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,docs.density,workflow`
+
+Resolved above; use as-is. No block → the defaults in `.claude/docs/config-resolution.md`
+(`workflow: minimal`, `review_mode: solo`, `automation: collaborative`, `docs.density: terse`), and
+say that the settings were not read.
+
+# Brainstorm
+
+Turns no idea, or a rough one, into a written design the next step builds from. How much it writes
+depends on `workflow`:
+
+- **`minimal`:** the Lean Brief flow below: a one-page `design/game-brief.md`, then stop. No
+  discovery questions, pillars, director gates or `game-concept.md`, and do not load
+  `references/full-concept.md`.
+- **`standard` or `full`:** read `references/full-concept.md` and follow it. It writes
+  `design/gdd/game-concept.md` from `.claude/docs/templates/game-concept.md`. Its gates follow
+  `.claude/docs/director-gates.md`; each director agent is given its own gate file,
+  `.claude/docs/director-gates/<gate-id in lower case>.md` (`cd-pillars.md`,
+  `ad-concept-visual.md`, `td-feasibility.md`, `pr-scope.md`), and you do not read those files
+  yourself.
+
+`--review` in the text typed after the skill name overrides `review_mode` for this run.
+`docs.density` sets each section's depth: `terse` = bullets; `balanced` = with brief rationale;
+`thorough` = rationale and alternatives. Questions follow `.claude/docs/automation-modes.md`
+(collaborative asks, guided asks only for major decisions, autonomous logs and proceeds; the
+always-ask categories always ask).
+
+Ask with the question tool. Without one, list the options numbered and end your turn to wait. The
+question is the last thing in the reply: no advice or lean after it. A skipped or dismissed
+question is not an answer: ask again in plain text.
+
+## Lean Brief flow (`workflow: minimal`)
+
+A few exchanges, not fifteen: capture the thinking that carries the game on one page, then get to
+a playable game. Write from the template `.claude/docs/templates/game-brief.md` (six required
+fields, the rest one line each). If `design/game-brief.md` exists, read it and refine it instead
+of starting over; its In your words section is never rewritten, only added to.
+
+1. **Concept.** From the hint typed after the skill name (or one quick open question if there is
+   none), propose **2 or 3 one-line concepts** (verb-first or a mashup of genre and theme), not
+   full concept cards. Ask the user to pick or combine them. This is the one creative question
+   every run asks.
+
+   **No engine set, at this tier:** the pick is the only question. (`engine.name` in
+   `project.yaml` absent, empty or `web`.) On the pick, write nothing and say, with the picked
+   concept and their hint in the brackets:
+   "Type `/prototype <the picked concept, in their words>` to build it: it asks one round of
+   questions, writes the one-page brief from the genre's sheet and builds a playable browser
+   game." End with `Verdict: COMPLETE — concept picked; /prototype writes
+   the brief.` Go on to step 2 only when they ask to write the brief here first ("write it
+   down", "formalize it", or `/start`'s `Formalize it first`).
+2. **Fill the brief** in conversation, several fields per exchange:
+   - **In your words:** everything the user writes about the game, word for word: the hint, their
+     descriptions, their changes. Never your concept lines; when they only picked one, it holds
+     their hint and which concept they picked.
+   - **Working title:** the brief's title line. Offer one from the chosen concept and let the user
+     change it; `/create-stories` names the epic folder after it.
+   - **Pitch:** the excited one-liner.
+   - **Genre**, **Controls** (how you play) and **Look** (how it looks and sounds, in their
+     words, under Look and references): one line each.
+   - **Question** (what a first playable build must answer) and **Hooks** (what makes it this
+     game and not its genre): propose them from the concept; the user changes them.
+   - **Core loop:** the 2 to 4 steps the player repeats.
+   - **Goal & fail state**: what the player tries to do, and how they lose. `/create-stories` turns
+     it into acceptance criteria.
+   - **Features:** the short list that makes it the game, each `[ ]` (not built yet); each becomes
+     a story. **More than 7 items: push back.** Say it is too long for an MVP, propose which items
+     to cut (the ones the core loop works without), and keep the brief to 7 or fewer.
+   - **Out of scope:** what they are deliberately not building (the cut items go here).
+   - **Avoid:** every removal in their words ("no combat", "no waiting"), and anything they reject.
+   - **Build order:** the riskiest or least proven part first.
+   - **Intent:** only from their words or a game they name ("no game over", "a toy, no goal");
+     usually empty.
+   - **Kill condition** (when to drop it), **Who it's for / what they feel**, **Games you love /
+     don't** (any number, a word on why each): one line each; offer, don't force.
+
+   Mark each field the user did not give *(guessed)*, or *(provisional)* when they said "you
+   pick". **Keep** stays empty: it fills after they play.
+3. **Show the filled brief in full.** Then ask, as its own question: "Brief is ready. May I write it
+   to `design/game-brief.md`?" `Yes — write it` / `Revise a field first`. Write only on an explicit
+   yes to this question; agreeing to a cut or saying "go on" is not a yes to the write. On a
+   revision, change the named field, show it before and after, and ask again. Then write
+   `design/game-brief.md`, creating folders as needed. Never write `design/gdd/game-concept.md`
+   at this tier.
+4. **Next steps.** Read `engine.name` in `project.yaml`:
+   - **Absent, empty or `web`:** one step, `/prototype`: it builds the brief as a playable
+     browser game, after a card of what it will build. Say "Type `/prototype` to build
+     it." and do not start it yourself: a typed `/brainstorm` runs its turn on this skill's model,
+     and the build must run on the session's.
+   - **An engine set:**
+     1. `/create-stories`: turn the Features list into stories. At `minimal` there is no separate
+        `/create-epics` or `/sprint-plan`; the build order is the plan.
+     2. `/dev-story`: the first line of game code.
+
+     Then one line: "`/prototype --path html` makes a browser sketch first; not recommended, since
+     the game is rebuilt in [engine]."
+
+   Then one summary line: the pitch, the number of Features, and `design/game-brief.md`. End with
+   the line `Verdict: COMPLETE — game brief written; next stop is code.`
+
+If the user stops before the write, say the brief was not written, so it lives only in this
+conversation.
+
+exec
+/bin/zsh -lc "rg -n -i 'KARAKTER-SENARYO|Diskodan Çıkamayan|Cadı ve Dansçı|Korsan|absürt karakter' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+ succeeded in 0ms:
+6:## Task 1: Süpürgeli Cadı, Korsan and Diskodan Çıkamayan Dansçı
+17:- Süpürgeli Cadı, Korsan, Diskodan Çıkamayan Dansçı, 79,99 TL, CADI-POZ, papağan, Sandbox
+30:- KARAKTER-SES-2026-12-12/korsan/ISTEMLER.md, ElevenLabs, Runway, Chatterbox, c26f002, d8138fa, puan penceresi, App Store
+34:- For character ideation the user asked for more absurd ideas and chose absurdity in the character itself; after rejecting a list, selected the original Diskodan Çıkamayan Dansçı. [Task 1] [skysight memory]
+35:- User wants each character to have distinct fitting sound effects, requested independent input and chose Korsan for a one-character prototype; check existing access across sessions before selecting a production method. [Task 2] [skysight memory]
+39:- User selected Cadı and Korsan, approved pose work and coding, and chose 79.99 TL for each; App Store Connect product creation/pricing was not observed. Claude reported integration with unresolved visual edges, missing lines and no phone/Sandbox purchase test. The disco dancer was selected and integration was still in progress. [Task 1] [skysight memory]
+40:- Claude reported five pirate sounds and 15 proposed generations in `KARAKTER-SES-2026-12-12/korsan/ISTEMLER.md`; ElevenLabs login, plan and completed audio were not verified. Parallel duplicate assessment was stopped without edits. [Task 2] [skysight memory]
+
+exec
+/bin/zsh -lc "sed -n '1,43{=;p;}' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+ succeeded in 0ms:
+1
+# Task Group: Carsamba character art, sound and marketing December 12
+2
+
+3
+scope: Witch, pirate and disco character direction, sound prototype and marketing follow-up.
+4
+applies_to: cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend; reuse_rule=December 12 assistant reports and user choices; verify current code, account and device.
+5
+
+6
+## Task 1: Süpürgeli Cadı, Korsan and Diskodan Çıkamayan Dansçı
+7
+
+8
+### rollout_summary_files
+9
+
+10
+- extensions/skysight/resources/2026-12-12T10-00-00-tFvt-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T10-00-00-tFvt-10min-memory-summary.md, updated_at=2026-12-12T10:00:00+00:00) [skysight memory]
+11
+- extensions/skysight/resources/2026-12-12T09-40-00-UjbD-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T09-40-00-UjbD-10min-memory-summary.md, updated_at=2026-12-12T09:40:00+00:00) [skysight memory]
+12
+- extensions/skysight/resources/2026-12-12T09-30-00-PdYu-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T09-30-00-PdYu-10min-memory-summary.md, updated_at=2026-12-12T09:30:00+00:00) [skysight memory]
+13
+- extensions/skysight/resources/2026-12-12T10-20-00-sjAr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T10-20-00-sjAr-10min-memory-summary.md, updated_at=2026-12-12T10:20:00+00:00) [skysight memory]
+14
+
+15
+### keywords
+16
+
+17
+- Süpürgeli Cadı, Korsan, Diskodan Çıkamayan Dansçı, 79,99 TL, CADI-POZ, papağan, Sandbox
+18
+
+19
+## Task 2: Character-specific sound prototype and marketing
+20
+
+21
+### rollout_summary_files
+22
+
+23
+- extensions/skysight/resources/2026-12-12T11-40-00-KkAg-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T11-40-00-KkAg-10min-memory-summary.md, updated_at=2026-12-12T11:40:00+00:00) [skysight memory]
+24
+- extensions/skysight/resources/2026-12-12T10-50-00-GMql-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T10-50-00-GMql-10min-memory-summary.md, updated_at=2026-12-12T10:50:00+00:00) [skysight memory]
+25
+- extensions/skysight/resources/2026-12-12T10-40-00-SlNM-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T10-40-00-SlNM-10min-memory-summary.md, updated_at=2026-12-12T10:40:00+00:00) [skysight memory]
+26
+- extensions/skysight/resources/2026-12-12T10-30-00-FnWq-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-12T10-30-00-FnWq-10min-memory-summary.md, updated_at=2026-12-12T10:30:00+00:00) [skysight memory]
+27
+
+28
+### keywords
+29
+
+30
+- KARAKTER-SES-2026-12-12/korsan/ISTEMLER.md, ElevenLabs, Runway, Chatterbox, c26f002, d8138fa, puan penceresi, App Store
+31
+
+32
+## User preferences
+33
+
+34
+- For character ideation the user asked for more absurd ideas and chose absurdity in the character itself; after rejecting a list, selected the original Diskodan Çıkamayan Dansçı. [Task 1] [skysight memory]
+35
+- User wants each character to have distinct fitting sound effects, requested independent input and chose Korsan for a one-character prototype; check existing access across sessions before selecting a production method. [Task 2] [skysight memory]
+36
+
+37
+## Reusable knowledge
+38
+
+39
+- User selected Cadı and Korsan, approved pose work and coding, and chose 79.99 TL for each; App Store Connect product creation/pricing was not observed. Claude reported integration with unresolved visual edges, missing lines and no phone/Sandbox purchase test. The disco dancer was selected and integration was still in progress. [Task 1] [skysight memory]
+40
+- Claude reported five pirate sounds and 15 proposed generations in `KARAKTER-SES-2026-12-12/korsan/ISTEMLER.md`; ElevenLabs login, plan and completed audio were not verified. Parallel duplicate assessment was stopped without edits. [Task 2] [skysight memory]
+41
+- Marketing and Turkish/English App Store copy were reportedly saved in `c26f002`, not entered into App Store Connect. User approved a rating prompt; `d8138fa` was reportedly tested on simulator after a new free-mode record, not pushed or tested on device. [Task 2] [skysight memory]
+42
+
+43
+## Failures and how to do differently
+
+exec
+/bin/zsh -lc "rg --files -g '*.md' -g '*.txt'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SENARYO-2026-12-13
+ succeeded in 0ms:
+EDITOR-SENTEZ.md
+kivilcim-tur2-soru.md
+TUR2-BRIF.md
+editor-gorsel.md
+claude-ham.md
+SENTEZ.md
+editor-mizah.md
+MAFYA-KELEPCELI-CANTA.md
+editor-oynanis.md
+editor-mafya-canta.md
+codex-soru.md
+kivilcim-mafya-soru.md
+
+codex
+İlk elemede, şakanın şarjdan düşüşe kadar aynı hareketten doğduğu fikirleri tuttum. Kısa, orta ve uzun basış için de renk değişimi yerine üç ayrı poz ya da biçim seçiyorum.
+codex
+Çizim sayıları tahmini. Aksesuarı ait olduğu pozun içinde saydım. Aşırı basış pozu çatıda, karakterin durduğu noktada oynar.
+
+## Süpürgeli Cadı
+
+### 1. Bitmeyen tokalaşma
+
+Süpürge her kalkışta cadıyla tokalaşıyor ve elini bırakmayı kabalık sayıyor.
+
+- **Şarj** · Püskül kısa basışta cadının elini bel hizasında kavrar, ortada göğsüne çeker, uzunda çenesine kadar kaldırır.
+- **Aşırı basış** · Cadı boşta kalan eliyle kendi bileğini çekiştirir. Süpürge sıkar. **“Elimi geri ver.”**
+- **Uçuş** · Cadı ciddi ciddi önüne bakarken süpürge hâlâ elini sallar.
+- **Düşüş** · Süpürge nihayet elini bırakıp aynı püskülle veda eder. Sap hâlâ cadının dizleri arasındadır.
+- **70 px** · Geniş püskül ve üç belirgin dirsek yüksekliği. **6 yeni çizim.**
+
+### 2. Kemer
+
+Süpürge yolcusunu sağ salim götürmeye o kadar kararlı ki cadıyı kendi üstüne paketliyor.
+
+- **Şarj** · Püskül kısa basışta bele kuşak olur, ortada göğsü çaprazlar, uzunda göğüste kalın bir X yapar.
+- **Aşırı basış** · X sıkışır, cadının dirsekleri kaburgalarına yapışır. **“Nefes de mi yasak?”**
+- **Uçuş** · Cadı iki dirseğini de oynatamadan dimdik gider.
+- **Düşüş** · Süpürge kemeri bir tur daha sıkılaştırır. Cadı çenesini kaldırıp son boşluğu korur.
+- **70 px** · Gövdede yatay, çapraz ve X biçimleri sessizce okunur. **6 yeni çizim.**
+
+### 3. Takma bıyık
+
+Süpürge, cadıyı havada kimse tanımasın diye ona kendi püskülünden bıyık takıyor.
+
+- **Şarj** · Püskül kısa basışta yakaya, ortada çeneye, uzunda burnun altına gelir ve iki yana açılır.
+- **Aşırı basış** · Püskül gözlere kadar çıkar. Cadı kaşlarını kaldırıp üstünden bakmaya çalışır. **“Gözümü de kapattın.”**
+- **Uçuş** · Cadı koca bıyığıyla başını ağır ağır çevirip etrafı süzer.
+- **Düşüş** · Püskül sapa geri döner. Cadı hemen kendi eliyle yüzünü kapatır.
+- **70 px** · Açık renkli püskül yakada dik, çenede toplu, burun altında yatay görünür. **6 yeni çizim.**
+
+### 4. Ayakkabı boyası
+
+Süpürgeye göre cadı düşebilir ama mat ayakkabıyla görünemez.
+
+- **Şarj** · Cadı botunu öne kaldırır. Kısa basışta topuk, ortada burun, uzunda botun tamamı parlar.
+- **Aşırı basış** · Püskül botu o kadar sert çeker ki topuk bottan çıkar, çorap görünür. **“Ayakkabıyı bırak artık.”**
+- **Uçuş** · Cadı dizini havada tutar, süpürge tabanı parlatır.
+- **Düşüş** · Cadı öbür ayağını da uzatır. Süpürge son bir kez onun tabanından geçer.
+- **70 px** · Kaldırılmış bot, geniş parlak yüzey ve açık renk çorap. **6 yeni çizim.**
+
+## Diskodan Çıkamayan Dansçı
+
+### 1. Pist karesi
+
+Dansçı pistten bir kareyi ayakkabısına takmış, ayağını bastığı her yeri hâlâ disko sayıyor.
+
+- **Şarj** · Kısa basışta kare tabanın altında ince bir kenar olarak görünür. Ortada topuk kalkar, karenin yarısı görünür. Uzunda diz kalkar, kare bütünüyle görünür.
+- **Aşırı basış** · Boştaki ayağını da aynı kareye basar ve iki taban birbirine yapışır. **“Sök şunu ayağımdan.”**
+- **Uçuş** · Kare tek ayağındayken havada da topuk vuruşu yapar.
+- **Düşüş** · Kareyi ayağından söküp iki eliyle göğsüne bastırır.
+- **70 px** · Tek iri kare, üç ayrı bacak pozu ve cezada birleşen ayaklar. **6 yeni çizim.**
+
+### 2. Giriş damgası
+
+Dansçı ne zaman çıkmaya kalksa kendi eline yeniden giriş damgası basıp kendini içeri alıyor.
+
+- **Şarj** · Eli kısa basışta belde, ortada göğüste, uzunda çene hizasında. Her kademede elin üstüne bir kalın damga izi daha basar.
+- **Aşırı basış** · Damgayı yanlışlıkla alnına basar. **“Abi ben zaten içerideyim.”**
+- **Uçuş** · Damgalı elini öne uzatır, boşta kalan koluyla disko figürüne girer.
+- **Düşüş** · Dizini çekip ayakkabısının üstüne de giriş damgası vurur.
+- **70 px** · Dirsek yüksekliği şarjı taşır. Alındaki tek koyu leke cezayı gösterir. **6 yeni çizim.**
+
+### 3. Çıkış oku
+
+Dansçı çıkış tabelasını gömleğine dikmiş, çıkışı aradıkça kendini takip ediyor.
+
+- **Şarj** · Kısa basışta ceketini tek elle aralayıp okun ucunu açar. Ortada iki eliyle yarısını, uzunda göğsünü kabartıp tamamını gösterir.
+- **Aşırı basış** · Ceketin iki yanını çapraz çekip oku kapatır. Kıpırdamadan göğsüne bakar. **“Çıkış nereye gitti?”**
+- **Uçuş** · Bir eliyle göğsündeki oku işaret ederken öbür kolu disko pozunda kalır.
+- **Düşüş** · Çıkışı aramak için kafasını kendi yakasının içine sokar.
+- **70 px** · Yazısız, göğüs genişliğinde tek ok. Kapalı, yarı açık ve açık ceket pozları belirgin. **6 yeni çizim.**
+
+### 4. Kendi alkışı
+
+Dansçı tam çıkacakken kendini alkışlayıp bir dans daha etmek zorunda kalıyor.
+
+- **Şarj** · Kısa basışta avuçlar göğüste birleşir, ortada dirsekler iki yana açılır, uzunda kollar bel hizasında açılıp selam verir.
+- **Aşırı basış** · Bir selam daha vermeye kalkıp iki büklüm kalır. İki ayak çatıda sabit. **“Son dedik be.”**
+- **Uçuş** · Bir eliyle kendini alkışlamaya devam etmek ister, öbür eliyle selamı sürdürür. Sonunda iki elini yeniden birleştirip tek alkış vurur.
+- **Düşüş** · Aşağı giderken boşluğun önce sağına, sonra soluna son kez selam verir.
+- **70 px** · Kapalı kollar, açık dirsekler ve geniş selam üç ayrı silüet verir. **6 yeni çizim.** Düşüşte aynı selam pozu iki yöne çevrilir.
+
+## Seçimlerim
+
+- **Cadı için Bitmeyen tokalaşma.** Süpürgenin düşüşte eli ancak veda etmek için bırakması şakayı tamamlıyor. Aynı iri püskül hem şarjı hem bütün gag’i taşıyor.
+- **Dansçı için Pist karesi.** Adamın diskodan niye çıkamadığı tek bakışta anlaşılıyor. Düşerken kareyi göğsüne bastırması da piste kimin daha bağlı olduğunu gösteriyor.
+
+
+tokens used
+21.854
+Çizim sayıları tahmini. Aksesuarı ait olduğu pozun içinde saydım. Aşırı basış pozu çatıda, karakterin durduğu noktada oynar.
+
+## Süpürgeli Cadı
+
+### 1. Bitmeyen tokalaşma
+
+Süpürge her kalkışta cadıyla tokalaşıyor ve elini bırakmayı kabalık sayıyor.
+
+- **Şarj** · Püskül kısa basışta cadının elini bel hizasında kavrar, ortada göğsüne çeker, uzunda çenesine kadar kaldırır.
+- **Aşırı basış** · Cadı boşta kalan eliyle kendi bileğini çekiştirir. Süpürge sıkar. **“Elimi geri ver.”**
+- **Uçuş** · Cadı ciddi ciddi önüne bakarken süpürge hâlâ elini sallar.
+- **Düşüş** · Süpürge nihayet elini bırakıp aynı püskülle veda eder. Sap hâlâ cadının dizleri arasındadır.
+- **70 px** · Geniş püskül ve üç belirgin dirsek yüksekliği. **6 yeni çizim.**
+
+### 2. Kemer
+
+Süpürge yolcusunu sağ salim götürmeye o kadar kararlı ki cadıyı kendi üstüne paketliyor.
+
+- **Şarj** · Püskül kısa basışta bele kuşak olur, ortada göğsü çaprazlar, uzunda göğüste kalın bir X yapar.
+- **Aşırı basış** · X sıkışır, cadının dirsekleri kaburgalarına yapışır. **“Nefes de mi yasak?”**
+- **Uçuş** · Cadı iki dirseğini de oynatamadan dimdik gider.
+- **Düşüş** · Süpürge kemeri bir tur daha sıkılaştırır. Cadı çenesini kaldırıp son boşluğu korur.
+- **70 px** · Gövdede yatay, çapraz ve X biçimleri sessizce okunur. **6 yeni çizim.**
+
+### 3. Takma bıyık
+
+Süpürge, cadıyı havada kimse tanımasın diye ona kendi püskülünden bıyık takıyor.
+
+- **Şarj** · Püskül kısa basışta yakaya, ortada çeneye, uzunda burnun altına gelir ve iki yana açılır.
+- **Aşırı basış** · Püskül gözlere kadar çıkar. Cadı kaşlarını kaldırıp üstünden bakmaya çalışır. **“Gözümü de kapattın.”**
+- **Uçuş** · Cadı koca bıyığıyla başını ağır ağır çevirip etrafı süzer.
+- **Düşüş** · Püskül sapa geri döner. Cadı hemen kendi eliyle yüzünü kapatır.
+- **70 px** · Açık renkli püskül yakada dik, çenede toplu, burun altında yatay görünür. **6 yeni çizim.**
+
+### 4. Ayakkabı boyası
+
+Süpürgeye göre cadı düşebilir ama mat ayakkabıyla görünemez.
+
+- **Şarj** · Cadı botunu öne kaldırır. Kısa basışta topuk, ortada burun, uzunda botun tamamı parlar.
+- **Aşırı basış** · Püskül botu o kadar sert çeker ki topuk bottan çıkar, çorap görünür. **“Ayakkabıyı bırak artık.”**
+- **Uçuş** · Cadı dizini havada tutar, süpürge tabanı parlatır.
+- **Düşüş** · Cadı öbür ayağını da uzatır. Süpürge son bir kez onun tabanından geçer.
+- **70 px** · Kaldırılmış bot, geniş parlak yüzey ve açık renk çorap. **6 yeni çizim.**
+
+## Diskodan Çıkamayan Dansçı
+
+### 1. Pist karesi
+
+Dansçı pistten bir kareyi ayakkabısına takmış, ayağını bastığı her yeri hâlâ disko sayıyor.
+
+- **Şarj** · Kısa basışta kare tabanın altında ince bir kenar olarak görünür. Ortada topuk kalkar, karenin yarısı görünür. Uzunda diz kalkar, kare bütünüyle görünür.
+- **Aşırı basış** · Boştaki ayağını da aynı kareye basar ve iki taban birbirine yapışır. **“Sök şunu ayağımdan.”**
+- **Uçuş** · Kare tek ayağındayken havada da topuk vuruşu yapar.
+- **Düşüş** · Kareyi ayağından söküp iki eliyle göğsüne bastırır.
+- **70 px** · Tek iri kare, üç ayrı bacak pozu ve cezada birleşen ayaklar. **6 yeni çizim.**
+
+### 2. Giriş damgası
+
+Dansçı ne zaman çıkmaya kalksa kendi eline yeniden giriş damgası basıp kendini içeri alıyor.
+
+- **Şarj** · Eli kısa basışta belde, ortada göğüste, uzunda çene hizasında. Her kademede elin üstüne bir kalın damga izi daha basar.
+- **Aşırı basış** · Damgayı yanlışlıkla alnına basar. **“Abi ben zaten içerideyim.”**
+- **Uçuş** · Damgalı elini öne uzatır, boşta kalan koluyla disko figürüne girer.
+- **Düşüş** · Dizini çekip ayakkabısının üstüne de giriş damgası vurur.
+- **70 px** · Dirsek yüksekliği şarjı taşır. Alındaki tek koyu leke cezayı gösterir. **6 yeni çizim.**
+
+### 3. Çıkış oku
+
+Dansçı çıkış tabelasını gömleğine dikmiş, çıkışı aradıkça kendini takip ediyor.
+
+- **Şarj** · Kısa basışta ceketini tek elle aralayıp okun ucunu açar. Ortada iki eliyle yarısını, uzunda göğsünü kabartıp tamamını gösterir.
+- **Aşırı basış** · Ceketin iki yanını çapraz çekip oku kapatır. Kıpırdamadan göğsüne bakar. **“Çıkış nereye gitti?”**
+- **Uçuş** · Bir eliyle göğsündeki oku işaret ederken öbür kolu disko pozunda kalır.
+- **Düşüş** · Çıkışı aramak için kafasını kendi yakasının içine sokar.
+- **70 px** · Yazısız, göğüs genişliğinde tek ok. Kapalı, yarı açık ve açık ceket pozları belirgin. **6 yeni çizim.**
+
+### 4. Kendi alkışı
+
+Dansçı tam çıkacakken kendini alkışlayıp bir dans daha etmek zorunda kalıyor.
+
+- **Şarj** · Kısa basışta avuçlar göğüste birleşir, ortada dirsekler iki yana açılır, uzunda kollar bel hizasında açılıp selam verir.
+- **Aşırı basış** · Bir selam daha vermeye kalkıp iki büklüm kalır. İki ayak çatıda sabit. **“Son dedik be.”**
+- **Uçuş** · Bir eliyle kendini alkışlamaya devam etmek ister, öbür eliyle selamı sürdürür. Sonunda iki elini yeniden birleştirip tek alkış vurur.
+- **Düşüş** · Aşağı giderken boşluğun önce sağına, sonra soluna son kez selam verir.
+- **70 px** · Kapalı kollar, açık dirsekler ve geniş selam üç ayrı silüet verir. **6 yeni çizim.** Düşüşte aynı selam pozu iki yöne çevrilir.
+
+## Seçimlerim
+
+- **Cadı için Bitmeyen tokalaşma.** Süpürgenin düşüşte eli ancak veda etmek için bırakması şakayı tamamlıyor. Aynı iri püskül hem şarjı hem bütün gag’i taşıyor.
+- **Dansçı için Pist karesi.** Adamın diskodan niye çıkamadığı tek bakışta anlaşılıyor. Düşerken kareyi göğsüne bastırması da piste kimin daha bağlı olduğunu gösteriyor.
+
+
