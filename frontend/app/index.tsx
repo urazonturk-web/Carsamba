@@ -131,7 +131,7 @@ import { CayKart } from "../src/game/CayKart";
 import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, KARAKTERLER, KARAKTER_URUNLER, MAFYA_TEST_ACIK, type Karakter } from "../src/game/karakter";
 import { CadiSapka } from "../src/game/CadiSapka";
 import { CADI_SUPURGE, CADI_SUPURGE_ORAN, CADI_SAPKA, CADI_ETIKET } from "../src/game/cadi-pozlar";
-import { KorsanPapagan } from "../src/game/KorsanPapagan";
+import { KorsanPapagan, PapaganKacis } from "../src/game/KorsanPapagan";
 import { KORSAN_HARITA, KORSAN_HARITA_ORAN, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, KORSAN_ETIKET } from "../src/game/korsan-pozlar";
 import { DiskoIsik } from "../src/game/DiskoIsik";
 import { DISKO_TOP_1, DISKO_TOP_1_ORAN, DISKO_TOP_2, DISKO_GOZLUK, DISKO_GOZLUK_ORAN, DISKO_ETIKET } from "../src/game/disko-pozlar";
@@ -760,6 +760,9 @@ const SOLE_CENTER_OFFSET = ((SOLE_LEFT + SOLE_RIGHT) / 2 - 0.5) * SOLE_BODY_WIDT
 const SPRITE_SCALE = ((SOLE_RIGHT - SOLE_LEFT) * SOLE_BODY_WIDTH) / POSE_FEET_SPAN_PX;
 // GAZ trial: puffs leave from the hips, a little behind the body.
 const FART_CHAR_H = CHARGE_POSES[0].h * SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL;
+// KORSAN-YALNIZ: papağanın omuz noktası, ayak tabanına göre (px'e göre x, tabandan yukarı y). Gözle; simde ayarlandı.
+const PAPAGAN_OMUZ_DX = SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE - FART_CHAR_H * 0.06;
+const PAPAGAN_OMUZ_Y = FART_CHAR_H * 0.66;
 // EDITOR-DUZELTME-2: şarj çubuğu ölçüleri (dünya birimi; yalnız çizim).
 const SARJ_CUBUK_ON = false as boolean;
 const SARJ_W = 36;
@@ -2165,6 +2168,9 @@ export default function Game() {
   const walkY = useSharedValue(0);
   const splat = useSharedValue(1); // 0..1 patlama animasyonu (1 = bitti)
   const papaganSV = useSharedValue(0); // 1 = Korsan: aşırı basışta pislenme yok, papağanın sesi kısılır
+  // KORSAN-YALNIZ: aşırı basışta papağan uçar (yalnizSV 1 = papağansız uçuş kareleri); pg* uçan papağanın dünya konumu.
+  const yalnizSV = useSharedValue(0);
+  const pgX = useSharedValue(0), pgY = useSharedValue(0), pgT = useSharedValue(0), pgFaz = useSharedValue(0), pgYon = useSharedValue(-1);
   const splatX = useSharedValue(0);
   const splatY = useSharedValue(0);
   const flyT = useSharedValue(0);
@@ -2375,6 +2381,8 @@ export default function Game() {
       headTilt.value = 0;
       headVelocity.value = 0;
       landPulse.value = 0;
+      yalnizSV.value = 0;
+      pgFaz.value = 0;
       if (SEMSIYE_ON) { cancelAnimation(umbOpen); cancelAnimation(umbFlip); umbOpen.value = 0; umbFlip.value = 0; umbArmed.value = 0; }
       baseY.value = first.topY;
       kAmcaX.value = first.x + first.width * 0.55; // kargalar baştan amcaya dönük
@@ -3925,6 +3933,14 @@ export default function Game() {
         if (SFX_ON) runOnJS(playFart)(c, mode === 2);
       }
       overT.value = -1;
+      if (mode === 2 && papaganSV.value === 1) {
+        yalnizSV.value = 1;
+        pgFaz.value = 1;
+        pgT.value = 0;
+        pgYon.value = -1;
+        pgX.value = px.value + PAPAGAN_OMUZ_DX;
+        pgY.value = py.value + PH / 2 - PAPAGAN_OMUZ_Y;
+      }
       if (SPLAT_ON && mode === 2 && papaganSV.value === 0) {
         splatX.value = px.value + FART_FEET_DX;
         splatY.value = py.value + PH / 2 - FART_CHAR_H * 0.35;
@@ -4445,6 +4461,20 @@ export default function Game() {
     }
 
     if (puffAge.value < 1) puffAge.value = Math.min(1, puffAge.value + dt);
+    if (pgFaz.value > 0) {
+      pgT.value += dt * 1000;
+      if (dusus.value > 0) pgFaz.value = 0; // düşüş sahnesinin kendi papağanı var
+      else if (pgFaz.value === 1) {
+        // kaçış: geriye ve yukarı; tepeden sonra (vy > 0) dönüşe geçer
+        pgX.value -= W * 0.35 * dt;
+        pgY.value -= H * 0.4 * dt;
+        if (pgT.value > 450 && vy.value > 0) { pgFaz.value = 2; pgYon.value = 1; }
+      } else {
+        const a = Math.min(1, 9 * dt);
+        pgX.value += (px.value + PAPAGAN_OMUZ_DX - pgX.value) * a;
+        pgY.value += (py.value + PH / 2 - PAPAGAN_OMUZ_Y - pgY.value) * a;
+      }
+    }
     if (phase.value === PHASE.CHARGING && charge.value >= 1 && jacketPopped.value === 0) {
       jacketPopped.value = 1;
       puffAge.value = 0;
@@ -4655,6 +4685,7 @@ export default function Game() {
             inisCok.value = withDelay(INIS_TUT, withTiming(0, { duration: INIS_SURE, easing: Easing.out(Easing.quad) }));
             telafi.value = 0;
           }
+          if (yalnizSV.value === 1) { yalnizSV.value = 0; pgFaz.value = 0; } // papağan omza döndü
           landPulse.value = withSequence(
             withTiming(HAREKET_ON ? sert * 0.6 : sert, { duration: HAREKET_ON ? 45 : 35 }),
             withTiming(-0.2 * sert, { duration: HAREKET_ON ? 85 : 75 }),
@@ -6003,11 +6034,13 @@ export default function Game() {
           dalisKay={HAREKET_ON && BEDEN_ON ? dalisKay : undefined}
           dusus={DUSUS_ON ? dusus : undefined}
           komur={BULUT_ON && !ozel ? komur : undefined}
+          yalniz={ozel && karakter === "korsan" ? yalnizSV : undefined}
           phase={phase}
           onLoadStart={() => markArtStarted("character")}
           onLoad={() => { poseLoads.current += 1; if (poseLoads.current >= CHARGE_POSES.length) markArtLoaded("character"); }}
           onError={failArt}
         />
+        {ozel && karakter === "korsan" && <PapaganKacis x={pgX} y={pgY} t={pgT} faz={pgFaz} yon={pgYon} boy={FART_CHAR_H * 0.32} />}
         {BULUT_ON && !ozel && (
           <DikenKatman px={px} py={py} poseCharge={poseCharge} diken={diken} saat={bulutSaat} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL}
             feetCenterOffset={SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE} feetHalf={PH / 2} renk="#1c1512" komur={komur} tepki={BEDEN_ON ? tepki : undefined} />

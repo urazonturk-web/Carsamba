@@ -29,4 +29,7 @@ Sesi duyamıyorsanız bunu söyleyin. Ses için yalnız dosya ölçümüne, spek
 5. 1–10 arası puan verin ve en önemli üç düzeltmeyi yazın.
 
 
-Ekli görseller sırasıyla: kare k-07,08,09,10,15,16,17,32,33,34,42,43,44,45 ve kısa/orta/uzun/kısık spektrumları. Klasörde ses/*.wav dosyalarını salt okunur komutlarla (ffprobe/ffmpeg astats) ölçebilirsin. Türkçe, kısa yaz.
+## Not (Codex için)
+Üç Claude editörünün turundan sonra sesler düzeltildi. Değerlendireceğin güncel sesler ses-yeni/ klasöründe: kısa 0,60 sn (-20 LUFS), orta 0,84 sn (-18), uzun 1,50 sn (-16, sönerek), kısık 1,50 sn (-18, sönerek). Papağan bağırışı inişte kesiliyor. Eski sürümler ses/ klasöründe. Diğer editörlerin raporu RAPOR.md'de; ona bakmadan önce kendi görüşünü yaz, sonra katıldığın ve katılmadığın yerleri ayrıca belirt.
+
+Ekli görseller sırasıyla: kare k-07,08,09,10,15,16,17,32,33,34,42,43,44,45 ve ses-yeni kısa/orta/uzun/kısık spektrumları. ffprobe/ffmpeg ile salt okunur ölçüm yapabilirsin. Türkçe, kısa yaz.

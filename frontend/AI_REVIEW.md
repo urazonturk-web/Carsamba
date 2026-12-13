@@ -4554,3 +4554,9 @@ TASK: Kullanıcı: "papağan sesini beğendim ilk sesi ama osuruk sesi arkada za
 ## KORSAN-PAPAGAN-EDITOR — 2026-12-13
 - 3 Claude editörü (görsel/oynanış/ses) 5/5/5. Codex komutu makinede yok, gönderilemedi. Rapor: ai_review_evidence/KORSAN-PAPAGAN-EDITOR-2026-12-13/RAPOR.md.
 - Doğrulanan hata: papagan-orta.wav iki bağırış + 1,28 sn sessizlik (silencedetect). Düzeltildi: 0,60/0,84/1,50/1,50 sn, -20/-18/-16/-18 LUFS; papagan_s/m/l inişte kesilir.
+- Codex (tam yol, güncel seslerle) 7/10; rapora eklendi.
+
+## KORSAN-YALNIZ — 2026-12-13
+- Kullanıcı onayı "Evet, üret" → 1 Kıvılcım üretimi: papağansız uçuş sayfası (ai_review_evidence/KORSAN-YALNIZ-2026-12-13/NOT.md).
+- Aşırı basışta papağan omuzdan kaçar, Korsan havada papağansız, papağan inişe doğru döner. Sim: yakin-1/2, an.jpg. tsc temiz (eski theme.ts hariç).
+- Açık: aşırı basıştan sonra iniş (omza konma) simde görülmedi; "Sesi kısıldı!" yazısı büyüyünce yüzü örtüyor (Codex) — dokunulmadı.
