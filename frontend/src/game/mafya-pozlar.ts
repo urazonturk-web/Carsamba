@@ -1,40 +1,41 @@
 // OTOMATİK: scripts/mafya-kes.py yazdı (elle düzeltme yapma; betiği yeniden çalıştır).
+// MAFYA-CANTA-2026-12-13 (kullanıcı: "Evet, 3 görsel üret"): şarj ve uçuş kareleri kelepçeli çantalı (scripts/mafya-canta-kes.py pivot düzeltmesi).
 // MAFYA-POZ-2026-12-11 (kullanıcı: "Kutuyu düzelt, sonra koda geç"): Mafya Babası kareleri, Amca ile aynı pivot kuralları.
-// Ölçek: şarj 2.3619, uçuş 2.2722, düşüş 2.0056 (sayfa pikseli -> oyun tuval pikseli).
+// Ölçek: şarj 2.3568, uçuş 2.2818, düşüş 2.0056 (sayfa pikseli -> oyun tuval pikseli).
 export type MafyaPoz = { source: number; w: number; h: number; pivotX: number; pivotY: number };
 
 /** CHARGE_POSES karşılığı (9 kare). */
 export const MAFYA_SARJ: readonly MafyaPoz[] = [
-  { source: require("@/assets/characters/mafya/mafya-sarj-0.png"), w: 555, h: 1115, pivotX: 349, pivotY: 1109 },
-  { source: require("@/assets/characters/mafya/mafya-sarj-1.png"), w: 536, h: 1061, pivotX: 330, pivotY: 1055 },
-  { source: require("@/assets/characters/mafya/mafya-sarj-2.png"), w: 529, h: 1018, pivotX: 318, pivotY: 1012 },
-  { source: require("@/assets/characters/mafya/mafya-sarj-3.png"), w: 626, h: 978, pivotX: 324, pivotY: 972 },
-  { source: require("@/assets/characters/mafya/mafya-sarj-4.png"), w: 628, h: 940, pivotX: 334, pivotY: 934 },
-  { source: require("@/assets/characters/mafya/mafya-sarj-5.png"), w: 624, h: 938, pivotX: 352, pivotY: 932 },
-  { source: require("@/assets/characters/mafya/mafya-sarj-6.png"), w: 636, h: 893, pivotX: 356, pivotY: 887 },
-  { source: require("@/assets/characters/mafya/mafya-sarj-7.png"), w: 643, h: 843, pivotX: 368, pivotY: 837 },
-  { source: require("@/assets/characters/mafya/mafya-sarj-8.png"), w: 685, h: 777, pivotX: 404, pivotY: 771 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-0.png"), w: 559, h: 1115, pivotX: 350, pivotY: 1109 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-1.png"), w: 540, h: 1063, pivotX: 332, pivotY: 1057 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-2.png"), w: 552, h: 1021, pivotX: 341, pivotY: 1015 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-3.png"), w: 561, h: 981, pivotX: 343, pivotY: 975 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-4.png"), w: 578, h: 943, pivotX: 357, pivotY: 937 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-5.png"), w: 573, h: 943, pivotX: 359, pivotY: 937 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-6.png"), w: 575, h: 898, pivotX: 359, pivotY: 892 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-7.png"), w: 587, h: 846, pivotX: 368, pivotY: 840 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-8.png"), w: 615, h: 780, pivotX: 400, pivotY: 774 },
 ];
 
 /** REACTION_POSES k 1–17 karşılığı: 1 silkele, 2 denge, 3 oh be -> duruş/uzanma; 4–11 Amca ara kareleri -> en yakın uçuş karesi; 12–17 uçuş sayfası. */
 export const MAFYA_TEPKI: readonly MafyaPoz[] = [
-  { source: require("@/assets/characters/mafya/mafya-sarj-0.png"), w: 555, h: 1115, pivotX: 349, pivotY: 1109 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-5.png"), w: 882, h: 1032, pivotX: 570, pivotY: 1026 },
-  { source: require("@/assets/characters/mafya/mafya-sarj-0.png"), w: 555, h: 1115, pivotX: 349, pivotY: 1109 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-3.png"), w: 984, h: 944, pivotX: 586, pivotY: 980 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-2.png"), w: 812, h: 996, pivotX: 458, pivotY: 964 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-4.png"), w: 973, h: 1009, pivotX: 605, pivotY: 1007 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-1.png"), w: 766, h: 975, pivotX: 384, pivotY: 969 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-3.png"), w: 984, h: 944, pivotX: 586, pivotY: 980 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-4.png"), w: 973, h: 1009, pivotX: 605, pivotY: 1007 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-5.png"), w: 882, h: 1032, pivotX: 570, pivotY: 1026 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-6.png"), w: 919, h: 962, pivotX: 542, pivotY: 956 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-1.png"), w: 766, h: 975, pivotX: 384, pivotY: 969 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-2.png"), w: 812, h: 996, pivotX: 458, pivotY: 964 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-3.png"), w: 984, h: 944, pivotX: 586, pivotY: 980 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-4.png"), w: 973, h: 1009, pivotX: 605, pivotY: 1007 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-5.png"), w: 882, h: 1032, pivotX: 570, pivotY: 1026 },
-  { source: require("@/assets/characters/mafya/mafya-ucus-6.png"), w: 919, h: 962, pivotX: 542, pivotY: 956 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-0.png"), w: 559, h: 1115, pivotX: 350, pivotY: 1109 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-5.png"), w: 694, h: 1041, pivotX: 467, pivotY: 1035 },
+  { source: require("@/assets/characters/mafya/mafya-sarj-0.png"), w: 559, h: 1115, pivotX: 350, pivotY: 1109 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-3.png"), w: 779, h: 957, pivotX: 442, pivotY: 989 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-2.png"), w: 697, h: 1005, pivotX: 350, pivotY: 971 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-4.png"), w: 697, h: 1016, pivotX: 426, pivotY: 1011 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-1.png"), w: 662, h: 982, pivotX: 280, pivotY: 976 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-3.png"), w: 779, h: 957, pivotX: 442, pivotY: 989 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-4.png"), w: 697, h: 1016, pivotX: 426, pivotY: 1011 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-5.png"), w: 694, h: 1041, pivotX: 467, pivotY: 1035 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-6.png"), w: 728, h: 970, pivotX: 424, pivotY: 964 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-1.png"), w: 662, h: 982, pivotX: 280, pivotY: 976 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-2.png"), w: 697, h: 1005, pivotX: 350, pivotY: 971 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-3.png"), w: 779, h: 957, pivotX: 442, pivotY: 989 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-4.png"), w: 697, h: 1016, pivotX: 426, pivotY: 1011 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-5.png"), w: 694, h: 1041, pivotX: 467, pivotY: 1035 },
+  { source: require("@/assets/characters/mafya/mafya-ucus-6.png"), w: 728, h: 970, pivotX: 424, pivotY: 964 },
 ];
 
 /** FALL_POSES karşılığı (2 kare; baş duruştaki baş noktasında). */

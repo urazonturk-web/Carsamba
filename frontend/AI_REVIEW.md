@@ -4567,3 +4567,11 @@ TASK: Kullanıcı: "papağan sesini beğendim ilk sesi ama osuruk sesi arkada za
 - Kullanıcı: "cadı kazanında olmayan kazanın durduğu yer çok saçma olmuş. kazanı kaldırıp başka senaryo yazalım. dansıçıda olmamış".
 - 2 Kıvılcım görseli ("Evet, 2 görsel üret"), simde denendi; kod kaldırıldı. Kanıt: ai_review_evidence/CADI-KAZAN-2026-12-13/, ai_review_evidence/DISKO-CEKET-2026-12-13/.
 - Kalan: Amca dışı karakterlerde gaz bulutu ve pislenme kapalı (simde Cadı ve Dansçı turunda görüldü).
+
+## MAFYA-CANTA (2026-12-13) — kelepçeli çanta
+
+Kanıt: ai_review_evidence/MAFYA-CANTA-2026-12-13/ (NOT.md, sim-kayit-1/2.mp4, asiri-1.jpg, patlama-yakin.jpg, dusus-yakin.jpg, pivot-kontrol.jpg).
+- Çanta Mafya'nın kendi karelerine çizildi (kazan hatası tekrarlanmasın: nesne karaktere bağlı).
+- Sim: şarj halkası görünür ve ≤3 Hz; aşırı basışta 32 banknot arkaya dökülüyor, "Mallar gitti!", inişte çanta geri. tsc temiz (eski theme.ts hataları hariç).
+- Açık: "adamlar parayı toplar" çizimi yok, silme karesi kullanılıyor.
+

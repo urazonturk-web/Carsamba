@@ -2487,3 +2487,6 @@ TESLIM_HAZIR: OYUNSONU-IGNE-UYGULAMA-2026-12-12 — oyun sonu iğne/rekor/arkada
 
 RED: CADI-KAZAN + DISKO-CEKET (2026-12-13) — Kullanıcı: "cadı kazanında olmayan kazanın durduğu yer çok saçma olmuş. kazanı kaldırıp başka senaryo yazalım. dansıçıda olmamış". Cadı ve Dansçı için yeni senaryo gerekiyor. Ders: eşlikçi/eşya karakterden kopuk duramaz.
 KARAR: KARAKTER-GAZ-YOK (2026-12-13) — Gaz bulutu ve pislenme yalnız Amca'da. Kullanıcı: "tamam aynı şekilde diğer karakterlirin görsellerini de düzenleyelim".
+
+KARAR: MAFYA-CANTA (2026-12-13) — Mafya'nın bileğine kelepçeli çanta; şarjda mavi-kırmızı halka, aşırı basışta çanta patlar ve çok para arkaya dökülür ("Mallar gitti!"), düşüşte camda banknot. Kullanıcı: "Evet, ilerle", "Evet, 3 görsel üret", "çantadan çok para dökülsün bir iki tane değil". Fizik değişmedi. Kanıt: ai_review_evidence/MAFYA-CANTA-2026-12-13/.
+

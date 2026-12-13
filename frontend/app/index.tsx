@@ -132,6 +132,8 @@ import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, KARAKTERLER, KARAKTER_UR
 import { CadiSapka } from "../src/game/CadiSapka";
 import { CADI_SUPURGE, CADI_SUPURGE_ORAN, CADI_SAPKA, CADI_ETIKET } from "../src/game/cadi-pozlar";
 import { PapaganKacis } from "../src/game/KorsanPapagan";
+import { MafyaIsik, MafyaPara } from "../src/game/MafyaCanta";
+import { MAFYA_BANKNOT_1, MAFYA_BANKNOT_1_ORAN } from "../src/game/mafya-canta";
 import { KORSAN_HARITA, KORSAN_HARITA_ORAN, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, KORSAN_ETIKET } from "../src/game/korsan-pozlar";
 import { DiskoIsik } from "../src/game/DiskoIsik";
 import { DISKO_TOP_1, DISKO_TOP_1_ORAN, DISKO_TOP_2, DISKO_GOZLUK, DISKO_GOZLUK_ORAN, DISKO_ETIKET } from "../src/game/disko-pozlar";
@@ -139,7 +141,7 @@ import { KarakterKart } from "../src/game/KarakterKart";
 import { SES_DENEME, secim, sesDenemeBaslat } from "../src/game/sesDeneme";
 import { SesDenemePanel } from "../src/game/SesDenemePanel";
 import { MafyaAdamlar, MAFYA_ON_YUKLE } from "../src/game/MafyaAdamlar";
-import { MAFYA_KUTU, MAFYA_KUTU_ORAN, MAFYA_ETIKET } from "../src/game/mafya-pozlar";
+import { MAFYA_ETIKET } from "../src/game/mafya-pozlar";
 
 // Game Center: Apple hesabıyla otomatik giriş + serbest oyun rekoru için
 // arkadaş sıralaması. Kimlik App Store Connect'teki skor tablosuyla aynı olmalı.
@@ -613,7 +615,7 @@ const PRELOAD_MODULES: number[] = [
   ...(KIS_ON ? [WINTER_HAT_SOURCE, WINTER_SCARF_SOURCE] : []),
   ...(KURUKAFA_ON ? (IKSIR_ON ? [IKSIR_KIRMIZI, IKSIR_MAVI] : [SKULL_SOURCE]) : []),
   ...(TERLIK_FIRLAT_ON ? TERLIK_ON_YUKLE : []), // KASILMA-DUSUS: ilk düşüşte çözme olmasın
-  ...(KARAKTER_ON ? [...MAFYA_ON_YUKLE, MAFYA_KUTU, CADI_SUPURGE, CADI_SAPKA, KORSAN_HARITA, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, DISKO_TOP_1, DISKO_TOP_2, DISKO_GOZLUK] : []), // MAFYA: düşüş sahnesi ilk seferde takılmasın (küçük görseller)
+  ...(KARAKTER_ON ? [...MAFYA_ON_YUKLE, MAFYA_BANKNOT_1, CADI_SUPURGE, CADI_SAPKA, KORSAN_HARITA, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, DISKO_TOP_1, DISKO_TOP_2, DISKO_GOZLUK] : []), // MAFYA: düşüş sahnesi ilk seferde takılmasın (küçük görseller)
   ...(KC_ARKA_ON ? [CARSI_UZAK, CARSI_SERIT, ...Object.values(KC_VARIANTS).flatMap((v) => [v.uzak, v.serit])] : []),
   ...(MARTI_ON && BOLUM_TEMA === "carsi" ? [CARSI_UZAK, CARSI_SERIT, ...CARSI_PARCA.map((q) => q.src)] : []),
 ];
@@ -2174,6 +2176,10 @@ export default function Game() {
   // yalnizSV 1 = Korsan'ın uçuş kareleri papağansız; pgTakip 1 = papağan Korsan'ı izliyor (kare döngüsü), pgAz kalkış/konuş payı.
   const yalnizSV = useSharedValue(0), pgTakip = useSharedValue(0), pgAz = useSharedValue(0);
   const pgX = useSharedValue(0), pgY = useSharedValue(0), pgT = useSharedValue(0), pgFaz = useSharedValue(0), pgYon = useSharedValue(-1);
+  // MAFYA-CANTA: mafyaSV 1 = Mafya seçili; cantaGitti 1 = bu uçuşta çanta patladı (çantasız kareler); paraAn saçılma 0 -> 1.
+  const mafyaSV = useSharedValue(0), cantaGitti = useSharedValue(0), paraAn = useSharedValue(1), paraX = useSharedValue(0), paraY = useSharedValue(0);
+  const govdeX = useDerivedValue(() => px.value + SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE);
+  const ayakY = useDerivedValue(() => py.value + PH / 2);
   const splatX = useSharedValue(0);
   const splatY = useSharedValue(0);
   const flyT = useSharedValue(0);
@@ -2388,6 +2394,7 @@ export default function Game() {
       pgFaz.value = 0;
       pgTakip.value = 0;
       yalnizSV.value = 0;
+      cantaGitti.value = 0; cancelAnimation(paraAn); paraAn.value = 1;
       if (SEMSIYE_ON) { cancelAnimation(umbOpen); cancelAnimation(umbFlip); umbOpen.value = 0; umbFlip.value = 0; umbArmed.value = 0; }
       baseY.value = first.topY;
       kAmcaX.value = first.x + first.width * 0.55; // kargalar baştan amcaya dönük
@@ -2772,8 +2779,8 @@ export default function Game() {
       sonPatladiRef.current = true;
       const kr = KARAKTER_ON ? karakterRef.current : "amca";
       // Amca dışı karakterlerde pislenme/gaz yok; kendi karşılıkları kullanıcı seçimini bekliyor (şimdilik düz yazı).
-      setLandingLabel(kr === "korsan" ? "Sesi kısıldı!" : kr !== "amca" ? "Dayanamadı!" : SPLAT_ON ? "PATLADI!" : "Dayanamadı!");
-      setLandingSub(kr === "korsan" ? "🦜" : kr !== "amca" ? "" : SPLAT_ON ? "💩" : "💨");
+      setLandingLabel(kr === "korsan" ? "Sesi kısıldı!" : kr === "mafya" ? "Mallar gitti!" : kr !== "amca" ? "Dayanamadı!" : SPLAT_ON ? "PATLADI!" : "Dayanamadı!");
+      setLandingSub(kr === "korsan" ? "🦜" : kr === "mafya" ? "💸" : kr !== "amca" ? "" : SPLAT_ON ? "💩" : "💨");
       if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
     }
     setPerfectVisible(true);
@@ -3939,6 +3946,14 @@ export default function Game() {
         if (SFX_ON) runOnJS(playFart)(c, mode === 2);
       }
       overT.value = -1;
+      if (mafyaSV.value === 1 && mode === 2) { // Çanta patlar, paralar arkaya saçılır; patron boş kelepçeyle uçar
+        cantaGitti.value = 1;
+        yalnizSV.value = 1;
+        paraX.value = px.value + SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE;
+        paraY.value = py.value + PH / 2 - FART_CHAR_H * 0.45;
+        paraAn.value = 0;
+        paraAn.value = withTiming(1, { duration: 1100, easing: Easing.linear }); // dökülme payı (kullanıcı: "çok para dökülsün")
+      }
       if (papaganSV.value === 1) {
         yalnizSV.value = 1;
         pgTakip.value = 1;
@@ -4022,7 +4037,7 @@ export default function Game() {
   // Korsan: zıplama gazının sesi papağan (sfx.ts setGazPapagan).
   const karakterRef = useRef(karakter);
   karakterRef.current = karakter;
-  useEffect(() => { const k = KARAKTER_ON && karakter === "korsan"; setGazPapagan(k); papaganSV.value = k ? 1 : 0; ozelSV.value = KARAKTER_ON && karakter !== "amca" ? 1 : 0; }, [karakter]);
+  useEffect(() => { const k = KARAKTER_ON && karakter === "korsan"; setGazPapagan(k); papaganSV.value = k ? 1 : 0; mafyaSV.value = KARAKTER_ON && karakter === "mafya" ? 1 : 0; ozelSV.value = KARAKTER_ON && karakter !== "amca" ? 1 : 0; }, [karakter]);
   // SES DENEME otomatik oyun (yalnız EXPO_PUBLIC_SES_DENEME paketi): kullanıcı paneli değiştirirken oyun kendi oynar.
   // Kulenin ortasına zıplar (tam isabet merdiveni duyulsun), her 6. zıplayışta bilerek ıskalar (cama çarpma/düşüş),
   // düşünce 3,5 sn sonra yeniden başlar. Menü ve karakter kartı açıkken beklemede.
@@ -4472,6 +4487,7 @@ export default function Game() {
     if (puffAge.value < 1) puffAge.value = Math.min(1, puffAge.value + dt);
     // Başka yoldan yere inerse de (taşınma vb.) papağan omza konar.
     if (pgTakip.value === 1 && (phase.value === PHASE.IDLE || phase.value === PHASE.CHARGING)) { pgTakip.value = 0; yalnizSV.value = 0; pgFaz.value = 0; }
+    if (cantaGitti.value === 1 && (phase.value === PHASE.IDLE || phase.value === PHASE.CHARGING)) { cantaGitti.value = 0; yalnizSV.value = 0; } // indi: çanta yine kelepçede
     if (pgTakip.value === 1) {
       // Çıkışta omuzdan yukarı-geriye kalkar; Korsan inişe geçince (vy > 0) yavaşça omza yaklaşır, inişte konar.
       pgT.value += dt * 1000;
@@ -6057,13 +6073,15 @@ export default function Game() {
           dalisKay={HAREKET_ON && BEDEN_ON ? dalisKay : undefined}
           dusus={DUSUS_ON ? dusus : undefined}
           komur={BULUT_ON && !ozel ? komur : undefined}
-          yalniz={ozel && karakter === "korsan" ? yalnizSV : undefined}
+          yalniz={ozel && (karakter === "korsan" || karakter === "mafya") ? yalnizSV : undefined}
           phase={phase}
           onLoadStart={() => markArtStarted("character")}
           onLoad={() => { poseLoads.current += 1; if (poseLoads.current >= CHARGE_POSES.length) markArtLoaded("character"); }}
           onError={failArt}
         />
         {ozel && karakter === "korsan" && <PapaganKacis x={pgX} y={pgY} t={pgT} faz={pgFaz} yon={pgYon} boy={FART_CHAR_H * 0.32} />}
+        {ozel && karakter === "mafya" && <MafyaIsik x={govdeX} y={ayakY} boy={FART_CHAR_H} charge={charge} phase={phase} />}
+        {ozel && karakter === "mafya" && <MafyaPara x={paraX} y={paraY} an={paraAn} boy={FART_CHAR_H} />}
         {BULUT_ON && !ozel && (
           <DikenKatman px={px} py={py} poseCharge={poseCharge} diken={diken} saat={bulutSaat} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL}
             feetCenterOffset={SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE} feetHalf={PH / 2} renk="#1c1512" komur={komur} tepki={BEDEN_ON ? tepki : undefined} />
@@ -6499,7 +6517,7 @@ export default function Game() {
       {/* Game Over — KARTPOSTAL (2026-11-16) */}
       {/* EDITOR-DUZELTME: düşüş geri bildirimi (yalnız yazı; kart bundan sonra gelir) */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && (mafya
-        ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={MAFYA_KUTU} oran={1 / MAFYA_KUTU_ORAN} boy={84} silinir />
+        ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={MAFYA_BANKNOT_1} oran={1 / MAFYA_BANKNOT_1_ORAN} boy={110} silinir />
         : cadi
         ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={CADI_SUPURGE} oran={1 / CADI_SUPURGE_ORAN} boy={110} />
         : korsan
