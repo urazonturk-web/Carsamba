@@ -126,8 +126,14 @@ export function playSfx(name: SfxName) {
   playSfxIc(name);
   perfIz(`ses-${name}`, performance.now() - t);
 }
+let kanca: ((n: SfxName) => boolean) | null = null;
+/** Ses deneme modu (sesDeneme.ts) için: true dönerse oyunun kendi sesi çalmaz. */
+export function setSfxKanca(k: typeof kanca) {
+  kanca = k;
+}
 function playSfxIc(name: SfxName) {
   if (muted) return;
+  if (kanca?.(name)) return;
   const list = players?.[name];
   if (!list || list.length === 0) return;
   const i = (turn[name] ?? 0) % list.length;

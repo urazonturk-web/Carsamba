@@ -1,0 +1,32 @@
+// Ses deneme paneli: yalnız SES_DENEME paketinde görünür (bkz. sesDeneme.ts).
+import { useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import { YUVALAR, secim } from "./sesDeneme";
+
+const IPUCU = { tam: "tam isabet yap", inis: "bir çatıya in", cama: "Korsan'la düş", dusus: "düş" } as const;
+
+export function SesDenemePanel({ bottom }: { bottom: number }) {
+  const [, yenile] = useState(0);
+  const y = YUVALAR[secim.yuva];
+  const n = y.adaylar.length;
+  const degis = (f: () => void) => { f(); yenile((k) => k + 1); };
+  const Btn = ({ t, on }: { t: string; on: () => void }) => (
+    <Pressable onPress={() => degis(on)} hitSlop={6} style={{ paddingHorizontal: 12, paddingVertical: 6, backgroundColor: "#ffffff22", borderRadius: 8 }}>
+      <Text style={{ color: "#fff", fontSize: 16, fontWeight: "700" }}>{t}</Text>
+    </Pressable>
+  );
+  return (
+    <View style={{ position: "absolute", bottom, left: 8, right: 8, zIndex: 999, backgroundColor: "#000000b8", borderRadius: 12, padding: 8, gap: 6 }} testID="ses-deneme">
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+        <Btn t="◀" on={() => { secim.yuva = (secim.yuva + YUVALAR.length - 1) % YUVALAR.length; secim.aday = 1; }} />
+        <Text style={{ color: "#fff", fontSize: 15, fontWeight: "700" }}>{secim.yuva + 1}. {y.ad}</Text>
+        <Btn t="▶" on={() => { secim.yuva = (secim.yuva + 1) % YUVALAR.length; secim.aday = 1; }} />
+      </View>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+        <Btn t="◀" on={() => { secim.aday = (secim.aday + n) % (n + 1); }} />
+        <Text style={{ color: "#ffd54a", fontSize: 15, fontWeight: "700" }}>{secim.aday === 0 ? "Şimdiki ses" : `Aday ${secim.aday}/${n}`} · {IPUCU[y.tur]}</Text>
+        <Btn t="▶" on={() => { secim.aday = (secim.aday + 1) % (n + 1); }} />
+      </View>
+    </View>
+  );
+}

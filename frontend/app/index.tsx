@@ -136,6 +136,8 @@ import { KORSAN_HARITA, KORSAN_HARITA_ORAN, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, 
 import { DiskoIsik } from "../src/game/DiskoIsik";
 import { DISKO_TOP_1, DISKO_TOP_1_ORAN, DISKO_TOP_2, DISKO_GOZLUK, DISKO_GOZLUK_ORAN, DISKO_ETIKET } from "../src/game/disko-pozlar";
 import { KarakterKart } from "../src/game/KarakterKart";
+import { SES_DENEME, sesDenemeBaslat } from "../src/game/sesDeneme";
+import { SesDenemePanel } from "../src/game/SesDenemePanel";
 import { MafyaAdamlar, MAFYA_ON_YUKLE } from "../src/game/MafyaAdamlar";
 import { MAFYA_KUTU, MAFYA_KUTU_ORAN, MAFYA_ETIKET } from "../src/game/mafya-pozlar";
 
@@ -3000,6 +3002,7 @@ export default function Game() {
 
   useEffect(() => {
     initSfx();
+    sesDenemeBaslat();
   }, []);
 
   const pushDebug = useCallback((d: typeof debug) => setDebug(d), []);
@@ -7009,6 +7012,7 @@ export default function Game() {
           </View>
         </View>
       )}
+      {SES_DENEME && <SesDenemePanel bottom={insets.bottom + 8} />}
       {KARAKTER_ON && karakterOpen && <KarakterKart styles={styles} secili={karakter} sahip={karakterSahip} onSec={setKarakter} onSahip={setKarakterSahip} onClose={() => setKarakterOpen(false)} />}
       {CAY_ON && cayOpen && <CayKart styles={styles} owned={cayOwned} onOwned={setCayOwned} onClose={() => setCayOpen(false)} />}
       {MAHALLE_ON && catBook && (

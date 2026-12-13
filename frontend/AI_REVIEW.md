@@ -4522,3 +4522,11 @@ Bir sonraki TestFlight derlemesine girer; ek kullanıcı kararı yok.
 - `app/index.tsx`: oyun sonunda geçilen arkadaşın adı söze verilir; mevcut kart balonu (`game-over-line`) kullanıldı.
 - Kanıt: `node scripts/test/oyunsonu-sozu.test.mjs` → "22 iğne, 6 rekor, 4 arkadaş; 500 seçimde 11 içinde tekrar yok"; `tsc` hatasız; simülatör Release (IGNE=1, BULUT_OTO=1) `ai_review_evidence/OYUNSONU-IGNE-2026-12-11/sim-igne-1.jpg`.
 - Görülmeyen: rekor ve arkadaş sözü simülatörde (pilot ikinci turda 80+ kule düşmedi, sonra simülatörü başka oturum aldı); yalnız testle doğrulandı.
+
+## SES-DENEME-SIM — 2026-12-13
+TASK: Kullanıcı: "oyunda sesleri duymak lazım. bir similatör hazırla ve bütün sesleri similatör üzerinde oyunda göster".
+- **Dosya:** `src/game/sesDeneme.ts` (yuvalar + oynatma kancası), `src/game/SesDenemePanel.tsx` (altta yuva/aday paneli), `src/game/sfx.ts` (`setSfxKanca`: kanca true dönerse oyunun kendi sesi çalmaz), `app/index.tsx` (initSfx sonrası `sesDenemeBaslat`, panel). Sesler `assets/sounds/deneme/` (68 mp3, 1,6 MB), üretici `ai_review_evidence/KARAKTER-SES-2026-12-12/oyun-deneme/hazirla.sh`.
+- **Yuvalar:** 1 tam isabet (5 aday, her biri oyundaki A3 tarifiyle 8 basamak + tık) | 2-4 iniş (altın, gemi, kanca) `land` yerine | 5 ve 8 düşüş (dürbün, zincir) `fall`/`record` ile birlikte 250 ms sonra | 6-7 cama çarpma (rom, çan) `terlik` yerine. Aday 0 = şimdiki ses.
+- **Açma:** yalnız `EXPO_PUBLIC_SES_DENEME=1` ile derlenen pakette. Release sim derlemesi: `EXPO_PUBLIC_MAFYA_ACIK=1 EXPO_PUBLIC_SES_DENEME=1 xcodebuild ... -derivedDataPath ~/Library/Developer/Xcode/DerivedData/carsamba-sim`.
+- **Test (iPhone 17 sim):** panel görünür, yuva/aday değişir; Korsan seçildi; altın yuvasında inişte ve rom yuvasında harita cama yapıştığında mp3 AudioQueue açıldığı uygulama kaydında görüldü (oyunun kendi sesleri WAV). Tam isabet yuvası oyunda tetiklenmedi (tam isabet yapılamadı); aynı kanca yolu. tsc: yalnız eski theme.ts hataları.
+- **Risk:** deneme mp3'leri her pakete girer (Metro statik require); seçim bitince sesDeneme.ts, panel ve assets/sounds/deneme silinmeli. Karakter kartı açıkken panel "Kapat" düğmesinin altını örter (üst kısmı basılabiliyor).
