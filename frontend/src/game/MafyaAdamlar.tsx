@@ -1,18 +1,19 @@
 // MAFYA BABASI düşüş sahnesi (2026-12-11, SENTEZ KARAKTER-SATIS 4. tur): keman kutusu camı çatlatınca iki takım
-// elbiseli adam aşağıdan girer, biri bezle camı siler, öteki "Biz bir şey görmedik." der; bitiş kartı açılırken çıkarlar.
+// elbiseli adam aşağıdan girer, biri camdaki parayı toplar (önce bezle silerdi), öteki "Biz bir şey görmedik." der; bitiş kartı açılırken çıkarlar.
 // Yalnız ekran katmanı (TerlikFirlat ile aynı zIndex); fizik/kamera/puan değişmez. Çatlak izi (TerlikCatlakIz) çizilmez: cam silindi.
 import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { Image } from "expo-image";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSequence, withTiming } from "react-native-reanimated";
 import { TERLIK_KART_MS, TERLIK_UCUS_MS } from "./TerlikFirlat";
-import { MAFYA_ADAM_BEKLE, MAFYA_ADAM_BEKLE_ORAN, MAFYA_ADAM_SIL, MAFYA_ADAM_SIL_ORAN, MAFYA_ADAM_SIL2_ORAN } from "./mafya-pozlar";
+// MAFYA-TOPLA (2026-12-13, kullanıcı: "Evet, para toplama görselini üret"): adamlar camı silmez, camdaki parayı toplar.
+import { MAFYA_ADAM_SAY, MAFYA_ADAM_SAY_EN, MAFYA_ADAM_TOPLA, MAFYA_ADAM_TOPLA_EN, MAFYA_TOPLA_UST } from "./mafya-topla";
 import { MAFYA_REPLIK } from "./karakter";
 
 const GIRIS = TERLIK_UCUS_MS + 150; // çarpmadan hemen sonra
 const SIL_BAS = GIRIS + 220;
 const CIKIS = TERLIK_KART_MS; // kart açılırken
-const SIL_KARE_MS = 170;
+const SIL_KARE_MS = 340; // kopar / cebe sok
 
 export function MafyaAdamlar({ W, H }: { W: number; H: number }) {
   const gir = useSharedValue(0); // 0 aşağıda, 1 yerinde
@@ -32,8 +33,11 @@ export function MafyaAdamlar({ W, H }: { W: number; H: number }) {
   }, [gir, balon]);
 
   const boy = H * 0.58;
-  const silW = boy / (kare ? MAFYA_ADAM_SIL2_ORAN : MAFYA_ADAM_SIL_ORAN);
-  const bekW = boy / MAFYA_ADAM_BEKLE_ORAN;
+  const kH = boy * MAFYA_TOPLA_UST; // kare gövdeden biraz uzun (kalkan el); ayaklar altta
+  const silW = boy * MAFYA_ADAM_TOPLA_EN[kare];
+  const bekW = boy * MAFYA_ADAM_SAY_EN;
+  const govdeX = W * 0.5 + boy * 0.225; // 1. karede kalkan eldeki banknot ekran ortasına (çatlağa) gelir
+  const govdeOran = [0.62, 0.53][kare]; // karede gövde ortasının yeri (sayfadan ölçüldü)
   const top = H * 0.36; // bez çatlak merkezine (ekranın %39'u) gelsin; ayaklar ekranın altında kalır
   const girStil = useAnimatedStyle(() => ({ transform: [{ translateY: (1 - gir.value) * (H - top + 20) }] }));
   const balonStil = useAnimatedStyle(() => ({ opacity: balon.value, transform: [{ scale: 0.7 + 0.3 * balon.value }] }));
@@ -42,8 +46,8 @@ export function MafyaAdamlar({ W, H }: { W: number; H: number }) {
     <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, width: W, height: H, zIndex: 96 }}>
       <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, girStil]}>
         {/* Silen adam camın ortasında (bezi kırılma merkezine doğru), bekleyen solda */}
-        <Image source={MAFYA_ADAM_SIL[kare]} style={{ position: "absolute", left: W * 0.5 - silW * (kare ? 0.25 : 0.35), top, width: silW, height: boy }} contentFit="contain" transition={0} cachePolicy="memory-disk" />
-        <Image source={MAFYA_ADAM_BEKLE} style={{ position: "absolute", left: W * 0.08, top, width: bekW, height: boy }} contentFit="contain" transition={0} cachePolicy="memory-disk" />
+        <Image source={MAFYA_ADAM_TOPLA[kare]} style={{ position: "absolute", left: govdeX - silW * govdeOran, top: top + boy - kH, width: silW, height: kH }} contentFit="contain" transition={0} cachePolicy="memory-disk" />
+        <Image source={MAFYA_ADAM_SAY} style={{ position: "absolute", left: W * 0.08, top: top + boy - kH, width: bekW, height: kH }} contentFit="contain" transition={0} cachePolicy="memory-disk" />
         <Animated.View style={[{ position: "absolute", left: W * 0.04, top: top - 58, maxWidth: W * 0.6, backgroundColor: "#fffdf6", borderRadius: 14, borderWidth: 2, borderColor: "#2b2320", paddingHorizontal: 12, paddingVertical: 8 }, balonStil]}>
           <Text style={{ fontSize: 17, fontWeight: "800", color: "#2b2320" }}>{MAFYA_REPLIK}</Text>
         </Animated.View>
@@ -52,4 +56,4 @@ export function MafyaAdamlar({ W, H }: { W: number; H: number }) {
   );
 }
 
-export const MAFYA_ON_YUKLE = [...MAFYA_ADAM_SIL, MAFYA_ADAM_BEKLE];
+export const MAFYA_ON_YUKLE = [...MAFYA_ADAM_TOPLA, MAFYA_ADAM_SAY];

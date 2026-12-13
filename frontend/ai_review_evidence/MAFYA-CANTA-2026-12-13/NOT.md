@@ -17,6 +17,6 @@ Onay: Kelepçeli çanta "Evet, ilerle" (Oyun yöneticisi aktardı), görseller "
 - dusus-yakin.jpg: düşüşte camda banknot, adamlar siliyor.
 
 ## Açık
-- Senaryoda "adamlar parayı toplar" deniyordu; şimdilik mevcut silme karesi kullanıldı (yeni çizim gerekir, ayrı onay).
+- "Adamlar parayı toplar": MAFYA-TOPLA-2026-12-13 ile yapıldı.
 - Siren sesi ses çalışmasına kaldı.
 - Kıvılcım: şarj 4–9. karelerde keman kutusu biraz değişik çizilmiş.

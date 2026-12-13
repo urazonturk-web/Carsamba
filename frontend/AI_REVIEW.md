@@ -4574,4 +4574,5 @@ Kanıt: ai_review_evidence/MAFYA-CANTA-2026-12-13/ (NOT.md, sim-kayit-1/2.mp4, a
 - Çanta Mafya'nın kendi karelerine çizildi (kazan hatası tekrarlanmasın: nesne karaktere bağlı).
 - Sim: şarj halkası görünür ve ≤3 Hz; aşırı basışta 32 banknot arkaya dökülüyor, "Mallar gitti!", inişte çanta geri. tsc temiz (eski theme.ts hataları hariç).
 - Açık: "adamlar parayı toplar" çizimi yok, silme karesi kullanılıyor.
+- MAFYA-TOPLA (2026-12-13): düşüş sahnesinde adamlar camı silmez, parayı toplar (Kıvılcım 1 görsel, kullanıcı "Evet, para toplama görselini üret"). Kanıt: ai_review_evidence/MAFYA-TOPLA-2026-12-13/ (sim-kayit-1.mp4, topla-yakin.jpg). Yukarıdaki "açık" madde kapandı.
 
