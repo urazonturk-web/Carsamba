@@ -2484,3 +2484,6 @@ TESLIM_HAZIR: PAZARLAMA-2026-12-12 — pazarlama + oyun içi satış raporu (rep
 TESLIM_HAZIR: PUAN-ISTE-2026-12-12 — App Store puan penceresi: serbest modda yeni rekordan sonra (en az 8 oyun, 120 günde bir, oyun ortasında açılmaz); src/game/puanIste.ts, kanıt ai_review_evidence/PUAN-ISTE-2026-12-12/; iksir tanıtım yazısı düzeltildi; bekleyen karar yok.
 TESLIM_HAZIR: APPSTORE-DESTEK-SAYFASI-2026-12-12 — https://urazonturk-web.github.io/byzantion-destek/ yayında; menüde 'Destek ve gizlilik' bağlantısı. Bekleyen: App Store Connect URL alanları.
 TESLIM_HAZIR: OYUNSONU-IGNE-UYGULAMA-2026-12-12 — oyun sonu iğne/rekor/arkadaş sözleri, tekrarsız; normal sürümde açık (2026-12-13). Bekleyen: TestFlight derlemesi, yaş anketi.
+
+RED: CADI-KAZAN + DISKO-CEKET (2026-12-13) — Kullanıcı: "cadı kazanında olmayan kazanın durduğu yer çok saçma olmuş. kazanı kaldırıp başka senaryo yazalım. dansıçıda olmamış". Cadı ve Dansçı için yeni senaryo gerekiyor. Ders: eşlikçi/eşya karakterden kopuk duramaz.
+KARAR: KARAKTER-GAZ-YOK (2026-12-13) — Gaz bulutu ve pislenme yalnız Amca'da. Kullanıcı: "tamam aynı şekilde diğer karakterlirin görsellerini de düzenleyelim".

@@ -2169,6 +2169,7 @@ export default function Game() {
   const walkY = useSharedValue(0);
   const splat = useSharedValue(1); // 0..1 patlama animasyonu (1 = bitti)
   const papaganSV = useSharedValue(0); // 1 = Korsan: aşırı basışta pislenme yok, papağanın sesi kısılır
+  const ozelSV = useSharedValue(0); // 1 = Amca dışı karakter: gaz bulutu ve pislenme yok (2026-12-13, "aynı şekilde diğer karakterler")
   // KORSAN papağanı: her zıplayışta omuzdan kalkıp yanında uçar, inişte omza konar, düşüşte uçup gider.
   // yalnizSV 1 = Korsan'ın uçuş kareleri papağansız; pgTakip 1 = papağan Korsan'ı izliyor (kare döngüsü), pgAz kalkış/konuş payı.
   const yalnizSV = useSharedValue(0), pgTakip = useSharedValue(0), pgAz = useSharedValue(0);
@@ -2769,9 +2770,10 @@ export default function Game() {
     } else {
       runStatsRef.current.exploded = true;
       sonPatladiRef.current = true;
-      const papagan = KARAKTER_ON && karakterRef.current === "korsan";
-      setLandingLabel(papagan ? "Sesi kısıldı!" : SPLAT_ON ? "PATLADI!" : "Dayanamadı!");
-      setLandingSub(papagan ? "🦜" : SPLAT_ON ? "💩" : "💨");
+      const kr = KARAKTER_ON ? karakterRef.current : "amca";
+      // Amca dışı karakterlerde pislenme/gaz yok; kendi karşılıkları kullanıcı seçimini bekliyor (şimdilik düz yazı).
+      setLandingLabel(kr === "korsan" ? "Sesi kısıldı!" : kr !== "amca" ? "Dayanamadı!" : SPLAT_ON ? "PATLADI!" : "Dayanamadı!");
+      setLandingSub(kr === "korsan" ? "🦜" : kr !== "amca" ? "" : SPLAT_ON ? "💩" : "💨");
       if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
     }
     setPerfectVisible(true);
@@ -2921,7 +2923,7 @@ export default function Game() {
         // Sonraki kule listede yoksa ama daha ilerideki kuleler varsa, kamera onu geride bırakıp silmiştir: uzun atış.
         const ilerisiVar = platforms.value.some((q: any) => q.id > lt + 1);
         const tur = sonPatladiRef.current ? "patladi" : nx ? (x < nx.x + nx.width / 2 ? "kisa" : "uzun") : ilerisiVar ? "uzun" : null;
-        const t = tur === "patladi" && KARAKTER_ON && karakterRef.current === "korsan" ? IPUCU_KISA.patladi : tur ? IPUCU_METIN[tur][ipucuSayRef.current % IPUCU_METIN[tur].length] : null;
+        const t = tur === "patladi" && KARAKTER_ON && karakterRef.current !== "amca" ? IPUCU_KISA.patladi : tur ? IPUCU_METIN[tur][ipucuSayRef.current % IPUCU_METIN[tur].length] : null;
         setIpucu(t);
         if (t) { ipucuSayRef.current += 1; storage.setItem(IPUCU_KEY, ipucuSayRef.current); }
       } else if (IPUCU_ON && !challengeRef.current) {
@@ -3948,7 +3950,7 @@ export default function Game() {
         pgX.value = px.value + PAPAGAN_OMUZ_DX;
         pgY.value = py.value + PH / 2 - PAPAGAN_OMUZ_Y;
       }
-      if (SPLAT_ON && mode === 2 && papaganSV.value === 0) {
+      if (SPLAT_ON && mode === 2 && ozelSV.value === 0) {
         splatX.value = px.value + FART_FEET_DX;
         splatY.value = py.value + PH / 2 - FART_CHAR_H * 0.35;
         splat.value = 0;
@@ -4020,7 +4022,7 @@ export default function Game() {
   // Korsan: zıplama gazının sesi papağan (sfx.ts setGazPapagan).
   const karakterRef = useRef(karakter);
   karakterRef.current = karakter;
-  useEffect(() => { const k = KARAKTER_ON && karakter === "korsan"; setGazPapagan(k); papaganSV.value = k ? 1 : 0; }, [karakter]);
+  useEffect(() => { const k = KARAKTER_ON && karakter === "korsan"; setGazPapagan(k); papaganSV.value = k ? 1 : 0; ozelSV.value = KARAKTER_ON && karakter !== "amca" ? 1 : 0; }, [karakter]);
   // SES DENEME otomatik oyun (yalnız EXPO_PUBLIC_SES_DENEME paketi): kullanıcı paneli değiştirirken oyun kendi oynar.
   // Kulenin ortasına zıplar (tam isabet merdiveni duyulsun), her 6. zıplayışta bilerek ıskalar (cama çarpma/düşüş),
   // düşünce 3,5 sn sonra yeniden başlar. Menü ve karakter kartı açıkken beklemede.
@@ -4522,7 +4524,7 @@ export default function Game() {
         }
         if (umbArmed.value === 1) umbFlip.value = Math.max(0, Math.min(1, (fall - 0.45) / 0.9));
       }
-      if (FART_TRIAL && fartOn.value === 1 && papaganSV.value === 0) { // Korsan'da gaz yok, papağan bağırır
+      if (FART_TRIAL && fartOn.value === 1 && ozelSV.value === 0) { // gaz bulutu yalnız Amca'da
         const now = frame.timestamp;
         if (fartLaunchAt.value < 0) fartLaunchAt.value = now;
         const gap = now - fartLaunchAt.value < 160 ? 55 : 105;

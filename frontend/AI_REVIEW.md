@@ -4562,3 +4562,8 @@ TASK: Kullanıcı: "papağan sesini beğendim ilk sesi ama osuruk sesi arkada za
 - Açık: aşırı basıştan sonra iniş (omza konma) simde görülmedi; "Sesi kısıldı!" yazısı büyüyünce yüzü örtüyor (Codex) — dokunulmadı.
 - Değişiklik (kullanıcı: "aşağıya düşerken papağan omzundan ayrılıp uçmaya devam etsin"): papağan aşırı basışta değil, düşüş başlayınca ayrılır ve 2,2 sn uçup söner; papağansız uçuş kareleri kaldırıldı. Sim: ai_review_evidence/KORSAN-YALNIZ-2026-12-13/dusus-an.jpg.
 - Değişiklik 2 (kullanıcı: "büyük papağan geçişini kaldır / korsan zıplarken de papağan da uçsun kulenin üstüne varınca omzuna konsun"): her zıplayışta papağan uçar, inişte omza konar; düşüşte uçup gider; büyük geçiş kaldırıldı. Sim: ai_review_evidence/KORSAN-YALNIZ-2026-12-13/ucus-an.jpg, dusus-an-3.jpg.
+
+## CADI-KAZAN / DISKO-CEKET (2026-12-13) — denendi, reddedildi
+- Kullanıcı: "cadı kazanında olmayan kazanın durduğu yer çok saçma olmuş. kazanı kaldırıp başka senaryo yazalım. dansıçıda olmamış".
+- 2 Kıvılcım görseli ("Evet, 2 görsel üret"), simde denendi; kod kaldırıldı. Kanıt: ai_review_evidence/CADI-KAZAN-2026-12-13/, ai_review_evidence/DISKO-CEKET-2026-12-13/.
+- Kalan: Amca dışı karakterlerde gaz bulutu ve pislenme kapalı (simde Cadı ve Dansçı turunda görüldü).
