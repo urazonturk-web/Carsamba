@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { YUVALAR, secim } from "./sesDeneme";
 
-const IPUCU = { tam: "tam isabet yap", inis: "bir çatıya in", cama: "Korsan'la düş", dusus: "düş" } as const;
+const IPUCU = { tam: "tam isabet yap", gaz: "zıpla", inis: "bir çatıya in", cama: "Korsan'la düş", dusus: "düş" } as const;
 
 export function SesDenemePanel({ bottom }: { bottom: number }) {
   const [, yenile] = useState(0);
@@ -22,6 +22,9 @@ export function SesDenemePanel({ bottom }: { bottom: number }) {
         <Text style={{ color: "#fff", fontSize: 15, fontWeight: "700" }}>{secim.yuva + 1}. {y.ad}</Text>
         <Btn t="▶" on={() => { secim.yuva = (secim.yuva + 1) % YUVALAR.length; secim.aday = 1; }} />
       </View>
+      <Pressable onPress={() => degis(() => { secim.oto = !secim.oto; })} style={{ alignSelf: "center" }}>
+        <Text style={{ color: secim.oto ? "#8fe08f" : "#ccc", fontSize: 13, fontWeight: "700" }}>{secim.oto ? "Otomatik oyun: açık (durdurmak için dokun)" : "Otomatik oyun: kapalı (başlatmak için dokun)"}</Text>
+      </Pressable>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <Btn t="◀" on={() => { secim.aday = (secim.aday + n) % (n + 1); }} />
         <Text style={{ color: "#ffd54a", fontSize: 15, fontWeight: "700" }}>{secim.aday === 0 ? "Şimdiki ses" : `Aday ${secim.aday}/${n}`} · {IPUCU[y.tur]}</Text>

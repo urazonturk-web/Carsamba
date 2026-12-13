@@ -14,7 +14,7 @@ for n in 1 2 3 4 5; do
     ffmpeg -v error -y -i /tmp/kisa.wav -i $TIK -filter_complex "[0]asetrate=$((44100))*$r,aresample=44100,atempo=1/$r,adelay=80[n];[1]volume=0.55,adelay=78[t];[n][t]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5,alimiter=limit=0.95" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/tam-a$n-$s.mp3
   done
 done
-i=0; for k in altin gemi kanca durbun rom can zincir; do
+i=0; for k in altin gemi kanca durbun rom can zincir papagan-kisa papagan-orta papagan-uzun; do
   for n in 1 2 3 4; do
     ffmpeg -v error -y -i $K/korsan/elevenlabs-2/$k-$n.wav -af "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,loudnorm=I=-16:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/korsan-$k-$n.mp3
   done
