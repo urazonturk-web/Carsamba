@@ -12,3 +12,11 @@ Davranış:
 
 Kanıt: sim-kayit.mp4 (45 sn, otomatik oyun), an.jpg (8–11 sn, 6 kare/sn), yakin-1.jpg (havada papağansız Korsan), yakin-2.jpg (papağan dönüyor), mozaik.jpg.
 Görülmedi: aşırı basıştan sonra kuleye inen bir zıplayış (kayıttaki aşırı basışlar ıskaladı); omuza konma anı.
+
+## Değişiklik (aynı gün) — papağan yalnız düşüşte ayrılır
+Kullanıcı: "korsan papağanla beraber zıplasın ama kuleye varamayıp aşağıya düşerken papağan omzundan ayrılıp uçmaya devam etsin korsanla beraber düşmesin".
+- Aşırı basışta papağan artık omuzda kalır (ses kısılır, yazı "Sesi kısıldı! 🦜").
+- Düşüş başladığı an (dusus 0→1, ayak tüm yüzeylerin altında) papağan omuzdan ayrılır; zamanlı animasyonla 2,2 sn ileri/yukarı uçar, son 0,4 sn söner. Oyun bitince kare döngüsü durduğu için kare döngüsü değil withTiming kullanıldı.
+- Düşüş kareleri zaten papağansız; papağansız uçuş kareleri gereksiz kaldı: korsan-yalniz-ucus-*.png ve korsan-yalniz.ts kaldırıldı, ChargePoses eski hâline döndü. Kıvılcım sayfası (korsan-ucus-yalniz.png) ve scripts/korsan-yalniz-kes.py burada duruyor; gerekirse betik yeniden keser.
+- Kanıt: sim-kayit-2.mp4, mozaik-2.jpg, dusus-an.jpg (19,8–22,8 sn: Korsan düşer, küçük papağan ayrılıp uçar, sonra düşüş sahnesinin büyük papağanı geçer).
+- Not: düşüş sahnesinin büyük papağanı (KorsanPapagan) duruyor; ayrılan papağanın kameranın önünden geçişi gibi okunuyor.

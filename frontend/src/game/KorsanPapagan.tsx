@@ -37,14 +37,14 @@ export function KorsanPapagan({ W, H }: { W: number; H: number }) {
   );
 }
 
-// KORSAN-YALNIZ (2026-12-13, kullanıcı: "papağan ... korsanı yalnız da bırakabilir"): aşırı basışta papağan
-// omuzdan geriye/yukarı kaçar, Korsan düşerken geri döner, inişte omza konar (index.tsx kare döngüsü x/y/t/yon'u yazar).
+// KORSAN-YALNIZ (2026-12-13, kullanıcı: "aşağıya düşerken papağan omzundan ayrılıp uçmaya devam etsin"):
+// Korsan ıskalayıp düşmeye başlayınca papağan omuzdan ayrılır, ileri/yukarı uçar (index.tsx kare döngüsü x/y/t/yon'u yazar).
 export function PapaganKacis({ x, y, t, faz, yon, boy }: {
   x: SharedValue<number>; y: SharedValue<number>; t: SharedValue<number>; faz: SharedValue<number>; yon: SharedValue<number>; boy: number;
 }) {
   const h1 = boy * KORSAN_PAPAGAN_1_ORAN, h2 = boy * KORSAN_PAPAGAN_2_ORAN;
   const kutu = useAnimatedStyle(() => ({
-    opacity: faz.value > 0 ? 1 : 0,
+    opacity: faz.value,
     transform: [{ translateX: x.value - boy / 2 }, { translateY: y.value - h1 / 2 }, { scaleX: yon.value }],
   }));
   const k1 = useAnimatedStyle(() => ({ opacity: Math.floor(t.value / KANAT_MS) % 2 === 0 ? 1 : 0 }));

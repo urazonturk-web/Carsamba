@@ -763,6 +763,7 @@ const FART_CHAR_H = CHARGE_POSES[0].h * SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHA
 // KORSAN-YALNIZ: papağanın omuz noktası, ayak tabanına göre (px'e göre x, tabandan yukarı y). Gözle; simde ayarlandı.
 const PAPAGAN_OMUZ_DX = SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE - FART_CHAR_H * 0.06;
 const PAPAGAN_OMUZ_Y = FART_CHAR_H * 0.66;
+const PAPAGAN_UCUS_MS = 2200;
 // EDITOR-DUZELTME-2: şarj çubuğu ölçüleri (dünya birimi; yalnız çizim).
 const SARJ_CUBUK_ON = false as boolean;
 const SARJ_W = 36;
@@ -2168,8 +2169,7 @@ export default function Game() {
   const walkY = useSharedValue(0);
   const splat = useSharedValue(1); // 0..1 patlama animasyonu (1 = bitti)
   const papaganSV = useSharedValue(0); // 1 = Korsan: aşırı basışta pislenme yok, papağanın sesi kısılır
-  // KORSAN-YALNIZ: aşırı basışta papağan uçar (yalnizSV 1 = papağansız uçuş kareleri); pg* uçan papağanın dünya konumu.
-  const yalnizSV = useSharedValue(0);
+  // KORSAN-YALNIZ: Korsan ıskalayıp düşerken papağan omzundan ayrılıp uçmaya devam eder; pg* uçan papağanın dünya konumu.
   const pgX = useSharedValue(0), pgY = useSharedValue(0), pgT = useSharedValue(0), pgFaz = useSharedValue(0), pgYon = useSharedValue(-1);
   const splatX = useSharedValue(0);
   const splatY = useSharedValue(0);
@@ -2381,7 +2381,7 @@ export default function Game() {
       headTilt.value = 0;
       headVelocity.value = 0;
       landPulse.value = 0;
-      yalnizSV.value = 0;
+      cancelAnimation(pgFaz);
       pgFaz.value = 0;
       if (SEMSIYE_ON) { cancelAnimation(umbOpen); cancelAnimation(umbFlip); umbOpen.value = 0; umbFlip.value = 0; umbArmed.value = 0; }
       baseY.value = first.topY;
@@ -3933,14 +3933,6 @@ export default function Game() {
         if (SFX_ON) runOnJS(playFart)(c, mode === 2);
       }
       overT.value = -1;
-      if (mode === 2 && papaganSV.value === 1) {
-        yalnizSV.value = 1;
-        pgFaz.value = 1;
-        pgT.value = 0;
-        pgYon.value = -1;
-        pgX.value = px.value + PAPAGAN_OMUZ_DX;
-        pgY.value = py.value + PH / 2 - PAPAGAN_OMUZ_Y;
-      }
       if (SPLAT_ON && mode === 2 && papaganSV.value === 0) {
         splatX.value = px.value + FART_FEET_DX;
         splatY.value = py.value + PH / 2 - FART_CHAR_H * 0.35;
@@ -4461,20 +4453,6 @@ export default function Game() {
     }
 
     if (puffAge.value < 1) puffAge.value = Math.min(1, puffAge.value + dt);
-    if (pgFaz.value > 0) {
-      pgT.value += dt * 1000;
-      if (dusus.value > 0) pgFaz.value = 0; // düşüş sahnesinin kendi papağanı var
-      else if (pgFaz.value === 1) {
-        // kaçış: geriye ve yukarı; tepeden sonra (vy > 0) dönüşe geçer
-        pgX.value -= W * 0.35 * dt;
-        pgY.value -= H * 0.4 * dt;
-        if (pgT.value > 450 && vy.value > 0) { pgFaz.value = 2; pgYon.value = 1; }
-      } else {
-        const a = Math.min(1, 9 * dt);
-        pgX.value += (px.value + PAPAGAN_OMUZ_DX - pgX.value) * a;
-        pgY.value += (py.value + PH / 2 - PAPAGAN_OMUZ_Y - pgY.value) * a;
-      }
-    }
     if (phase.value === PHASE.CHARGING && charge.value >= 1 && jacketPopped.value === 0) {
       jacketPopped.value = 1;
       puffAge.value = 0;
@@ -4685,7 +4663,6 @@ export default function Game() {
             inisCok.value = withDelay(INIS_TUT, withTiming(0, { duration: INIS_SURE, easing: Easing.out(Easing.quad) }));
             telafi.value = 0;
           }
-          if (yalnizSV.value === 1) { yalnizSV.value = 0; pgFaz.value = 0; } // papağan omza döndü
           landPulse.value = withSequence(
             withTiming(HAREKET_ON ? sert * 0.6 : sert, { duration: HAREKET_ON ? 45 : 35 }),
             withTiming(-0.2 * sert, { duration: HAREKET_ON ? 85 : 75 }),
@@ -4775,6 +4752,21 @@ export default function Game() {
           const ll = KURUKAFA_ON && effectLeft.value > 0 ? scaledPlatforms(el, effectK.value) : el;
           if (dususKesin(vy.value, py.value + PH / 2, ll)) {
             dusus.value = 1; dususAt.value = frame.timestamp;
+            // Kullanıcı (2026-12-13): "aşağıya düşerken papağan omzundan ayrılıp uçmaya devam etsin, korsanla beraber düşmesin".
+            // Düşüş kareleri papağansız; papağan omuz noktasından ayrılır.
+            // Zamanlı animasyon: oyun bitince kare döngüsü durur, papağan yine uçmaya devam eder.
+            if (papaganSV.value === 1) {
+              const x0 = px.value + PAPAGAN_OMUZ_DX, y0 = py.value + PH / 2 - PAPAGAN_OMUZ_Y;
+              pgYon.value = 1;
+              pgX.value = x0;
+              pgY.value = y0;
+              pgT.value = 0;
+              pgX.value = withTiming(x0 + W * 2.4, { duration: PAPAGAN_UCUS_MS, easing: Easing.in(Easing.quad) });
+              pgY.value = withTiming(y0 - H * 0.6, { duration: PAPAGAN_UCUS_MS, easing: Easing.out(Easing.quad) });
+              pgT.value = withTiming(PAPAGAN_UCUS_MS, { duration: PAPAGAN_UCUS_MS, easing: Easing.linear });
+              pgFaz.value = 1;
+              pgFaz.value = withDelay(PAPAGAN_UCUS_MS - 400, withTiming(0, { duration: 400 })); // ani kaybolmasın, sönsün
+            }
             // TUTTUM!: hakkı olan uyanık kedi amcayı, düştüğü yerin hemen GERİSİNDEKİ ekranda görünen kuleye çeker
             // (Şıp ile aynı yerleştirme; fizik/kamera/iniş değişmez). Video 16-53: zıplanan kuleye geri koymak uzun
             // ıskada kamera ileri kaydığı için amcayı ekran dışına atıyordu (kamera geri gitmez). Deniz bölümünde önce Şıp.
@@ -6034,7 +6026,6 @@ export default function Game() {
           dalisKay={HAREKET_ON && BEDEN_ON ? dalisKay : undefined}
           dusus={DUSUS_ON ? dusus : undefined}
           komur={BULUT_ON && !ozel ? komur : undefined}
-          yalniz={ozel && karakter === "korsan" ? yalnizSV : undefined}
           phase={phase}
           onLoadStart={() => markArtStarted("character")}
           onLoad={() => { poseLoads.current += 1; if (poseLoads.current >= CHARGE_POSES.length) markArtLoaded("character"); }}

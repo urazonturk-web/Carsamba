@@ -4560,3 +4560,4 @@ TASK: Kullanıcı: "papağan sesini beğendim ilk sesi ama osuruk sesi arkada za
 - Kullanıcı onayı "Evet, üret" → 1 Kıvılcım üretimi: papağansız uçuş sayfası (ai_review_evidence/KORSAN-YALNIZ-2026-12-13/NOT.md).
 - Aşırı basışta papağan omuzdan kaçar, Korsan havada papağansız, papağan inişe doğru döner. Sim: yakin-1/2, an.jpg. tsc temiz (eski theme.ts hariç).
 - Açık: aşırı basıştan sonra iniş (omza konma) simde görülmedi; "Sesi kısıldı!" yazısı büyüyünce yüzü örtüyor (Codex) — dokunulmadı.
+- Değişiklik (kullanıcı: "aşağıya düşerken papağan omzundan ayrılıp uçmaya devam etsin"): papağan aşırı basışta değil, düşüş başlayınca ayrılır ve 2,2 sn uçup söner; papağansız uçuş kareleri kaldırıldı. Sim: ai_review_evidence/KORSAN-YALNIZ-2026-12-13/dusus-an.jpg.
