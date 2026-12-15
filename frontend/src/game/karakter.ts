@@ -19,7 +19,7 @@ export const MAFYA_TEST_ACIK = process.env.EXPO_PUBLIC_MAFYA_ACIK === "1";
 
 export const KARAKTERLER: readonly { id: Karakter; ad: string; aciklama: string; gorsel: number; urun?: string }[] = [
   { id: "amca", ad: "Amca", aciklama: "Bildiğin Amca. Eşofman, bıyık, gaz.", gorsel: require("@/assets/characters/charge-000-r12.png") },
-  { id: "mafya", ad: "Mafya Babası", aciklama: "Çantası bileğine kelepçeli. Düşerse paralar cama yapışır, adamları siler.", gorsel: require("@/assets/characters/mafya/mafya-sarj-0.png"), urun: MAFYA_URUN },
+  { id: "mafya", ad: "Mafya Babası", aciklama: "Çantası bileğine kelepçeli. Düşerse paralar cama yapışır, adamları gelip toplar.", gorsel: require("@/assets/characters/mafya/mafya-sarj-0.png"), urun: MAFYA_URUN },
   { id: "cadi", ad: "Süpürgeli Cadı", aciklama: "Basılı tutunca çalısı döner. Fazla basarsan yanar.", gorsel: require("@/assets/characters/cadi/cadi-liste.png"), urun: CADI_URUN },
   { id: "korsan", ad: "Korsan", aciklama: "Düşerse hazine haritası cama yapışır. X tam düştüğü yerde.", gorsel: require("@/assets/characters/korsan/korsan-sarj-0.png"), urun: KORSAN_URUN },
   { id: "disko", ad: "Diskodan Çıkamayan Dansçı", aciklama: "Pistten bir kare söküp ayakkabısına takmış. Fazla basarsan iki ayağı yapışır.", gorsel: require("@/assets/characters/disko/disko-sarj-0.png"), urun: DISKO_URUN },
