@@ -4607,3 +4607,6 @@ NEXT: Kullanıcı onayıyla App Store Connect girişleri (metin, yaş anketi, Sm
 
 ## DISKO-PIST KALDIRILDI (2026-12-15)
 - Kullanıcı kareyi saçma buldu; Dansçı pist öncesi hâline döndü, sim kontrolü kaldirildi-sim.jpg. Yeni senaryo turu: DISKO-TUR3-2026-12-15.
+
+## DISKO-PERUK (2026-12-15)
+- Kel kareler eski karelere örtüşme taramasıyla hizalandı (hizalama.jpg); şarjda afro kabarması, aşırı basışta uçan peruk, düşüşte camda peruk simde görüldü. Kanıt: DISKO-TUR3-2026-12-15/.
