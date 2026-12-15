@@ -4610,3 +4610,11 @@ NEXT: Kullanıcı onayıyla App Store Connect girişleri (metin, yaş anketi, Sm
 
 ## DISKO-PERUK (2026-12-15)
 - Kel kareler eski karelere örtüşme taramasıyla hizalandı (hizalama.jpg); şarjda afro kabarması, aşırı basışta uçan peruk, düşüşte camda peruk simde görüldü. Kanıt: DISKO-TUR3-2026-12-15/.
+
+## KARAKTER-SES-PAKET (2026-12-15) — Mafya, Cadı, Dansçı ses adayları; osuruk yalnız Amca'da
+TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osuruk sadece amcaya özgü bir ses bunu diğer karakterlerde kullanmayalım".
+- **Kod:** `src/game/sfx.ts` `setGazKarakter` (eski `setGazPapagan` yerine): osuruk yalnız Amca'da, Korsan papağan; Mafya/Cadı/Dansçı oyunda sessiz zıplar, yalnız ses deneme kancasına `<karakter>_s|m|l|a` adı gider. `app/index.tsx`: karakter değişince `setGazKarakter`; bulutlu çatıdaki yıldırım "pıt"ı Amca dışında karakterin kısa zıplama sesi. `sesDeneme.ts` / `SesDenemePanel.tsx`: 6 yeni yuva başta (her karakter için zıplama + aşırı basış, 4 aday).
+- **Üretim:** ElevenLabs Starter (Chrome, kullanıcının hesabı), 6 istem x 4 aday = 24 WAV, ~410 kredi (38.057 → ~37.650). İstemler `ai_review_evidence/KARAKTER-SES-2026-12-12/paket/ISTEMLER.md`; ham WAV'lar `paket/elevenlabs/` (git dışı). `paket/hazirla.sh` zıplama adayından kısa/orta/uzun (0,35/0,7/1,4 sn, -20/-18/-16 LUFS), aşırı basışı en çok 2,5 sn kesip `assets/sounds/deneme/` altına mp3 yazar (48 dosya, +0,8 MB). Dinleme sayfası `paket/DINLE/index.html`.
+- **Test:** `tsc` yalnız eski theme.ts hataları. Release sim (MAFYA_ACIK=1, SES_DENEME=1), iPhone 17: panelde "1. Mafya: kelepçe zinciri (zıplama)" ... görünüyor; Dansçı seçiliyken yuva 5 + otomatik oyunda 9 zıplayış, uygulama kaydında deneme mp3 AudioQueue açıldı (oyunun kendi sesleri WAV). `paket/sim-disko-oyun.png`.
+- **Görülmeyen:** Mafya ve Cadı yuvaları simde ayrıca denenmedi (aynı kanca yolu); ses kulakla doğrulanmadı.
+- **Risk:** Seçim yapılana kadar normal pakette (TestFlight) Mafya/Cadı/Dansçı sessiz zıplar. Seçilen adaylar `assets/sounds/karakter/` altına alınıp `playFart`'a bağlanınca deneme dosyaları silinmeli.

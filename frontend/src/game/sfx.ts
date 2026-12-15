@@ -132,7 +132,7 @@ export function playSfx(name: SfxName) {
   playSfxIc(name);
   perfIz(`ses-${name}`, performance.now() - t);
 }
-let kanca: ((n: SfxName) => boolean) | null = null;
+let kanca: ((n: string) => boolean) | null = null;
 /** Ses deneme modu (sesDeneme.ts) için: true dönerse oyunun kendi sesi çalmaz. */
 export function setSfxKanca(k: typeof kanca) {
   kanca = k;
@@ -168,13 +168,16 @@ export function stopSfx(name: SfxName) {
 // GAZ trial: size follows the released charge (short tap = small "pıt", full
 // charge = the long one); never the same variant twice in a row.
 let lastFart: SfxName | null = null;
-// Korsan seçiliyken gaz yerine papağan bağırır (osuruk hiç çalmaz); boy şarjla büyür.
-let gazPapagan = false;
-export function setGazPapagan(v: boolean) {
-  gazPapagan = v;
+// Zıplama sesi karaktere göre: osuruk yalnız Amca'da (2026-12-15 kullanıcı: "osuruk sadece amcaya özgü").
+// Korsan'da papağan; paketi henüz olmayan karakter sessiz zıplar.
+let gazKarakter = "amca";
+export function setGazKarakter(k: string) {
+  gazKarakter = k;
 }
 export function playFart(charge: number, asiri = false) {
-  if (gazPapagan) return playSfx(asiri ? "papagan_k" : charge < 0.35 ? "papagan_s" : charge < 0.85 ? "papagan_m" : "papagan_l");
+  if (gazKarakter === "korsan") return playSfx(asiri ? "papagan_k" : charge < 0.35 ? "papagan_s" : charge < 0.85 ? "papagan_m" : "papagan_l");
+  // Paketi henüz olmayan karakter: yalnız ses deneme kancasına "<karakter>_s|m|l|a" adı gider, oyunda sessiz.
+  if (gazKarakter !== "amca") return void (!muted && kanca?.(`${gazKarakter}_${asiri ? "a" : charge < 0.35 ? "s" : charge < 0.85 ? "m" : "l"}`));
   const group: SfxName[] = charge < 0.35 ? ["fart_s1", "fart_s2"] : charge < 0.85 ? ["fart_m1", "fart_m2"] : ["fart_l1", "fart_l2"];
   const choices = group.filter((n) => n !== lastFart);
   const pick = choices[Math.floor(Math.random() * choices.length)] ?? group[0];

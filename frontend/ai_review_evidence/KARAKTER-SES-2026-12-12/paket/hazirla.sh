@@ -1,0 +1,15 @@
+#!/bin/zsh
+# Mafya/Cadı/Dansçı aday seslerini deneme paneli için assets/sounds/deneme altına hazırlar (2026-12-15).
+# Zıplama: tek adaydan kısa/orta/uzun (0,35 / 0,7 / 1,4 sn, sonu sönümlü); aşırı basış: en çok 2,5 sn.
+set -e
+K=${0:A:h}; O=$K/../../../assets/sounds/deneme; mkdir -p $O
+TR="silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse"
+for c in mafya cadi disko; do for n in 1 2 3 4; do
+  src=$K/elevenlabs/$c-zipla-$n.wav
+  for b in s:0.35:0.12:-20 m:0.7:0.2:-18 l:1.4:0.3:-16; do
+    parts=(${(s.:.)b}); st=$(python3 -c "print(${parts[2]}-${parts[3]})")
+    ffmpeg -v error -y -i $src -af "$TR,atrim=0:${parts[2]},afade=t=out:st=$st:d=${parts[3]},loudnorm=I=${parts[4]}:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/$c-zipla-$n-${parts[1]}.mp3
+  done
+  ffmpeg -v error -y -i $K/elevenlabs/$c-asiri-$n.wav -af "$TR,atrim=0:2.5,afade=t=out:st=2.2:d=0.3,loudnorm=I=-16:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/$c-asiri-$n.mp3
+done; done
+ls $O | wc -l

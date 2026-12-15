@@ -3,14 +3,20 @@
 // oyun o olayda (iniş, cama çarpma, düşüş, tam isabet) seçili adayı çalar. Aday 0 = oyundaki şimdiki ses.
 // shortcut: deneme mp3'leri (assets/sounds/deneme, ~1,6 MB) her pakete girer; kullanıcı seçince bu dosya ve klasör silinir.
 import { createAudioPlayer, type AudioPlayer } from "expo-audio";
-import { setSfxKanca, type SfxName } from "./sfx";
+import { setSfxKanca } from "./sfx";
 
 export const SES_DENEME = process.env.EXPO_PUBLIC_SES_DENEME === "1";
 
-type Tur = "tam" | "gaz" | "kisik" | "inis" | "cama" | "dusus";
-type Yuva = { ad: string; tur: Tur; adaylar: (number | number[])[] };
+type Tur = "tam" | "gaz" | "kisik" | "inis" | "cama" | "dusus" | "kzipla" | "kasiri";
+type Yuva = { ad: string; tur: Tur; adaylar: (number | number[])[]; k?: string };
 
 export const YUVALAR: Yuva[] = [
+  { ad: "Mafya: kelepçe zinciri (zıplama)", tur: "kzipla", k: "mafya", adaylar: [[require("@/assets/sounds/deneme/mafya-zipla-1-s.mp3"), require("@/assets/sounds/deneme/mafya-zipla-1-m.mp3"), require("@/assets/sounds/deneme/mafya-zipla-1-l.mp3")], [require("@/assets/sounds/deneme/mafya-zipla-2-s.mp3"), require("@/assets/sounds/deneme/mafya-zipla-2-m.mp3"), require("@/assets/sounds/deneme/mafya-zipla-2-l.mp3")], [require("@/assets/sounds/deneme/mafya-zipla-3-s.mp3"), require("@/assets/sounds/deneme/mafya-zipla-3-m.mp3"), require("@/assets/sounds/deneme/mafya-zipla-3-l.mp3")], [require("@/assets/sounds/deneme/mafya-zipla-4-s.mp3"), require("@/assets/sounds/deneme/mafya-zipla-4-m.mp3"), require("@/assets/sounds/deneme/mafya-zipla-4-l.mp3")]] },
+  { ad: "Mafya: çanta patlar (aşırı basış)", tur: "kasiri", k: "mafya", adaylar: [require("@/assets/sounds/deneme/mafya-asiri-1.mp3"), require("@/assets/sounds/deneme/mafya-asiri-2.mp3"), require("@/assets/sounds/deneme/mafya-asiri-3.mp3"), require("@/assets/sounds/deneme/mafya-asiri-4.mp3")] },
+  { ad: "Cadı: süpürge hışırtısı (zıplama)", tur: "kzipla", k: "cadi", adaylar: [[require("@/assets/sounds/deneme/cadi-zipla-1-s.mp3"), require("@/assets/sounds/deneme/cadi-zipla-1-m.mp3"), require("@/assets/sounds/deneme/cadi-zipla-1-l.mp3")], [require("@/assets/sounds/deneme/cadi-zipla-2-s.mp3"), require("@/assets/sounds/deneme/cadi-zipla-2-m.mp3"), require("@/assets/sounds/deneme/cadi-zipla-2-l.mp3")], [require("@/assets/sounds/deneme/cadi-zipla-3-s.mp3"), require("@/assets/sounds/deneme/cadi-zipla-3-m.mp3"), require("@/assets/sounds/deneme/cadi-zipla-3-l.mp3")], [require("@/assets/sounds/deneme/cadi-zipla-4-s.mp3"), require("@/assets/sounds/deneme/cadi-zipla-4-m.mp3"), require("@/assets/sounds/deneme/cadi-zipla-4-l.mp3")]] },
+  { ad: "Cadı: çalı tutuşur (aşırı basış)", tur: "kasiri", k: "cadi", adaylar: [require("@/assets/sounds/deneme/cadi-asiri-1.mp3"), require("@/assets/sounds/deneme/cadi-asiri-2.mp3"), require("@/assets/sounds/deneme/cadi-asiri-3.mp3"), require("@/assets/sounds/deneme/cadi-asiri-4.mp3")] },
+  { ad: "Dansçı: plak cızırtısı (zıplama)", tur: "kzipla", k: "disko", adaylar: [[require("@/assets/sounds/deneme/disko-zipla-1-s.mp3"), require("@/assets/sounds/deneme/disko-zipla-1-m.mp3"), require("@/assets/sounds/deneme/disko-zipla-1-l.mp3")], [require("@/assets/sounds/deneme/disko-zipla-2-s.mp3"), require("@/assets/sounds/deneme/disko-zipla-2-m.mp3"), require("@/assets/sounds/deneme/disko-zipla-2-l.mp3")], [require("@/assets/sounds/deneme/disko-zipla-3-s.mp3"), require("@/assets/sounds/deneme/disko-zipla-3-m.mp3"), require("@/assets/sounds/deneme/disko-zipla-3-l.mp3")], [require("@/assets/sounds/deneme/disko-zipla-4-s.mp3"), require("@/assets/sounds/deneme/disko-zipla-4-m.mp3"), require("@/assets/sounds/deneme/disko-zipla-4-l.mp3")]] },
+  { ad: "Dansçı: peruk uçar (aşırı basış)", tur: "kasiri", k: "disko", adaylar: [require("@/assets/sounds/deneme/disko-asiri-1.mp3"), require("@/assets/sounds/deneme/disko-asiri-2.mp3"), require("@/assets/sounds/deneme/disko-asiri-3.mp3"), require("@/assets/sounds/deneme/disko-asiri-4.mp3")] },
   { ad: "Tam isabet", tur: "tam", adaylar: [
       [require("@/assets/sounds/deneme/tam-a1-1.mp3"), require("@/assets/sounds/deneme/tam-a1-2.mp3"), require("@/assets/sounds/deneme/tam-a1-3.mp3"), require("@/assets/sounds/deneme/tam-a1-4.mp3"), require("@/assets/sounds/deneme/tam-a1-5.mp3"), require("@/assets/sounds/deneme/tam-a1-6.mp3"), require("@/assets/sounds/deneme/tam-a1-7.mp3"), require("@/assets/sounds/deneme/tam-a1-8.mp3")],
       [require("@/assets/sounds/deneme/tam-a2-1.mp3"), require("@/assets/sounds/deneme/tam-a2-2.mp3"), require("@/assets/sounds/deneme/tam-a2-3.mp3"), require("@/assets/sounds/deneme/tam-a2-4.mp3"), require("@/assets/sounds/deneme/tam-a2-5.mp3"), require("@/assets/sounds/deneme/tam-a2-6.mp3"), require("@/assets/sounds/deneme/tam-a2-7.mp3"), require("@/assets/sounds/deneme/tam-a2-8.mp3")],
@@ -47,13 +53,16 @@ function cal(src: number, gecikme = 0) {
 }
 
 /** true dönerse oyunun kendi sesi çalmaz. */
-function kanca(name: SfxName): boolean {
+function kanca(name: string): boolean {
   const y = YUVALAR[secim.yuva];
   if (!y || secim.aday === 0) return false;
   const a = y.adaylar[secim.aday - 1];
   if (y.tur === "tam" && name.startsWith("tam_")) { cal((a as number[])[Number(name.slice(4)) - 1]); return true; }
   // gaz: osuruk yerine papağan; fart_s* kısa, fart_m* orta, fart_l* uzun
   if (y.tur === "gaz" && (name.startsWith("fart_") || /^papagan_[sml]$/.test(name))) { cal((a as number[])["sml".indexOf(name.split("_")[1][0])]); return true; }
+  // karakter paketi (Mafya/Cadı/Dansçı): sfx.ts playFart "<k>_s|m|l|a" adını gönderir
+  if (y.tur === "kzipla" && name.startsWith(y.k + "_") && "sml".includes(name.slice(-1))) { cal((a as number[])["sml".indexOf(name.slice(-1))]); return true; }
+  if (y.tur === "kasiri" && name === y.k + "_a") { cal(a as number); return true; }
   if (y.tur === "kisik" && name === "papagan_k") { cal(a as number); return true; }
   if (y.tur === "inis" && name === "land") { cal(a as number); return true; }
   if (y.tur === "cama" && name === "terlik") { cal(a as number); return true; }
