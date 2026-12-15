@@ -1,5 +1,11 @@
 # Tanıtım görselleri ve klipler (2026-12-15)
 
+## Güncelleme (aynı gün, 2. tur)
+- İki paket güncel kodla (09ab9f2 dahil) yeniden derlendi.
+- 04-karakterler yeniden çekildi: `ham/iphone`, `ham/ipad`, `appstore/iphone-6.9`, `appstore/ipad-13`. Yeni metinler büyütülüp kontrol edildi: Amca "Eşofman, bıyık, terlik.", Mafya "adamları gelip toplar.", Dansçı "Düşerse disko topu cama çakılır, camda ışıklar döner." Dansçı'nın ayağında kare yok. Listede artık "gaz" kelimesi yok.
+- Eski Dansçı görünümü (ayakta pist karesi, eski açıklama) yalnız eski 04-karakterler dosyalarındaydı; hepsi yenilendi. Kliplerde ve diğer görsellerde Dansçı yok.
+- İksir alma yeniden denendi (~20 dk), olmadı. Ayrıntı aşağıda "Açık sorunlar"da. 02-iksir değişmedi.
+
 Hepsi gerçek oyun ekranı. Kaynak kod, ayar ve fizik dosyalarına dokunulmadı. Commit yok, yükleme yok.
 
 ## Nasıl üretildi
@@ -20,11 +26,11 @@ iPhone 6.9" (1320x2868) — `appstore/iphone-6.9/`
 | 01-tek-dokunus.png | Tek dokunuş. İstanbul çatıları. | Mafya havada, Boğaz, altta "Basılı tut… bırak, zıpla!" ipucu |
 | 02-iksir.png | Kırmızı daraltır, mavi genişletir. | Yağmur, Mafya havada, bulutun yanında kırmızı iksir |
 | 03-bulut.png | Bulutun altında oyalanma. | Amca bulutlu kulede, yıldırım çarpmış, kömür olmuş |
-| 04-karakterler.png | Dört absürt karakter. | Karakter listesi (5 satır: Amca + 4 satılık), fiyat yok, "Seç" düğmeleri |
+| 04-karakterler.png | Dört absürt karakter. | Karakter listesi (5 satır: Amca + 4 satılık), güncel metinler, fiyat yok, "Seç" düğmeleri, Mafya seçili |
 | 05-mevsim.png | Kar, yağmur, sonbahar. | Karlı Boğaz, Mafya havada |
 | 05b-mevsim-sonbahar.png | Kar, yağmur, sonbahar. | Sonbahar (yaprak, güneşli), Mafya kulede, ipucu yazısı. Yedek |
 
-iPad 13" (2064x2752) — `appstore/ipad-13/`: aynı 5 başlık. 01 Korsan havada (ipucu), 02 Korsan havada + mavi iksir (yağmur), 03 siste yıldırım, 04 karakter listesi (Korsan seçili), 05 karlı Boğaz, Korsan havada.
+iPad 13" (2064x2752) — `appstore/ipad-13/`: aynı 5 başlık. 01 Korsan havada (ipucu), 02 Korsan havada + mavi iksir (yağmur), 03 siste yıldırım, 04 karakter listesi (Korsan seçili, güncel metinler), 05 karlı Boğaz, Korsan havada.
 
 ## Ham görüntüler (yazısız) — `ham/`
 iPhone (1320x2868): 01-ziplama-mafya, 01b-ziplama-amca-gazli (yedek, gaz bulutu görünüyor), 02-iksir-yagmur, 02b-iksir-kar, 03-yildirim-amca, 03b-yildirim-mafya, 04-karakterler, 05-kar, 05b-yagmur, 05c-sonbahar, 06-mafya-dusus-sonbahar (adamlar parayı topluyor, "Biz bir şey görmedik"), 07-gece-dolunay.
@@ -41,9 +47,8 @@ iPad (2064x2752): 01-ziplama-korsan, 02-iksir-yagmur, 03-yildirim-sis, 04-karakt
 ## Açık sorunlar
 - **Ses yok.** `simctl recordVideo` ses kaydetmiyor. Kliplerde sessiz AAC iz var (yükleme uyumu için). Oyun sesi gerekiyorsa ses ayrıca (örn. Mac ses döngüsü sürücüsü ile) kaydedilip eklenmeli.
 - **Amca'nın her zıplayışında yeşil gaz bulutu var.** Gaz vurgusu olmasın kuralı yüzünden zıplama/klip görsellerinde Mafya ve Korsan kullanıldı. Amca yalnız 03 (yıldırım, gaz yok) ve karakter listesinde. İlk görselin Amca'lı olması istenirse yedek: `ham/iphone/01b-ziplama-amca-gazli.png` (gaz görünür).
-- **Karakter listesinde Amca satırında "gaz" kelimesi var** ("Bildiğin Amca. Eşofman, bıyık, gaz."). Küçük yazı ama görünür. Kaynak koda dokunmadım.
 - **Karakter listesi test paketinden**: `MAFYA_ACIK` yüzünden tüm satırlarda "Seç" yazıyor. Gerçek mağaza paketinde satılık karakterlerde fiyat düğmesi çıkar. Fiyat yazılmasın kuralına uyuyor ama mağazadaki görünümden farklı.
-- **İksir alma anı yakalanamadı.** Pilot tam ortaya zıplıyor, iksire değmiyor. Elle zıplama denendi; simülatör dokunma aracı basılı tutmayı uzun tutuyor, her denemede düşüş oldu. Görsellerde iksir karakterin yakınında görünüyor ama kulenin daralıp genişlediği an yok.
+- **İksir alma anı yakalanamadı.** Pilot tam ortaya zıplıyor, iksire değmiyor. 2. turda `touch_path` ile ms ayarlı basış denendi: 120 ms ilk kulede kısa kaldı, 130 ms ve 200 ms de ilk kulede oyunu bitirdi. Basış süresi oyuna tutarlı ulaşmıyor gibi, ilk kuleyi bile geçemedim; iksir 4. kuleden sonra çıktığı için oraya varılamadı. Görsellerde iksir karakterin yakınında görünüyor ama kulenin daralıp genişlediği an yok. Çözüm önerisi: iksire zıplayan bir kanıt pilotu (kod değişikliği gerekir) ya da gerçek telefonda elle çekim.
 - **Sonbaharda zıplama yok.** Sonbahar yalnız pilotsuz pakette menüden seçilebildi; orada elle zıplatılamadı. 05b'de karakter kulede duruyor.
 - **iPad'de karakter küçük** (kamera geniş). iPad görselleri doğru ama karakter ufak görünüyor.
 - iPad durum çubuğunda tarih ve "Byzantion" yazısı görünüyor (iPadOS böyle). Yazılı görsellerde bant altında kalıyor.
