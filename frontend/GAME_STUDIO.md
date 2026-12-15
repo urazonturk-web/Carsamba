@@ -2496,3 +2496,4 @@ KARAR: CADI-CALI (2026-12-13) — Cadı'nın çalısı ayrı parça: şarjda dö
 KARAR: CADI-DUSUS (2026-12-15) — Cadı düşüşte süpürgenin altında ters döner, bırakır, baş aşağı düşer; cama süpürgenin tamamı fırlar. Kullanıcı fikri, görsel "Evet, üret".
 KARAR: DISKO-PIST (2026-12-15) — Dansçı ayakkabısına pistten sökülmüş kare takılı: şarjda topuk/diz, aşırı basışta iki ayak aynı kareye yapışır ("Sök şunu ayağımdan."), düşüşte kareyi göğsüne bastırır. Kullanıcı: "Dansçı için pist karesi olsun bi bakalım", görsel "Evet, üret". Fizik değişmedi.
 
+TESLIM_HAZIR: TANITIM-2026-12-15 — reklamsız tanıtım paketi: ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md ve TANITIM-GORSEL-2026-12-15/ (mağaza görselleri, klipler diskte); bekleyen: App Store Connect girişleri ve video paylaşımı için kullanıcı onayı.

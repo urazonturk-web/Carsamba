@@ -4597,3 +4597,10 @@ Kanıt: ai_review_evidence/DISKO-PIST-2026-12-15/ (NOT.md, sarj-yakin.jpg, asiri
 - Cadı 2-3 yeniden çizildi (yüz ters); süpürge bırakma anında elinden fırlıyor, ekran dışı düşüşte oyun bitişinde. Kanıt: CADI-DUSUS-2026-12-15/duzeltme-*.
 - Dansçı karesi kalın ve tabana oturuyor; kısa basışta topuk görünüyor. Kanıt: DISKO-PIST-2026-12-15/duzeltme-*.
 
+
+## TANITIM-2026-12-15 — reklamsız tanıtım paketi
+TASK: Kullanıcı: "paralı reklama geçmeden diğer önerilerini uygula".
+CHANGED: Kod değişmedi. Yeni: ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md (öne çıkarma başvurusu, ön sipariş, mizah sayfası, basın bülteni, içerik üreticisi brifi, 30 günlük video planı, App Store Connect yapılacaklar listesi); ai_review_evidence/TANITIM-GORSEL-2026-12-15/ (yazılı mağaza görselleri iPhone 6.9" 1320x2868 ve iPad 13" 2064x2752, yazi-ekle.py, klip-yap.py, NOTLAR.md, iphone-ozet.jpg).
+EVIDENCE: Görseller ayrı simülatörlerde (iPhone 17 Pro Max, iPad Pro 13 M5), ayrı derivedData (carsamba-tanitim) ile EXPO_PUBLIC_BULUT_OTO=1 + EXPO_PUBLIC_MAFYA_ACIK=1 paketlerinden çekildi; Türkçe harfler büyütülüp kontrol edildi. Ham görüntüler (ham/, 98 MB) ve klipler (klip/, 26 MB) diskte, boyut yüzünden commit dışı.
+OPEN_ISSUES: Kliplerde ses yok (simülatör kaydı). İksirin kuleyi değiştirdiği an yakalanamadı. Karakter listesinde Amca açıklamasında "gaz" geçiyor; Mafya açıklaması eskimiş ("adamları siler"), Hediye oturumuna iletildi. App Preview ölçüsü (886x1920) Apple sayfasından doğrulanmadı. Gizlilik linki ve App Privacy zaten yapılmıştı (2686516, dea1f0a).
+NEXT: Kullanıcı onayıyla App Store Connect girişleri (metin, yaş anketi, Small Business Program, öne çıkarma başvurusu, görseller); video paylaşımı kullanıcının hesabından.
