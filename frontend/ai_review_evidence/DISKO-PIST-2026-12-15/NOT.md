@@ -21,3 +21,8 @@ Kullanıcı seçimi (Oyun yöneticisi aktardı): "Dansçı için pist karesi ols
 - İşlenen kare, çizilen pozlardaki kareden ince; 70 px'te fark az.
 - Kısa basışta topuk karesi çok kısa görünüyor (şarj eşiği hızlı geçiyor).
 - Önden kare (hücre 2) kullanılmadı.
+
+## Düzeltme (2026-12-15, kullanıcı: "göze batabilecekleri düzeltelim")
+- Kare kalınlığı 1,8 kat, boyu ayakkabının 1,25 katı; tabana gömülü, boşluk yok (duzeltme-kare.jpg).
+- Şarj eşlemesi: topuk 4 kare, diz 3, diz göğüste 1; kısa basışta topuk görünüyor (duzeltme-sarj.jpg).
+- Betik kaynağı 136e140~1'e sabitlendi (HEAD kareli olduğundan kare iki kez işleniyordu).

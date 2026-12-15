@@ -1281,6 +1281,14 @@ export default function Game() {
   // Düşüş geri bildirimi ("Az bastın!" / "Fazla bastın!") ve bitiş kartının kısa beklemesi (yalnız arayüz).
   const [fallMsg, setFallMsg] = useState<{ text: string; x: number; k: number } | null>(null);
   const [terlik, setTerlik] = useState<{ x: number; k: number } | null>(null);
+  // CADI-DUSUS (kullanıcı: "sopası ekrana fırlasın"): süpürge, cadı bıraktığı anda elinden kalkıp cama uçar (oyun bitişini beklemez).
+  const [cadiSupurge, setCadiSupurge] = useState<{ x: number; y?: number; k: number } | null>(null);
+  const cadiAtildi = useRef(false);
+  const cadiBirak = useCallback((x: number, y?: number) => {
+    cadiAtildi.current = true;
+    setCadiSupurge({ x: Math.max(30, Math.min(W - 30, x)), y, k: Date.now() });
+    setTimeout(() => { if (SFX_ON) playSfx("terlik"); if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}); }, TERLIK_UCUS_MS);
+  }, [W]);
   const [goBekle, setGoBekle] = useState(false);
   const goBekleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // BULUTLU KULE · YILDIRIM denemesi: durum (bayrak kapalıyken hep başlangıç değerinde; hiçbir şey çizilmez).
@@ -2977,7 +2985,9 @@ export default function Game() {
         if (DUSUS_YAZI_ON) setFallMsg({ text: tur === "kisa" ? "Az bastın!" : "Fazla bastın!", x: sx, k: Date.now() });
         if (TERLIK_FIRLAT_ON) {
           setTerlik({ x: Math.max(30, Math.min(W - 30, sx)), k: Date.now() });
-          setTimeout(() => { if (SFX_ON) playSfx("terlik"); if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}); }, TERLIK_UCUS_MS);
+          // Cadı: süpürge bırakılınca fırlar; düşüş ekran dışında kesinleştiyse (bırakma görünmedi) burada aşağıdan fırlar.
+          if (KARAKTER_ON && karakterRef.current === "cadi" && !cadiAtildi.current) cadiBirak(sx);
+          if (!(KARAKTER_ON && karakterRef.current === "cadi")) setTimeout(() => { if (SFX_ON) playSfx("terlik"); if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}); }, TERLIK_UCUS_MS); // Cadı: ses süpürge bırakılınca
         }
         setGoBekle(true);
         goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, TERLIK_FIRLAT_ON ? TERLIK_KART_MS : 600);
@@ -3122,6 +3132,7 @@ export default function Game() {
     setLastJump(null);
     oyunNoRef.current += 1;
     setGameOver(false);
+    setCadiSupurge(null); cadiAtildi.current = false;
     if (goBekleTimer.current) clearTimeout(goBekleTimer.current);
     setGoBekle(false);
     if (BULUT_ON) {
@@ -4878,6 +4889,8 @@ export default function Game() {
           const kare = cadiSV.value === 1
             ? (dt < CADI_ASILI_MS ? 1 : 2 + (Math.floor((dt - CADI_ASILI_MS) / DUSUS_KARE_MS) % 2))
             : 1 + (Math.floor(dt / DUSUS_KARE_MS) % 2);
+          if (kare === 2 && dusus.value === 1 && cadiSV.value === 1) // eller kaydı: süpürge elinden kalkar
+            runOnJS(cadiBirak)((px.value + SOLE_CENTER_OFFSET - camXR.value) * CONFIG.cameraZoom, (py.value - camYR.value) * CONFIG.cameraZoom - 40);
           if (kare !== dusus.value) dusus.value = kare;
         }
       }
@@ -6548,12 +6561,13 @@ export default function Game() {
       {TERLIK_FIRLAT_ON && terlik && gameOver && (mafya
         ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={MAFYA_BANKNOT_1} oran={1 / MAFYA_BANKNOT_1_ORAN} boy={110} silinir />
         : cadi
-        ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={CADI_SUPURGE} oran={1 / CADI_SUPURGE_ORAN} boy={110} />
+        ? null
         : korsan
         ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={KORSAN_HARITA} oran={1 / KORSAN_HARITA_ORAN} boy={90} yapisir />
         : disko
         ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={DISKO_TOP_1} img2={DISKO_TOP_2} oran={1 / DISKO_TOP_1_ORAN} boy={100} yapisir />
         : <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} />)}
+      {TERLIK_FIRLAT_ON && cadi && cadiSupurge && <TerlikFirlat key={`supurge-${cadiSupurge.k}`} startX={cadiSupurge.x} startY={cadiSupurge.y} sc0={cadiSupurge.y == null ? 0.12 : 0.55} W={W} H={H} img={CADI_SUPURGE} oran={1 / CADI_SUPURGE_ORAN} boy={110} />}
       {/* CADI: süpürge camı çatlatır, şapka süzülüp çatlağın üstüne iner */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && cadi && <CadiSapka key={`cadi-${terlik.k}`} W={W} H={H} />}
       {/* KORSAN: harita cama yapışır (X çatlağın ortasında), papağan kaçar */}

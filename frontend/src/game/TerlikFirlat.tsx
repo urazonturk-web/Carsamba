@@ -33,7 +33,7 @@ const SIYRIL_MS = 160; // camda yapışık yavaş kayma
 // MAFYA (2026-12-11): Mafya Babası seçiliyse terlik yerine keman kutusu fırlar (img/oran); boy aynı.
 // KORSAN (2026-12-12): `yapisir` -> harita camdan düşmez, yapışık kalır (X çatlağın ortasında), kart açılınca çatlakla birlikte solar.
 // DISKO (2026-12-12): `img2` -> çarpmadan sonra iki kare değişerek döner (disko topu), kart açılınca durur.
-export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, img2, oran = ORAN, boy = BOY, silinir = false, yapisir = false }: { startX: number; W: number; H: number; img?: number; img2?: number; oran?: number; boy?: number; silinir?: boolean; yapisir?: boolean }) {
+export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, img2, oran = ORAN, boy = BOY, silinir = false, yapisir = false, startY, sc0 = 0.12 }: { startX: number; startY?: number; sc0?: number; W: number; H: number; img?: number; img2?: number; oran?: number; boy?: number; silinir?: boolean; yapisir?: boolean }) {
   const [kare2, setKare2] = useState(false);
   useEffect(() => {
     if (!img2) return;
@@ -68,11 +68,11 @@ export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, img2, oran = ORAN
 
   const terlikStil = useAnimatedStyle(() => {
     const u = t.value;
-    const x0 = startX, y0 = H + 60;
+    const x0 = startX, y0 = startY ?? H + 60; // CADI: süpürge cadının elinden kalkar
     // Önce yukarı kavis, sonra ekrana (bize) doğru büyüyerek merkeze.
     const x = x0 + (cx - x0) * u;
     const y = y0 + (cy - y0) * u - Math.sin(u * Math.PI) * H * 0.18;
-    const sc = 0.12 + 2.4 * u * u;
+    const sc = sc0 + (2.52 - sc0) * u * u; // sc0: başlangıç boyu (Cadı süpürgesi elindeki boydan kalkar)
     const rot = 540 * (1 - u) * (1 - u) + 14; // dönüş çarpmadan önce oturur, taban cama düz değer
     const d = dus.value;
     const e = ez.value;

@@ -6,8 +6,8 @@ Hücreler: 1 kare yandan, 2 kare önden (kullanılmıyor), 3 topuk kalkık, 4 di
 - Ölçek: afro genişliği eski duruş karesindekine eşitlenir.
 - Şarj 3-5 ve aşırı basış: pivotY taban, pivotX afro ortası eski karedeki gibi (baş yerinde kalır).
 - Düşüş 7-8: afro ortası eski düşüş karesindeki noktada.
-- Duruş (sarj-0) ve uçuş 1-6: HEAD'deki kareye, en soldaki (arka) ayakkabının tabanına yandan kare işlenir;
-  ayakkabının eğimi taban kenarından ölçülür. Kaynak HEAD'deki kareler, betik tekrar çalışır.
+- Duruş (sarj-0) ve uçuş 1-6: karesiz kareye, en soldaki (arka) ayakkabının tabanına yandan kare işlenir;
+  ayakkabının eğimi taban kenarından ölçülür. Kaynak 136e140~1'deki (karesiz) kareler, betik tekrar çalışır.
 Kullanım: python3 -I scripts/disko-pist-kes.py <disko-pist.png>
 """
 import importlib.util, math, os, re, subprocess, sys
@@ -20,11 +20,12 @@ _spec = importlib.util.spec_from_file_location("mk", os.path.join(BURASI, "mafya
 mk = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(mk)
 KOK = mk.KOK
 CIKTI = os.path.join(KOK, "assets/characters/disko")
+KAYNAK = "136e140~1"  # kare işlenmeden önceki kareler (HEAD artık kareli)
 POZ = open(os.path.join(KOK, "src/game/disko-pozlar.ts")).read()
 
 
 def eski(ad):
-    b = subprocess.run(["git", "-C", KOK, "show", f"HEAD:frontend/assets/characters/disko/{ad}"], capture_output=True, check=True).stdout
+    b = subprocess.run(["git", "-C", KOK, "show", f"{KAYNAK}:frontend/assets/characters/disko/{ad}"], capture_output=True, check=True).stdout
     from io import BytesIO
     return np.array(Image.open(BytesIO(b)).convert("RGBA"))
 
@@ -76,9 +77,10 @@ def kare_isle(p, tas):
     boy = np.ptp((xs - cx) * math.cos(t) + (ys - cy) * math.sin(t))
     th, tw = tas.shape[:2]
     s = boy * 1.25 / tw
-    T = Image.fromarray(tas).resize((max(1, round(tw * s)), max(1, round(th * s))), Image.LANCZOS)
+    KALIN = 1.8  # yandan kare ince kalıyordu; çizilen pozlardaki kalın döşeme taşıyla eşleşsin
+    T = Image.fromarray(tas).resize((max(1, round(tw * s)), max(1, round(th * s * KALIN))), Image.LANCZOS)
     T = T.rotate(-aci, resample=Image.BICUBIC, expand=True)
-    yuk = th * s * 0.5 - 8  # tabana hafif gömülü, boşluk kalmasın
+    yuk = th * s * KALIN * 0.3  # karenin üst %20'si tabana gömülü: boşluk kalmasın (cıvatalar tabana biner)  # tabana hafif gömülü, boşluk kalmasın
     mx, my = cx + nx * (taban + yuk), cy + ny * (taban + yuk)
     H, W = p.shape[:2]
     pad = max(T.width, T.height)
@@ -148,12 +150,13 @@ def L(ad):
 
 TEPKI_AD = re.findall(r'disko/(disko-(?:sarj|ucus)-\d\.png)', POZ.split("export const DISKO_TEPKI")[1].split("];")[0])
 assert len(TEPKI_AD) == 17
-SARJ = ["disko-sarj-0.png"] + ["disko-pist-1.png"] * 3 + ["disko-pist-2.png"] * 3 + ["disko-pist-3.png"] * 2
+# Kısa basış (topuk) eşikleri hızlı geçiyordu: topuk 4 kare, diz 3, diz göğüste 1.
+SARJ = ["disko-sarj-0.png"] + ["disko-pist-1.png"] * 4 + ["disko-pist-2.png"] * 3 + ["disko-pist-3.png"] * 1
 YAPIS = ["disko-yapisik.png" if ad in ("disko-ucus-2.png", "disko-ucus-3.png", "disko-ucus-4.png", "disko-ucus-5.png") else None for ad in TEPKI_AD]
 ts = ["// OTOMATİK: scripts/disko-pist-kes.py yazdı (elle düzeltme yapma; betiği yeniden çalıştır).",
       '// DISKO-PIST-2026-12-15 (kullanıcı: "Dansçı için pist karesi olsun bi bakalım", görsel "Evet, üret").',
       'import type { MafyaPoz } from "./mafya-pozlar";', "",
-      "/** Şarj: 0 duruş (ayakta karesiyle), 1-3 topuk kalkık, 4-6 diz kalkık, 7-8 diz göğüste. */",
+      "/** Şarj: 0 duruş (ayakta karesiyle), 1-4 topuk kalkık, 5-7 diz kalkık, 8 diz göğüste. */",
       "export const DISKO_PIST_SARJ: readonly MafyaPoz[] = [", *[L(a) for a in SARJ], "];", "",
       "/** DISKO_TEPKI karşılığı (kare işlenmiş duruş ve uçuş kareleri). */",
       "export const DISKO_PIST_TEPKI: readonly MafyaPoz[] = [", *[L(a) for a in TEPKI_AD], "];", "",

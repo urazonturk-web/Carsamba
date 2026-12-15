@@ -14,3 +14,7 @@ Kullanıcı: "düşüş çizimini de üret ... düşüşte cadı sopanın üstü
 ## Açık
 - Kıvılcım notu: 2-3'te yüz ters çizilmemiş (beden baş aşağı, yüz düz). 70 px'te çizgi film gibi okunuyor; kullanıcı isterse yeniden çizim ayrı onay.
 - Süpürge elinden kayınca cama çarpması oyun bitince başlıyor (arada ~0,5 sn süpürge görünmez).
+
+## Düzeltme (2026-12-15, kullanıcı: "göze batabilecekleri düzeltelim")
+- Yüz: 2-3 Kıvılcım'a yeniden çizdirildi (yuz/, onay "Evet, üret", tek çağrı); yüz de ters, saç aşağı sarkıyor. Ölçek saç genişliğinden asılı kareye eşit; üç kare alt kenardan (baş) hizalı. duzeltme-kareler.jpg, duzeltme-yuz-sim.jpg.
+- Süpürge: cadı bıraktığı anda (asılı kareden düşüşe geçiş) elinden kalkıp elindeki boydan büyüyerek cama uçar; ses ve titreşim çarpmada. Düşüş ekran dışında kesinleşirse (bırakma görünmez) eskisi gibi oyun bitişinde aşağıdan fırlar. duzeltme-supurge.jpg, sim-kayit-duzeltme.mp4.

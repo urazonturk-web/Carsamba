@@ -4593,3 +4593,7 @@ Kanıt: ai_review_evidence/DISKO-PIST-2026-12-15/ (NOT.md, sarj-yakin.jpg, asiri
 - Sim: kare duruş ve uçuşta arka ayakkabıda; şarjda topuk/diz; aşırı basışta iki ayak aynı karede + "Sök şunu ayağımdan."; düşüşte kare göğüste.
 - Açık: işlenen kare çizimdekinden ince; kısa basışta topuk karesi kısa.
 
+## DUZELTME (2026-12-15) — Cadı yüzü, süpürge zamanı, Dansçı karesi
+- Cadı 2-3 yeniden çizildi (yüz ters); süpürge bırakma anında elinden fırlıyor, ekran dışı düşüşte oyun bitişinde. Kanıt: CADI-DUSUS-2026-12-15/duzeltme-*.
+- Dansçı karesi kalın ve tabana oturuyor; kısa basışta topuk görünüyor. Kanıt: DISKO-PIST-2026-12-15/duzeltme-*.
+
