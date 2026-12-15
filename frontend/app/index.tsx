@@ -6579,15 +6579,15 @@ export default function Game() {
         : disko
         ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={DISKO_PERUK_CAM} oran={1 / DISKO_PERUK_CAM_ORAN} boy={120} yapisir />
         : <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} />)}
-      {TERLIK_FIRLAT_ON && cadi && cadiSupurge && <TerlikFirlat key={`supurge-${cadiSupurge.k}`} startX={cadiSupurge.x} startY={cadiSupurge.y} sc0={cadiSupurge.y == null ? 0.12 : 0.55} W={W} H={H} img={CADI_SUPURGE} oran={1 / CADI_SUPURGE_ORAN} boy={110} />}
-      {/* CADI: süpürge camı çatlatır, şapka süzülüp çatlağın üstüne iner */}
+      {TERLIK_FIRLAT_ON && cadi && cadiSupurge && <TerlikFirlat key={`supurge-${cadiSupurge.k}`} startX={cadiSupurge.x} startY={cadiSupurge.y} sc0={cadiSupurge.y == null ? 0.12 : 0.55} W={W} H={H} img={CADI_SUPURGE} oran={1 / CADI_SUPURGE_ORAN} boy={110} buyu />}
+      {/* CADI: süpürge ekranı büyüler (mavi hata ekranı), şapka süzülüp üstüne iner */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && cadi && <CadiSapka key={`cadi-${terlik.k}`} W={W} H={H} />}
       {/* KORSAN: harita cama yapışır (X çatlağın ortasında), papağan kaçar */}
       {/* DİSKO: peruk cama yapışır, camda renkli ışıklar döner (DISKO-PERUK) */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && disko && <DiskoIsik key={`disko-${terlik.k}`} W={W} H={H} />}
       {/* MAFYA: adamlar camı siler -> kart arkasında çatlak izi kalmaz */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && mafya && <MafyaAdamlar key={`mafya-${terlik.k}`} W={W} H={H} />}
-      {TERLIK_FIRLAT_ON && terlik && gameOver && !mafya && <TerlikCatlakIz key={`terlik-iz-${terlik.k}`} W={W} H={H} />}
+      {TERLIK_FIRLAT_ON && terlik && gameOver && !mafya && !cadi && <TerlikCatlakIz key={`terlik-iz-${terlik.k}`} W={W} H={H} />}
       {fallMsg && gameOver && (
         <Animated.View key={`dusus-${fallMsg.k}`} entering={FadeIn.duration(140)} exiting={FadeOut.duration(220)} pointerEvents="none"
           style={[styles.fallMsgWrap, { left: Math.max(12, Math.min(W - 192, fallMsg.x - 90)), top: H * 0.62 }]}>

@@ -28,10 +28,17 @@ const R = (p: CaliParca, s: number, style: object) => (
 export function CaliKatman({ source, scale, cali }: { source: number; scale: number; cali: CaliDurum }) {
   const uc = CALI_UC.get(source);
   // Sapın ekseninde dönüş yandan genişlik titremesi ve ayna dönmesi gibi görünür; en dar hâli %35 (çizgi gibi kaybolmasın).
-  const don = useAnimatedStyle(() => {
-    const c = Math.cos(cali.faz.value);
-    return { transform: [{ scaleX: (c < 0 ? -1 : 1) * Math.max(0.35, Math.abs(c)) }] };
-  });
+  // 2026-12-15 kullanıcı: "çalıların döndüğü pek belli olmuyor, daha abartı olabilir": açıldıkça 2 kata büyür,
+  // dönerken ±22° yalpalar, en dar hâli %12 (daha sert çırpınma); ikinci soluk kopya çeyrek tur geriden döner (dönüş izi).
+  const donStil = (geri: number) => {
+    "worklet";
+    const a = cali.yanik.value ? 0 : cali.aci.value;
+    const c = Math.cos(cali.faz.value - geri);
+    const b = 1 + 1.0 * a;
+    return { transform: [{ rotate: `${22 * a * Math.sin(cali.faz.value * 0.5)}deg` }, { scaleY: b }, { scaleX: (c < 0 ? -1 : 1) * Math.max(0.12, Math.abs(c)) * b }] };
+  };
+  const don = useAnimatedStyle(() => donStil(0));
+  const iz = useAnimatedStyle(() => ({ ...donStil(Math.PI / 2), opacity: 0.5 * Math.min(1, cali.aci.value * 2) * (1 - cali.yanik.value) }));
   const kapali = useAnimatedStyle(() => { const a = cali.aci.value; return { opacity: (1 - cali.yanik.value) * Math.max(0, 1 - a * 2.5) }; });
   const yarim = useAnimatedStyle(() => { const a = cali.aci.value; return { opacity: (1 - cali.yanik.value) * Math.max(0, Math.min(a * 2.5, (1 - a) * 3.3)) }; });
   const disk = useAnimatedStyle(() => { const a = cali.aci.value; return { opacity: (1 - cali.yanik.value) * Math.max(0, Math.min(1, (a - 0.6) * 3.3)) }; });
@@ -43,6 +50,11 @@ export function CaliKatman({ source, scale, cali }: { source: number; scale: num
   return (
     <>
       <Animated.View pointerEvents="none" style={{ position: "absolute", left: uc.x * s, top: uc.y * s, width: 0, height: 0, transform: [{ rotate: uc.yatay ? "90deg" : "0deg" }] }}>
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: 0, height: 0 }, iz]}>
+          {R(CALI_KAPALI, s, kapali)}
+          {R(CALI_YARIM, s, yarim)}
+          {R(CALI_DISK, s, disk)}
+        </Animated.View>
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: 0, height: 0 }, don]}>
           {R(CALI_KAPALI, s, kapali)}
           {R(CALI_YARIM, s, yarim)}
