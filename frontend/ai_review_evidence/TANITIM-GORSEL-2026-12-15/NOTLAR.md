@@ -5,6 +5,7 @@
 - 04-karakterler yeniden çekildi: `ham/iphone`, `ham/ipad`, `appstore/iphone-6.9`, `appstore/ipad-13`. Yeni metinler büyütülüp kontrol edildi: Amca "Eşofman, bıyık, terlik.", Mafya "adamları gelip toplar.", Dansçı "Düşerse disko topu cama çakılır, camda ışıklar döner." Dansçı'nın ayağında kare yok. Listede artık "gaz" kelimesi yok.
 - Eski Dansçı görünümü (ayakta pist karesi, eski açıklama) yalnız eski 04-karakterler dosyalarındaydı; hepsi yenilendi. Kliplerde ve diğer görsellerde Dansçı yok.
 - İksir alma yeniden denendi (~20 dk), olmadı. Ayrıntı aşağıda "Açık sorunlar"da. 02-iksir değişmedi.
+- 3. tur: Pilotsuz paket 946f34b ile yeniden derlendi. 04-karakterler (iPhone ve iPad, ham/ ve appstore/) tekrar çekildi; Dansçı satırı artık "Afrosu takma. Fazla basarsan peruk havada kalır." (büyütüp kontrol edildi).
 
 Hepsi gerçek oyun ekranı. Kaynak kod, ayar ve fizik dosyalarına dokunulmadı. Commit yok, yükleme yok.
 
@@ -56,3 +57,10 @@ iPad (2064x2752): 01-ziplama-korsan, 02-iksir-yagmur, 03-yildirim-sis, 04-karakt
 - Apple ölçüleri: iPhone 6.9" ekran görüntüsü 1320x2868, iPad 13" 2064x2752. App Preview 6.9" için 886x1920, 15–30 sn, 30 fps kullandım; bunu Apple'ın güncel sayfasından doğrulamadım, yüklemeden önce App Store Connect'te kontrol edilmeli.
 - Kayıtlar sırasında rekor 96'ya çıktı (simülatör verisi, gerçek hesap değil). 02-fazla-basis-dusus klibinin bitiş kartında "Sonunda be. Rekor." görünüyor.
 - Derleme, diskteki o anki kodla yapıldı (başka oturumun kaydedilmemiş değişiklikleri dahil).
+
+## 4. tur (2026-12-15): iksir görseli telefondan
+- appstore/iphone-6.9/02-iksir.png artık kullanıcının iPhone ekran kaydından (ScreenRecording_12-15-2026 11-30-22, 20,55 sn). Kullanıcı B adayını seçti ("B girsin").
+- Kayıt HDR (PQ, BT.2020); ffmpeg'de zscale yok, kareler AVFoundation (AVAssetImageGenerator, SDR'ye kendisi çevirir) ile çıkarıldı. Ölçü 1320x2868.
+- Ham kareler: ham/iphone/02c-iksir-telefon-degme.png (A), 02d-iksir-telefon-dar.png (B). Eski simülatör görseli ham/iphone/02-iksir-sim-eski-yazili.png.
+- Amca'nın gaz bulutu görünüyor. iPad 02-iksir hâlâ simülatörden (iksir yalnız yanında).
+- Karakter listesi (3. tur, peruk yazısı) peruk kabulüne kadar commit dışı.
