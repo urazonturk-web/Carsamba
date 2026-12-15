@@ -175,9 +175,10 @@ export function setGazKarakter(k: string) {
   gazKarakter = k;
 }
 export function playFart(charge: number, asiri = false) {
+  // Ses deneme kancası (yalnız SES_DENEME paketi): seçili yuva karakterden bağımsız zıplama/aşırı basış sesini çalar.
+  if (!muted && kanca?.(`gaz_${asiri ? "a" : charge < 0.35 ? "s" : charge < 0.85 ? "m" : "l"}`)) return;
   if (gazKarakter === "korsan") return playSfx(asiri ? "papagan_k" : charge < 0.35 ? "papagan_s" : charge < 0.85 ? "papagan_m" : "papagan_l");
-  // Paketi henüz olmayan karakter: yalnız ses deneme kancasına "<karakter>_s|m|l|a" adı gider, oyunda sessiz.
-  if (gazKarakter !== "amca") return void (!muted && kanca?.(`${gazKarakter}_${asiri ? "a" : charge < 0.35 ? "s" : charge < 0.85 ? "m" : "l"}`));
+  if (gazKarakter !== "amca") return; // paketi henüz olmayan karakter sessiz zıplar
   const group: SfxName[] = charge < 0.35 ? ["fart_s1", "fart_s2"] : charge < 0.85 ? ["fart_m1", "fart_m2"] : ["fart_l1", "fart_l2"];
   const choices = group.filter((n) => n !== lastFart);
   const pick = choices[Math.floor(Math.random() * choices.length)] ?? group[0];

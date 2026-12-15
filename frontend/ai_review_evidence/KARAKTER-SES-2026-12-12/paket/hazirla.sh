@@ -13,3 +13,11 @@ for c in mafya cadi disko; do for n in 1 2 3 4; do
   ffmpeg -v error -y -i $K/elevenlabs/$c-asiri-$n.wav -af "$TR,atrim=0:2.5,afade=t=out:st=2.2:d=0.3,loudnorm=I=-16:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/$c-asiri-$n.mp3
 done; done
 ls $O | wc -l
+# 2. tur Dansçı (kullanıcı: "plak sesi anlaşılmıyor"): net plak (en kısa 0,6 sn) ve topuk + pul parıltısı.
+for k in plak2:0.6:0.9:1.6 topuk:0.5:0.8:1.4; do p=(${(s.:.)k}); for n in 1 2 3 4; do
+  src=$K/elevenlabs/disko-${p[1]}-$n.wav; i=0
+  for b in s m l; do i=$((i+1)); d=${p[$((i+1))]}; lu=$(( -22 + 2*i ))
+    ffmpeg -v error -y -i $src -af "$TR,atrim=0:$d,afade=t=out:st=$(python3 -c "print($d-0.15)"):d=0.15,loudnorm=I=$lu:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/disko-${p[1]}-$n-$b.mp3
+  done
+done; done
+ls $O | wc -l

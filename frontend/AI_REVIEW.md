@@ -4618,3 +4618,9 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - **Test:** `tsc` yalnız eski theme.ts hataları. Release sim (MAFYA_ACIK=1, SES_DENEME=1), iPhone 17: panelde "1. Mafya: kelepçe zinciri (zıplama)" ... görünüyor; Dansçı seçiliyken yuva 5 + otomatik oyunda 9 zıplayış, uygulama kaydında deneme mp3 AudioQueue açıldı (oyunun kendi sesleri WAV). `paket/sim-disko-oyun.png`.
 - **Görülmeyen:** Mafya ve Cadı yuvaları simde ayrıca denenmedi (aynı kanca yolu); ses kulakla doğrulanmadı.
 - **Risk:** Seçim yapılana kadar normal pakette (TestFlight) Mafya/Cadı/Dansçı sessiz zıplar. Seçilen adaylar `assets/sounds/karakter/` altına alınıp `playFart`'a bağlanınca deneme dosyaları silinmeli.
+
+## KARAKTER-SES-PAKET düzeltme (2026-12-15) — "sesler aynı amcanın sesleri değişmiyor", "plak sesi anlaşılmıyor"
+- **Neden:** deneme yuvası yalnız seçili karakter yuvadakiyle aynıysa çalıyordu; Amca ya da başka karakterle oynayınca eski ses duyuluyordu.
+- **Düzeltme:** `sfx.ts playFart` önce kancaya `gaz_s|m|l|a` gönderir; `sesDeneme.ts` zıplama/aşırı basış yuvaları hangi karakterle oynanırsa oynansın çalar.
+- **Dansçı 2. tur:** ElevenLabs 2 istem x 4 (~136 kredi): net plak (en kısa 0,6 sn) ve topuk + pul parıltısı; yuva 6 ve 7. `paket/hazirla.sh`, `paket/ISTEMLER.md`, dinleme `paket/DINLE/index.html`.
+- **Test:** tsc temiz (theme.ts hariç). Sim (Dansçı seçili, yuva 1 Mafya): ses açıldıktan sonra 12:07:20'de deneme mp3 AudioQueue açıldı. Not: simde oyun sesi kapalıydı (kırmızı simge), açılınca çaldı. Telefona kuruldu ve açıldı; telefonda duyulduğu doğrulanmadı.

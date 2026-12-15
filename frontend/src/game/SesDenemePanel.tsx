@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { YUVALAR, secim } from "./sesDeneme";
 
-const IPUCU = { tam: "tam isabet yap", gaz: "zıpla", kisik: "Korsan'la çok bas", inis: "bir çatıya in", cama: "Korsan'la düş", dusus: "düş", kzipla: "o karakterle zıpla", kasiri: "o karakterle çok bas" } as const;
+const IPUCU = { tam: "tam isabet yap", gaz: "zıpla", kisik: "Korsan'la çok bas", inis: "bir çatıya in", cama: "Korsan'la düş", dusus: "düş", kzipla: "zıpla", kasiri: "çok bas" } as const;
 
 export function SesDenemePanel({ bottom }: { bottom: number }) {
   const [, yenile] = useState(0);
