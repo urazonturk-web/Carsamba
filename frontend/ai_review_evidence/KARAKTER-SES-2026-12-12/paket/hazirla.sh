@@ -21,3 +21,13 @@ for k in plak2:0.6:0.9:1.6 topuk:0.5:0.8:1.4; do p=(${(s.:.)k}); for n in 1 2 3 
   done
 done; done
 ls $O | wc -l
+# 3. tur — ağızdan karakter sesi (2026-12-15, kullanıcı yönü: "Ağızdan karakter sesi"): ses kesilmez (kelime bozulmasın),
+# en çok 1,2 sn; kısa/orta/uzun = aynı ses, kısada %12 tiz ve hızlı, uzunda %8 pes ve yavaş. Aşırı basış en çok 3 sn.
+for c in mafya cadi disko; do for n in 1 2 3 4; do
+  src=$K/elevenlabs/$c-agiz-zipla-$n.wav
+  for b in s:1.12:-19 m:1.0:-17 l:0.92:-15; do p=(${(s.:.)b})
+    ffmpeg -v error -y -i $src -af "$TR,atrim=0:1.2,afade=t=out:st=1.0:d=0.2,asetrate=48000*${p[2]},aresample=44100,loudnorm=I=${p[3]}:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/$c-agiz-zipla-$n-${p[1]}.mp3
+  done
+  ffmpeg -v error -y -i $K/elevenlabs/$c-agiz-asiri-$n.wav -af "$TR,atrim=0:3,afade=t=out:st=2.7:d=0.3,loudnorm=I=-15:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/$c-agiz-asiri-$n.mp3
+done; done
+ls $O | wc -l

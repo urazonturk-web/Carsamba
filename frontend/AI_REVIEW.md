@@ -4630,3 +4630,10 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - Kullanıcı: "süpürgenin ucundaki çalıların döndüğü pek belli olmuyor daha abartı olabilir". `CadiCali.tsx`: açıldıkça 2 kata büyür, dönerken ±22° yalpalar, en dar hâli %35 → %12, çeyrek tur geriden dönen %50 soluk ikinci kopya (dönüş izi). Kanıt: `ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-cali-sarj-yakin.jpg`, `cadi-cali-uzun.mp4`.
 - Kullanıcı: "süpürgesini attığında … cam kırılması olmasın ekran büyülensin … mavi ekran … o hale gelse". `TerlikFirlat` yeni `buyu` seçeneği (yalnız Cadı): çatlak yerine kodla çizilen mavi "BÜYÜ HATASI" ekranı, çarpmada mor/yeşil şeritler kayar, mor parlama; kart açılınca ekran temizlenir (Cadı'da kart arkası çatlak izi yok). Görsel dosya yok; gerçek marka/işletim sistemi adı ya da logosu yok. Kanıt: `paket/cadi-buyu-ekran.jpg`, `cadi-buyu-ekran.mp4`.
 - Fizik, kamera, puan değişmedi. tsc: yeni hata yok. Simülatörde doğrulandı; telefona deneme paketi kuruldu.
+
+## KARAKTER-SES-PAKET 3. tur (2026-12-15) — ağızdan karakter sesi
+- Kullanıcı (Hediye oturumu iletti): "sesleri çok beğenmedim. açıkçası bir kere daha yeni sesler üretelim". Yön sorusuna cevap: "Ağızdan karakter sesi".
+- ElevenLabs (Chrome, kullanıcının oturumu), 6 istem × 4 aday, 408 kredi (37.521 → ~37.113). İstemler `paket/ISTEMLER.md` 3. tur; sözsüz, sözcük yok.
+- `hazirla.sh` 3. tur: ses kesilmez (en çok 1,2 sn); kısa/orta/uzun basış aynı ses, kısa %12 tiz, uzun %8 pes. Aşırı basış en çok 3 sn.
+- Deneme panelinin başına 6 yuva: Mafya homurtu / zorlanıp bağırır, Cadı kıkırtı / kahkaha + çığlık, Dansçı vuu! / vuu-hu + panik. Eski eşya sesleri yuvaları aşağıda duruyor.
+- Simülatör: Mafya yuvasında zıplamalarda mp3 AudioQueue (4 kez) görüldü. Sesleri ben dinleyemedim; seçim kullanıcıda.

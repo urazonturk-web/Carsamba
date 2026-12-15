@@ -21,3 +21,14 @@ Kısa/orta/uzun: seçilen adaydan kesme ve seviye ile türetilir (yeni üretim y
 Neden: kısa zıplama 0,35 sn'ye kesilince cızırtı tanınmıyordu. Bu turda en kısa 0,6 sn.
 | disko-plak2 | A loud, clear classic DJ vinyl record scratch, two fast back-and-forth wicka-wicka scratches on a turntable, instantly recognizable, dry, no music, no beat |
 | disko-topuk | A platform shoe heel clacking once on a disco dance floor followed by a bright glittery shimmer of sequins on a shiny suit, short, dry, no music |
+
+## 3. tur — ağızdan karakter sesi (2026-12-15)
+Kullanıcı (Hediye oturumu iletti): "sesleri çok beğenmedim. açıkçası bir kere daha yeni sesler üretelim". Yön sorusuna cevap: "Ağızdan karakter sesi" (sözsüz, karakterin kendi sesi). Eşya sesi yok.
+| Kod | Yuva | İstem |
+|---|---|---|
+| mafya-agiz-zipla | zıplama | A short gruff grunt from a heavyset old man with a deep raspy voice as he hops, a single nasal "hmph", non-verbal, no words, dry close mic, no music |
+| mafya-agiz-asiri | aşırı basış | A heavyset old man with a deep raspy voice straining with a long effortful groan that breaks into a startled shout, non-verbal, no words, dry close mic, no music |
+| cadi-agiz-zipla | zıplama | A short high-pitched nasal cackle of an old witch, a quick "hee-hee", non-verbal, no words, dry close mic, no music |
+| cadi-agiz-asiri | aşırı basış | An old witch's long wild cackle rising higher and higher that turns into a startled shriek, non-verbal, no words, dry close mic, no music |
+| disko-agiz-zipla | zıplama | A short excited falsetto "woo!" from a flamboyant male disco dancer, non-verbal, no words, dry close mic, no music |
+| disko-agiz-asiri | aşırı basış | A flamboyant male disco dancer's long falsetto "woo-hoo" that turns into a panicked high yelp, non-verbal, no words, dry close mic, no music |
