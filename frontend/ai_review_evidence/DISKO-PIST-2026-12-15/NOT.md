@@ -26,3 +26,7 @@ Kullanıcı seçimi (Oyun yöneticisi aktardı): "Dansçı için pist karesi ols
 - Kare kalınlığı 1,8 kat, boyu ayakkabının 1,25 katı; tabana gömülü, boşluk yok (duzeltme-kare.jpg).
 - Şarj eşlemesi: topuk 4 kare, diz 3, diz göğüste 1; kısa basışta topuk görünüyor (duzeltme-sarj.jpg).
 - Betik kaynağı 136e140~1'e sabitlendi (HEAD kareli olduğundan kare iki kez işleniyordu).
+
+## KALDIRILDI (2026-12-15)
+Kullanıcı: "dansçının ayağının altındaki nedir saçma olmamış mı?", seçim "Kareyi tamamen kaldır". Kare valiz/kutu gibi okundu, 70 px'te seçilmedi (ayak-bak.jpg).
+Dansçı 5733506 hâline döndü (eski kareler, disko topu düşüşü, genel "Dayanamadı!"). Pist kareleri, disko-pist.ts ve disko-pist-kes.py ~/.Trash/disko-pist-kaldirildi'ye. Sim: kaldirildi-sim.jpg.

@@ -4604,3 +4604,6 @@ CHANGED: Kod değişmedi. Yeni: ai_review_evidence/TANITIM-2026-12-15/TANITIM-ME
 EVIDENCE: Görseller ayrı simülatörlerde (iPhone 17 Pro Max, iPad Pro 13 M5), ayrı derivedData (carsamba-tanitim) ile EXPO_PUBLIC_BULUT_OTO=1 + EXPO_PUBLIC_MAFYA_ACIK=1 paketlerinden çekildi; Türkçe harfler büyütülüp kontrol edildi. Ham görüntüler (ham/, 98 MB) ve klipler (klip/, 26 MB) diskte, boyut yüzünden commit dışı.
 OPEN_ISSUES: Kliplerde ses yok (simülatör kaydı). İksirin kuleyi değiştirdiği an yakalanamadı. Karakter listesinde Amca açıklamasında "gaz" geçiyor; Mafya açıklaması eskimiş ("adamları siler"), Hediye oturumuna iletildi. App Preview ölçüsü (886x1920) Apple sayfasından doğrulanmadı. Gizlilik linki ve App Privacy zaten yapılmıştı (2686516, dea1f0a).
 NEXT: Kullanıcı onayıyla App Store Connect girişleri (metin, yaş anketi, Small Business Program, öne çıkarma başvurusu, görseller); video paylaşımı kullanıcının hesabından.
+
+## DISKO-PIST KALDIRILDI (2026-12-15)
+- Kullanıcı kareyi saçma buldu; Dansçı pist öncesi hâline döndü, sim kontrolü kaldirildi-sim.jpg. Yeni senaryo turu: DISKO-TUR3-2026-12-15.

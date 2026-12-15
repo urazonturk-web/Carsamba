@@ -2189,7 +2189,6 @@ export default function Game() {
   // MAFYA-CANTA: mafyaSV 1 = Mafya seçili; cantaGitti 1 = bu uçuşta çanta patladı (çantasız kareler); paraAn saçılma 0 -> 1.
   const mafyaSV = useSharedValue(0), cantaGitti = useSharedValue(0), paraAn = useSharedValue(1), paraX = useSharedValue(0), paraY = useSharedValue(0);
   // CADI-CALI: cadiSV 1 = Cadı seçili; çalının açılması, dönüşü, alevi ve yanığı (CadiCali.tsx).
-  const diskoSV = useSharedValue(0), diskoYapis = useSharedValue(0); // DISKO-PIST: aşırı basışta iki ayak aynı karede
   const cadiSV = useSharedValue(0), caliAci = useSharedValue(0), caliFaz = useSharedValue(0), caliAlev = useSharedValue(0), caliYanik = useSharedValue(0);
   const caliDurum = useMemo<CaliDurum>(() => ({ aci: caliAci, faz: caliFaz, alev: caliAlev, yanik: caliYanik }), [caliAci, caliFaz, caliAlev, caliYanik]);
   const govdeX = useDerivedValue(() => px.value + SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE);
@@ -2409,7 +2408,7 @@ export default function Game() {
       pgTakip.value = 0;
       yalnizSV.value = 0;
       cantaGitti.value = 0; cancelAnimation(paraAn); paraAn.value = 1;
-      cancelAnimation(caliAci); caliAci.value = 0; caliAlev.value = 0; caliYanik.value = 0; diskoYapis.value = 0;
+      cancelAnimation(caliAci); caliAci.value = 0; caliAlev.value = 0; caliYanik.value = 0;
       if (SEMSIYE_ON) { cancelAnimation(umbOpen); cancelAnimation(umbFlip); umbOpen.value = 0; umbFlip.value = 0; umbArmed.value = 0; }
       baseY.value = first.topY;
       kAmcaX.value = first.x + first.width * 0.55; // kargalar baştan amcaya dönük
@@ -2794,8 +2793,8 @@ export default function Game() {
       sonPatladiRef.current = true;
       const kr = KARAKTER_ON ? karakterRef.current : "amca";
       // Amca dışı karakterlerde pislenme/gaz yok; kendi karşılıkları kullanıcı seçimini bekliyor (şimdilik düz yazı).
-      setLandingLabel(kr === "korsan" ? "Sesi kısıldı!" : kr === "mafya" ? "Mallar gitti!" : kr === "cadi" ? "Yaktın süpürgeyi!" : kr === "disko" ? "Sök şunu ayağımdan." : kr !== "amca" ? "Dayanamadı!" : SPLAT_ON ? "PATLADI!" : "Dayanamadı!");
-      setLandingSub(kr === "korsan" ? "🦜" : kr === "mafya" ? "💸" : kr === "cadi" ? "🔥" : kr === "disko" ? "🪩" : kr !== "amca" ? "" : SPLAT_ON ? "💩" : "💨");
+      setLandingLabel(kr === "korsan" ? "Sesi kısıldı!" : kr === "mafya" ? "Mallar gitti!" : kr === "cadi" ? "Yaktın süpürgeyi!" : kr !== "amca" ? "Dayanamadı!" : SPLAT_ON ? "PATLADI!" : "Dayanamadı!");
+      setLandingSub(kr === "korsan" ? "🦜" : kr === "mafya" ? "💸" : kr === "cadi" ? "🔥" : kr !== "amca" ? "" : SPLAT_ON ? "💩" : "💨");
       if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
     }
     setPerfectVisible(true);
@@ -3970,7 +3969,6 @@ export default function Game() {
         caliAci.value = withTiming(0, { duration: 600, easing: Easing.out(Easing.quad) });
         if (mode === 2) { caliAlev.value = 1; yalnizSV.value = 1; } // aşırı basış: çalı tutuşur, cadı dizlerini karnına çeker
       }
-      if (diskoSV.value === 1 && mode === 2) { diskoYapis.value = 1; yalnizSV.value = 1; } // iki ayak aynı kareye yapışır
       if (mafyaSV.value === 1 && mode === 2) { // Çanta patlar, paralar arkaya saçılır; patron boş kelepçeyle uçar
         cantaGitti.value = 1;
         yalnizSV.value = 1;
@@ -4062,7 +4060,7 @@ export default function Game() {
   // Korsan: zıplama gazının sesi papağan (sfx.ts setGazPapagan).
   const karakterRef = useRef(karakter);
   karakterRef.current = karakter;
-  useEffect(() => { const k = KARAKTER_ON && karakter === "korsan"; setGazPapagan(k); papaganSV.value = k ? 1 : 0; mafyaSV.value = KARAKTER_ON && karakter === "mafya" ? 1 : 0; cadiSV.value = KARAKTER_ON && karakter === "cadi" ? 1 : 0; diskoSV.value = KARAKTER_ON && karakter === "disko" ? 1 : 0; ozelSV.value = KARAKTER_ON && karakter !== "amca" ? 1 : 0; }, [karakter]);
+  useEffect(() => { const k = KARAKTER_ON && karakter === "korsan"; setGazPapagan(k); papaganSV.value = k ? 1 : 0; mafyaSV.value = KARAKTER_ON && karakter === "mafya" ? 1 : 0; cadiSV.value = KARAKTER_ON && karakter === "cadi" ? 1 : 0; ozelSV.value = KARAKTER_ON && karakter !== "amca" ? 1 : 0; }, [karakter]);
   // SES DENEME otomatik oyun (yalnız EXPO_PUBLIC_SES_DENEME paketi): kullanıcı paneli değiştirirken oyun kendi oynar.
   // Kulenin ortasına zıplar (tam isabet merdiveni duyulsun), her 6. zıplayışta bilerek ıskalar (cama çarpma/düşüş),
   // düşünce 3,5 sn sonra yeniden başlar. Menü ve karakter kartı açıkken beklemede.
@@ -4513,7 +4511,6 @@ export default function Game() {
     // Başka yoldan yere inerse de (taşınma vb.) papağan omza konar.
     if (pgTakip.value === 1 && (phase.value === PHASE.IDLE || phase.value === PHASE.CHARGING)) { pgTakip.value = 0; yalnizSV.value = 0; pgFaz.value = 0; }
     if (cantaGitti.value === 1 && (phase.value === PHASE.IDLE || phase.value === PHASE.CHARGING)) { cantaGitti.value = 0; yalnizSV.value = 0; } // indi: çanta yine kelepçede
-    if (diskoYapis.value === 1 && (phase.value === PHASE.IDLE || phase.value === PHASE.CHARGING)) { diskoYapis.value = 0; yalnizSV.value = 0; } // indi: ayak kurtuldu
     if (cadiSV.value === 1) {
       const yerde = phase.value === PHASE.IDLE || phase.value === PHASE.CHARGING;
       if (caliAlev.value === 1 && yerde) { caliAlev.value = 0; caliYanik.value = 1; yalnizSV.value = 0; } // indi: alev söner, çalı yanık kalır
@@ -6114,7 +6111,7 @@ export default function Game() {
           dalisKay={HAREKET_ON && BEDEN_ON ? dalisKay : undefined}
           dusus={DUSUS_ON ? dusus : undefined}
           komur={BULUT_ON && !ozel ? komur : undefined}
-          yalniz={ozel && (karakter === "korsan" || karakter === "mafya" || karakter === "cadi" || karakter === "disko") ? yalnizSV : undefined}
+          yalniz={ozel && (karakter === "korsan" || karakter === "mafya" || karakter === "cadi") ? yalnizSV : undefined}
           cali={ozel && karakter === "cadi" ? caliDurum : undefined}
           phase={phase}
           onLoadStart={() => markArtStarted("character")}
