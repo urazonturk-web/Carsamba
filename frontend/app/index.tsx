@@ -7183,7 +7183,7 @@ export default function Game() {
           </View>
         </View>
       )}
-      {SES_DENEME && !karakterOpen && <SesDenemePanel bottom={insets.bottom + 8} />}
+      {SES_DENEME && !karakterOpen && <SesDenemePanel bottom={insets.bottom + 8} onKarakter={(k) => setKarakter(k as Karakter)} />}
       {KARAKTER_ON && karakterOpen && <KarakterKart styles={styles} secili={karakter} sahip={karakterSahip} onSec={setKarakter} onSahip={setKarakterSahip} onClose={() => setKarakterOpen(false)} />}
       {CAY_ON && cayOpen && <CayKart styles={styles} owned={cayOwned} onOwned={setCayOwned} onClose={() => setCayOpen(false)} />}
       {MAHALLE_ON && catBook && (
