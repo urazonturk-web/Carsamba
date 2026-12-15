@@ -10,3 +10,4 @@
 - Aşırı basış: peruk kalkışta kafadan ayrılıp yükselir, dönerek aşağı düşer; Dansçı kel karelerle uçar, yazı "Peruğum gitti!". İnişte normal kareler (peruk yerinde). sim-asiri-basis.jpg, sim-kayit.mp4.
 - Düşüş: kel düşüş kareleri; cama disko topu yerine peruk yapışır, camdaki ışıklar kaldı, süzülen gözlük kaldırıldı (gözlük kel karelerde takılı). sim-otomatik.jpg.
 - Atlanan: "inişte peruk kafasına ters oturur" yapılmadı (kel duruş kareleri yok; inişte peruk yerine döner).
+- Kabul (2026-12-15): Oyun yöneticisi oturumu kullanıcının sözünü iletti: "Kabul, commit et". Telefona doğrudan kurulum yapıldı (Uraz III, MAFYA_ACIK=1).
