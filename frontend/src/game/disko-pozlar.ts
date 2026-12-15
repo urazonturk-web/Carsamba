@@ -2,6 +2,7 @@
 // DISKO-POZ-2026-12-12 (kullanıcı: "Evet, 3'ünü çizdir" + "işin tamamını yap"): Dansçı kareleri, Amca/Mafya ile aynı pivot kuralları.
 // Ölçek: şarj 2.3518, uçuş 2.3234, düşüş 2.3234 (sayfa pikseli -> oyun tuval pikseli).
 import type { MafyaPoz } from "./mafya-pozlar";
+// DISKO-PIST-2026-12-15: oyunda DISKO_SARJ/TEPKI/DUSUS yerine disko-pist.ts kullanılır (kareler kareli yeniden yazıldı).
 
 /** CHARGE_POSES karşılığı (9 kare). */
 export const DISKO_SARJ: readonly MafyaPoz[] = [

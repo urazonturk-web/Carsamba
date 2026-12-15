@@ -2493,3 +2493,6 @@ KARAR: MAFYA-TOPLA (2026-12-13) — Mafya düşüş sahnesinde adamlar camdaki p
 
 KARAR: CADI-CALI (2026-12-13) — Cadı'nın çalısı ayrı parça: şarjda döner ve açılır (kapalı/yarım etek/disk), aşırı basışta tutuşur ("Yaktın süpürgeyi!"), inişte yanık kalır, düşüşte cama çalı çakılır. Kullanıcı: senaryo "Evet, ilet", görsel "Evet, üret". Fizik değişmedi. Kanıt: ai_review_evidence/CADI-CALI-2026-12-13/.
 
+KARAR: CADI-DUSUS (2026-12-15) — Cadı düşüşte süpürgenin altında ters döner, bırakır, baş aşağı düşer; cama süpürgenin tamamı fırlar. Kullanıcı fikri, görsel "Evet, üret".
+KARAR: DISKO-PIST (2026-12-15) — Dansçı ayakkabısına pistten sökülmüş kare takılı: şarjda topuk/diz, aşırı basışta iki ayak aynı kareye yapışır ("Sök şunu ayağımdan."), düşüşte kareyi göğsüne bastırır. Kullanıcı: "Dansçı için pist karesi olsun bi bakalım", görsel "Evet, üret". Fizik değişmedi.
+

@@ -37,10 +37,11 @@ export const CADI_TEPKI: readonly MafyaPoz[] = [
   { source: require("@/assets/characters/cadi/cadi-ucus-6.png"), w: 692, h: 938, pivotX: 432, pivotY: 932 },
 ];
 
-/** FALL_POSES karşılığı (2 kare; baş duruştaki baş noktasında). */
+/** Ters düşüş (CADI-DUSUS-2026-12-15): 1 süpürgenin altında asılı, 2-3 baş aşağı çırpınma döngüsü. */
 export const CADI_DUSUS: readonly MafyaPoz[] = [
-  { source: require("@/assets/characters/cadi/cadi-dusus-1.png"), w: 744, h: 860, pivotX: 423, pivotY: 1109 },
-  { source: require("@/assets/characters/cadi/cadi-dusus-2.png"), w: 795, h: 887, pivotX: 484, pivotY: 1109 },
+  { source: require("@/assets/characters/cadi/cadi-dusus-1.png"), w: 645, h: 1044, pivotX: 322, pivotY: 1201 },
+  { source: require("@/assets/characters/cadi/cadi-dusus-2.png"), w: 629, h: 872, pivotX: 314, pivotY: 1115 },
+  { source: require("@/assets/characters/cadi/cadi-dusus-3.png"), w: 632, h: 969, pivotX: 316, pivotY: 1212 },
 ];
 
 /** Bitiş ve paylaşım kartı etiketi (Amca charge-000 tuvaliyle aynı 516x1103 yerleşim). */

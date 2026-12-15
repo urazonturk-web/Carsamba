@@ -22,17 +22,17 @@ import { KORSAN_TEPKI_YALNIZ } from "./korsan-yalniz";
 import { MAFYA_TEPKI_CANTASIZ } from "./mafya-canta";
 import { CADI_TEPKI_DIZ } from "./cadi-cali";
 import { CaliKatman, type CaliDurum } from "./CadiCali";
-import { DISKO_SARJ, DISKO_TEPKI, DISKO_DUSUS } from "./disko-pozlar";
+import { DISKO_PIST_SARJ, DISKO_PIST_TEPKI, DISKO_PIST_DUSUS, DISKO_TEPKI_YAPISIK } from "./disko-pist";
 import type { Karakter } from "./karakter";
 
 /** SATILIK KARAKTER kareleri (Amca dışındakiler); yoksa Amca tabloları. */
 // Eşlikçisi/eşyası gidince kullanılan uçuş kareleri (Korsan papağansız, Mafya çantasız); null = normal kare.
-const YALNIZ: Partial<Record<Karakter, readonly (MafyaPoz | null)[]>> = { korsan: KORSAN_TEPKI_YALNIZ, mafya: MAFYA_TEPKI_CANTASIZ, cadi: CADI_TEPKI_DIZ };
+const YALNIZ: Partial<Record<Karakter, readonly (MafyaPoz | null)[]>> = { korsan: KORSAN_TEPKI_YALNIZ, mafya: MAFYA_TEPKI_CANTASIZ, cadi: CADI_TEPKI_DIZ, disko: DISKO_TEPKI_YAPISIK };
 const KARE: Partial<Record<Karakter, { sarj: readonly MafyaPoz[]; tepki: readonly MafyaPoz[]; dusus: readonly MafyaPoz[] }>> = {
   mafya: { sarj: MAFYA_SARJ, tepki: MAFYA_TEPKI, dusus: MAFYA_DUSUS },
   cadi: { sarj: CADI_SARJ, tepki: CADI_TEPKI, dusus: CADI_DUSUS },
   korsan: { sarj: KORSAN_SARJ, tepki: KORSAN_TEPKI, dusus: KORSAN_DUSUS },
-  disko: { sarj: DISKO_SARJ, tepki: DISKO_TEPKI, dusus: DISKO_DUSUS },
+  disko: { sarj: DISKO_PIST_SARJ, tepki: DISKO_PIST_TEPKI, dusus: DISKO_PIST_DUSUS },
 };
 import { WINTER_HAT_BOX, WINTER_HAT_SOURCE, WINTER_SCARF_BOX, WINTER_SCARF_SOURCE, SNOW_A, SNOW_B, SNOW_C, SNOW_D, NOSE_RED, BREATH, type SnowBlob } from "./kis";
 
@@ -585,7 +585,7 @@ export function ChargePoses(props: Props) {
       {props.tepki && props.yalniz && props.karakter && YALNIZ[props.karakter]
         ? YALNIZ[props.karakter]!.map((q, j) => (q ? <ReactionLayer key={`y${j}`} k={j + 1} {...props} yalnizKat={2} /> : null))
         : null}
-      {props.dusus ? FALL_POSES.map((_, j) => <FallLayer key={`d${j}`} k={j + 1} {...props} />) : null}
+      {props.dusus ? ((props.karakter && KARE[props.karakter]?.dusus) || FALL_POSES).map((_, j) => <FallLayer key={`d${j}`} k={j + 1} {...props} />) : null}
     </>
   );
 }

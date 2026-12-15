@@ -58,5 +58,3 @@ export function CaliKatman({ source, scale, cali }: { source: number; scale: num
   );
 }
 
-/** Düşüşte cama uçan parça (TerlikFirlat). */
-export const CALI_DUSUS = CALI_KAPALI;

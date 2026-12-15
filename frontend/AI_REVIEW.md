@@ -4583,3 +4583,13 @@ Kanıt: ai_review_evidence/CADI-CALI-2026-12-13/ (NOT.md, sarj-elle.jpg, alev-ya
 - Sim: şarjda açılma kademeleri, aşırı basışta dik alev ve dizler karında, inişte yanık gri, düşüşte çalı cama çakılıyor. tsc temiz (eski theme.ts hataları hariç).
 - Açık: düşüşte elde çıplak sap yok (düşüş karelerinde eller açık; yeni çizim gerekir).
 
+## CADI-DUSUS (2026-12-15) — Cadı ters düşüş
+Kanıt: ai_review_evidence/CADI-DUSUS-2026-12-15/ (NOT.md, dusus-yakin.jpg, sim-kayit.mp4).
+- Sim: asılı kare 320 ms, sonra baş aşağı 2 kare döngü; cama süpürgenin tamamı fırlıyor. tsc temiz (theme.ts hariç).
+- Açık: 2-3'te yüz düz çizili; süpürge cama oyun bitince çarpıyor.
+
+## DISKO-PIST (2026-12-15) — Dansçı "Pist karesi"
+Kanıt: ai_review_evidence/DISKO-PIST-2026-12-15/ (NOT.md, sarj-yakin.jpg, asiri-yakin.jpg, dusus-yakin.jpg, sim-kayit-1/2.mp4).
+- Sim: kare duruş ve uçuşta arka ayakkabıda; şarjda topuk/diz; aşırı basışta iki ayak aynı karede + "Sök şunu ayağımdan."; düşüşte kare göğüste.
+- Açık: işlenen kare çizimdekinden ince; kısa basışta topuk karesi kısa.
+

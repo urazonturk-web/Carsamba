@@ -22,7 +22,7 @@ export const KARAKTERLER: readonly { id: Karakter; ad: string; aciklama: string;
   { id: "mafya", ad: "Mafya Babası", aciklama: "Çantası bileğine kelepçeli. Düşerse paralar cama yapışır, adamları siler.", gorsel: require("@/assets/characters/mafya/mafya-sarj-0.png"), urun: MAFYA_URUN },
   { id: "cadi", ad: "Süpürgeli Cadı", aciklama: "Basılı tutunca çalısı döner. Fazla basarsan yanar.", gorsel: require("@/assets/characters/cadi/cadi-liste.png"), urun: CADI_URUN },
   { id: "korsan", ad: "Korsan", aciklama: "Düşerse hazine haritası cama yapışır. X tam düştüğü yerde.", gorsel: require("@/assets/characters/korsan/korsan-sarj-0.png"), urun: KORSAN_URUN },
-  { id: "disko", ad: "Diskodan Çıkamayan Dansçı", aciklama: "Düşerse disko topu cama çakılır, camda ışıklar döner.", gorsel: require("@/assets/characters/disko/disko-sarj-0.png"), urun: DISKO_URUN },
+  { id: "disko", ad: "Diskodan Çıkamayan Dansçı", aciklama: "Pistten bir kare söküp ayakkabısına takmış. Fazla basarsan iki ayağı yapışır.", gorsel: require("@/assets/characters/disko/disko-sarj-0.png"), urun: DISKO_URUN },
 ];
 /** Satılık karakter ürünleri (sahiplik süzgeci). */
 export const KARAKTER_URUNLER: readonly string[] = KARAKTERLER.flatMap((k) => (k.urun ? [k.urun] : []));
