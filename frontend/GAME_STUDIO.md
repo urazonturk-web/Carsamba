@@ -2508,3 +2508,4 @@ TESLIM_HAZIR: TANITIM-KARAKTER-2026-12-16 — mağaza karakter listesi görseli 
 - KARAR: CADI-ACIKLAMA (2026-12-16) — Kullanıcı: "Evet, değiştir". Cadı kart açıklaması "Fazla basarsan yanar." yerine "Fazla basarsan ekranı büyüler." (BÜYÜ HATASI ekranına uygun). Mağaza karakter listesi görselleri yeniden çekildi.
 TESLIM_HAZIR: CADI-ACIKLAMA-2026-12-16 — src/game/karakter.ts Cadı açıklaması + appstore/*/04-karakterler.png yeniden çekim.
 TESLIM_HAZIR: EDITOR-PUAN-2026-12-16 — beş editör puanlaması ve sentez raporu: ai_review_evidence/EDITOR-PUAN-2026-12-16/RAPOR.md (ortalama 6,5/10); hangi düzeltmelerin yapılacağı kullanıcı kararı bekliyor.
+TESLIM_HAZIR: EDITOR-DUZELTME-2026-12-16 — gaz lakabı yalnız Amca, satın alma silinme koruması, geri yükleme/fiyat hata mesajları, eski tanıtım metinleri (61f53a7); ses düzeyleri ses oturumunda; skor/mekanik önerileri kullanıcı kararı bekliyor.

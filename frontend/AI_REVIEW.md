@@ -4681,3 +4681,14 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - EVIDENCE: Puanlar Kıvılcım 7,4 · oynanış 6,7 · görsel 6,6 · mizah-satış 6 · teknik-ses 5,7; ortalama 6,5. Elle kontrol edilen iddialar: `lakap()` karakterden bağımsız "gaz" lakabı veriyor (amcaSesi.ts:178-179); `scorePerfectBonus: 0` (config.ts:198); storeOwned sonucu yerel kaydın üstüne yazılıyor (index.tsx:1629); tanıtım metinlerinde "pijamalı", "adamlar parayı topluyor", "kare" (TANITIM-METINLERI.md:41,44,84,88).
 - OPEN_ISSUES: Hiçbir editör cihazda oynamadı, ses dinlemedi. Ses düzeyi (18 LU fark) ölçüm; StoreKit boş liste kilidi doğrulanmadı; Dansçı/Mafya uçuşta kaybolma tekrar üretilmedi.
 - NEXT: Kullanıcı kararı: düzeltme sırası (RAPOR.md sonu).
+
+## EDITOR-DUZELTME-2026-12-16 — puanlamadan çıkan onaysız kısa düzeltmeler
+- TASK: Kullanıcı "Evet, başla" (EDITOR-PUAN-2026-12-16 önerdiği kısa işler).
+- CHANGED (61f53a7):
+  - app/index.tsx: `runStats.exploded` yalnız Amca'da kurulur → "fokurdayan/tüpü sızdıran" lakabı ve "gaz kaçağı" kartı artık Mafya/Cadı/Korsan/Dansçı'da çıkmaz.
+  - Satın alma: açılışta ve onStoreUpdate'te Apple listesi yerel kaydı yalnız büyütür (birleşim); iade yalnız `revoked` olayıyla düşer. Karakter ve çay için aynı.
+  - Geri yükleme: `AppStore.sync()` hatası artık yutulmaz (Swift reject → JS `null`); kart "Şu an olmadı. Bağlantıyı kontrol edip yine dene." der, listeyi silmez. Başarılıysa da yalnız ekler.
+  - KarakterKart: fiyat gelmezse "Fiyatlar gelmedi. Tekrar dene".
+  - Tanıtım metinleri: pijamalı → eşofmanlı (bülten, e-posta, App Store tanıtım metni, anahtar kelime 98/100); video planı 9/11/13/14. satırlar polis, büyü ekranı, peruk, disko topu.
+- EVIDENCE: `tsc --noEmit` yalnız eski src/theme.ts hataları. Release simülatör paketi (bayraksız, Byz 17 Pro Max): kartta "Fiyatlar gelmedi. Tekrar dene" göründü, Tekrar dene çalıştı; geri yüklemede Apple giriş penceresi → Vazgeç → "Şu an olmadı…" mesajı, liste silinmedi (`ai_review_evidence/EDITOR-DUZELTME-2026-12-16/kart-geri-yukle-hata.png`).
+- OPEN_ISSUES: Lakap düzeltmesi simülatörde oynanarak görülmedi (kod okuması). Gerçek satın alma/iade Sandbox'ta denenmedi; kapalıyken yapılan iadenin bir sonraki açılışta `Transaction.updates` ile geldiği varsayılıyor (Apple davranışı, cihazda doğrulanmadı). Telefona kurulmadı. Ses düzeyleri ses oturumunda.
