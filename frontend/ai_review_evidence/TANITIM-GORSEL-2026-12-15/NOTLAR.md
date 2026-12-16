@@ -64,3 +64,7 @@ iPad (2064x2752): 01-ziplama-korsan, 02-iksir-yagmur, 03-yildirim-sis, 04-karakt
 - Ham kareler: ham/iphone/02c-iksir-telefon-degme.png (A), 02d-iksir-telefon-dar.png (B). Eski simülatör görseli ham/iphone/02-iksir-sim-eski-yazili.png.
 - Amca'nın gaz bulutu görünüyor. iPad 02-iksir hâlâ simülatörden (iksir yalnız yanında).
 - Karakter listesi (3. tur, peruk yazısı) peruk kabulüne kadar commit dışı.
+
+## 5. tur (2026-12-16): karakter listesi, polis yazısı
+- Pilotsuz paket (EXPO_PUBLIC_MAFYA_ACIK=1) e923ee8 ile yeniden derlendi. 04-karakterler iPhone ve iPad (ham/ ve appstore/) yeniden çekildi.
+- Mafya satırı artık "…paralar cama yapışır, polis gelir." Diğer satırlar aynı. Cadı satırı hâlâ "Fazla basarsan yanar." (kodda böyle; yeni büyü ekranıyla uyuşmuyor olabilir).
