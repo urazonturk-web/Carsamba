@@ -126,8 +126,6 @@ import { makeStyles, useTheme } from "@/src/theme";
 import { storage } from "@/src/utils/storage";
 import * as GameCenter from "../modules/byzantion-gamecenter/src";
 import { oyunBittiPuan } from "@/src/game/puanIste";
-import { CAY_ON, CAY_IDLER, CAY_KEY, CAY_ONERI_MIN_OYUN, CAY_URUNLER, CAY_ROZET_MENU, cayKademe } from "../src/game/cay";
-import { CayKart } from "../src/game/CayKart";
 import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, KARAKTERLER, KARAKTER_URUNLER, MAFYA_TEST_ACIK, type Karakter } from "../src/game/karakter";
 import { CadiSapka } from "../src/game/CadiSapka";
 import { CADI_SAPKA, CADI_ETIKET, CADI_SUPURGE, CADI_SUPURGE_ORAN } from "../src/game/cadi-pozlar";
@@ -1585,31 +1583,6 @@ export default function Game() {
     })();
     return () => { alive = false; };
   }, [menuOpen]);
-  // AMCAYA ÇAY ISMARLA (2026-11-25): sahip olunan çaylar (önce yerel önbellek, sonra Apple'ın kayıtları).
-  const [cayOwned, setCayOwnedState] = useState<string[]>([]);
-  const cayOwnedRef = useRef<string[]>([]);
-  const [cayOpen, setCayOpen] = useState(false);
-  const cayOyunRef = useRef(0); // bu oturumda biten oyun sayısı
-  const cayOneriRef = useRef(false); // oturumda en fazla bir öneri
-  const [cayOneri, setCayOneri] = useState(false);
-  const setCayOwned = useCallback((ids: string[]) => {
-    const benim = ids.filter((i) => CAY_IDLER.includes(i));
-    cayOwnedRef.current = benim;
-    setCayOwnedState(benim);
-    storage.setItem(CAY_KEY, benim.join(","));
-  }, []);
-  useEffect(() => {
-    if (!CAY_ON) return;
-    // Apple listesi yerel kaydı yalnız büyütür; boş/eksik gelen liste satın alınanı silmesin. İade yalnız revoked olayıyla düşer.
-    const ekle = (ids: string[]) => setCayOwned(Array.from(new Set([...cayOwnedRef.current, ...ids])));
-    storage.getItem<string>(CAY_KEY, "").then((raw) => { if (raw) { cayOwnedRef.current = raw.split(",").filter(Boolean); setCayOwnedState(cayOwnedRef.current); } })
-      .then(() => GameCenter.storeOwned()).then((ids) => { if (GameCenter.gameCenterAvailable) ekle(ids); });
-    const sub = GameCenter.onStoreUpdate((e) => {
-      if (e.revoked) setCayOwned(cayOwnedRef.current.filter((i) => i !== e.id));
-      else GameCenter.storeOwned().then(ekle);
-    });
-    return () => sub?.remove();
-  }, [setCayOwned]);
   // SATILIK KARAKTER (2026-12-11): seçili karakter + sahip olunan karakter ürünleri (önce yerel önbellek, sonra Apple kayıtları).
   const [karakter, setKarakterState] = useState<Karakter>("amca");
   const [karakterSahip, setKarakterSahipState] = useState<string[]>([]);
@@ -1740,7 +1713,6 @@ export default function Game() {
       if (!e.revoked) return;
       const k = KARAKTERLER.find((x) => x.urun === e.id);
       if (k) showToast(`${k.ad} iade edildi, Amca'ya dönüldü.`);
-      else if (CAY_IDLER.includes(e.id)) showToast("Çay iadesi işlendi, rozet kaldırıldı.");
     });
     return () => sub?.remove();
   }, [showToast]);
@@ -2940,14 +2912,6 @@ export default function Game() {
         if (sonraki) parca.push(sonraki.score === sc ? `${adEki(sonraki.ad, "le")} berabere!` : `${adEki(sonraki.ad, "e")} ${sonraki.score - sc + 1} kule kaldı`);
         setRakipSonuc(parca.length ? parca.join(" · ") : null);
         if (gecilen) bayraklariKur();
-      }
-      if (CAY_ON) {
-        // Öneri yalnız iyi bir anda: rekor ya da yeni durak; ilk 3 oyunda ve çay ısmarlamışsa hiç; oturumda bir kez.
-        cayOyunRef.current += 1;
-        const iyiAn = sc > prevBest && sc > 0 || (DURAK_SEFER && stopsPassed(lastTowerRef.current) > 0 && sc >= prevBest * 0.8);
-        const goster = iyiAn && cayOyunRef.current > CAY_ONERI_MIN_OYUN && !cayOneriRef.current && cayKademe(cayOwnedRef.current) === 0;
-        if (goster) cayOneriRef.current = true;
-        setCayOneri(goster);
       }
       if (QUIP_ON) setQuip(oyunSonuSozu(sc, prevBest, gecilenAd));
       const rec = sc > prevBest && sc > 0;
@@ -6669,14 +6633,6 @@ export default function Game() {
               <Text style={styles.bubbleText} testID="game-over-line">{quip}</Text>
               <View style={styles.bubbleTail} />
             </View>}
-                {CAY_ON && cayOneri && (
-                  <Pressable testID="cay-oneri" onPress={() => { setCayOneri(false); setCayOpen(true); }} hitSlop={6}
-                    style={({ pressed }) => [styles.linkRow, { alignSelf: "center", marginTop: 6 }, pressed && styles.playBtnPressed]}>
-                    <Image source={CAY_ROZET_MENU} style={{ width: 22, height: 22 }} resizeMode="contain" fadeDuration={0} />
-                    <Text style={[styles.goLink, { marginTop: 0, color: "#b5482c" }]}>Keyfin yerinde mi? Amcaya bir çay ısmarla</Text>
-                    <Pressable onPress={() => setCayOneri(false)} hitSlop={10} testID="cay-oneri-kapat"><Ico name="xmark" size={12} color="#9a7a66" /></Pressable>
-                  </Pressable>
-                )}
                 {IPUCU_ON && ipucu && !(MEYDAN_ON && challenge) && (
                   <Text style={styles.goIpucu} testID="ipucu-line">💡 {ipucu}</Text>
                 )}
@@ -6887,15 +6843,6 @@ export default function Game() {
                       style={({ pressed }) => [styles.linkRow, { alignSelf: "center", marginTop: 8 }, pressed && styles.playBtnPressed]}>
                       <Ico name="person.crop.circle" size={20} color="#b5482c" />
                       <Text style={[styles.goLink, { marginTop: 0, color: "#b5482c" }]}>{ozel ? `Karakter: ${KARAKTERLER.find((x) => x.id === karakter)?.ad}` : "Karakter değiştir"}</Text>
-                    </Pressable>
-                  )}
-                  {CAY_ON && GameCenter.gameCenterAvailable && (
-                    <Pressable testID="menu-cay" onPress={() => setCayOpen(true)} hitSlop={6}
-                      style={({ pressed }) => [styles.linkRow, { alignSelf: "center", marginTop: 8 }, pressed && styles.playBtnPressed]}>
-                      {cayKademe(cayOwned) > 0
-                        ? CAY_URUNLER.filter((u) => cayOwned.includes(u.id)).map((u) => <Image key={u.id} source={u.gorsel} style={{ width: 24, height: 24 }} resizeMode="contain" fadeDuration={0} />)
-                        : <Image source={CAY_ROZET_MENU} style={{ width: 24, height: 24 }} resizeMode="contain" fadeDuration={0} />}
-                      <Text style={[styles.goLink, { marginTop: 0, color: "#b5482c" }]}>{cayKademe(cayOwned) > 0 ? "Çayın için sağ ol" : "Amcaya çay ısmarla"}</Text>
                     </Pressable>
                   )}
                   {/* App Store 1.5 + 5.1.1: iletişim ve gizlilik politikası oyunun içinden açılabilsin. */}
@@ -7167,7 +7114,6 @@ export default function Game() {
         </View>
       )}
       {KARAKTER_ON && karakterOpen && <KarakterKart styles={styles} secili={karakter} sahip={karakterSahip} onSec={setKarakter} onSahip={setKarakterSahip} onClose={() => setKarakterOpen(false)} />}
-      {CAY_ON && cayOpen && <CayKart styles={styles} owned={cayOwned} onOwned={setCayOwned} onClose={() => setCayOpen(false)} />}
       {MAHALLE_ON && catBook && (
         <View style={styles.albumOverlay} testID="cat-book">
           <View style={styles.albumCard}>

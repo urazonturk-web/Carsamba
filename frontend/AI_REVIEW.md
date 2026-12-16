@@ -4698,3 +4698,9 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - Değişiklik: `src/game/sfx.ts` VOLUME tablosu. Düzey 1,0'ın üstüne çıkamadığı için 5 dosya yeniden seviyelendi (kazanç + −1 dBFS sınırlayıcı): terlik-carpma.wav, cadi-zipla-m/l, mafya-zipla-m/l. Yeni ses yok; tam isabet değişmedi.
 - Ölçüm (etkin LU, önce → sonra): düşüş −14,6 → −18,2; terlik −30,1 → −21,0; iniş −28,0 → −24,9; Mafya s/m/l −23,4/−25,6/−29,5 → −21,0/−19,6/−18,2; Amca gaz l −21,9 → −18,0, s −22,1 → −21,1. Toplam fark 15,5 → 8 LU. Tam tablo: ai_review_evidence/SES-DUZEY-2026-12-16/NOT.md.
 - Doğrulama: tsc yeni hata yok. Yeni dosyalar afinfo ile açılıyor (mono, 44,1 kHz). Simülatörde çalınmadı: çalışma ağacı başka oturumun yarım işi (assets/cay silinmiş) yüzünden derlenmedi. Sesleri dinlemedim.
+
+## CAY-KALDIR-2026-12-16 — "Amcaya çay ısmarla" kaldırıldı
+- TASK: Kullanıcı: "çay ısmarlama işini kaldıralım".
+- CHANGED: app/index.tsx'ten çay durumu, Apple kayıt dinleyicisi, oyun sonu önerisi, menü satırı, CayKart ve iade bildirimi çıkarıldı. Silindi: src/game/CayKart.tsx, src/game/cay.ts, assets/cay/ (4 PNG). Destek sayfası (~/Projeler/byzantion-destek, yerel commit 750084f, push yok): geri yükleme artık menü → Karakter.
+- EVIDENCE: `tsc --noEmit` yalnız eski theme.ts hataları. Release simülatör paketi açıldı; menüde çay satırı yok; Amca ile oyun bitti, bitiş kartı sorunsuz (`ai_review_evidence/CAY-KALDIR-2026-12-16/oyun-sonu.png`; Amca'da "fokurdayan" lakabı doğru yerde).
+- OPEN_ISSUES: App Store Connect'teki byzantion.cay / demlik / semaver ürünleri duruyor (yayın bekletildiği için dokunulmadı; yayından önce kaldırılmalı ya da gönderime eklenmemeli). ios/Byzantion-Cay.storekit ve frontend-cay-deneme şeması yalnız yerel test, bırakıldı. Destek sayfası push bekliyor. Telefona kurulmadı.
