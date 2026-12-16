@@ -461,7 +461,8 @@ public class ByzantionGameCenterModule: Module {
 
     AsyncFunction("storeRestore") { (promise: Promise) in
       Task {
-        do { try await AppStore.sync() } catch {}
+        // Ağ yok / giriş iptal: boş liste dönmesin, JS "olmadı" desin (boş liste satın alınanları silerdi).
+        do { try await AppStore.sync() } catch { promise.reject("E_RESTORE", error.localizedDescription); return }
         promise.resolve(await self.ownedProductIDs())
       }
     }

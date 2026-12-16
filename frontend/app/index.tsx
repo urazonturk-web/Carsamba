@@ -1600,9 +1600,14 @@ export default function Game() {
   }, []);
   useEffect(() => {
     if (!CAY_ON) return;
-    storage.getItem<string>(CAY_KEY, "").then((raw) => { if (raw) { cayOwnedRef.current = raw.split(",").filter(Boolean); setCayOwnedState(cayOwnedRef.current); } });
-    GameCenter.storeOwned().then((ids) => { if (GameCenter.gameCenterAvailable) setCayOwned(ids); });
-    const sub = GameCenter.onStoreUpdate(() => { GameCenter.storeOwned().then(setCayOwned); });
+    // Apple listesi yerel kaydı yalnız büyütür; boş/eksik gelen liste satın alınanı silmesin. İade yalnız revoked olayıyla düşer.
+    const ekle = (ids: string[]) => setCayOwned(Array.from(new Set([...cayOwnedRef.current, ...ids])));
+    storage.getItem<string>(CAY_KEY, "").then((raw) => { if (raw) { cayOwnedRef.current = raw.split(",").filter(Boolean); setCayOwnedState(cayOwnedRef.current); } })
+      .then(() => GameCenter.storeOwned()).then((ids) => { if (GameCenter.gameCenterAvailable) ekle(ids); });
+    const sub = GameCenter.onStoreUpdate((e) => {
+      if (e.revoked) setCayOwned(cayOwnedRef.current.filter((i) => i !== e.id));
+      else GameCenter.storeOwned().then(ekle);
+    });
     return () => sub?.remove();
   }, [setCayOwned]);
   // SATILIK KARAKTER (2026-12-11): seçili karakter + sahip olunan karakter ürünleri (önce yerel önbellek, sonra Apple kayıtları).
@@ -1610,8 +1615,10 @@ export default function Game() {
   const [karakterSahip, setKarakterSahipState] = useState<string[]>([]);
   const [karakterOpen, setKarakterOpen] = useState(false);
   const setKarakter = useCallback((k: Karakter) => { setKarakterState(k); storage.setItem(KARAKTER_KEY, k); }, []);
+  const karakterSahipRef = useRef<string[]>([]);
   const setKarakterSahip = useCallback((ids: string[]) => {
     const benim = ids.filter((i) => KARAKTER_URUNLER.includes(i));
+    karakterSahipRef.current = benim;
     setKarakterSahipState(benim);
     storage.setItem(KARAKTER_SAHIP_KEY, benim.join(","));
     // İade/geri alma: sahip olunmayan karakter seçili kalmaz.
@@ -1619,14 +1626,20 @@ export default function Game() {
   }, []);
   useEffect(() => {
     if (!KARAKTER_ON) return;
+    // Apple listesi yerel kaydı yalnız büyütür; boş/eksik gelen liste satın alınan karakteri kilitlemesin
+    // (editör puanlaması 2026-12-16). İade yalnız revoked olayıyla düşer.
+    const ekle = (ids: string[]) => setKarakterSahip(Array.from(new Set([...karakterSahipRef.current, ...ids])));
     Promise.all([storage.getItem<string>(KARAKTER_KEY, "amca"), storage.getItem<string>(KARAKTER_SAHIP_KEY, "")]).then(([k, raw]) => {
       const sahip = raw ? raw.split(",").filter(Boolean) : [];
+      karakterSahipRef.current = sahip;
       setKarakterSahipState(sahip);
       const u = KARAKTERLER.find((x) => x.id === k)?.urun;
       if (u && (MAFYA_TEST_ACIK || sahip.includes(u))) setKarakterState(k as Karakter);
+    }).then(() => GameCenter.storeOwned()).then((ids) => { if (GameCenter.gameCenterAvailable) ekle(ids); });
+    const sub = GameCenter.onStoreUpdate((e) => {
+      if (e.revoked) setKarakterSahip(karakterSahipRef.current.filter((i) => i !== e.id));
+      else GameCenter.storeOwned().then(ekle);
     });
-    GameCenter.storeOwned().then((ids) => { if (GameCenter.gameCenterAvailable) setKarakterSahip(ids); });
-    const sub = GameCenter.onStoreUpdate(() => { GameCenter.storeOwned().then(setKarakterSahip); });
     return () => sub?.remove();
   }, [setKarakterSahip]);
   const mafya = KARAKTER_ON && karakter === "mafya";
@@ -2793,9 +2806,10 @@ export default function Game() {
       setLandingSub(`+${OVER_BONUS} 👌`);
       if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
     } else {
-      runStatsRef.current.exploded = true;
-      sonPatladiRef.current = true;
       const kr = KARAKTER_ON ? karakterRef.current : "amca";
+      // Gaz lakabı ve "gaz kaçağı" kartı yalnız Amca'da (editör puanlaması 2026-12-16).
+      if (kr === "amca") runStatsRef.current.exploded = true;
+      sonPatladiRef.current = true;
       // Amca dışı karakterlerde pislenme/gaz yok; kendi karşılıkları kullanıcı seçimini bekliyor (şimdilik düz yazı).
       setLandingLabel(kr === "korsan" ? "Sesi kısıldı!" : kr === "mafya" ? "Mallar gitti!" : kr === "cadi" ? "Yaktın süpürgeyi!" : kr === "disko" ? "Peruğum gitti!" : kr !== "amca" ? "Dayanamadı!" : SPLAT_ON ? "PATLADI!" : "Dayanamadı!");
       setLandingSub(kr === "korsan" ? "🦜" : kr === "mafya" ? "💸" : kr === "cadi" ? "🔥" : kr === "disko" ? "" : kr !== "amca" ? "" : SPLAT_ON ? "💩" : "💨");

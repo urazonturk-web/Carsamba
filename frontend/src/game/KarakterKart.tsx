@@ -13,6 +13,8 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
   const [not, setNot] = useState("");
   const urunler = KARAKTERLER.flatMap((k) => (k.urun ? [k.urun] : []));
 
+  const [fiyatYok, setFiyatYok] = useState(false);
+  const [deneme, setDeneme] = useState(0);
   useEffect(() => {
     let live = true;
     // Satın alma kapalıysa (Ekran Süresi) fiyat getirme; CayKart ile aynı kural (IAP-88).
@@ -20,15 +22,18 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
       setNot("Bu cihazda satın alma kapalı (Ekran Süresi). Ayarlardan açılabilir.");
       return;
     }
+    setFiyatYok(false);
     GameCenter.storeProducts(urunler).then((ps) => {
       if (!live) return;
       const m: Record<string, string> = {};
       ps.forEach((p) => { m[p.id] = p.price; });
       setFiyat(m);
+      // Fiyat gelmezse düğmede "…" kalıp susmasın (editör puanlaması 2026-12-16).
+      setFiyatYok(ps.length === 0 && urunler.some((u) => !sahip.includes(u)));
     });
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [deneme]);
 
   const acik = (urun?: string) => !urun || MAFYA_TEST_ACIK || sahip.includes(urun);
 
@@ -45,9 +50,12 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
   const geriYukle = async () => {
     if (busy) return;
     setBusy("restore"); setNot("");
-    const ids = (await GameCenter.storeRestore()).filter((i) => urunler.includes(i));
+    const r = await GameCenter.storeRestore();
     setBusy(null);
-    onSahip(ids);
+    if (r === null) { setNot("Şu an olmadı. Bağlantıyı kontrol edip yine dene."); return; }
+    const ids = r.filter((i) => urunler.includes(i));
+    // Yalnız ekler; iade onStoreUpdate (revoked) ile düşer.
+    onSahip(Array.from(new Set([...sahip, ...ids])));
     setNot(ids.length ? "Karakterlerin geri geldi." : "Bu hesapta satın alınmış karakter bulunamadı.");
   };
 
@@ -86,6 +94,11 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
         })}
         </ScrollView>
         {!!not && <Text style={[styles.albumSub, { textAlign: "center", marginTop: 6 }]}>{not}</Text>}
+        {fiyatYok && (
+          <Pressable onPress={() => setDeneme((n) => n + 1)} hitSlop={8} testID="karakter-fiyat-tekrar" style={{ alignSelf: "center", marginTop: 6 }}>
+            <Text style={[styles.albumSub, { textAlign: "center", marginBottom: 0 }]}>Fiyatlar gelmedi. <Text style={styles.goLink}>Tekrar dene</Text></Text>
+          </Pressable>
+        )}
         <Pressable onPress={geriYukle} hitSlop={8} testID="karakter-geri-yukle" style={{ alignSelf: "center", marginTop: 8 }}>
           {busy === "restore" ? <ActivityIndicator color="#6e4632" /> : <Text style={styles.goLink}>Satın alımları geri yükle</Text>}
         </Pressable>

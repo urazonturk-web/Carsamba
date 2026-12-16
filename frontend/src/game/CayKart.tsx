@@ -52,8 +52,9 @@ export function CayKart({ styles, owned, onOwned, onClose }: {
     setBusy("restore"); setNot("");
     const ids = await GameCenter.storeRestore();
     setBusy(null);
+    if (ids === null) { setNot("Şu an olmadı. Bağlantıyı kontrol edip yine dene."); return; }
     const benim = ids.filter((i) => CAY_IDLER.includes(i));
-    onOwned(benim);
+    onOwned(Array.from(new Set([...owned, ...benim]))); // yalnız ekler; iade onStoreUpdate ile düşer
     setNot(benim.length ? "Çayların geri geldi." : "Bu hesapta ısmarlanmış çay bulunamadı.");
   };
 

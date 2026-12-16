@@ -8,8 +8,8 @@ Kural: Ad, alt başlık ve görsellerde gaz/osuruk yok (Apple 4.3(b)). Kelime al
 |---|---|---|
 | Ad | Byzantion: Çatıda Amca | 22 / 30 |
 | Alt başlık | İstanbul çatılarında zıpla | 26 / 30 |
-| Anahtar kelimeler | oyun,tek,dokunuş,atlama,kule,rekor,komik,absürt,pijama,terlik,iksir,yıldırım,boğaz,mahalle,arcade | 97 / 100 |
-| Tanıtım metni | Pijamalı Amca İstanbul çatılarında! Tek dokunuşla zıpla, iksirle kuleleri daralt ya da genişlet, bulut gelince bekleme: yıldırım düşebilir. Rekorunu kır. | 153 / 170 |
+| Anahtar kelimeler | oyun,tek,dokunuş,atlama,kule,rekor,komik,absürt,eşofman,terlik,iksir,yıldırım,boğaz,mahalle,arcade | 98 / 100 |
+| Tanıtım metni | Eşofmanlı Amca İstanbul çatılarında! Tek dokunuşla zıpla, iksirle kuleleri daralt ya da genişlet, bulut gelince bekleme: yıldırım düşebilir. Rekorunu kır. | 155 / 170 |
 
 ## English (U.K.) — Türkiye mağazasında da aranır
 | Alan | Metin | Uzunluk / sınır |

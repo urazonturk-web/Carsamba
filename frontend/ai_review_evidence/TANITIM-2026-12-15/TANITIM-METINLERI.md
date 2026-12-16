@@ -38,10 +38,10 @@ TikTok/Reels linkleri için ayrı sayfa. Ad ve alt başlık değişmez; yalnız 
 
 ## 4. Basın bülteni (Mobidictum, Webrazzi ve benzerleri)
 
-**Konu:** Tek kişilik Türk yapımı Byzantion: pijamalı amca İstanbul çatılarında
+**Konu:** Tek kişilik Türk yapımı Byzantion: eşofmanlı amca İstanbul çatılarında
 
 **Metin:**
-Bağımsız geliştirici [ADIN], iPhone için hazırladığı Byzantion'u [ÇIKIŞ TARİHİ] tarihinde App Store'da yayınlıyor. Oyunda pijamalı ve terlikli bir amca, İstanbul çatıları arasında zıplıyor. Oyuncu ekrana basılı tutarak güç topluyor, bırakınca amca zıplıyor. Her oyunda kuleler yeniden diziliyor.
+Bağımsız geliştirici [ADIN], iPhone için hazırladığı Byzantion'u [ÇIKIŞ TARİHİ] tarihinde App Store'da yayınlıyor. Oyunda eşofmanlı ve terlikli bir amca, İstanbul çatıları arasında zıplıyor. Oyuncu ekrana basılı tutarak güç topluyor, bırakınca amca zıplıyor. Her oyunda kuleler yeniden diziliyor.
 
 Oyunda kırmızı ve mavi iksirler var; biri önündeki kuleleri daraltıyor, öbürü genişletiyor. Bulutlu kulelerde fazla beklersen yıldırım düşüyor. Şehir mevsime göre değişiyor: kar, yağmur ve sonbahar. Oyuncu isterse Mafya Babası, Süpürgeli Cadı, Korsan ve Diskodan Çıkamayan Dansçı karakterlerini alabiliyor. Her karakterin kendi zıplayışı ve kendi düşüş sahnesi var.
 
@@ -54,7 +54,7 @@ Byzantion ücretsiz. App Store: [APP STORE LİNKİ]
 Ekler: 3 mağaza görseli, 1 kısa video, uygulama simgesi.
 
 **Kısa e-posta (gönderme kullanıcının onayıyla):**
-Merhaba, tek başıma yaptığım iPhone oyunu Byzantion [ÇIKIŞ TARİHİ] tarihinde çıkıyor. Pijamalı bir amca İstanbul çatılarında zıplıyor. Bülten, görseller ve video ekte. Sorunuz olursa yazabilirsiniz. Teşekkürler, [ADIN]
+Merhaba, tek başıma yaptığım iPhone oyunu Byzantion [ÇIKIŞ TARİHİ] tarihinde çıkıyor. Eşofmanlı bir amca İstanbul çatılarında zıplıyor. Bülten, görseller ve video ekte. Sorunuz olursa yazabilirsiniz. Teşekkürler, [ADIN]
 
 ## 5. İçerik üreticisi brifi
 
@@ -81,12 +81,12 @@ Her video 7–15 sn, dikey, ilk karede amca havada, logo girişi yok, Türkçe a
 | 6 | Bulutta bekleyip yıldırım | Bulutun altında beklenmez. |
 | 7 | Kar sahnesinde koşu | Karda da çıkıyor. |
 | 8 | Mafya: çanta patlıyor | Mallar gitti! |
-| 9 | Mafya düşüş, adamlar parayı topluyor | Adamlar işini biliyor. |
+| 9 | Mafya düşüş, paralar cama yapışır, polis gelir | Tutuklusun! |
 | 10 | Cadı: çalı dönüyor, yanıyor | Yaktın süpürgeyi! |
-| 11 | Cadı ters düşüş | Süpürge de gitti. |
+| 11 | Cadı düşüş, ekran mavi büyü ekranına döner | Ekran büyülendi. |
 | 12 | Korsan zıplama ve düşüş | Harita cama yapıştı. |
-| 13 | Dansçı: ayağı kareye yapışıyor | Sök şunu ayağımdan. |
-| 14 | Dansçı düşüş, disko topu | Pist de onunla gitti. |
+| 13 | Dansçı: fazla basış, peruk havada kalır | Peruğum gitti! |
+| 14 | Dansçı düşüş, disko topu cama yapışır | Işıklar camda döner. |
 | 15 | Rekor kırma anı | Rekor geldi. |
 | 16 | Rekoru bir kule farkla kaçırma | Bir kule kaldı. |
 | 17 | Yağmur sahnesi | Yağmurda da zıplanır. |

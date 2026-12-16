@@ -189,9 +189,10 @@ export async function storeOwned(): Promise<string[]> {
   if (!native?.storeOwned) return [];
   try { return await native.storeOwned(); } catch { return []; }
 }
-export async function storeRestore(): Promise<string[]> {
-  if (!native?.storeRestore) return [];
-  try { return await native.storeRestore(); } catch { return []; }
+/** null = geri yükleme yapılamadı (ağ, giriş iptal); [] = hesapta satın alma yok. */
+export async function storeRestore(): Promise<string[] | null> {
+  if (!native?.storeRestore) return null;
+  try { return await native.storeRestore(); } catch { return null; }
 }
 export function onStoreUpdate(cb: (e: { id: string; revoked: boolean }) => void): { remove(): void } | null {
   if (!native?.addListener) return null;
