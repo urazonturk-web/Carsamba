@@ -61,14 +61,26 @@ export function MafyaPara({ x, y, an, boy }: { x: SharedValue<number>; y: Shared
   );
 }
 
-function Banknot({ p, x, y, an, b, menzil }: { p: (typeof PARA)[number]; x: SharedValue<number>; y: SharedValue<number>; an: SharedValue<number>; b: number; menzil: number }) {
+// PARA TABANCASI (2026-12-16, kullanıcı: Mafya zıplarken "havaya doğru 3-5 mermi çıksa ... basışa göre mermi sayısı artar";
+// gerçek silah yerine para tabancası önerildi, kullanıcı: "para tabancası olsun yap"). Her zıplayışta elden yukarı 3/4/5 banknot.
+const TAB = Array.from({ length: 5 }, (_, i) => {
+  const a = Math.PI * (0.38 + 0.06 * i); // hafif öne-yukarı yelpaze (68°–90°)
+  return { dx: Math.cos(a) * (0.7 + 0.08 * i), dy: -Math.sin(a) * (0.75 + 0.06 * (i % 3)), don: (i % 2 ? 1 : -1) * (200 + 60 * i), iki: i % 2 === 1, b: 0.85 + 0.05 * i };
+});
+/** an 0 -> 1 (uçuş); n = çıkan banknot sayısı (3..5). */
+export function MafyaTabanca({ x, y, an, n, boy }: { x: SharedValue<number>; y: SharedValue<number>; an: SharedValue<number>; n: SharedValue<number>; boy: number }) {
+  const b = boy * 0.24, menzil = boy * 2.2;
+  return <>{TAB.map((p, i) => <Banknot key={i} p={p} x={x} y={y} an={an} b={b} menzil={menzil} i={i} n={n} />)}</>;
+}
+
+function Banknot({ p, x, y, an, b, menzil, i = 0, n }: { p: (typeof PARA)[number]; x: SharedValue<number>; y: SharedValue<number>; an: SharedValue<number>; b: number; menzil: number; i?: number; n?: SharedValue<number> }) {
   const oran = p.iki ? MAFYA_BANKNOT_2_ORAN : MAFYA_BANKNOT_1_ORAN;
   const bb = b * p.b;
   const st = useAnimatedStyle(() => {
     const k = an.value;
     const e = 1 - (1 - k) * (1 - k); // hızlı çıkış, yavaşlayarak süzülme
     return {
-      opacity: k > 0 && k < 1 ? (k < 0.7 ? 1 : (1 - k) / 0.3) : 0,
+      opacity: k > 0 && k < 1 && (!n || i < n.value) ? (k < 0.7 ? 1 : (1 - k) / 0.3) : 0,
       transform: [
         { translateX: x.value - bb / 2 + p.dx * menzil * e },
         { translateY: y.value - (bb * oran) / 2 + p.dy * menzil * e + k * k * menzil * 0.8 },

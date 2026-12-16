@@ -132,7 +132,7 @@ import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, KARAKTERLER, KARAKTER_UR
 import { CadiSapka } from "../src/game/CadiSapka";
 import { CADI_SAPKA, CADI_ETIKET, CADI_SUPURGE, CADI_SUPURGE_ORAN } from "../src/game/cadi-pozlar";
 import { PapaganKacis } from "../src/game/KorsanPapagan";
-import { MafyaIsik, MafyaPara } from "../src/game/MafyaCanta";
+import { MafyaIsik, MafyaPara, MafyaTabanca } from "../src/game/MafyaCanta";
 import { type CaliDurum } from "../src/game/CadiCali";
 const CADI_ASILI_MS = 320; // ters asılı kare; sonra süpürgeyi bırakır
 import { MAFYA_BANKNOT_1, MAFYA_BANKNOT_1_ORAN } from "../src/game/mafya-canta";
@@ -2190,6 +2190,7 @@ export default function Game() {
   const pgX = useSharedValue(0), pgY = useSharedValue(0), pgT = useSharedValue(0), pgFaz = useSharedValue(0), pgYon = useSharedValue(-1);
   // MAFYA-CANTA: mafyaSV 1 = Mafya seçili; cantaGitti 1 = bu uçuşta çanta patladı (çantasız kareler); paraAn saçılma 0 -> 1.
   const mafyaSV = useSharedValue(0), cantaGitti = useSharedValue(0), paraAn = useSharedValue(1), paraX = useSharedValue(0), paraY = useSharedValue(0);
+  const tabAn = useSharedValue(1), tabN = useSharedValue(3); // PARA TABANCASI: her zıplayışta 3/4/5 banknot (paraX/Y noktasından)
   // DISKO-PERUK: diskoSV 1 = Dansçı seçili; perukGitti 1 = bu uçuşta peruk kafada kalmadı (kel kareler); perukAn 0 -> 1 peruğun düşüşü.
   const diskoSV = useSharedValue(0), perukGitti = useSharedValue(0), perukAn = useSharedValue(1), perukX = useSharedValue(0), perukY = useSharedValue(0);
   // CADI-CALI: cadiSV 1 = Cadı seçili; çalının açılması, dönüşü, alevi ve yanığı (CadiCali.tsx).
@@ -2411,7 +2412,7 @@ export default function Game() {
       pgFaz.value = 0;
       pgTakip.value = 0;
       yalnizSV.value = 0;
-      cantaGitti.value = 0; cancelAnimation(paraAn); paraAn.value = 1;
+      cantaGitti.value = 0; cancelAnimation(paraAn); paraAn.value = 1; cancelAnimation(tabAn); tabAn.value = 1;
       perukGitti.value = 0; cancelAnimation(perukAn); perukAn.value = 1;
       cancelAnimation(caliAci); caliAci.value = 0; caliAlev.value = 0; caliYanik.value = 0;
       if (SEMSIYE_ON) { cancelAnimation(umbOpen); cancelAnimation(umbFlip); umbOpen.value = 0; umbFlip.value = 0; umbArmed.value = 0; }
@@ -3973,6 +3974,13 @@ export default function Game() {
         caliAci.value = 1;
         caliAci.value = withTiming(0, { duration: 600, easing: Easing.out(Easing.quad) });
         if (mode === 2) { caliAlev.value = 1; yalnizSV.value = 1; } // aşırı basış: çalı tutuşur, cadı dizlerini karnına çeker
+      }
+      if (mafyaSV.value === 1 && mode !== 2) { // Para tabancası: basış uzadıkça 3 -> 4 -> 5 banknot havaya fışkırır
+        tabN.value = c < 0.35 ? 3 : c < 0.85 ? 4 : 5;
+        paraX.value = px.value + SOLE_CENTER_OFFSET + ANCHOR_SHIFT_PX * SPRITE_SCALE;
+        paraY.value = py.value + PH / 2 - FART_CHAR_H * 0.45;
+        tabAn.value = 0;
+        tabAn.value = withTiming(1, { duration: 900, easing: Easing.linear });
       }
       if (mafyaSV.value === 1 && mode === 2) { // Çanta patlar, paralar arkaya saçılır; patron boş kelepçeyle uçar
         cantaGitti.value = 1;
@@ -6135,6 +6143,7 @@ export default function Game() {
         {ozel && karakter === "korsan" && <PapaganKacis x={pgX} y={pgY} t={pgT} faz={pgFaz} yon={pgYon} boy={FART_CHAR_H * 0.32} />}
         {ozel && karakter === "mafya" && <MafyaIsik x={govdeX} y={ayakY} boy={FART_CHAR_H} charge={charge} phase={phase} />}
         {ozel && karakter === "mafya" && <MafyaPara x={paraX} y={paraY} an={paraAn} boy={FART_CHAR_H} />}
+        {ozel && karakter === "mafya" && <MafyaTabanca x={paraX} y={paraY} an={tabAn} n={tabN} boy={FART_CHAR_H} />}
         {ozel && karakter === "disko" && <UcanPeruk x={perukX} y={perukY} an={perukAn} boy={FART_CHAR_H} />}
         {BULUT_ON && !ozel && (
           <DikenKatman px={px} py={py} poseCharge={poseCharge} diken={diken} saat={bulutSaat} scale={SPRITE_SCALE * GLOBAL_VISUAL_SCALE * CHAR_SIZE_TRIAL}

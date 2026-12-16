@@ -4644,3 +4644,9 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - Kullanıcı: "mafya nın sesleri hiç olmam ış". Yeni yön: puro sesli patron; zıplama "heh-heh" kıkırtısı, aşırı basış şaşkın bağırış + öksürük (4'er aday).
 - ElevenLabs 3 istem, 204 kredi (37.119 → ~36.915). Deneme panelinin ilk 3 yuvası bu tur.
 - tsc temiz. Simülatör deneme paketinde mp3 çalması kayıtta görüldü. Normal (deneme dışı) paketle Cadı/Dansçı denemesi henüz yapılmadı.
+
+## MAFYA-PARA-TABANCASI (2026-12-16)
+- Kullanıcı: "mafya zıplarken mermi sesleri gelse hata hava ya doğru 3-5 mermi çıksa ama kimseye isabet etmese ... basışa göre de mermi sayısı artar". Havaya ateş (maganda) ve App Store yaş derecesi riski anlatıldı, para tabancası önerildi; kullanıcı: "para tabancası olsun yap".
+- Görsel: yeni görsel yok, kabul edilmiş `mafya-banknot-1/2` kullanıldı. `MafyaTabanca` (MafyaCanta.tsx): her zıplayışta elden öne-yukarı yelpaze, basışa göre 3/4/5 banknot, 0,9 sn. Aşırı basışta eski çanta patlaması aynen.
+- Ses: ElevenLabs 1 istem (68 kredi), 4 aday; kısa/orta/uzun 0,5/0,8/1,2 sn. Deneme panelinin 1. yuvası. `assets/sounds/mafya/` şimdilik 1. aday; kullanıcı seçince değişir. Mafya aşırı basışta şimdilik sessiz (patron bağırışı seçimi bekliyor).
+- Fizik/kamera/puan değişmedi. tsc temiz. Simülatör: zıplamada banknotlar görüldü (`paket/mafya-para-tabancasi.jpg`), mp3 çalması kayıtta.

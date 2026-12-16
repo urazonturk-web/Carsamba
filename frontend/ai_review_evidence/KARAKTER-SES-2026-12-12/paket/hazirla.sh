@@ -41,3 +41,7 @@ for n in 1 2 3 4; do
     ffmpeg -v error -y -i $K/elevenlabs/$k-$n.wav -af "$TR,atrim=0:3,afade=t=out:st=2.7:d=0.3,loudnorm=I=-15:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/$k-$n.mp3
   done
 done
+# 5. tur (2026-12-16, kullanıcı: "para tabancası olsun yap"): Mafya zıplama = para tabancası. Kısa/orta/uzun = 0,5 / 0,8 / 1,2 sn (3/4/5 banknot).
+for n in 1 2 3 4; do i=0; for b in s:0.5:-19 m:0.8:-17 l:1.2:-15; do p=(${(s.:.)b})
+  ffmpeg -v error -y -i $K/elevenlabs/mafya-paratab-$n.wav -af "$TR,atrim=0:${p[2]},afade=t=out:st=$(python3 -c "print(${p[2]}-0.15)"):d=0.15,loudnorm=I=${p[3]}:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/mafya-paratab-$n-${p[1]}.mp3
+done; done

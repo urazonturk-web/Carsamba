@@ -39,3 +39,4 @@ Kullanıcı: "mafya nın sesleri hiç olmam ış" ve Dansçı uzun atlayış iç
 | mafya-patron-zipla | A short smug low chuckle "heh-heh" from a heavyset old boss with a very deep gravelly cigar-smoker voice, confident and amused, non-verbal, no words, dry close mic, no music |
 | mafya-patron-asiri | A heavyset old boss with a very deep gravelly cigar-smoker voice shouting in shock and outrage, a long "whoa-ohh!" that ends in a rough raspy cough, non-verbal, no words, dry close mic, no music |
 | disko-cigl-asiri | A sharp high-pitched male falsetto pop singer squeal, an excited "hee-hee!" ending in a short squeaky "ow!", energetic and playful, non-verbal, no words, dry close mic, no music |
+| mafya-paratab | A cartoon money gun firing a quick burst, a short mechanical motor whir "brrrt" spitting out crisp paper banknotes that flutter and rustle in the air, playful, dry, no music, no gunshots |
