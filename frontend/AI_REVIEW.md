@@ -4669,3 +4669,8 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 
 ## TAM-ISABET yeni adaylar (2026-12-16)
 - Kullanıcı: "tam isabet için yeni sesler üretelim". Eski retler okundu (çay bardağı, tavla, zar, Hah; sentetik ses sevilmiyor; kabul edilen kalıp iki yükselen nota). Bağlama, kanun, marimba, arp: 4'er ElevenLabs adayı (272 kredi), oyundaki 8 basamak tarifiyle hazırlandı. Dinleme: ai_review_evidence/TAM-ISABET-SES-2026-12-05/yeni-2026-12-16/DINLE.html (oyundaki gibi iniş + 8 tam isabet; şimdiki ses de var). Oyun kodu değişmedi; seçim bekleniyor. Ses kulakla dinlenmedi.
+
+## DANSCI-KAYBOLMA inceleme (2026-12-16)
+- Kullanıcı: "yandaki similatörde oynarken dansçı zıplarken kayboluyor". Uzun süre açık kalan simülatör oturumunda görüldü. Dansçı ve Mafya uçuşta görünmüyordu; Dansçı'dan yalnız afronun dar bir şeridi kaldı. Amca normaldi.
+- Uygulama yeniden açıldıktan sonra 8 denemede tekrar etmedi: kar/kış, karakter geçişleri, Korsan/Cadı/Dansçı aşırı basış.
+- Kod değişmedi. Tetikleyen adım bulunamadı. Kanıt: ai_review_evidence/DANSCI-KAYBOLMA-2026-12-16/NOT.md.
