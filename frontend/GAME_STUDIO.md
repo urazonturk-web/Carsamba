@@ -2507,3 +2507,4 @@ TESLIM_HAZIR: SES-DENEME-KALDIR (2026-12-16) — ses deneme paneli ve modu kald�
 TESLIM_HAZIR: TANITIM-KARAKTER-2026-12-16 — mağaza karakter listesi görseli (iPhone 6.9 ve iPad 13) Mafya "polis gelir" yazısıyla yeniden çekildi; ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/*/04-karakterler.png.
 - KARAR: CADI-ACIKLAMA (2026-12-16) — Kullanıcı: "Evet, değiştir". Cadı kart açıklaması "Fazla basarsan yanar." yerine "Fazla basarsan ekranı büyüler." (BÜYÜ HATASI ekranına uygun). Mağaza karakter listesi görselleri yeniden çekildi.
 TESLIM_HAZIR: CADI-ACIKLAMA-2026-12-16 — src/game/karakter.ts Cadı açıklaması + appstore/*/04-karakterler.png yeniden çekim.
+TESLIM_HAZIR: EDITOR-PUAN-2026-12-16 — beş editör puanlaması ve sentez raporu: ai_review_evidence/EDITOR-PUAN-2026-12-16/RAPOR.md (ortalama 6,5/10); hangi düzeltmelerin yapılacağı kullanıcı kararı bekliyor.

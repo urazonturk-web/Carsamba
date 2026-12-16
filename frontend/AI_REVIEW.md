@@ -4674,3 +4674,10 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - Kullanıcı: "yandaki similatörde oynarken dansçı zıplarken kayboluyor". Uzun süre açık kalan simülatör oturumunda görüldü. Dansçı ve Mafya uçuşta görünmüyordu; Dansçı'dan yalnız afronun dar bir şeridi kaldı. Amca normaldi.
 - Uygulama yeniden açıldıktan sonra 8 denemede tekrar etmedi: kar/kış, karakter geçişleri, Korsan/Cadı/Dansçı aşırı basış.
 - Kod değişmedi. Tetikleyen adım bulunamadı. Kanıt: ai_review_evidence/DANSCI-KAYBOLMA-2026-12-16/NOT.md.
+
+## EDITOR-PUAN-2026-12-16 — beş editörle oyun puanlaması
+- TASK: Kullanıcı: "oyunu diğer editörlere puanlat ve neyi güzel olmuş neyi olmamış nedenlerini yazsınlar ve bana rapor sun".
+- CHANGED: Kod değişmedi. Yeni: `ai_review_evidence/EDITOR-PUAN-2026-12-16/` (BRIF, 5 editör raporu, RAPOR.md sentez, kivilcim.log).
+- EVIDENCE: Puanlar Kıvılcım 7,4 · oynanış 6,7 · görsel 6,6 · mizah-satış 6 · teknik-ses 5,7; ortalama 6,5. Elle kontrol edilen iddialar: `lakap()` karakterden bağımsız "gaz" lakabı veriyor (amcaSesi.ts:178-179); `scorePerfectBonus: 0` (config.ts:198); storeOwned sonucu yerel kaydın üstüne yazılıyor (index.tsx:1629); tanıtım metinlerinde "pijamalı", "adamlar parayı topluyor", "kare" (TANITIM-METINLERI.md:41,44,84,88).
+- OPEN_ISSUES: Hiçbir editör cihazda oynamadı, ses dinlemedi. Ses düzeyi (18 LU fark) ölçüm; StoreKit boş liste kilidi doğrulanmadı; Dansçı/Mafya uçuşta kaybolma tekrar üretilmedi.
+- NEXT: Kullanıcı kararı: düzeltme sırası (RAPOR.md sonu).
