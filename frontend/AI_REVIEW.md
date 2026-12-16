@@ -4666,3 +4666,6 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - Mafya karakter kartı açıklaması polise göre düzeltildi: "Düşerse paralar cama yapışır, polis gelir."
 - Doğrulama: tsc temiz (yalnız eski theme.ts hataları). Normal Release paketi (yalnız EXPO_PUBLIC_MAFYA_ACIK=1) simülatörde, her karakterle kısa zıplama + aşırı basış; zıplamadan sonra başlayan ses kuyrukları (uygulama kaydı, AudioQueueStartCommon): Mafya, Cadı, Dansçı her ikisinde mp3 (oyunda mp3 yalnız bu üç karakterin sesi, kesin); Korsan 5/4, Amca 4/9 WAV kuyruğu (WAV ayrımı yapılamıyor: inişle karışır; Amca aşırı basışta duman görüldü). Ses kulakla dinlenmedi.
 - Paket boyutu (npx expo export --platform ios): önce (a4a9c0c) 213.644 KB, 682 dosya; sonra 208.688 KB, 449 dosya; fark 4.956 KB. main.jsbundle'da "assets/sounds/deneme" geçmiyor.
+
+## TAM-ISABET yeni adaylar (2026-12-16)
+- Kullanıcı: "tam isabet için yeni sesler üretelim". Eski retler okundu (çay bardağı, tavla, zar, Hah; sentetik ses sevilmiyor; kabul edilen kalıp iki yükselen nota). Bağlama, kanun, marimba, arp: 4'er ElevenLabs adayı (272 kredi), oyundaki 8 basamak tarifiyle hazırlandı. Dinleme: ai_review_evidence/TAM-ISABET-SES-2026-12-05/yeni-2026-12-16/DINLE.html (oyundaki gibi iniş + 8 tam isabet; şimdiki ses de var). Oyun kodu değişmedi; seçim bekleniyor. Ses kulakla dinlenmedi.
