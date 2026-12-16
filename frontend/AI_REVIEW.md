@@ -4692,3 +4692,9 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
   - Tanıtım metinleri: pijamalı → eşofmanlı (bülten, e-posta, App Store tanıtım metni, anahtar kelime 98/100); video planı 9/11/13/14. satırlar polis, büyü ekranı, peruk, disko topu.
 - EVIDENCE: `tsc --noEmit` yalnız eski src/theme.ts hataları. Release simülatör paketi (bayraksız, Byz 17 Pro Max): kartta "Fiyatlar gelmedi. Tekrar dene" göründü, Tekrar dene çalıştı; geri yüklemede Apple giriş penceresi → Vazgeç → "Şu an olmadı…" mesajı, liste silinmedi (`ai_review_evidence/EDITOR-DUZELTME-2026-12-16/kart-geri-yukle-hata.png`).
 - OPEN_ISSUES: Lakap düzeltmesi simülatörde oynanarak görülmedi (kod okuması). Gerçek satın alma/iade Sandbox'ta denenmedi; kapalıyken yapılan iadenin bir sonraki açılışta `Transaction.updates` ile geldiği varsayılıyor (Apple davranışı, cihazda doğrulanmadı). Telefona kurulmadı. Ses düzeyleri ses oturumunda.
+
+## SES-DUZEY (2026-12-16)
+- Kaynak: teknik editör puanı, başlık 6 (sesler arasında ~18 LU fark; düşüş çok yüksek, terlik çok kısık; Mafya ve Amca'da uzun zıplama kısadan kısık). Kullanıcı Oyun yöneticisi üzerinden "Evet, başla" dedi.
+- Değişiklik: `src/game/sfx.ts` VOLUME tablosu. Düzey 1,0'ın üstüne çıkamadığı için 5 dosya yeniden seviyelendi (kazanç + −1 dBFS sınırlayıcı): terlik-carpma.wav, cadi-zipla-m/l, mafya-zipla-m/l. Yeni ses yok; tam isabet değişmedi.
+- Ölçüm (etkin LU, önce → sonra): düşüş −14,6 → −18,2; terlik −30,1 → −21,0; iniş −28,0 → −24,9; Mafya s/m/l −23,4/−25,6/−29,5 → −21,0/−19,6/−18,2; Amca gaz l −21,9 → −18,0, s −22,1 → −21,1. Toplam fark 15,5 → 8 LU. Tam tablo: ai_review_evidence/SES-DUZEY-2026-12-16/NOT.md.
+- Doğrulama: tsc yeni hata yok. Yeni dosyalar afinfo ile açılıyor (mono, 44,1 kHz). Simülatörde çalınmadı: çalışma ağacı başka oturumun yarım işi (assets/cay silinmiş) yüzünden derlenmedi. Sesleri dinlemedim.

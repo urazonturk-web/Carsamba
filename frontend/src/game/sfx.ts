@@ -87,11 +87,14 @@ const SOURCES = {
 export type SfxName = keyof typeof SOURCES;
 
 const VOLUME: Record<SfxName, number> = {
-  charge: 0.35, land: 0.7, multi: 0.6, record: 0.55, fall: 0.45, terlik: 0.7,
+  // SES-DUZEY (2026-12-16, editör puanı): etkin düzey = dosya LUFS + 20·log10(düzey). Bant: zıplama kısa −21, orta −19,5,
+  // uzun −18, aşırı basış −17 LU; düşüş/rekor −18, terlik −21, iniş −25 (en sık ses). Ölçüm: ai_review_evidence/SES-DUZEY-2026-12-16.
+  charge: 0.28, land: 1.0, multi: 0.9, record: 0.47, fall: 0.3, terlik: 1.0,
   tam_1: 0.7, tam_2: 0.7, tam_3: 0.7, tam_4: 0.7, tam_5: 0.7, tam_6: 0.7, tam_7: 0.7, tam_8: 0.7, horn_far: 0.14,
-  papagan_s: 0.5, papagan_m: 0.55, papagan_l: 0.6, papagan_k: 0.6,
-  cadi_s: 0.7, cadi_m: 0.7, cadi_l: 0.7, cadi_a: 0.7, disko_s: 0.7, disko_m: 0.7, disko_l: 0.7, mafya_s: 0.7, mafya_m: 0.7, mafya_l: 0.7, mafya_a: 0.7, disko_a: 0.7, // denemede duyulan seviye
-  fart_s1: 0.55, fart_s2: 0.55, fart_m1: 0.55, fart_m2: 0.55, fart_l1: 0.6, fart_l2: 0.6,
+  papagan_s: 1.0, papagan_m: 0.87, papagan_l: 0.84, papagan_k: 1.0,
+  cadi_s: 1.0, cadi_m: 1.0, cadi_l: 1.0, cadi_a: 0.75, disko_s: 0.86, disko_m: 0.78, disko_l: 0.73, disko_a: 0.82,
+  mafya_s: 0.92, mafya_m: 1.0, mafya_l: 1.0, mafya_a: 0.68,
+  fart_s1: 0.62, fart_s2: 0.45, fart_m1: 0.58, fart_m2: 0.52, fart_l1: 0.94, fart_l2: 0.84,
   m_islik: 0.35, m_alkis: 0.35, m_panjur: 0.4, m_karga1: 0.3, m_karga2: 0.3, m_iiih: 0.35, m_hooyt: 0.3,
   y_catirti: 0.6, y_gurultu: 0.4, y_pit: 0.22, y_ciz: 0.4, y_ohu: 0.5,
 };
