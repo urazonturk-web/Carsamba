@@ -4656,3 +4656,4 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - Para tabancası sesi için kullanıcı: "silah sesi gibi olmuş para sesi gibi olmalı". ElevenLabs 2 istem (136 kredi): para sayma makinesi, yazar kasa ka-ching. Deneme panelinde 1. ve 2. yuva. Kalıcı Mafya zıplama sesi şimdilik para sayma makinesi 1. aday.
 - Fizik/kamera/puan değişmedi. tsc temiz.
 - Seçim (2026-12-16, kullanıcı: "para sayma makinesinin 1.si"): Mafya zıplama sesi kalıcı = mafya-parasay-1 (assets/sounds/mafya/mafya-zipla-s/m/l.mp3; zaten bu adaydı, dosyalar aynı).
+- Seçim (2026-12-16, kullanıcı: "mafya uzun atlayış 1.si, dansçı çığlık 1.si"): aşırı basış kalıcı = mafya-patron-asiri-1 → assets/sounds/mafya/mafya-asiri.mp3 (mafya_a), disko-cigl-asiri-1 → assets/sounds/disko/disko-asiri.mp3 (disko_a). Artık Mafya, Cadı, Dansçı'nın zıplama ve aşırı basış seslerinin hepsi kalıcı.

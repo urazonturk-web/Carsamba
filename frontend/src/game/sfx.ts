@@ -53,6 +53,9 @@ const SOURCES = {
   mafya_s: require("@/assets/sounds/mafya/mafya-zipla-s.mp3"),
   mafya_m: require("@/assets/sounds/mafya/mafya-zipla-m.mp3"),
   mafya_l: require("@/assets/sounds/mafya/mafya-zipla-l.mp3"),
+  // Aşırı basış (2026-12-16, kullanıcı: "mafya uzun atlayış 1.si, dansçı çığlık 1.si").
+  mafya_a: require("@/assets/sounds/mafya/mafya-asiri.mp3"),
+  disko_a: require("@/assets/sounds/disko/disko-asiri.mp3"),
   disko_s: require("@/assets/sounds/disko/disko-zipla-s.mp3"),
   disko_m: require("@/assets/sounds/disko/disko-zipla-m.mp3"),
   disko_l: require("@/assets/sounds/disko/disko-zipla-l.mp3"),
@@ -87,12 +90,12 @@ const VOLUME: Record<SfxName, number> = {
   charge: 0.35, land: 0.7, multi: 0.6, record: 0.55, fall: 0.45, terlik: 0.7,
   tam_1: 0.7, tam_2: 0.7, tam_3: 0.7, tam_4: 0.7, tam_5: 0.7, tam_6: 0.7, tam_7: 0.7, tam_8: 0.7, horn_far: 0.14,
   papagan_s: 0.5, papagan_m: 0.55, papagan_l: 0.6, papagan_k: 0.6,
-  cadi_s: 0.7, cadi_m: 0.7, cadi_l: 0.7, cadi_a: 0.7, disko_s: 0.7, disko_m: 0.7, disko_l: 0.7, mafya_s: 0.7, mafya_m: 0.7, mafya_l: 0.7, // denemede duyulan seviye
+  cadi_s: 0.7, cadi_m: 0.7, cadi_l: 0.7, cadi_a: 0.7, disko_s: 0.7, disko_m: 0.7, disko_l: 0.7, mafya_s: 0.7, mafya_m: 0.7, mafya_l: 0.7, mafya_a: 0.7, disko_a: 0.7, // denemede duyulan seviye
   fart_s1: 0.55, fart_s2: 0.55, fart_m1: 0.55, fart_m2: 0.55, fart_l1: 0.6, fart_l2: 0.6,
   m_islik: 0.35, m_alkis: 0.35, m_panjur: 0.4, m_karga1: 0.3, m_karga2: 0.3, m_iiih: 0.35, m_hooyt: 0.3,
   y_catirti: 0.6, y_gurultu: 0.4, y_pit: 0.22, y_ciz: 0.4, y_ohu: 0.5,
 };
-const FARTS: SfxName[] = ["fart_s1", "fart_s2", "fart_m1", "fart_m2", "fart_l1", "fart_l2", "papagan_s", "papagan_m", "papagan_l", "cadi_s", "cadi_m", "cadi_l", "cadi_a", "disko_s", "disko_m", "disko_l", "mafya_s", "mafya_m", "mafya_l"];
+const FARTS: SfxName[] = ["fart_s1", "fart_s2", "fart_m1", "fart_m2", "fart_l1", "fart_l2", "papagan_s", "papagan_m", "papagan_l", "cadi_s", "cadi_m", "cadi_l", "cadi_a", "disko_s", "disko_m", "disko_l", "mafya_s", "mafya_m", "mafya_l", "mafya_a", "disko_a"];
 
 // 2026-11-11 phone test (ScreenRecording 14-39-15): ~1 in 4 landing/fall
 // sounds were silent. play() was called before the un-awaited seekTo(0) had
@@ -193,8 +196,8 @@ export function playFart(charge: number, asiri = false) {
   if (!muted && kanca?.(`gaz_${asiri ? "a" : charge < 0.35 ? "s" : charge < 0.85 ? "m" : "l"}`)) return;
   if (gazKarakter === "korsan") return playSfx(asiri ? "papagan_k" : charge < 0.35 ? "papagan_s" : charge < 0.85 ? "papagan_m" : "papagan_l");
   if (gazKarakter === "cadi") return playSfx(asiri ? "cadi_a" : charge < 0.35 ? "cadi_s" : charge < 0.85 ? "cadi_m" : "cadi_l");
-  if (gazKarakter === "mafya") return asiri ? undefined : playSfx(charge < 0.35 ? "mafya_s" : charge < 0.85 ? "mafya_m" : "mafya_l");
-  if (gazKarakter === "disko") return asiri ? undefined : playSfx(charge < 0.35 ? "disko_s" : charge < 0.85 ? "disko_m" : "disko_l");
+  if (gazKarakter === "mafya") return playSfx(asiri ? "mafya_a" : charge < 0.35 ? "mafya_s" : charge < 0.85 ? "mafya_m" : "mafya_l");
+  if (gazKarakter === "disko") return playSfx(asiri ? "disko_a" : charge < 0.35 ? "disko_s" : charge < 0.85 ? "disko_m" : "disko_l");
   if (gazKarakter !== "amca") return; // paketi henüz olmayan karakter sessiz zıplar
   const group: SfxName[] = charge < 0.35 ? ["fart_s1", "fart_s2"] : charge < 0.85 ? ["fart_m1", "fart_m2"] : ["fart_l1", "fart_l2"];
   const choices = group.filter((n) => n !== lastFart);
