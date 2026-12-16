@@ -142,8 +142,6 @@ import { UcanPeruk } from "../src/game/DiskoPeruk";
 import { DISKO_PERUK, DISKO_PERUK_CAM, DISKO_PERUK_CAM_ORAN } from "../src/game/disko-peruk";
 import { DISKO_ETIKET } from "../src/game/disko-pozlar";
 import { KarakterKart } from "../src/game/KarakterKart";
-import { SES_DENEME, secim, sesDenemeBaslat } from "../src/game/sesDeneme";
-import { SesDenemePanel } from "../src/game/SesDenemePanel";
 import { MafyaAdamlar, MAFYA_ON_YUKLE } from "../src/game/MafyaAdamlar";
 import { MAFYA_ETIKET } from "../src/game/mafya-pozlar";
 
@@ -3047,7 +3045,6 @@ export default function Game() {
 
   useEffect(() => {
     initSfx();
-    sesDenemeBaslat();
   }, []);
 
   const pushDebug = useCallback((d: typeof debug) => setDebug(d), []);
@@ -4082,43 +4079,6 @@ export default function Game() {
   const karakterRef = useRef(karakter);
   karakterRef.current = karakter;
   useEffect(() => { const k = KARAKTER_ON && karakter === "korsan"; setGazKarakter(KARAKTER_ON ? karakter : "amca"); papaganSV.value = k ? 1 : 0; mafyaSV.value = KARAKTER_ON && karakter === "mafya" ? 1 : 0; cadiSV.value = KARAKTER_ON && karakter === "cadi" ? 1 : 0; diskoSV.value = KARAKTER_ON && karakter === "disko" ? 1 : 0; ozelSV.value = KARAKTER_ON && karakter !== "amca" ? 1 : 0; }, [karakter]);
-  // SES DENEME otomatik oyun (yalnız EXPO_PUBLIC_SES_DENEME paketi): kullanıcı paneli değiştirirken oyun kendi oynar.
-  // Kulenin ortasına zıplar (tam isabet merdiveni duyulsun), her 6. zıplayışta bilerek ıskalar (cama çarpma/düşüş),
-  // düşünce 3,5 sn sonra yeniden başlar. Menü ve karakter kartı açıkken beklemede.
-  const denemeDurum = useRef({ gameOver: false, menu: false, kart: false });
-  denemeDurum.current = { gameOver, menu: menuOpen, kart: karakterOpen };
-  useEffect(() => {
-    if (!SES_DENEME) return;
-    let n = 0;
-    let dustu = 0;
-    const t = setInterval(() => {
-      const d = denemeDurum.current;
-      if (!secim.oto || d.menu || d.kart) return;
-      if (d.gameOver) {
-        if (!dustu) dustu = Date.now();
-        else if (Date.now() - dustu > 3500) { dustu = 0; restartRef.current(); }
-        return;
-      }
-      dustu = 0;
-      if (running.value !== 1 || phase.value !== PHASE.IDLE) return;
-      const list = platforms.value;
-      const from = lastLandedId.value;
-      const k = ++n % 6;
-      // her 6. zıplayış ıska, her 6'nın 3.'sü aşırı basış (Amca pislenir, Korsan'da papağanın sesi kısılır)
-      const c = k === 0 ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : k === 3 ? 1 : ortaSarj(list, from, px.value, from + 1, W, CHARACTER_WIDTH * 0.8);
-      if (c < 0) return;
-      runOnUI((cc: number, asiri: boolean) => {
-        "worklet";
-        if (running.value !== 1 || phase.value !== PHASE.IDLE) return;
-        touchStartedAt.value = 0;
-        charge.value = 0;
-        phase.value = PHASE.CHARGING;
-        doLaunch(cc * CONFIG.maxChargeDuration * 1000, asiri ? 2 : 0);
-      })(c, k === 3);
-    }, 1600);
-    return () => clearInterval(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [W]);
   // BULUTLU KULE · YILDIRIM: bulutlu kuleye inişten BULUT_BEKLE_MS sonra şimşek Amca'yı ıskalayıp antene düşer.
   // Yalnız çizim/ses/titreşim: fizik, kamera, puan, rekor, kule üretimi değişmez; giriş hiç kilitlenmez.
   const yildirimCak = (id: number) => {
@@ -7192,7 +7152,6 @@ export default function Game() {
           </View>
         </View>
       )}
-      {SES_DENEME && !karakterOpen && <SesDenemePanel bottom={insets.bottom + 8} onKarakter={(k) => setKarakter(k as Karakter)} />}
       {KARAKTER_ON && karakterOpen && <KarakterKart styles={styles} secili={karakter} sahip={karakterSahip} onSec={setKarakter} onSahip={setKarakterSahip} onClose={() => setKarakterOpen(false)} />}
       {CAY_ON && cayOpen && <CayKart styles={styles} owned={cayOwned} onOwned={setCayOwned} onClose={() => setCayOpen(false)} />}
       {MAHALLE_ON && catBook && (

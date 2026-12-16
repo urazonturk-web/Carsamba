@@ -149,14 +149,8 @@ export function playSfx(name: SfxName) {
   playSfxIc(name);
   perfIz(`ses-${name}`, performance.now() - t);
 }
-let kanca: ((n: string) => boolean) | null = null;
-/** Ses deneme modu (sesDeneme.ts) için: true dönerse oyunun kendi sesi çalmaz. */
-export function setSfxKanca(k: typeof kanca) {
-  kanca = k;
-}
 function playSfxIc(name: SfxName) {
   if (muted) return;
-  if (kanca?.(name)) return;
   const list = players?.[name];
   if (!list || list.length === 0) return;
   const i = (turn[name] ?? 0) % list.length;
@@ -192,8 +186,6 @@ export function setGazKarakter(k: string) {
   gazKarakter = k;
 }
 export function playFart(charge: number, asiri = false) {
-  // Ses deneme kancası (yalnız SES_DENEME paketi): seçili yuva karakterden bağımsız zıplama/aşırı basış sesini çalar.
-  if (!muted && kanca?.(`gaz_${asiri ? "a" : charge < 0.35 ? "s" : charge < 0.85 ? "m" : "l"}`)) return;
   if (gazKarakter === "korsan") return playSfx(asiri ? "papagan_k" : charge < 0.35 ? "papagan_s" : charge < 0.85 ? "papagan_m" : "papagan_l");
   if (gazKarakter === "cadi") return playSfx(asiri ? "cadi_a" : charge < 0.35 ? "cadi_s" : charge < 0.85 ? "cadi_m" : "cadi_l");
   if (gazKarakter === "mafya") return playSfx(asiri ? "mafya_a" : charge < 0.35 ? "mafya_s" : charge < 0.85 ? "mafya_m" : "mafya_l");

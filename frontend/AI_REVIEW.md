@@ -4657,3 +4657,8 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - Fizik/kamera/puan değişmedi. tsc temiz.
 - Seçim (2026-12-16, kullanıcı: "para sayma makinesinin 1.si"): Mafya zıplama sesi kalıcı = mafya-parasay-1 (assets/sounds/mafya/mafya-zipla-s/m/l.mp3; zaten bu adaydı, dosyalar aynı).
 - Seçim (2026-12-16, kullanıcı: "mafya uzun atlayış 1.si, dansçı çığlık 1.si"): aşırı basış kalıcı = mafya-patron-asiri-1 → assets/sounds/mafya/mafya-asiri.mp3 (mafya_a), disko-cigl-asiri-1 → assets/sounds/disko/disko-asiri.mp3 (disko_a). Artık Mafya, Cadı, Dansçı'nın zıplama ve aşırı basış seslerinin hepsi kalıcı.
+
+## SES-DENEME kaldırıldı (2026-12-16)
+- Kullanıcı: "deneme modunu kaldır". Silindi: src/game/sesDeneme.ts, src/game/SesDenemePanel.tsx, assets/sounds/deneme/ (260 dosya, 5,1 MB). app/index.tsx'ten panel, sesDenemeBaslat ve deneme otomatik oyunu; sfx.ts'ten setSfxKanca kancası çıktı. EXPO_PUBLIC_SES_DENEME artık hiçbir şey yapmaz.
+- Kalıcı sesler değişmedi (a4a9c0c). Panelde bekleyen başka seçimler (Tam isabet adayları, Korsan papağanı adayları) panelle birlikte gitti; oyundaki mevcut sesleri sürüyor. Aday mp3'leri git geçmişinde; ham WAV'lar paket/elevenlabs/ altında (git dışı). paket/hazirla.sh hâlâ assets/sounds/deneme/'ye yazar; yeniden aday gerekirse kullanılır.
+- Doğrulama: tsc temiz (yalnız eski theme.ts hataları). Normal Release paketi (yalnız EXPO_PUBLIC_MAFYA_ACIK=1) simülatörde: menüde panel yok, Mafya ile kısa zıplama + aşırı basışta zıplamadan sonra 2 mp3 kuyruğu başladı (oyunun öbür sesleri WAV). main.jsbundle'da "assets/sounds/deneme" geçmiyor.
