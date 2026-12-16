@@ -4650,3 +4650,8 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - Görsel: yeni görsel yok, kabul edilmiş `mafya-banknot-1/2` kullanıldı. `MafyaTabanca` (MafyaCanta.tsx): her zıplayışta elden öne-yukarı yelpaze, basışa göre 3/4/5 banknot, 0,9 sn. Aşırı basışta eski çanta patlaması aynen.
 - Ses: ElevenLabs 1 istem (68 kredi), 4 aday; kısa/orta/uzun 0,5/0,8/1,2 sn. Deneme panelinin 1. yuvası. `assets/sounds/mafya/` şimdilik 1. aday; kullanıcı seçince değişir. Mafya aşırı basışta şimdilik sessiz (patron bağırışı seçimi bekliyor).
 - Fizik/kamera/puan değişmedi. tsc temiz. Simülatör: zıplamada banknotlar görüldü (`paket/mafya-para-tabancasi.jpg`), mp3 çalması kayıtta.
+
+## MAFYA-POLIS + para sesi 6. tur (2026-12-16)
+- Kullanıcı: "mafya game over olunca iki adam yerine polis çıksın" → "Evet, üret" → ilk görsel (şeritli) → "elinde kelepçe ile tutuklamaya gelen polis olsun" → 2. görsel → "polis ise ortadaki olsun". Kıvılcım 2 çağrı. Düşüşte tek kelepçeli polis, balon "Tutuklusun!". Kanıt: ai_review_evidence/MAFYA-POLIS-2026-12-16/ (NOT.md, polis-yakin.jpg, mozaik.jpg).
+- Para tabancası sesi için kullanıcı: "silah sesi gibi olmuş para sesi gibi olmalı". ElevenLabs 2 istem (136 kredi): para sayma makinesi, yazar kasa ka-ching. Deneme panelinde 1. ve 2. yuva. Kalıcı Mafya zıplama sesi şimdilik para sayma makinesi 1. aday.
+- Fizik/kamera/puan değişmedi. tsc temiz.

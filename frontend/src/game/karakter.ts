@@ -27,5 +27,5 @@ export const KARAKTERLER: readonly { id: Karakter; ad: string; aciklama: string;
 /** Satılık karakter ürünleri (sahiplik süzgeci). */
 export const KARAKTER_URUNLER: readonly string[] = KARAKTERLER.flatMap((k) => (k.urun ? [k.urun] : []));
 
-/** Düşüşte iki adamın repliği. */
-export const MAFYA_REPLIK = "Biz bir şey görmedik.";
+/** Düşüşte gelen polisin repliği (MAFYA-POLIS 2026-12-16; önceden iki adam: "Biz bir şey görmedik."). */
+export const MAFYA_REPLIK = "Tutuklusun!";
