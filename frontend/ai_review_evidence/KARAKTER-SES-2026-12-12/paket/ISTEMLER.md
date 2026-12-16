@@ -32,3 +32,10 @@ Kullanıcı (Hediye oturumu iletti): "sesleri çok beğenmedim. açıkçası bir
 | cadi-agiz-asiri | aşırı basış | An old witch's long wild cackle rising higher and higher that turns into a startled shriek, non-verbal, no words, dry close mic, no music |
 | disko-agiz-zipla | zıplama | A short excited falsetto "woo!" from a flamboyant male disco dancer, non-verbal, no words, dry close mic, no music |
 | disko-agiz-asiri | aşırı basış | A flamboyant male disco dancer's long falsetto "woo-hoo" that turns into a panicked high yelp, non-verbal, no words, dry close mic, no music |
+
+## 4. tur (2026-12-16)
+Seçilenler: Cadı 3. yuva 1. aday + 4. yuva 1. aday; Dansçı 5. yuva 1. aday ("vuu!"). Kalıcı bağlandı.
+Kullanıcı: "mafya nın sesleri hiç olmam ış" ve Dansçı uzun atlayış için ünlü bir şarkıcının bağırması gibi bir ses. Gerçek kişi kuralı gereği istemde ad/taklit yok.
+| mafya-patron-zipla | A short smug low chuckle "heh-heh" from a heavyset old boss with a very deep gravelly cigar-smoker voice, confident and amused, non-verbal, no words, dry close mic, no music |
+| mafya-patron-asiri | A heavyset old boss with a very deep gravelly cigar-smoker voice shouting in shock and outrage, a long "whoa-ohh!" that ends in a rough raspy cough, non-verbal, no words, dry close mic, no music |
+| disko-cigl-asiri | A sharp high-pitched male falsetto pop singer squeal, an excited "hee-hee!" ending in a short squeaky "ow!", energetic and playful, non-verbal, no words, dry close mic, no music |

@@ -31,3 +31,13 @@ for c in mafya cadi disko; do for n in 1 2 3 4; do
   ffmpeg -v error -y -i $K/elevenlabs/$c-agiz-asiri-$n.wav -af "$TR,atrim=0:3,afade=t=out:st=2.7:d=0.3,loudnorm=I=-15:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/$c-agiz-asiri-$n.mp3
 done; done
 ls $O | wc -l
+# 4. tur (2026-12-16): Mafya "patron" (kullanıcı: "mafya nın sesleri hiç olmamış"), Dansçı aşırı basış çığlığı
+# (kullanıcı ünlü bir şarkıcının bağırmasını istedi; gerçek kişi kuralı gereği adı/taklidi yok, tiz falsetto pop çığlığı). 3. turla aynı işlem.
+for n in 1 2 3 4; do
+  for b in s:1.12:-19 m:1.0:-17 l:0.92:-15; do p=(${(s.:.)b})
+    ffmpeg -v error -y -i $K/elevenlabs/mafya-patron-zipla-$n.wav -af "$TR,atrim=0:1.2,afade=t=out:st=1.0:d=0.2,asetrate=48000*${p[2]},aresample=44100,loudnorm=I=${p[3]}:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/mafya-patron-zipla-$n-${p[1]}.mp3
+  done
+  for k in mafya-patron-asiri disko-cigl-asiri; do
+    ffmpeg -v error -y -i $K/elevenlabs/$k-$n.wav -af "$TR,atrim=0:3,afade=t=out:st=2.7:d=0.3,loudnorm=I=-15:TP=-1.5" -ac 1 -ar 44100 -c:a libmp3lame -q:a 2 $O/$k-$n.mp3
+  done
+done

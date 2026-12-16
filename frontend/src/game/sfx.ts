@@ -43,6 +43,15 @@ const SOURCES = {
   papagan_m: require("@/assets/sounds/papagan/papagan-orta.wav"),
   papagan_l: require("@/assets/sounds/papagan/papagan-uzun.wav"),
   papagan_k: require("@/assets/sounds/papagan/papagan-kisik.wav"), // aşırı basış: ses kısılır (Amca'nın pislenmesinin karşılığı)
+  // CADI (2026-12-16, kullanıcı ses denemesinden seçti: "cadı 3 ün 1. si, 4 ün de 1.si"): kıkırtı + kahkaha/çığlık (ElevenLabs).
+  cadi_s: require("@/assets/sounds/cadi/cadi-zipla-s.mp3"),
+  cadi_m: require("@/assets/sounds/cadi/cadi-zipla-m.mp3"),
+  cadi_l: require("@/assets/sounds/cadi/cadi-zipla-l.mp3"),
+  cadi_a: require("@/assets/sounds/cadi/cadi-asiri.mp3"),
+  // DANSÇI (2026-12-16, kullanıcı: "dansçı için 5 in 1.si"): falsetto "vuu!". Aşırı basış sesi henüz yok (yeni tur üretilecek).
+  disko_s: require("@/assets/sounds/disko/disko-zipla-s.mp3"),
+  disko_m: require("@/assets/sounds/disko/disko-zipla-m.mp3"),
+  disko_l: require("@/assets/sounds/disko/disko-zipla-l.mp3"),
   fart_s1: require("@/assets/sounds/fart-s1.wav"),
   fart_s2: require("@/assets/sounds/fart-s2.wav"),
   fart_m1: require("@/assets/sounds/fart-m1.wav"),
@@ -74,11 +83,12 @@ const VOLUME: Record<SfxName, number> = {
   charge: 0.35, land: 0.7, multi: 0.6, record: 0.55, fall: 0.45, terlik: 0.7,
   tam_1: 0.7, tam_2: 0.7, tam_3: 0.7, tam_4: 0.7, tam_5: 0.7, tam_6: 0.7, tam_7: 0.7, tam_8: 0.7, horn_far: 0.14,
   papagan_s: 0.5, papagan_m: 0.55, papagan_l: 0.6, papagan_k: 0.6,
+  cadi_s: 0.7, cadi_m: 0.7, cadi_l: 0.7, cadi_a: 0.7, disko_s: 0.7, disko_m: 0.7, disko_l: 0.7, // denemede duyulan seviye
   fart_s1: 0.55, fart_s2: 0.55, fart_m1: 0.55, fart_m2: 0.55, fart_l1: 0.6, fart_l2: 0.6,
   m_islik: 0.35, m_alkis: 0.35, m_panjur: 0.4, m_karga1: 0.3, m_karga2: 0.3, m_iiih: 0.35, m_hooyt: 0.3,
   y_catirti: 0.6, y_gurultu: 0.4, y_pit: 0.22, y_ciz: 0.4, y_ohu: 0.5,
 };
-const FARTS: SfxName[] = ["fart_s1", "fart_s2", "fart_m1", "fart_m2", "fart_l1", "fart_l2", "papagan_s", "papagan_m", "papagan_l"];
+const FARTS: SfxName[] = ["fart_s1", "fart_s2", "fart_m1", "fart_m2", "fart_l1", "fart_l2", "papagan_s", "papagan_m", "papagan_l", "cadi_s", "cadi_m", "cadi_l", "cadi_a", "disko_s", "disko_m", "disko_l"];
 
 // 2026-11-11 phone test (ScreenRecording 14-39-15): ~1 in 4 landing/fall
 // sounds were silent. play() was called before the un-awaited seekTo(0) had
@@ -178,6 +188,8 @@ export function playFart(charge: number, asiri = false) {
   // Ses deneme kancası (yalnız SES_DENEME paketi): seçili yuva karakterden bağımsız zıplama/aşırı basış sesini çalar.
   if (!muted && kanca?.(`gaz_${asiri ? "a" : charge < 0.35 ? "s" : charge < 0.85 ? "m" : "l"}`)) return;
   if (gazKarakter === "korsan") return playSfx(asiri ? "papagan_k" : charge < 0.35 ? "papagan_s" : charge < 0.85 ? "papagan_m" : "papagan_l");
+  if (gazKarakter === "cadi") return playSfx(asiri ? "cadi_a" : charge < 0.35 ? "cadi_s" : charge < 0.85 ? "cadi_m" : "cadi_l");
+  if (gazKarakter === "disko") return asiri ? undefined : playSfx(charge < 0.35 ? "disko_s" : charge < 0.85 ? "disko_m" : "disko_l");
   if (gazKarakter !== "amca") return; // paketi henüz olmayan karakter sessiz zıplar
   const group: SfxName[] = charge < 0.35 ? ["fart_s1", "fart_s2"] : charge < 0.85 ? ["fart_m1", "fart_m2"] : ["fart_l1", "fart_l2"];
   const choices = group.filter((n) => n !== lastFart);

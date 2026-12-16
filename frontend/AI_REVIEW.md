@@ -4637,3 +4637,10 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - `hazirla.sh` 3. tur: ses kesilmez (en çok 1,2 sn); kısa/orta/uzun basış aynı ses, kısa %12 tiz, uzun %8 pes. Aşırı basış en çok 3 sn.
 - Deneme panelinin başına 6 yuva: Mafya homurtu / zorlanıp bağırır, Cadı kıkırtı / kahkaha + çığlık, Dansçı vuu! / vuu-hu + panik. Eski eşya sesleri yuvaları aşağıda duruyor.
 - Simülatör: Mafya yuvasında zıplamalarda mp3 AudioQueue (4 kez) görüldü. Sesleri ben dinleyemedim; seçim kullanıcıda.
+
+## KARAKTER-SES seçim + 4. tur (2026-12-16)
+- Kullanıcı seçti: "cadı 3 ün 1. si, 4 ün de 1.si", "dansıçı için 5 in 1.si". Kalıcı: `assets/sounds/cadi/` (kıkırtı s/m/l + kahkaha/çığlık), `assets/sounds/disko/` (vuu! s/m/l); `sfx.ts playFart` Cadı ve Dansçı'yı çalar. Dansçı aşırı basışta şimdilik sessiz.
+- Kullanıcı: "uzun atlayış içinse micheal jackson ın bağırması gibi bir ses yapalım". Gerçek kişi kuralı: istemde ad/taklit yok; tiz falsetto pop çığlığı (4 aday).
+- Kullanıcı: "mafya nın sesleri hiç olmam ış". Yeni yön: puro sesli patron; zıplama "heh-heh" kıkırtısı, aşırı basış şaşkın bağırış + öksürük (4'er aday).
+- ElevenLabs 3 istem, 204 kredi (37.119 → ~36.915). Deneme panelinin ilk 3 yuvası bu tur.
+- tsc temiz. Simülatör deneme paketinde mp3 çalması kayıtta görüldü. Normal (deneme dışı) paketle Cadı/Dansçı denemesi henüz yapılmadı.
