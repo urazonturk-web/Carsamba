@@ -67,4 +67,4 @@ iPad (2064x2752): 01-ziplama-korsan, 02-iksir-yagmur, 03-yildirim-sis, 04-karakt
 
 ## 5. tur (2026-12-16): karakter listesi, polis yazısı
 - Pilotsuz paket (EXPO_PUBLIC_MAFYA_ACIK=1) e923ee8 ile yeniden derlendi. 04-karakterler iPhone ve iPad (ham/ ve appstore/) yeniden çekildi.
-- Mafya satırı artık "…paralar cama yapışır, polis gelir." Diğer satırlar aynı. Cadı satırı hâlâ "Fazla basarsan yanar." (kodda böyle; yeni büyü ekranıyla uyuşmuyor olabilir).
+- Mafya satırı artık "…paralar cama yapışır, polis gelir." Diğer satırlar aynı. Kullanıcı isteğiyle Cadı satırı "Basılı tutunca çalısı döner. Fazla basarsan ekranı büyüler." yapıldı (karakter.ts) ve liste tekrar çekildi.
