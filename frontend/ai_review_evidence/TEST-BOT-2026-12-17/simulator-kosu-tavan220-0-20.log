@@ -1,0 +1,300 @@
+[BOT]""
+[BOT] zipla#1 from=0 hedef=1 ideal=257ms sapma=0ms basis=257ms
+[BOT] sonuc hedef=1 indi=1 tamam skor=1
+[BOT] zipla#2 from=1 hedef=2 ideal=257ms sapma=0ms basis=257ms
+[BOT] sonuc hedef=2 indi=2 tamam skor=2
+[BOT] zipla#3 from=2 hedef=3 ideal=245ms sapma=0ms basis=245ms
+[BOT] sonuc hedef=3 indi=3 tamam skor=3
+[BOT] zipla#4 from=3 hedef=4 ideal=286ms sapma=0ms basis=286ms
+[BOT] sonuc hedef=4 indi=4 tamam skor=4
+[BOT] zipla#5 from=4 hedef=5 ideal=254ms sapma=0ms basis=254ms
+[BOT] sonuc hedef=5 indi=5 tamam skor=5
+[BOT] zipla#6 from=5 hedef=6 ideal=277ms sapma=0ms basis=277ms
+[BOT] sonuc hedef=6 indi=6 tamam skor=6
+[BOT] zipla#7 from=6 hedef=7 ideal=245ms sapma=0ms basis=245ms
+[BOT] sonuc hedef=7 indi=7 tamam skor=7
+[BOT] zipla#8 from=7 hedef=8 ideal=239ms sapma=0ms basis=239ms
+[BOT] sonuc hedef=8 indi=8 tamam skor=8
+[BOT] zipla#9 from=8 hedef=9 ideal=272ms sapma=0ms basis=272ms
+[BOT] sonuc hedef=9 indi=9 tamam skor=9
+[BOT] zipla#10 from=9 hedef=10 ideal=227ms sapma=0ms basis=227ms
+[BOT] sonuc hedef=10 indi=10 tamam skor=10
+[BOT] zipla#11 from=10 hedef=11 ideal=252ms sapma=0ms basis=252ms
+[BOT] sonuc hedef=11 indi=11 tamam skor=11
+[BOT] zipla#12 from=11 hedef=12 ideal=214ms sapma=0ms basis=214ms
+[BOT] sonuc hedef=12 indi=12 tamam skor=12
+[BOT] zipla#13 from=12 hedef=13 ideal=270ms sapma=0ms basis=270ms
+[BOT] sonuc hedef=13 indi=13 tamam skor=13
+[BOT] zipla#14 from=13 hedef=14 ideal=227ms sapma=0ms basis=227ms
+[BOT] sonuc hedef=14 indi=14 tamam skor=14
+[BOT] zipla#15 from=14 hedef=15 ideal=200ms sapma=0ms basis=200ms
+[BOT] sonuc hedef=15 indi=15 tamam skor=15
+[BOT] zipla#16 from=15 hedef=16 ideal=322ms sapma=0ms basis=322ms
+[BOT] sonuc hedef=16 indi=16 tamam skor=16
+[BOT] zipla#17 from=16 hedef=17 ideal=243ms sapma=0ms basis=243ms
+[BOT] sonuc hedef=17 indi=17 tamam skor=17
+[BOT] zipla#18 from=17 hedef=18 ideal=227ms sapma=0ms basis=227ms
+[BOT] sonuc hedef=18 indi=18 tamam skor=18
+[BOT] zipla#19 from=18 hedef=19 ideal=266ms sapma=0ms basis=266ms
+[BOT] sonuc hedef=19 indi=19 tamam skor=19
+[BOT] zipla#20 from=19 hedef=20 ideal=302ms sapma=0ms basis=302ms
+[BOT] sonuc hedef=20 indi=20 tamam skor=20
+[BOT] zipla#21 from=20 hedef=21 ideal=234ms sapma=0ms basis=234ms
+[BOT] sonuc hedef=21 indi=21 tamam skor=21
+[BOT] zipla#22 from=21 hedef=22 ideal=277ms sapma=0ms basis=277ms
+[BOT] sonuc hedef=22 indi=22 tamam skor=22
+[BOT] zipla#23 from=22 hedef=23 ideal=277ms sapma=0ms basis=277ms
+[BOT] sonuc hedef=23 indi=23 tamam skor=23
+[BOT] zipla#24 from=23 hedef=24 ideal=207ms sapma=0ms basis=207ms
+[BOT] sonuc hedef=24 indi=24 tamam skor=24
+[BOT] zipla#25 from=24 hedef=25 ideal=189ms sapma=0ms basis=189ms
+[BOT] sonuc hedef=25 indi=25 tamam skor=25
+[BOT] zipla#26 from=25 hedef=26 ideal=196ms sapma=0ms basis=196ms
+[BOT] sonuc hedef=26 indi=26 tamam skor=26
+[BOT] zipla#27 from=26 hedef=27 ideal=248ms sapma=0ms basis=248ms
+[BOT] sonuc hedef=27 indi=27 tamam skor=27
+[BOT] zipla#28 from=27 hedef=28 ideal=261ms sapma=0ms basis=261ms
+[BOT] sonuc hedef=28 indi=28 tamam skor=28
+[BOT] zipla#29 from=28 hedef=29 ideal=200ms sapma=0ms basis=200ms
+[BOT] sonuc hedef=29 indi=29 tamam skor=29
+[BOT] zipla#30 from=29 hedef=30 ideal=225ms sapma=0ms basis=225ms
+[BOT] sonuc hedef=30 indi=30 tamam skor=30
+[BOT] zipla#31 from=30 hedef=31 ideal=268ms sapma=0ms basis=268ms
+[BOT] sonuc hedef=31 indi=31 tamam skor=31
+[BOT] zipla#32 from=31 hedef=32 ideal=212ms sapma=0ms basis=212ms
+[BOT] sonuc hedef=32 indi=32 tamam skor=32
+[BOT] zipla#33 from=32 hedef=33 ideal=232ms sapma=0ms basis=232ms
+[BOT] sonuc hedef=33 indi=33 tamam skor=33
+[BOT] zipla#34 from=33 hedef=34 ideal=198ms sapma=0ms basis=198ms
+[BOT] sonuc hedef=34 indi=34 tamam skor=34
+[BOT] zipla#35 from=34 hedef=35 ideal=259ms sapma=0ms basis=259ms
+[BOT] sonuc hedef=35 indi=35 tamam skor=35
+[BOT] zipla#36 from=35 hedef=36 ideal=250ms sapma=0ms basis=250ms
+[BOT] sonuc hedef=36 indi=36 tamam skor=36
+[BOT] zipla#37 from=36 hedef=37 ideal=180ms sapma=0ms basis=180ms
+[BOT] sonuc hedef=37 indi=37 tamam skor=37
+[BOT] zipla#38 from=37 hedef=38 ideal=261ms sapma=0ms basis=261ms
+[BOT] sonuc hedef=38 indi=38 tamam skor=38
+[BOT] zipla#39 from=38 hedef=39 ideal=259ms sapma=0ms basis=259ms
+[BOT] sonuc hedef=39 indi=39 tamam skor=39
+[BOT] zipla#40 from=39 hedef=40 ideal=160ms sapma=0ms basis=160ms
+[BOT] sonuc hedef=40 indi=40 tamam skor=40
+[BOT] bilerek-iska#41 from=40 hedef=41 ideal=155ms sapma=0ms basis=155ms
+[BOT] sonuc hedef=41 dustu skor=40
+[BOT] oyun#1 sapma=0ms skor=40 zipla=41 ort_sapma=0ms sinira-ulasti
+[BOT] zipla#1 from=0 hedef=1 ideal=225ms sapma=0ms basis=225ms
+[BOT] sonuc hedef=1 indi=1 tamam skor=1
+[BOT] zipla#2 from=1 hedef=2 ideal=221ms sapma=0ms basis=221ms
+[BOT] sonuc hedef=2 indi=2 tamam skor=2
+[BOT] zipla#3 from=2 hedef=3 ideal=176ms sapma=0ms basis=176ms
+[BOT] sonuc hedef=3 indi=3 tamam skor=3
+[BOT] zipla#4 from=3 hedef=4 ideal=252ms sapma=0ms basis=252ms
+[BOT] sonuc hedef=4 indi=4 tamam skor=4
+[BOT] zipla#5 from=4 hedef=5 ideal=209ms sapma=0ms basis=209ms
+[BOT] sonuc hedef=5 indi=5 tamam skor=5
+[BOT] zipla#6 from=5 hedef=6 ideal=227ms sapma=0ms basis=227ms
+[BOT] sonuc hedef=6 indi=6 tamam skor=6
+[BOT] zipla#7 from=6 hedef=7 ideal=194ms sapma=0ms basis=194ms
+[BOT] sonuc hedef=7 indi=7 tamam skor=7
+[BOT] zipla#8 from=7 hedef=8 ideal=263ms sapma=0ms basis=263ms
+[BOT] sonuc hedef=8 indi=8 tamam skor=8
+[BOT] zipla#9 from=8 hedef=9 ideal=236ms sapma=0ms basis=236ms
+[BOT] sonuc hedef=9 indi=9 tamam skor=9
+[BOT] zipla#10 from=9 hedef=10 ideal=268ms sapma=0ms basis=268ms
+[BOT] sonuc hedef=10 indi=10 tamam skor=10
+[BOT] zipla#11 from=10 hedef=11 ideal=306ms sapma=0ms basis=306ms
+[BOT] sonuc hedef=11 indi=11 tamam skor=11
+[BOT] zipla#12 from=11 hedef=12 ideal=209ms sapma=0ms basis=209ms
+[BOT] sonuc hedef=12 indi=12 tamam skor=12
+[BOT] zipla#13 from=12 hedef=13 ideal=254ms sapma=0ms basis=254ms
+[BOT] sonuc hedef=13 indi=13 tamam skor=13
+[BOT] zipla#14 from=13 hedef=14 ideal=302ms sapma=0ms basis=302ms
+[BOT] sonuc hedef=14 indi=14 tamam skor=14
+[BOT] zipla#15 from=14 hedef=15 ideal=225ms sapma=0ms basis=225ms
+[BOT] sonuc hedef=15 indi=15 tamam skor=15
+[BOT] zipla#16 from=15 hedef=16 ideal=259ms sapma=0ms basis=259ms
+[BOT] sonuc hedef=16 indi=16 tamam skor=16
+[BOT] zipla#17 from=16 hedef=17 ideal=272ms sapma=0ms basis=272ms
+[BOT] sonuc hedef=17 indi=17 tamam skor=17
+[BOT] zipla#18 from=17 hedef=18 ideal=254ms sapma=0ms basis=254ms
+[BOT] sonuc hedef=18 indi=18 tamam skor=18
+[BOT] zipla#19 from=18 hedef=19 ideal=284ms sapma=0ms basis=284ms
+[BOT] sonuc hedef=19 indi=19 tamam skor=19
+[BOT] zipla#20 from=19 hedef=20 ideal=189ms sapma=0ms basis=189ms
+[BOT] sonuc hedef=20 indi=20 tamam skor=20
+[BOT] zipla#21 from=20 hedef=21 ideal=293ms sapma=0ms basis=293ms
+[BOT] sonuc hedef=21 indi=21 tamam skor=21
+[BOT] zipla#22 from=21 hedef=22 ideal=286ms sapma=0ms basis=286ms
+[BOT] sonuc hedef=22 indi=22 tamam skor=22
+[BOT] zipla#23 from=22 hedef=23 ideal=216ms sapma=0ms basis=216ms
+[BOT] sonuc hedef=23 indi=23 tamam skor=23
+[BOT] zipla#24 from=23 hedef=24 ideal=223ms sapma=0ms basis=223ms
+[BOT] sonuc hedef=24 indi=24 tamam skor=24
+[BOT] zipla#25 from=24 hedef=25 ideal=293ms sapma=0ms basis=293ms
+[BOT] sonuc hedef=25 indi=25 tamam skor=25
+[BOT] zipla#26 from=25 hedef=26 ideal=194ms sapma=0ms basis=194ms
+[BOT] sonuc hedef=26 indi=26 tamam skor=26
+[BOT] zipla#27 from=26 hedef=27 ideal=302ms sapma=0ms basis=302ms
+[BOT] sonuc hedef=27 indi=27 tamam skor=27
+[BOT] zipla#28 from=27 hedef=28 ideal=223ms sapma=0ms basis=223ms
+[BOT] sonuc hedef=28 indi=28 tamam skor=28
+[BOT] zipla#29 from=28 hedef=29 ideal=189ms sapma=0ms basis=189ms
+[BOT] sonuc hedef=29 indi=29 tamam skor=29
+[BOT] zipla#30 from=29 hedef=30 ideal=236ms sapma=0ms basis=236ms
+[BOT] sonuc hedef=30 indi=30 tamam skor=30
+[BOT] zipla#31 from=30 hedef=31 ideal=239ms sapma=0ms basis=239ms
+[BOT] sonuc hedef=31 indi=31 tamam skor=31
+[BOT] zipla#32 from=31 hedef=32 ideal=263ms sapma=0ms basis=263ms
+[BOT] sonuc hedef=32 indi=32 tamam skor=32
+[BOT] zipla#33 from=32 hedef=33 ideal=243ms sapma=0ms basis=243ms
+[BOT] sonuc hedef=33 indi=33 tamam skor=33
+[BOT] zipla#34 from=33 hedef=34 ideal=277ms sapma=0ms basis=277ms
+[BOT] sonuc hedef=34 indi=34 tamam skor=34
+[BOT] zipla#35 from=34 hedef=35 ideal=254ms sapma=0ms basis=254ms
+[BOT] sonuc hedef=35 indi=35 tamam skor=35
+[BOT] zipla#36 from=35 hedef=36 ideal=259ms sapma=0ms basis=259ms
+[BOT] sonuc hedef=36 indi=36 tamam skor=36
+[BOT] zipla#37 from=36 hedef=37 ideal=149ms sapma=0ms basis=149ms
+[BOT] sonuc hedef=37 indi=37 tamam skor=37
+[BOT] zipla#38 from=37 hedef=38 ideal=241ms sapma=0ms basis=241ms
+[BOT] sonuc hedef=38 indi=38 tamam skor=38
+[BOT] zipla#39 from=38 hedef=39 ideal=252ms sapma=0ms basis=252ms
+[BOT] sonuc hedef=39 indi=39 tamam skor=39
+[BOT] zipla#40 from=39 hedef=40 ideal=259ms sapma=0ms basis=259ms
+[BOT] sonuc hedef=40 indi=40 tamam skor=40
+[BOT] bilerek-iska#41 from=40 hedef=41 ideal=140ms sapma=0ms basis=140ms
+[BOT] sonuc hedef=41 dustu skor=40
+[BOT] oyun#2 sapma=0ms skor=40 zipla=41 ort_sapma=0ms sinira-ulasti
+[BOT] zipla#1 from=0 hedef=1 ideal=178ms sapma=0ms basis=178ms
+[BOT] sonuc hedef=1 indi=1 tamam skor=1
+[BOT] zipla#2 from=1 hedef=2 ideal=225ms sapma=0ms basis=225ms
+[BOT] sonuc hedef=2 indi=2 tamam skor=2
+[BOT] zipla#3 from=2 hedef=3 ideal=241ms sapma=0ms basis=241ms
+[BOT] sonuc hedef=3 indi=3 tamam skor=3
+[BOT] zipla#4 from=3 hedef=4 ideal=245ms sapma=0ms basis=245ms
+[BOT] sonuc hedef=4 indi=4 tamam skor=4
+[BOT] zipla#5 from=4 hedef=5 ideal=209ms sapma=0ms basis=209ms
+[BOT] sonuc hedef=5 indi=5 tamam skor=5
+[BOT] zipla#6 from=5 hedef=6 ideal=234ms sapma=0ms basis=234ms
+[BOT] sonuc hedef=6 indi=6 tamam skor=6
+[BOT] zipla#7 from=6 hedef=7 ideal=284ms sapma=0ms basis=284ms
+[BOT] sonuc hedef=7 indi=7 tamam skor=7
+[BOT] zipla#8 from=7 hedef=8 ideal=284ms sapma=0ms basis=284ms
+[BOT] sonuc hedef=8 indi=8 tamam skor=8
+[BOT] zipla#9 from=8 hedef=9 ideal=167ms sapma=0ms basis=167ms
+[BOT] sonuc hedef=9 indi=9 tamam skor=9
+[BOT] zipla#10 from=9 hedef=10 ideal=263ms sapma=0ms basis=263ms
+[BOT] sonuc hedef=10 indi=10 tamam skor=10
+[BOT] zipla#11 from=10 hedef=11 ideal=263ms sapma=0ms basis=263ms
+[BOT] sonuc hedef=11 indi=11 tamam skor=11
+[BOT] zipla#12 from=11 hedef=12 ideal=216ms sapma=0ms basis=216ms
+[BOT] sonuc hedef=12 indi=12 tamam skor=12
+[BOT] zipla#13 from=12 hedef=13 ideal=250ms sapma=0ms basis=250ms
+[BOT] sonuc hedef=13 indi=13 tamam skor=13
+[BOT] zipla#14 from=13 hedef=14 ideal=270ms sapma=0ms basis=270ms
+[BOT] sonuc hedef=14 indi=14 tamam skor=14
+[BOT] zipla#15 from=14 hedef=15 ideal=243ms sapma=0ms basis=243ms
+[BOT] sonuc hedef=15 indi=15 tamam skor=15
+[BOT] zipla#16 from=15 hedef=16 ideal=227ms sapma=0ms basis=227ms
+[BOT] sonuc hedef=16 indi=16 tamam skor=16
+[BOT] zipla#17 from=16 hedef=17 ideal=248ms sapma=0ms basis=248ms
+[BOT] sonuc hedef=17 indi=17 tamam skor=17
+[BOT] zipla#18 from=17 hedef=18 ideal=320ms sapma=0ms basis=320ms
+[BOT] sonuc hedef=18 indi=18 tamam skor=18
+[BOT] zipla#19 from=18 hedef=19 ideal=272ms sapma=0ms basis=272ms
+[BOT] sonuc hedef=19 indi=19 tamam skor=19
+[BOT] zipla#20 from=19 hedef=20 ideal=155ms sapma=0ms basis=155ms
+[BOT] sonuc hedef=20 indi=20 tamam skor=20
+[BOT] zipla#21 from=20 hedef=21 ideal=270ms sapma=0ms basis=270ms
+[BOT] sonuc hedef=21 indi=21 tamam skor=21
+[BOT] zipla#22 from=21 hedef=22 ideal=236ms sapma=0ms basis=236ms
+[BOT] sonuc hedef=22 indi=22 tamam skor=22
+[BOT] zipla#23 from=22 hedef=23 ideal=207ms sapma=0ms basis=207ms
+[BOT] sonuc hedef=23 indi=23 tamam skor=23
+[BOT] zipla#24 from=23 hedef=24 ideal=279ms sapma=0ms basis=279ms
+[BOT] sonuc hedef=24 indi=24 tamam skor=24
+[BOT] zipla#25 from=24 hedef=25 ideal=295ms sapma=0ms basis=295ms
+[BOT] sonuc hedef=25 indi=25 tamam skor=25
+[BOT] zipla#26 from=25 hedef=26 ideal=250ms sapma=0ms basis=250ms
+[BOT] sonuc hedef=26 indi=26 tamam skor=26
+[BOT] zipla#27 from=26 hedef=27 ideal=223ms sapma=0ms basis=223ms
+[BOT] sonuc hedef=27 indi=27 tamam skor=27
+[BOT] zipla#28 from=27 hedef=28 ideal=306ms sapma=0ms basis=306ms
+[BOT] sonuc hedef=28 indi=28 tamam skor=28
+[BOT] zipla#29 from=28 hedef=29 ideal=200ms sapma=0ms basis=200ms
+[BOT] sonuc hedef=29 indi=29 tamam skor=29
+[BOT] zipla#30 from=29 hedef=30 ideal=196ms sapma=0ms basis=196ms
+[BOT] sonuc hedef=30 indi=30 tamam skor=30
+[BOT] zipla#31 from=30 hedef=31 ideal=245ms sapma=0ms basis=245ms
+[BOT] sonuc hedef=31 indi=31 tamam skor=31
+[BOT] zipla#32 from=31 hedef=32 ideal=194ms sapma=0ms basis=194ms
+[BOT] sonuc hedef=32 indi=32 tamam skor=32
+[BOT] zipla#33 from=32 hedef=33 ideal=225ms sapma=0ms basis=225ms
+[BOT] sonuc hedef=33 indi=33 tamam skor=33
+[BOT] zipla#34 from=33 hedef=34 ideal=196ms sapma=0ms basis=196ms
+[BOT] sonuc hedef=34 indi=34 tamam skor=34
+[BOT] zipla#35 from=34 hedef=35 ideal=250ms sapma=0ms basis=250ms
+[BOT] sonuc hedef=35 indi=35 tamam skor=35
+[BOT] zipla#36 from=35 hedef=36 ideal=268ms sapma=0ms basis=268ms
+[BOT] sonuc hedef=36 indi=36 tamam skor=36
+[BOT] zipla#37 from=36 hedef=37 ideal=239ms sapma=0ms basis=239ms
+[BOT] sonuc hedef=37 indi=37 tamam skor=37
+[BOT] zipla#38 from=37 hedef=38 ideal=198ms sapma=0ms basis=198ms
+[BOT] sonuc hedef=38 indi=38 tamam skor=38
+[BOT] zipla#39 from=38 hedef=39 ideal=234ms sapma=0ms basis=234ms
+[BOT] sonuc hedef=39 indi=39 tamam skor=39
+[BOT] zipla#40 from=39 hedef=40 ideal=200ms sapma=0ms basis=200ms
+[BOT] sonuc hedef=40 indi=40 tamam skor=40
+[BOT] bilerek-iska#41 from=40 hedef=41 ideal=140ms sapma=0ms basis=140ms
+[BOT] sonuc hedef=41 dustu skor=40
+[BOT] oyun#3 sapma=0ms skor=40 zipla=41 ort_sapma=0ms sinira-ulasti
+[BOT] OZET sapma=0ms oyun=3 skor_ort=40.0 medyan=40 en_az=40 en_cok=40 zipla_ort=41.0 sinira_ulasan=3
+[BOT] zipla#1 from=0 hedef=1 ideal=245ms sapma=-6ms basis=240ms
+[BOT] sonuc hedef=1 indi=1 tamam skor=1
+[BOT] zipla#2 from=1 hedef=2 ideal=245ms sapma=-23ms basis=222ms
+[BOT] sonuc hedef=2 indi=2 tamam skor=2
+[BOT] zipla#3 from=2 hedef=3 ideal=252ms sapma=-30ms basis=222ms
+[BOT] sonuc hedef=3 dustu skor=2
+[BOT] oyun#4 sapma=20ms skor=2 zipla=3 ort_sapma=20ms
+[BOT] zipla#1 from=0 hedef=1 ideal=149ms sapma=-28ms basis=120ms
+[BOT] sonuc hedef=1 indi=1 tamam skor=1
+[BOT] zipla#2 from=1 hedef=2 ideal=295ms sapma=-46ms basis=249ms
+[BOT] sonuc hedef=2 dustu skor=1
+[BOT] oyun#5 sapma=20ms skor=1 zipla=2 ort_sapma=37ms
+[BOT] zipla#1 from=0 hedef=1 ideal=176ms sapma=23ms basis=199ms
+[BOT] sonuc hedef=1 indi=1 tamam skor=1
+[BOT] zipla#2 from=1 hedef=2 ideal=254ms sapma=7ms basis=261ms
+[BOT] sonuc hedef=2 indi=2 tamam skor=2
+[BOT] zipla#3 from=2 hedef=3 ideal=203ms sapma=-8ms basis=195ms
+[BOT] sonuc hedef=3 indi=3 tamam skor=3
+[BOT] zipla#4 from=3 hedef=4 ideal=232ms sapma=18ms basis=250ms
+[BOT] sonuc hedef=4 indi=4 tamam skor=4
+[BOT] zipla#5 from=4 hedef=5 ideal=187ms sapma=5ms basis=192ms
+[BOT] sonuc hedef=5 indi=5 tamam skor=5
+[BOT] zipla#6 from=5 hedef=6 ideal=252ms sapma=-8ms basis=244ms
+[BOT] sonuc hedef=6 indi=6 tamam skor=6
+[BOT] zipla#7 from=6 hedef=7 ideal=214ms sapma=0ms basis=214ms
+[BOT] sonuc hedef=7 indi=7 tamam skor=7
+[BOT] zipla#8 from=7 hedef=8 ideal=261ms sapma=-17ms basis=244ms
+[BOT] sonuc hedef=8 indi=8 tamam skor=8
+[BOT] zipla#9 from=8 hedef=9 ideal=270ms sapma=5ms basis=275ms
+[BOT] sonuc hedef=9 indi=9 tamam skor=9
+[BOT] zipla#10 from=9 hedef=10 ideal=180ms sapma=-5ms basis=175ms
+[BOT] sonuc hedef=10 indi=10 tamam skor=10
+[BOT] zipla#11 from=10 hedef=11 ideal=259ms sapma=-4ms basis=255ms
+[BOT] sonuc hedef=11 indi=11 tamam skor=11
+[BOT] zipla#12 from=11 hedef=12 ideal=241ms sapma=-3ms basis=238ms
+[BOT] sonuc hedef=12 indi=12 tamam skor=12
+[BOT] zipla#13 from=12 hedef=13 ideal=268ms sapma=-2ms basis=265ms
+[BOT] sonuc hedef=13 indi=13 tamam skor=13
+[BOT] zipla#14 from=13 hedef=14 ideal=239ms sapma=8ms basis=246ms
+[BOT] sonuc hedef=14 indi=14 tamam skor=14
+[BOT] zipla#15 from=14 hedef=15 ideal=218ms sapma=15ms basis=233ms
+[BOT] sonuc hedef=15 indi=15 tamam skor=15
+[BOT] zipla#16 from=15 hedef=16 ideal=250ms sapma=9ms basis=258ms
+[BOT] sonuc hedef=16 indi=16 tamam skor=16
+[BOT] zipla#17 from=16 hedef=17 ideal=216ms sapma=-47ms basis=169ms
+[BOT] sonuc hedef=17 dustu skor=16
+[BOT] oyun#6 sapma=20ms skor=16 zipla=17 ort_sapma=11ms
+[BOT] OZET sapma=20ms oyun=3 skor_ort=6.3 medyan=2 en_az=1 en_cok=16 zipla_ort=7.3 sinira_ulasan=0
+[BOT] BITTI

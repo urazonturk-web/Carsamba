@@ -293,6 +293,9 @@ export const CONFIG = REFERENCE_TRIAL ? {
   // 2026-11-16 kullanıcı (video 13-45-25): "hala ilk başlarda çok dar kolonlar var" ->
   // dar kule 2. duraktan (Üsküdar, 30. kule) önce hiç çıkmaz; önce 6. kuleden sonra.
   noNarrowBeforeId: ILK_DURAK_KOLAY ? 29 : PREVIOUS_CONFIG.noNarrowBeforeId,
+  // 2026-12-17 kullanıcı "dar kuleleri seyrekleştir": yukarı tırmanış tavanı (iniş serbest). 230+ px tırmanışlarda
+  // iniş penceresi 5-20 ms'ye düşüyordu (kanıt ai_review_evidence/TEST-BOT-2026-12-17). 9999 = eski davranış. 220: en dar pencere ~5 ms -> ~30 ms.
+  maxClimb: 220 as number,
   ...HARDER,
 } as const : PREVIOUS_CONFIG;
 

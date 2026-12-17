@@ -18,6 +18,9 @@ const stopsMod = load("/src/game/stops.ts");
 const procMod = load("/src/game/procedural-course.ts", { "./config": cfgMod, "./jump": jumpMod, "./stops": stopsMod });
 const C = cfgMod.CONFIG, PH = C.playerHeight, FOOT = C.playerWidth * 2.16 * 0.8, MAXMS = C.maxChargeDuration * 1000;
 const TOHUM = +process.argv[2] || 20, KULE = +process.argv[3] || 60;
+// 4. argüman: tırmanış tavanı denemesi (CONFIG.maxClimb üzerine yazar). Verilmezse koddaki değer.
+if (process.argv[4]) C.maxClimb = +process.argv[4];
+console.log("maxClimb =", C.maxClimb);
 
 function ucus(aday, sx, sy, c, W) {
   const v = jumpMod.jumpVelocity(c, W);
@@ -76,4 +79,4 @@ for (const W of [402, 440]) {
   console.log("kule  pencere_ms(medyan/en_dar)  ortadan_tolerans_ms(medyan/en_dar)");
   for (const o of ozet) if (o.kule <= 5 || o.kule % 5 === 0) console.log(String(o.kule).padStart(4), `   ${o.gen_medyan}/${o.gen_min}`.padEnd(26), `${o.tol_medyan}/${o.tol_min}`);
 }
-fs.writeFileSync(path.join(__dirname, "inis-penceresi.json"), JSON.stringify(out));
+if (!process.argv[4]) fs.writeFileSync(path.join(__dirname, "inis-penceresi.json"), JSON.stringify(out));

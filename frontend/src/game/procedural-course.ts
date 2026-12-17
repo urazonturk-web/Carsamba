@@ -75,7 +75,7 @@ export function generateProceduralPlatform(
     : lerp(CONFIG.heightVarEarly, CONFIG.heightVarLate, t);
   const hv = breath ? Math.min(hvRaw, 70) : easy ? Math.min(hvRaw, EASY_START.heightVar) : hvRaw;
   // +y aşağı: negatif delta = daha yüksek hedef. Kolay ilk durakta tırmanış ayrıca sınırlı.
-  const climb = easy ? Math.min(hv, EASY_START.maxClimb) : hv;
+  const climb = Math.min(easy ? Math.min(hv, EASY_START.maxClimb) : hv, (CONFIG as { maxClimb?: number }).maxClimb ?? Infinity);
   const minDelta = Math.max(-climb, CONFIG.platformMinTopY - prev.topY);
   const maxDelta = Math.min(hv, CONFIG.platformMaxTopY - prev.topY);
   const topY = prev.topY + minDelta + rand() * (maxDelta - minDelta);

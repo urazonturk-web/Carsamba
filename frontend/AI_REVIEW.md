@@ -4786,3 +4786,25 @@ Simülasyon sonucu: 30 parkur × 120 kule, ekran 402 ve 440 pt, 1 ms adımla 0�
 
 ### NEXT
 Zorluk değişikliği (pencereyi genişletmek, dar kuleleri seyrekleştirmek) fizik/kule onayı ister. Kullanıcı kararı.
+
+## TIRMANIS-TAVANI-2026-12-17 — Dar pencereli kuleleri seyrekleştirme
+
+### TASK
+Kullanıcı: "dar kuleleri seyrekleştir".
+
+### CHANGED
+- `src/game/config.ts`: `CONFIG.maxClimb: 220` (yeni). Hedef kule öncekinden en çok 220 px yukarıda olabilir; iniş (aşağı) serbest, 320'ye kadar.
+- `src/game/procedural-course.ts`: `climb = min(eski climb, CONFIG.maxClimb)`. rand() çağrı sayısı ve sırası aynı, yani aynı tohumda kule sırası, genişlikleri ve aralıkları aynı; yalnız 220 px'ten yüksek tırmanışlar alçalır. Bu fizik/kule çekirdeği değişikliği; kullanıcı açıkça istedi.
+- `sim_inis_penceresi.cjs`: 4. argümanla tavan denemesi.
+
+### EVIDENCE
+- Neden (simülasyon, 30 parkur × 120 kule × 440 pt): 20 ms altı pencerelerin hepsinde hedef kule 230–320 px yukarıdaydı. Hedef kulenin ince olması tek başına pencereyi daraltmıyor: ince ve düz veya aşağı kulelerde 20 ms altı pencere 0, ince ve 60 px'ten fazla yukarı kulelerde 29.
+- Tavan karşılaştırması (`tirmanis-tavani-karsilastirma.txt`, 440 pt, beklenen skor ±10/20/40 ms): tavansız 67/11,0/1,73; 260: 80/11,0/1,73; 240: 85/11,0/1,73; 220: 91/11,1/1,73; 200: 96/11,2/1,73.
+- 220 ile kule 50–110 arası en dar pencere 5–14 ms'den 29–40 ms'ye çıktı (`sim_inis_penceresi-cikti-ONCE.txt` ile `sim_inis_penceresi-cikti.txt`).
+- Simülatör (Release, tavan 220, bot): sapma 0 → 40/40/40; sapma 20 ms → 2/1/16. Log: `simulator-kosu-tavan220-0-20.log`.
+- `npx tsc --noEmit`: yalnız eski 4 theme.ts hatası.
+
+### OPEN_ISSUES
+- Ortalama oyuncu (±20–40 ms) skoru değişmiyor. O oyuncu sıradan ~70 ms'lik pencerelerde düşüyor; bu değişiklik yalnız nadir dar kuleleri düzeltiyor.
+- Günlük harita aynı tohumdan yeni yükseklikler üretir; eski TestFlight sürümüyle aynı gün farklı parkur görülür (yayında değil).
+- Görsel: en yüksek tırmanışlar 320'den 220'ye indi; ekranda tepe çeşitliliği biraz azaldı. Cihazda bakılmadı.

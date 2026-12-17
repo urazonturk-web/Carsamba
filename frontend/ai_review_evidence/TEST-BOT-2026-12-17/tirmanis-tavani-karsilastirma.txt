@@ -1,0 +1,15 @@
+== maxClimb 9999
+EKRAN 402 pt — beklenen skor (sapma std ms → kule): {"10":71.35,"20":12.65,"30":3.78,"40":1.9,"60":0.89,"80":0.57}
+EKRAN 440 pt — beklenen skor (sapma std ms → kule): {"10":67.26,"20":10.96,"30":3.36,"40":1.73,"60":0.82,"80":0.53}
+== maxClimb 260
+EKRAN 402 pt — beklenen skor (sapma std ms → kule): {"10":85.34,"20":12.67,"30":3.78,"40":1.9,"60":0.89,"80":0.57}
+EKRAN 440 pt — beklenen skor (sapma std ms → kule): {"10":79.58,"20":10.97,"30":3.36,"40":1.73,"60":0.82,"80":0.53}
+== maxClimb 240
+EKRAN 402 pt — beklenen skor (sapma std ms → kule): {"10":91.55,"20":12.73,"30":3.78,"40":1.9,"60":0.89,"80":0.57}
+EKRAN 440 pt — beklenen skor (sapma std ms → kule): {"10":85.45,"20":11.01,"30":3.36,"40":1.73,"60":0.82,"80":0.53}
+== maxClimb 220
+EKRAN 402 pt — beklenen skor (sapma std ms → kule): {"10":97.49,"20":12.85,"30":3.78,"40":1.9,"60":0.89,"80":0.57}
+EKRAN 440 pt — beklenen skor (sapma std ms → kule): {"10":91.42,"20":11.09,"30":3.36,"40":1.73,"60":0.82,"80":0.53}
+== maxClimb 200
+EKRAN 402 pt — beklenen skor (sapma std ms → kule): {"10":101.5,"20":13,"30":3.79,"40":1.9,"60":0.89,"80":0.57}
+EKRAN 440 pt — beklenen skor (sapma std ms → kule): {"10":95.69,"20":11.19,"30":3.36,"40":1.73,"60":0.82,"80":0.53}
