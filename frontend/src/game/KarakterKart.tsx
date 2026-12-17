@@ -1,7 +1,8 @@
 // SATILIK KARAKTER kartı (2026-12-11): menüden açılır. Amca her zaman seçilebilir; Mafya Babası kalıcı satın almayla açılır.
 // Ödeme Apple'ın kendi sayfasında (CayKart ile aynı yol). Yalnız görünüş; oyunu kolaylaştırmaz.
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
+import { NoClipImage as Image } from "./NoClipImage";
 import * as GameCenter from "../../modules/byzantion-gamecenter/src";
 import { KARAKTERLER, MAFYA_TEST_ACIK, type Karakter } from "./karakter";
 import { KarakterOnizle } from "./KarakterOnizle";

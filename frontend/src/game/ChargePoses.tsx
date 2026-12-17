@@ -1,5 +1,5 @@
 import { Image as CachedImage } from "expo-image";
-import { NoClipImage as Image } from "./NoClipImage";
+import { NoClipImage as Image, AnimatedNoClipImage } from "./NoClipImage";
 import { View } from "react-native";
 
 // REVIZYON-072: same switch as LIVE_RN_IMAGE in app/index.tsx (kept in step by
@@ -558,10 +558,10 @@ function FallLayer({ k, px, py, scale, feetCenterOffset, feetHalf, halo, pajama,
               style={{ position: "absolute", left: dx * HALO_PX * scale, top: dy * HALO_PX * scale, width: "100%", height: "100%" }} />
           ))
         : null}
-      <Animated.Image source={pose.source} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }, plainStyle]} />
-      {winter ? <Animated.Image source={FALL_POSES_KIS[k - 1]} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", left: 0, top: FALL_KIS_TOP * scale, width: "100%", height: FALL_KIS_H * scale }, kisStyle]} /> : null}
-      {rain ? <Animated.Image source={FALL_POSES_YAGMUR[k - 1]} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }, rainStyle]} /> : null}
-      {umbrella ? <Animated.Image source={FALL_POSES_SEMSIYE[k - 1]} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", left: 0, top: FALL_SEMSIYE_TOP * scale, width: "100%", height: FALL_SEMSIYE_H * scale }, semsiyeStyle]} /> : null}
+      <AnimatedNoClipImage source={pose.source} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }, plainStyle]} />
+      {winter ? <AnimatedNoClipImage source={FALL_POSES_KIS[k - 1]} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", left: 0, top: FALL_KIS_TOP * scale, width: "100%", height: FALL_KIS_H * scale }, kisStyle]} /> : null}
+      {rain ? <AnimatedNoClipImage source={FALL_POSES_YAGMUR[k - 1]} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%" }, rainStyle]} /> : null}
+      {umbrella ? <AnimatedNoClipImage source={FALL_POSES_SEMSIYE[k - 1]} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", left: 0, top: FALL_SEMSIYE_TOP * scale, width: "100%", height: FALL_SEMSIYE_H * scale }, semsiyeStyle]} /> : null}
       {hatBox ? (
         <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }, fallHatStyle]}>
           <Image source={eventHat!.source} resizeMode="stretch" fadeDuration={0} style={boxStyle(hatBox)} />

@@ -8,7 +8,11 @@ export const TEST_BOT_SAPMALAR = sapmaListesi(process.env.EXPO_PUBLIC_TEST_BOT_S
 /** Her sapma değeri için oynanacak oyun sayısı. */
 export const TEST_BOT_OYUN = Number(process.env.EXPO_PUBLIC_TEST_BOT_OYUN ?? 5) || 5;
 /** Bir oyunda en çok bu kadar zıplanır; sonra bot bilerek ıskalar (kusursuz bot sonsuza dek oynamasın). */
-export const TEST_BOT_SINIR = 40;
+export const TEST_BOT_SINIR = Number(process.env.EXPO_PUBLIC_TEST_BOT_SINIR ?? 40) || 40;
+/** >0 ise her N. zıplamada bot aşırı basar (peruk/çanta/papağan yolları). Görsel hata avı için. */
+export const TEST_BOT_ASIRI = Number(process.env.EXPO_PUBLIC_TEST_BOT_ASIRI ?? 0) || 0;
+/** Her oyundan sonra sırayla seçilecek karakterler ("mafya,disko,amca"); boş = değişmez. Görsel hata avı için. */
+export const TEST_BOT_KARAKTERLER = (process.env.EXPO_PUBLIC_TEST_BOT_KARAKTER ?? "").split(",").map((x) => x.trim()).filter(Boolean);
 /** İnişten sonra yeniden basmadan önce bekleme (ms). */
 export const TEST_BOT_BEKLE_MS = 600;
 

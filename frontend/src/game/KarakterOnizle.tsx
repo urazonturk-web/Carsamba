@@ -1,7 +1,8 @@
 // KARAKTER ÖNİZLE (editör puanlaması 2026-12-16, kullanıcı: "Evet, senin sıranla başla"): satın almadan önce
 // karakterin şakası görünsün. Yeni görsel yok; oyundaki kareler kısa bir döngüyle oynar (şarj → uçuş → düşüş → şaka).
 import { useEffect, useMemo, useState } from "react";
-import { Image, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { NoClipImage as Image } from "./NoClipImage";
 import type { Karakter } from "./karakter";
 import { MAFYA_REPLIK } from "./karakter";
 

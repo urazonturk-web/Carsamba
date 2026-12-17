@@ -43,7 +43,7 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AmbientBirds } from "../src/game/AmbientBirds";
-import { NO_IMAGE_CLIP, NoClipImage as Image } from "../src/game/NoClipImage";
+import { NO_IMAGE_CLIP, NoClipImage as Image, AnimatedNoClipImage } from "../src/game/NoClipImage";
 import { ChargePoses } from "../src/game/ChargePoses";
 import { CHARGE_POSES, REACTION_POSES, FAZ2_IFADE, dususKesin, DUSUS_KARE_MS } from "../src/game/character-pose";
 import { PIJAMA_ON, HAT_SOURCE, SLIPPER_SOURCE, DOOR_CLOSED_SOURCE, DOOR_OPEN_SOURCE, DOOR_ASPECT, DOOR_HEIGHT_RATIO, DOOR_MS, DOOR_SINK, STEP_LIFT, PIJAMA_TEST_EARLY, TEST_START_TOWER } from "../src/game/pijama";
@@ -115,7 +115,7 @@ function hideOpening() {
 setTimeout(hideOpening, 6000); // güvenlik: bir şey takılırsa açılış ekranında kalmasın
 const MENU_ON = true; // açılış menüsü
 import { REHBER_ON, KEDI_TUTTUM_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU_N, iskaSarj } from "../src/game/rehber";
-import { TEST_BOT_ON, TEST_BOT_SAPMALAR, TEST_BOT_OYUN, TEST_BOT_BEKLE_MS, TEST_BOT_SINIR, normalSapma, botOzet, type BotOyun } from "../src/game/testBot";
+import { TEST_BOT_ON, TEST_BOT_SAPMALAR, TEST_BOT_OYUN, TEST_BOT_BEKLE_MS, TEST_BOT_SINIR, TEST_BOT_KARAKTERLER, TEST_BOT_ASIRI, normalSapma, botOzet, type BotOyun } from "../src/game/testBot";
 import { MARTI_ON, MARTI_TETIK_ID, SIMIT_LIFT, SIMIT_SIZE, SIMIT_HIT_R, TASIMA_MS, TASIMA_YAY, PHASE_CARRIED, BOLUM_N, KONTEYNER_N, BOLUM_TEMA, bolumSigar, bolumUret, denizX, hareketliListe } from "../src/game/deniz";
 import { KURUKAFA_ON, SKULL_SOURCE, IKSIR_ON, IKSIR_KIRMIZI, IKSIR_MAVI, IKSIR_RENK_MS, iksirEtki, SKULL_SIZE, SKULL_HIT_R, skullTouches, skullAfter, skullLift, skullPoint, scaledPlatforms, rollSkullEffect } from "../src/game/kurukafa";
 import { referencePlatform, referenceTowerWidth } from "../src/game/reference-course";
@@ -4217,11 +4217,12 @@ export default function Game() {
     const ideal = c * CONFIG.maxChargeDuration * 1000;
     const sd = TEST_BOT_SAPMALAR[Math.floor(botOyunlar.current.length / TEST_BOT_OYUN)] ?? 0;
     const sapma = sinir ? 0 : normalSapma(sd);
-    const basis = Math.max(16, ideal + sapma);
+    const asiri = TEST_BOT_ASIRI > 0 && !sinir && (k.zipla + 1) % TEST_BOT_ASIRI === 0;
+    const basis = asiri ? 3000 : Math.max(16, ideal + sapma); // 3 sn: aşırı basış kendiliğinden fırlatır
     k.zipla += 1;
     k.sapmaTop += Math.abs(basis - ideal);
     k.son = { from, hedef: from + 1 };
-    console.log(`[BOT] ${sinir ? "bilerek-iska" : "zipla"}#${k.zipla} from=${from} hedef=${from + 1} ideal=${ideal.toFixed(0)}ms sapma=${sapma.toFixed(0)}ms basis=${basis.toFixed(0)}ms`);
+    console.log(`[BOT] ${sinir ? "bilerek-iska" : asiri ? "asiri" : "zipla"}#${k.zipla} from=${from} hedef=${from + 1} ideal=${ideal.toFixed(0)}ms sapma=${sapma.toFixed(0)}ms basis=${basis.toFixed(0)}ms`);
     runOnUI((h: number) => { "worklet"; botHold.value = h; botDurum.value = 1; })(basis);
   };
   useEffect(() => {
@@ -4245,6 +4246,11 @@ export default function Game() {
       console.log(botOzet(botOyunlar.current.slice(i * TEST_BOT_OYUN, n), TEST_BOT_SAPMALAR[i]));
     }
     if (n >= TEST_BOT_OYUN * TEST_BOT_SAPMALAR.length) { console.log("[BOT] BITTI"); return; }
+    if (TEST_BOT_KARAKTERLER.length) {
+      const yeni = TEST_BOT_KARAKTERLER[n % TEST_BOT_KARAKTERLER.length] as Karakter;
+      console.log(`[BOT] karakter=${yeni}`);
+      setKarakterState(yeni);
+    }
     const t = setTimeout(() => restartRef.current(), 1500);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -6069,8 +6075,8 @@ export default function Game() {
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: SKULL_SIZE, height: SKULL_SIZE }, skullStyle]}>
             {IKSIR_ON ? (
               <>
-                <Animated.Image source={IKSIR_KIRMIZI} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", width: "100%", height: "100%" }, iksirKirmiziStyle]} />
-                <Animated.Image source={IKSIR_MAVI} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", width: "100%", height: "100%" }, iksirMaviStyle]} />
+                <AnimatedNoClipImage source={IKSIR_KIRMIZI} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", width: "100%", height: "100%" }, iksirKirmiziStyle]} />
+                <AnimatedNoClipImage source={IKSIR_MAVI} resizeMode="stretch" fadeDuration={0} style={[{ position: "absolute", width: "100%", height: "100%" }, iksirMaviStyle]} />
               </>
             ) : <Image source={SKULL_SOURCE} resizeMode="stretch" fadeDuration={0} style={{ width: "100%", height: "100%" }} />}
           </Animated.View>

@@ -2528,3 +2528,4 @@ TESLIM_HAZIR: ZORLUK-EGRISI-SIM-2026-12-17 — ilk 3 durağı kolaylaştırma si
 TESLIM_HAZIR: KOLAY-BASLANGIC-DENEME-2026-12-17 — A+B (ilk 3 durak geniş ve yakın kule) EXPO_PUBLIC_KOLAY_BASLANGIC bayrağıyla oyunda; bot ±20 ms ort. 27 (önce 6,3), ±30 ms ort. 10,6; normal sürüme açma kararı kullanıcıda.
 KARAR: 2026-12-17 kullanıcı "A+B (orta)" -> ilk 3 durak kule x1.5/1.3/1.15, boşluk x0.7/0.8/0.9 (bayraklı deneme).
 TESLIM_HAZIR: TESTFLIGHT-37-KOLAY-BASLANGIC — build 37 (kolay başlangıç açık) Arkadaşlar grubunda, durum Testing (2026-12-17); bekleyen: testçi geri bildirimi, sonra bayrağı kalıcı açma kararı.
+TESLIM_HAZIR: DANSCI-MAFYA-KAYBOLMA-2026-12-17 — kök neden bayat görsel maskesi (Fabric geri dönüşümü); tüm RN görselleri NoClipImage'e geçti; bot denemesi gövdesiz siluet 29/93 -> 0/105 (ai_review_evidence/DANSCI-MAFYA-KAYBOLMA-2026-12-17/); telefonda denenmedi.

@@ -4,7 +4,8 @@
 // Performans: olay yokken hiçbir şey çizilmez; olay sırasında 3-5 görüntü,
 // yalnız transform (gölge, maske yok). Zamanlayıcılar JS tarafında, kare başına iş yok.
 import { memo, useEffect, useRef, useState } from "react";
-import { Image, View } from "react-native";
+import { View } from "react-native";
+import { NoClipImage as Image } from "./NoClipImage";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
 
 export const AMBIENT_ON = true as boolean;

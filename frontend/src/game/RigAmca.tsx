@@ -1,7 +1,7 @@
 // RIG: parçalı amca (yalnız çizim). Pozu ve görünürlüğü app/index.tsx kare döngüsü verir; burada yalnız
 // ileri kinematikle her parçanın yeri hesaplanır. Uzak kol/bacak aynı parçanın koyulaştırılmış kopyası.
 import React from "react";
-import { Image } from "react-native";
+import { NoClipImage as Image } from "./NoClipImage";
 import Animated, { useAnimatedStyle, useDerivedValue, SharedValue } from "react-native-reanimated";
 import { RIG_PARCA, EK, RIG_K, RIG_LS, rigFK } from "./rig";
 

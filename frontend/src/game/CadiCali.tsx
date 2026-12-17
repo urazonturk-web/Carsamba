@@ -3,7 +3,7 @@
 // Şarjda sapın ekseninde döner ve basış uzadıkça açılır (kapalı -> yarım etek -> disk); aşırı basışta alev, inişte yanık.
 // Yalnız çizim: fizik, kamera, puan değişmez.
 import React from "react";
-import { Image } from "react-native";
+import { NoClipImage as Image } from "./NoClipImage";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import { CALI_ALEV, CALI_DISK, CALI_KAPALI, CALI_UC, CALI_YANIK, CALI_YARIM, type CaliParca } from "./cadi-cali";
 

@@ -2,7 +2,7 @@
 // Afro takma, altı kel. Şarjda afro kabarır; aşırı basışta peruk havada kalır, kel uçar; düşüşte peruk cama yapışır.
 // Yalnız çizim: fizik, kamera, puan değişmez.
 import React from "react";
-import { Image } from "react-native";
+import { NoClipImage as Image } from "./NoClipImage";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import { DISKO_AFRO, DISKO_PERUK, DISKO_PERUK_EN, DISKO_PERUK_ORAN } from "./disko-peruk";
 

@@ -4880,3 +4880,35 @@ Kullanıcı: "Evet, hazırla" (kolay başlangıç açık TestFlight sürümü + 
 - Yükleme: "Uploaded frontend", EXPORT SUCCEEDED. App Store Connect: Binary Validated, şifreleme beyanı No.
 - Arkadaşlar grubuna eklendi, durum "Testing", testçilere bildirim açık. Türkçe test notu: başın kolaylaştırıldığı; çok kolay mı, zıplamalar sıkıcı mı, skor arttı mı sorusu.
 Risk: Canlı yarışta build 36 ve 37 kullanan iki kişinin ilk 3 durağı farklı olur (aynı tohum, farklı kule ölçüsü). Rekor ve sıralama skorları bugünkü sürümle karşılaştırılamaz. Telefonda denenmedi.
+
+## DANSCI-MAFYA-KAYBOLMA-2026-12-17 — Dansçı ve Mafya uçuşta kaybolma: kök neden ve düzeltme
+
+### TASK
+Kullanıcı: "Dansçı ve Mafya kaybolma hatasını düzelt" (ilk inceleme DANSCI-KAYBOLMA 2026-12-16, tekrar üretilememişti).
+
+### CHANGED
+- `src/game/NoClipImage.tsx`: neden notu + `AnimatedNoClipImage` (Animated.Image yerine).
+- `src/game/{KarakterKart,AmbientEvents,KarakterOnizle,DiskoPeruk,RigAmca,CadiCali}.tsx`: react-native `Image` yerine `NoClipImage`.
+- `src/game/ChargePoses.tsx` (düşüş katmanı, 4 yer) ve `app/index.tsx` (iksir, 2 yer): `Animated.Image` yerine `AnimatedNoClipImage`.
+- `src/game/testBot.ts` + `app/index.tsx`: bota hata avı seçenekleri: `EXPO_PUBLIC_TEST_BOT_KARAKTER` (her oyunda karakter değiştir), `EXPO_PUBLIC_TEST_BOT_ASIRI` (her N. zıplamada aşırı basış), `EXPO_PUBLIC_TEST_BOT_SINIR`. Yalnız bot paketinde.
+- Fizik, kule, puan değişmedi.
+
+### KÖK NEDEN (kaynak okuması; RN 0.88.1 `RCTViewComponentView.mm` "clipping" bloğu)
+- Kırpmalı (varsayılan `overflow: hidden`) bir Image'de Fabric, iç UIImageView'ın katmanına o anki boyutla bir maske takar.
+- Kırpma kapalıyken yalnız kap maskesini sıfırlar; iç UIImageView maskesine dokunmaz. `prepareForRecycle` de temizlemez.
+- Fabric görünümleri geri dönüştürür. Kırpmalı bir Image'den gelen görünüm, karakter katmanında `NoClipImage` (overflow visible, REVIZYON-075) olarak yeniden kullanılınca eski boyuttaki bayat maskeyi taşır.
+- Sonuç: gövde görseli çizilmez ya da sol üstten dar bir şerit kalır (12-16'daki afro şeridi). Hale kopyaları ayrı görünümler, onlar kalabilir.
+- Oyunda kırpmalı kalan görseller: 6 dosyada RN Image ve 6 `Animated.Image` (4'ü düşüş katmanı). Karakter değişimi ve düşüş görselleri sık takılıp söküldüğü için uzun oturumda birikiyordu.
+- RN hazır ikili (`RCT_USE_PREBUILT_RNCORE`), kaynağa yama işe yaramaz. Düzeltme oyun tarafında: tüm RN görselleri kırpmasız, havuza maskeli görünüm girmez.
+
+### EVIDENCE
+- Gözlem (simülatör, Release, bot, 40 oyun, karakter sırası mafya/disko/amca/disko/cadi/mafya/korsan, her 3. zıplama aşırı basış): Dansçı/Mafya zıplamalarında 0,35–1,75 sn arası 5 ekran görüntüsü (`yakala.py`).
+- Düzeltmeden önce: uçuşta gövdesiz krem hale silueti (`once-govdesiz-hale-yakin.jpg`, `once-isaretli-kareler.jpg`); bazı karelerde karakter hiç yok.
+- Ölçüm (`tara_siluet.py`, orta bant krem piksel > 4000, parlak kareler hariç; `siluet-sayimi.txt`): önce 29/93 zıplama siluetli. Sonra 4/105 işaretli; 6 kareye gözle bakıldı, hepsi yanlış alarm (şimşek parıltısı, "+6", etiket, cam; `sonra-kalan-6-kare.jpg`). Gerçek siluet 0/105.
+- `test_noclip.cjs`: eski kodda KALDI (Animated.Image, RN Image), yeni kodda GEÇTİ (85 dosya).
+- `npx tsc --noEmit`: yalnız eski 4 theme.ts hatası.
+
+### OPEN_ISSUES
+- Telefonda denenmedi. Kök neden RN kaynak okuması ve simülatör deneyine dayanıyor.
+- Video kaydı denemesinde simülatörde süren başka bir kayıt vardı; `pkill -INT -f recordVideo` komutu yalnız bu oturumun sürecini hedeflemedi. Başka bir oturumun kaydı kesilmiş olabilir.
+- Yeni eklenen her görselin NoClipImage'den geçmesi gerekir; `test_noclip.cjs` bunu denetler.
