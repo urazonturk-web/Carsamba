@@ -2516,3 +2516,4 @@ TESLIM_HAZIR: CAY-KALDIR-2026-12-16 — çay ısmarlama kodu ve görselleri sili
 TESLIM_HAZIR: ONIZLE-KIVAM-2026-12-17 — karakter kartında Önizle, tam kıvam inişte, tam isabet yazısı, iksir rengi sabit; kanıt ai_review_evidence/ONIZLE-KIVAM-2026-12-17/. Bekleyen kullanıcı kararı: tam isabet sesi seçimi (16 aday).
 - KARAR: TAM-ISABET-MARIMBA (2026-12-17) — Kullanıcı tam isabet sesi için "marimba 2" seçti.
 TESLIM_HAZIR: TAM-ISABET-MARIMBA-2026-12-17 — tam isabet merdiveni marimba 2 ile değiştirildi (assets/sounds/tam/); düzey aynı (−15,5 LUFS). Cihazda dinlenmedi.
+TESLIM_HAZIR: GEMINI-SES-2026-12-17 — 47 oyun sesi Gemini 3.5 Flash'a dinletildi, ffmpeg ile çapraz kontrol; rapor ai_review_evidence/GEMINI-SES-2026-12-17/rapor.md. Bekleyen karar: disko-asiri sönüm ve mafya-asiri −1 dB düzeltmesi.

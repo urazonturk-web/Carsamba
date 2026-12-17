@@ -1,0 +1,524 @@
+{
+ "amca": {
+  "model": "gemini-3.5-flash",
+  "token": 2676,
+  "sonuc": [
+   {
+    "dosya": "fart-s1.wav",
+    "duyulan": "Kısa, patlamalı pırt sesi",
+    "olaya_uygun": 6,
+    "komik_mi": 5,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "yok",
+    "oneri": "Kısa zıplamada hamle hissi vermek için sesin başına hafif bir 'pop' vurusu eklenebilir."
+   },
+   {
+    "dosya": "fart-s2.wav",
+    "duyulan": "Derinden gelen kısa hırıltılı gaz sesi",
+    "olaya_uygun": 6,
+    "komik_mi": 5,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "baştaki boşluk",
+    "oneri": "Baştaki çok kısa sessizlik kesilmeli, zıplama anıyla eş zamanlı tetiklenmeli."
+   },
+   {
+    "dosya": "fart-m1.wav",
+    "duyulan": "Orta uzunlukta tok gaz sesi",
+    "olaya_uygun": 7,
+    "komik_mi": 6,
+    "tekrarda_biktirir": 7,
+    "teknik_sorun": "yok",
+    "oneri": "Orta derece basılı tutma süresi için ideal, tonu gruptaki en dengeli olan ses."
+   },
+   {
+    "dosya": "fart-m2.wav",
+    "duyulan": "Tiz ve çığlık benzeri ince gaz sesi",
+    "olaya_uygun": 4,
+    "komik_mi": 6,
+    "tekrarda_biktirir": 9,
+    "teknik_sorun": "yok",
+    "oneri": "Tiz frekanslar kulak yorar; ekolayzır ile yüksek frekanslar törpülenmeli."
+   },
+   {
+    "dosya": "fart-l1.wav",
+    "duyulan": "Uzun, titreşimli ve derinden gelen gaz sesi",
+    "olaya_uygun": 8,
+    "komik_mi": 7,
+    "tekrarda_biktirir": 7,
+    "teknik_sorun": "yok",
+    "oneri": "Uzun zıplama yüklemesi için gayet iyi, son kısmı biraz daha erken sönümlenebilir."
+   },
+   {
+    "dosya": "fart-l2.wav",
+    "duyulan": "Uzun, zurna tonunda ötüşlü gaz sesi",
+    "olaya_uygun": 5,
+    "komik_mi": 5,
+    "tekrarda_biktirir": 9,
+    "teknik_sorun": "yok",
+    "oneri": "Yapay ve fazla cart bir tonu var, pesleştirilerek amca karakterine daha uygun hale getirilmeli."
+   },
+   {
+    "dosya": "GRUP",
+    "tutarlilik": "Süre farkları mantıklı kurgulanmış ancak m2 ve l2 seslerindeki tiz tonlar gruptaki genel tok amca karakteri atmosferini bozuyor.",
+    "en_zayif": "fart-m2.wav"
+   }
+  ]
+ },
+ "papagan": {
+  "model": "gemini-3.5-flash",
+  "token": 3081,
+  "sonuc": [
+   {
+    "dosya": "papagan/papagan-kisa.wav",
+    "duyulan": "Kısa, yüksek frekanslı papağan cırtlaması.",
+    "olaya_uygun": 8,
+    "komik_mi": 5,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "yok",
+    "oneri": "Tiz frekanslar çok baskın, seri zıplamalarda kulağı yormaması için EQ ile üst frekanslar törpülenmeli."
+   },
+   {
+    "dosya": "papagan/papagan-orta.wav",
+    "duyulan": "Orta uzunlukta, tiz papağan çığlığı.",
+    "olaya_uygun": 8,
+    "komik_mi": 5,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "yok",
+    "oneri": "Kısa ses ile çok benzer tınıda; biraz daha karakteristik bir eğim/pitch eklenebilir."
+   },
+   {
+    "dosya": "papagan/papagan-uzun.wav",
+    "duyulan": "Uzun, dik ve abartılı papağan feryadı.",
+    "olaya_uygun": 9,
+    "komik_mi": 6,
+    "tekrarda_biktirir": 9,
+    "teknik_sorun": "yok",
+    "oneri": "Ses seviyesi ve tizliği çok yüksek. 1-3 dakikalık turda birkaç kez üst üste denk gelirse oyuncuyu rahatsız eder, gain düşürülmeli."
+   },
+   {
+    "dosya": "papagan/papagan-kisik.wav",
+    "duyulan": "Aşırı basış durumuna uygun, tıkanmış/öksüren insanımsı boğuk ses.",
+    "olaya_uygun": 9,
+    "komik_mi": 7,
+    "tekrarda_biktirir": 6,
+    "teknik_sorun": "yok",
+    "oneri": "Mizahi olarak başarılı ancak diğer seslere kıyasla fazla 'insan' sesi gibi duruyor, papağan dokusu biraz daha korunabilir."
+   },
+   {
+    "dosya": "GRUP",
+    "tutarlilik": "Zıplama sürelerine göre seslerin uzaması mekanik olarak tutarlı fakat ilk üç sesin aşırı tiz olması uzun süreli oynanışta ciddi kulak yorgunluğu yaratır.",
+    "en_zayif": "papagan/papagan-uzun.wav"
+   }
+  ]
+ },
+ "cadi": {
+  "model": "gemini-3.5-flash",
+  "token": 3137,
+  "sonuc": [
+   {
+    "dosya": "cadi/cadi-zipla-s.mp3",
+    "duyulan": "Tiz, kısa cadı kıkırdaması",
+    "olaya_uygun": 6,
+    "komik_mi": 5,
+    "tekrarda_biktirir": 9,
+    "teknik_sorun": "yok",
+    "oneri": "Zıplama hissi veren bir eylem vokali eklenmeli ve yüksek frekanslar yumuşatılmalı."
+   },
+   {
+    "dosya": "cadi/cadi-zipla-m.mp3",
+    "duyulan": "Kısa zıplama sesiyle neredeyse aynı kıkırdama",
+    "olaya_uygun": 5,
+    "komik_mi": 4,
+    "tekrarda_biktirir": 9,
+    "teknik_sorun": "yok",
+    "oneri": "Orta boy zıplamayı ayırt ettirecek farklı bir tonlama veya vurgu yapılmalı."
+   },
+   {
+    "dosya": "cadi/cadi-zipla-l.mp3",
+    "duyulan": "Önceki iki sesle aynı tiz kıkırdama",
+    "olaya_uygun": 4,
+    "komik_mi": 4,
+    "tekrarda_biktirir": 10,
+    "teknik_sorun": "yok",
+    "oneri": "Uzun zıplama ve süzülmeyi hissettirecek uzatılmış bir nida/uçma efekti eklenmeli."
+   },
+   {
+    "dosya": "cadi/cadi-asiri.mp3",
+    "duyulan": "Tiz ve panik dolu cadı çığlığı",
+    "olaya_uygun": 8,
+    "komik_mi": 6,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "ani kesilme",
+    "oneri": "Sesi kulak tırmalamaması için biraz tizlerden arındırın ve sonuna hafif fade-out ekleyin."
+   },
+   {
+    "dosya": "GRUP",
+    "tutarlilik": "Karakter sesi tutarlı ancak s, m ve l zıplama sesleri birbirinin neredeyse aynısı, çeşitlilik yok.",
+    "en_zayif": "cadi/cadi-zipla-l.mp3"
+   }
+  ]
+ },
+ "disko": {
+  "model": "gemini-3.5-flash",
+  "token": 2672,
+  "sonuc": [
+   {
+    "dosya": "disko/disko-zipla-s.mp3",
+    "duyulan": "Tiz falsetto disko nidası (Woo-hoo)",
+    "olaya_uygun": 6,
+    "komik_mi": 6,
+    "tekrarda_biktirir": 9,
+    "teknik_sorun": "yok",
+    "oneri": "Kısa basış için süresi fazla uzun ve yüksek sesli; hızlı zıplamalarda hemen bıkkınlık verir."
+   },
+   {
+    "dosya": "disko/disko-zipla-m.mp3",
+    "duyulan": "Tiz falsetto disko nidası (Woo-hoo)",
+    "olaya_uygun": 7,
+    "komik_mi": 6,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "zipla-s dosyası ile tamamen aynı ses",
+    "oneri": "Kısa ve uzun zıplama seslerinden ayırt edilebilir kılmak için farklı bir artikülasyon veya tonlama kullanılmalı."
+   },
+   {
+    "dosya": "disko/disko-zipla-l.mp3",
+    "duyulan": "Tiz falsetto disko nidası (Woo-hoo)",
+    "olaya_uygun": 6,
+    "komik_mi": 6,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "zipla-s ve zipla-m ile birebir aynı ses",
+    "oneri": "Uzun zıplamanın etkisini hissettirmek adına daha dramatik, uzayan bir çığlık veya efekt eklenmeli."
+   },
+   {
+    "dosya": "disko/disko-asiri.mp3",
+    "duyulan": "Tiz kıkırdama ve gülüş (He-he-hee)",
+    "olaya_uygun": 4,
+    "komik_mi": 5,
+    "tekrarda_biktirir": 7,
+    "teknik_sorun": "yok",
+    "oneri": "Aşırı basış ve düşme/yenilme anı için fazla neşeli; başarısızlık hissi veya panikli bir disko çığlığı daha iyi oturur."
+   },
+   {
+    "dosya": "GRUP",
+    "tutarlilik": "Karakter vokal olarak tutarlı ancak s, m ve l dosyalarının birebir aynı olması zıplama hissiyatındaki kademelenmeyi tamamen yok ediyor.",
+    "en_zayif": "disko/disko-asiri.mp3"
+   }
+  ]
+ },
+ "mafya": {
+  "model": "gemini-3.5-flash",
+  "token": 2888,
+  "sonuc": [
+   {
+    "dosya": "mafya/mafya-zipla-s.mp3",
+    "duyulan": "Kısa kağıt hışırtısı / buruşturma sesi",
+    "olaya_uygun": 2,
+    "komik_mi": 1,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "yok",
+    "oneri": "Zıplama hissi vermiyor, mafya karakterine uygun kısa bir nida veya tok efekt eklenmeli."
+   },
+   {
+    "dosya": "mafya/mafya-zipla-m.mp3",
+    "duyulan": "Orta uzunlukta kağıt hışırtı ve sürtünme sesi",
+    "olaya_uygun": 2,
+    "komik_mi": 1,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "yok",
+    "oneri": "Zıplama eylemiyle uyumsuz, karaktere özgü fiziksel bir efor efekti kullanılmalı."
+   },
+   {
+    "dosya": "mafya/mafya-zipla-l.mp3",
+    "duyulan": "Uzun kağıt/ambalaj hışırtısı",
+    "olaya_uygun": 1,
+    "komik_mi": 1,
+    "tekrarda_biktirir": 9,
+    "teknik_sorun": "yok",
+    "oneri": "Zıplamayla tamamen ilgisiz duruyor; uzun zıplama için vokalli güç alma sesi konmalı."
+   },
+   {
+    "dosya": "mafya/mafya-asiri.mp3",
+    "duyulan": "Erkek nidası ve ardından gelen öksürük kriz sesi",
+    "olaya_uygun": 8,
+    "komik_mi": 8,
+    "tekrarda_biktirir": 6,
+    "teknik_sorun": "yok",
+    "oneri": "Mafya konseptine ve mizaha uygun, ancak sık tekrarda öksürük süresi biraz kısaltılabilir."
+   },
+   {
+    "dosya": "GRUP",
+    "tutarlilik": "Zıplama sesleri anlamsız kağıt hışırtılarından oluşurken aşırı basış sesinin canlı insan vokali olması büyük bir tutarsızlık yaratıyor.",
+    "en_zayif": "mafya/mafya-zipla-l.mp3"
+   }
+  ]
+ },
+ "genel": {
+  "model": "gemini-3.5-flash",
+  "token": 3557,
+  "sonuc": [
+   {
+    "dosya": "charge.wav",
+    "duyulan": "Yükselen tiz sentetik ıslık sesi",
+    "olaya_uygun": 7,
+    "komik_mi": 3,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "yok",
+    "oneri": "Sürekli basılı tutulacağı için tizliği yorucu; frekansı düşürülmeli veya varyasyon eklenmeli."
+   },
+   {
+    "dosya": "land.wav",
+    "duyulan": "Kısa ve tok bir tık/pıt sesi",
+    "olaya_uygun": 8,
+    "komik_mi": null,
+    "tekrarda_biktirir": 3,
+    "teknik_sorun": "yok",
+    "oneri": "Sık tekrara çok uygun; monotonlaşmaması için mikro pitch değişimleri uygulanabilir."
+   },
+   {
+    "dosya": "multi.wav",
+    "duyulan": "Yükselen melodik majör akor tonları",
+    "olaya_uygun": 8,
+    "komik_mi": null,
+    "tekrarda_biktirir": 4,
+    "teknik_sorun": "yok",
+    "oneri": "Başarı hissini veriyor, mevcut hali oyun yapısına uygun."
+   },
+   {
+    "dosya": "record.wav",
+    "duyulan": "Tiz ve jenerik tek tonlu çınlama",
+    "olaya_uygun": 4,
+    "komik_mi": null,
+    "tekrarda_biktirir": 5,
+    "teknik_sorun": "yok",
+    "oneri": "Yeni rekor için çok sönük; daha coşkulu ve melodik bir kutlama efekti yapılmalı."
+   },
+   {
+    "dosya": "fall.wav",
+    "duyulan": "Frekansı düşen sentetik kayma/düşüş sesi",
+    "olaya_uygun": 7,
+    "komik_mi": 5,
+    "tekrarda_biktirir": 5,
+    "teknik_sorun": "yok",
+    "oneri": "Mizahi hissi artırmak için karakterin abartılı bir nidası veya bağırışı eklenebilir."
+   },
+   {
+    "dosya": "terlik-carpma.wav",
+    "duyulan": "Tok şaplak / tokat sesi",
+    "olaya_uygun": 9,
+    "komik_mi": 7,
+    "tekrarda_biktirir": 4,
+    "teknik_sorun": "yok",
+    "oneri": "Eylemi iyi hissettiriyor, arkasına kısa bir 'ah' ses efekti eklenebilir."
+   },
+   {
+    "dosya": "GRUP",
+    "tutarlilik": "Synth/arcade tarzı sesler kendi içinde uyumlu ancak Türk mizahı temasına kıyasla biraz fazla jenerik.",
+    "en_zayif": "record.wav"
+   }
+  ]
+ },
+ "tam": {
+  "model": "gemini-3.5-flash",
+  "token": 3523,
+  "sonuc": [
+   {
+    "dosya": "tam/tam-1.wav",
+    "duyulan": "Düşük tonda çift vuruşlu marimba sesi (1. basamak)",
+    "olaya_uygun": 9,
+    "komik_mi": null,
+    "tekrarda_biktirir": 4,
+    "teknik_sorun": "yok",
+    "oneri": "Başlangıç tonu olarak gayet yumuşak ve uygun."
+   },
+   {
+    "dosya": "tam/tam-2.wav",
+    "duyulan": "Bir nota yukarıda çift vuruşlu marimba sesi (2. basamak)",
+    "olaya_uygun": 9,
+    "komik_mi": null,
+    "tekrarda_biktirir": 4,
+    "teknik_sorun": "yok",
+    "oneri": "Frekans artışı belirgin, değişiklik gerekmez."
+   },
+   {
+    "dosya": "tam/tam-3.wav",
+    "duyulan": "Yükselmeye devam eden marimba vuruşu (3. basamak)",
+    "olaya_uygun": 9,
+    "komik_mi": null,
+    "tekrarda_biktirir": 4,
+    "teknik_sorun": "yok",
+    "oneri": "Geçiş akıcı, sorun yok."
+   },
+   {
+    "dosya": "tam/tam-4.wav",
+    "duyulan": "Orta frekansta tizleşen marimba tonu (4. basamak)",
+    "olaya_uygun": 9,
+    "komik_mi": null,
+    "tekrarda_biktirir": 5,
+    "teknik_sorun": "yok",
+    "oneri": "Serinin ortası için gayet dengeli."
+   },
+   {
+    "dosya": "tam/tam-5.wav",
+    "duyulan": "Daha tiz çift vuruşlu marimba tonu (5. basamak)",
+    "olaya_uygun": 9,
+    "komik_mi": null,
+    "tekrarda_biktirir": 5,
+    "teknik_sorun": "yok",
+    "oneri": "Ses yüksekliği ve tınısı tutarlı."
+   },
+   {
+    "dosya": "tam/tam-6.wav",
+    "duyulan": "Tiz marimba vuruşu (6. basamak)",
+    "olaya_uygun": 9,
+    "komik_mi": null,
+    "tekrarda_biktirir": 5,
+    "teknik_sorun": "yok",
+    "oneri": "Merdiven hissini koruyor, sorun yok."
+   },
+   {
+    "dosya": "tam/tam-7.wav",
+    "duyulan": "Zirveye yakın yüksek tiz marimba tonu (7. basamak)",
+    "olaya_uygun": 9,
+    "komik_mi": null,
+    "tekrarda_biktirir": 5,
+    "teknik_sorun": "yok",
+    "oneri": "Gittikçe heyecan katan frekans artışı başarılı."
+   },
+   {
+    "dosya": "tam/tam-8.wav",
+    "duyulan": "En tiz marimba vuruşu (8. basamak zirve tonu)",
+    "olaya_uygun": 8,
+    "komik_mi": null,
+    "tekrarda_biktirir": 5,
+    "teknik_sorun": "yok",
+    "oneri": "Serinin sonu olduğu için sadece standart marimba tonu yerine arkaya küçük bir zirve/ödül çınlaması eklenebilir."
+   },
+   {
+    "dosya": "GRUP",
+    "tutarlilik": "Gam basamakları son derece düzgün ve sıralı tizleşiyor. Enstrüman tınısı ve ses seviyeleri bütünüyle uyumlu.",
+    "en_zayif": "tam/tam-8.wav"
+   }
+  ]
+ },
+ "mahalle": {
+  "model": "gemini-3.5-flash",
+  "token": 2951,
+  "sonuc": [
+   {
+    "dosya": "mahalle/alkis.wav",
+    "duyulan": "Kuru ve tempolu el alkışı",
+    "olaya_uygun": 7,
+    "komik_mi": 3,
+    "tekrarda_biktirir": 7,
+    "teknik_sorun": "yok",
+    "oneri": "Çok stüdyo ortamı ve jenerik kalmış; mahalle teyzelerinin abartılı alkış ve bağrışlarıyla zenginleştirilmeli."
+   },
+   {
+    "dosya": "mahalle/hooyt.wav",
+    "duyulan": "Erkek sesinden 'Höyüt' nidası",
+    "olaya_uygun": 8,
+    "komik_mi": 7,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "yok",
+    "oneri": "Tepki olarak komik fakat sık oynatılırsa kulak yorar, nadir tetiklenen durumlar için saklanmalı."
+   },
+   {
+    "dosya": "mahalle/iiih.wav",
+    "duyulan": "İnce tonda hayal kırıklığı nidası",
+    "olaya_uygun": 8,
+    "komik_mi": 8,
+    "tekrarda_biktirir": 9,
+    "teknik_sorun": "yok",
+    "oneri": "Tiz ve dik bir ses olduğu için arka arkaya çaldığında bıktırır; varyasyon eklenmeli."
+   },
+   {
+    "dosya": "mahalle/islik.wav",
+    "duyulan": "Kısa takdir ıslığı",
+    "olaya_uygun": 8,
+    "komik_mi": 4,
+    "tekrarda_biktirir": 7,
+    "teknik_sorun": "yok",
+    "oneri": "Başarılı zıplamalara yakışıyor ancak farklı tonlarda 2-3 farklı ıslık çeşidi daha eklenmeli."
+   },
+   {
+    "dosya": "mahalle/karga1.wav",
+    "duyulan": "Kısa karga gaklaması",
+    "olaya_uygun": 9,
+    "komik_mi": null,
+    "tekrarda_biktirir": 5,
+    "teknik_sorun": "yok",
+    "oneri": "İstanbul çatı konseptine tam oturuyor, karga2 ile dönüşümlü çalınmalı."
+   },
+   {
+    "dosya": "mahalle/karga2.wav",
+    "duyulan": "Daha net ve baskın karga sesi",
+    "olaya_uygun": 9,
+    "komik_mi": null,
+    "tekrarda_biktirir": 6,
+    "teknik_sorun": "yok",
+    "oneri": "Çevre efekti olarak gayet iyi, mesafeye göre ses seviyesi değişebilir."
+   },
+   {
+    "dosya": "mahalle/panjur.wav",
+    "duyulan": "Hızlı panjur/kepenk kapanma sesi",
+    "olaya_uygun": 9,
+    "komik_mi": 8,
+    "tekrarda_biktirir": 4,
+    "teknik_sorun": "yok",
+    "oneri": "Hata yapıldığında komşunun pencereyi kapatması fikri çok iyi; ses net ve efektif."
+   },
+   {
+    "dosya": "GRUP",
+    "tutarlilik": "İstanbul mahallesi atmosferi ve mizahi tonla gayet uyumlu, sesler birbirini tamamlıyor.",
+    "en_zayif": "mahalle/alkis.wav"
+   }
+  ]
+ },
+ "bulut": {
+  "model": "gemini-3.5-flash",
+  "token": 2166,
+  "sonuc": [
+   {
+    "dosya": "bulut-catirti.wav",
+    "duyulan": "Keskin ve tiz elektrik çatırtısı",
+    "olaya_uygun": 8,
+    "komik_mi": null,
+    "tekrarda_biktirir": 7,
+    "teknik_sorun": "yok",
+    "oneri": "Tiz frekanslar biraz düşürülerek kulak tırmalaması önlenebilir."
+   },
+   {
+    "dosya": "bulut-gurultu.wav",
+    "duyulan": "Derin gök gürültüsü uğultusu",
+    "olaya_uygun": 9,
+    "komik_mi": null,
+    "tekrarda_biktirir": 5,
+    "teknik_sorun": "ani kesilme",
+    "oneri": "Sesi bitirirken ani kesilme yerine tatlı bir fade-out eklenmeli."
+   },
+   {
+    "dosya": "bulut-ciz.wav",
+    "duyulan": "Kısa ve zayıf elektrik cızırtısı",
+    "olaya_uygun": 5,
+    "komik_mi": null,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "yok",
+    "oneri": "Çok sentetik ve zayıf duruyor, daha gövdeli bir çarpan efektiyle değiştirilmeli."
+   },
+   {
+    "dosya": "bulut-ohu.wav",
+    "duyulan": "İnsan sesiyle boğuk 'ohu' tepkisi",
+    "olaya_uygun": 7,
+    "komik_mi": 6,
+    "tekrarda_biktirir": 8,
+    "teknik_sorun": "gürültü",
+    "oneri": "Mikrofon kalitesi düşük ve boğuk hissettiriyor, yankı veya çizgi film tarzı pitch ayarı yapılmalı."
+   },
+   {
+    "dosya": "GRUP",
+    "tutarlilik": "Görsel/gerçekçi SFX ile insan sesinin birleşimi stilistik olarak kopuk duruyor.",
+    "en_zayif": "bulut-ciz.wav"
+   }
+  ]
+ }
+}
