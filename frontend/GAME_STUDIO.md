@@ -2533,3 +2533,4 @@ TESLIM_HAZIR: TESTFLIGHT-38 — build 38 (kaybolma düzeltmesi + kolay başlang�
 TESLIM_HAZIR: PAKET-BOYUTU-2026-12-17 — 192 karakter PNG yarı boyut; paket zip 210→133 MB (App Store ~150 MB beklenir); ai_review_evidence/PAKET-BOYUTU-2026-12-17/; telefonda bakılmadı, TestFlight'a gönderilmedi.
 TESLIM_HAZIR: YAZI-CAKISMA-2026-12-17 — kural bandı durak levhası kalkınca çıkıyor (app/index.tsx showKural).
 TESLIM_HAZIR: SIM-BETIK-ONARIM-2026-12-17 — 6 eski simülasyon betiği stops.ts eklenerek onarıldı, hepsi geçiyor.
+TESLIM_HAZIR: TESTFLIGHT-39 — build 39 (paket 150 MB + yazı çakışması düzeltmesi) Arkadaşlar grubunda, durum Testing (2026-12-17); bekleyen: testçi geri bildirimi (karakter netliği).

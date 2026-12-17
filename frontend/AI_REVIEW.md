@@ -4950,3 +4950,10 @@ Kullanıcı: "önerilerin ile devam et" (1. madde: paket 200 MB altına).
 - Düzeltme: `sim_course_variety`, `sim_course_variety_v2`, `sim_geometry_paired`, `sim_geometry_tightening`, `sim_procedural_course`, `sim_sequential` betiklerine gerçek `stops.ts` yüklemesi eklendi.
 - Sonuç (bu turda çalıştırıldı): altısı da çıkış 0. `sim_course_variety_v2`: 24/24 kombinasyon 20 zıplama, failures []. `sim_sequential`: "PASS: all 54 … survived 10 sequential hops".
 - Oyun kodu değişmedi.
+
+## TESTFLIGHT-39 — 2026-12-17
+Kullanıcı: "Evet, gönder" (paket küçültme + yazı çakışması).
+- ios/ (izlenmiyor): build 39. Arşiv `EXPO_PUBLIC_KOLAY_BASLANGIC=1`, test botu kapalı; main.jsbundle'da `AnimatedNoClipImage` ve `kolayBaslangic` var.
+- Ölçüm: App Store Connect "Compressed File Size" 150 MB (build 38: 231 MB). Uygulama klasörü 158 MB (önce 236 MB).
+- Apple işlemesi ~65 dk. Arkadaşlar grubuna eklendi, durum "Testing", bildirim açık. Test notu: boyut 231→150 MB, Bulutlu çatı yazısı levhaya binmiyor; karakterler bulanık ya da bozuk mu sorusu.
+Risk: telefonda bakılmadı; karakter netliği testçi yorumuyla doğrulanacak.
