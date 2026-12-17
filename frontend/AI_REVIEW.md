@@ -4762,3 +4762,27 @@ Kullanıcı: "test botunu oyuna ekle". Botun bir oyuncu gibi basılı tutup bır
 
 ### NEXT
 Pencere genişliğini kule kule ölçüp (rehber.ts inisPenceresi) zorluk eğrisi çıkarmak; kullanıcı karar verirse.
+
+## TEST-BOT-PENCERE-2026-12-17 — Kule kule iniş penceresi ve zorluk eğrisi
+
+### TASK
+Kullanıcı: "Evet, ölç" (kule kule iniş penceresini ölçüp zorluk eğrisi çıkar).
+
+### CHANGED
+Oyun kodu değişmedi. Yeni betik: `ai_review_evidence/TEST-BOT-2026-12-17/sim_inis_penceresi.cjs` (gerçek config/jump/landing/stops/procedural-course kodu, ts.transpileModule + vm). Çıktı: `sim_inis_penceresi-cikti.txt`, `inis-penceresi.json`.
+
+### EVIDENCE
+Simülasyon sonucu: 30 parkur × 120 kule, ekran 402 ve 440 pt, 1 ms adımla 0–450 ms tarandı. Her kulede bir sonraki kuleye indiren kesintisiz basış aralığı ölçüldü. Bir sonraki kuleye, oyun gibi, gerçek iniş x'iyle geçildi.
+- Pencere genişliği medyanı neredeyse sabit: kule 1–120 arası 53–86 ms (ortadan ±26–42 ms). Durak kuleleri (15, 30, 45…) en geniş (~80 ms).
+- Zorluk ortalamada artmıyor; artan şey dar kulelerin sıklığı. Kule 50'den sonra en dar penceresi 5–12 ms olan kuleler çıkıyor (ortadan ±2–5 ms).
+- Beklenen skor (440 pt; basış sapması normal dağılımlı, std):
+  10 ms → 67, 20 ms → 11, 30 ms → 3,4, 40 ms → 1,7, 60 ms → 0,8, 80 ms → 0,5. (402 pt: 71 / 12,7 / 3,8 / 1,9 / 0,9 / 0,6.)
+- Çapraz kontrol: simülatördeki bot ±40 ms'de 3 oyunda ort. 0,7, ±80 ms'de 1,0 yaptı. Simülasyon 1,7 ve 0,5 diyor. 3 oyunluk örnekle uyumlu sayılır.
+
+### OPEN_ISSUES
+- Varsayım (doğrulanmadı): insanın basış sapması sabit std'li normal dağılım. Gerçek oyuncu hedefi de tahmin eder; gerçek sapma daha büyük olabilir.
+- Simülasyon 1/120 s sabit adımla uçuyor; oyun gerçek kare süresini kullanır. Pencere kenarlarında ±1 ms fark olabilir.
+- Gerçek cihazda ölçülmedi.
+
+### NEXT
+Zorluk değişikliği (pencereyi genişletmek, dar kuleleri seyrekleştirmek) fizik/kule onayı ister. Kullanıcı kararı.
