@@ -2529,3 +2529,4 @@ TESLIM_HAZIR: KOLAY-BASLANGIC-DENEME-2026-12-17 — A+B (ilk 3 durak geniş ve y
 KARAR: 2026-12-17 kullanıcı "A+B (orta)" -> ilk 3 durak kule x1.5/1.3/1.15, boşluk x0.7/0.8/0.9 (bayraklı deneme).
 TESLIM_HAZIR: TESTFLIGHT-37-KOLAY-BASLANGIC — build 37 (kolay başlangıç açık) Arkadaşlar grubunda, durum Testing (2026-12-17); bekleyen: testçi geri bildirimi, sonra bayrağı kalıcı açma kararı.
 TESLIM_HAZIR: DANSCI-MAFYA-KAYBOLMA-2026-12-17 — kök neden bayat görsel maskesi (Fabric geri dönüşümü); tüm RN görselleri NoClipImage'e geçti; bot denemesi gövdesiz siluet 29/93 -> 0/105 (ai_review_evidence/DANSCI-MAFYA-KAYBOLMA-2026-12-17/); telefonda denenmedi.
+TESLIM_HAZIR: TESTFLIGHT-38 — build 38 (kaybolma düzeltmesi + kolay başlangıç) Arkadaşlar grubunda, durum Testing (2026-12-17); bekleyen: testçi geri bildirimi.

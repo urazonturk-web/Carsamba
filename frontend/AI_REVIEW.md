@@ -4912,3 +4912,11 @@ Kullanıcı: "Dansçı ve Mafya kaybolma hatasını düzelt" (ilk inceleme DANSC
 - Telefonda denenmedi. Kök neden RN kaynak okuması ve simülatör deneyine dayanıyor.
 - Video kaydı denemesinde simülatörde süren başka bir kayıt vardı; `pkill -INT -f recordVideo` komutu yalnız bu oturumun sürecini hedeflemedi. Başka bir oturumun kaydı kesilmiş olabilir.
 - Yeni eklenen her görselin NoClipImage'den geçmesi gerekir; `test_noclip.cjs` bunu denetler.
+
+## TESTFLIGHT-38 — 2026-12-17
+Kullanıcı: "Evet, gönder" (kaybolma düzeltmesi testçilere).
+- ios/ (izlenmiyor): build 38 (pbxproj 2 yer, Info.plist).
+- Arşiv `EXPO_PUBLIC_KOLAY_BASLANGIC=1` ile (37'deki deneme sürsün diye), test botu kapalı. main.jsbundle'da `AnimatedNoClipImage` ve `kolayBaslangic` var (ölçüm).
+- Yükleme: EXPORT SUCCEEDED. App Store Connect işlemesi ~45 dk sürdü. Binary Validated.
+- Arkadaşlar grubuna eklendi, durum "Testing", bildirim açık. Test notu: Dansçı/Mafya kaybolması düzeltildi, kolay başlangıç sürüyor; karakter uçarken kayboldu mu, başlangıç çok mu kolay sorusu.
+Risk: telefonda denenmedi.
