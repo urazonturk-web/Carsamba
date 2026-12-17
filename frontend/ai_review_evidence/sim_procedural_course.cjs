@@ -13,7 +13,7 @@ function load(p, imp = {}) {
 }
 const cfgMod = load("/src/game/config.ts");
 const jumpMod = load("/src/game/jump.ts", { "./config": cfgMod });
-const procMod = load("/src/game/procedural-course.ts", { "./config": cfgMod, "./jump": jumpMod });
+const procMod = load("/src/game/procedural-course.ts", { "./config": cfgMod, "./jump": jumpMod, "./stops": load("/src/game/stops.ts", {}) }); // stops.ts sonradan eklendi (2026-12-17 onarım)
 const CONFIG = cfgMod.CONFIG;
 const W = 440;
 

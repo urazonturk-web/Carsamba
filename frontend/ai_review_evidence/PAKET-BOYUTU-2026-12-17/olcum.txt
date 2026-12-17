@@ -1,0 +1,3 @@
+build 38 frontend.app zip -9: 210.0 MB (App Store Connect sıkıştırılmış: 231 MB)
+küçültme sonrası frontend.app zip -9: 133.0 MB (arşiv 158 MB)
+PNG toplamı (sim paketi): 163.4 MB -> 93.1 MB

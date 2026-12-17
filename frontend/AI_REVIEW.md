@@ -4920,3 +4920,33 @@ Kullanıcı: "Evet, gönder" (kaybolma düzeltmesi testçilere).
 - Yükleme: EXPORT SUCCEEDED. App Store Connect işlemesi ~45 dk sürdü. Binary Validated.
 - Arkadaşlar grubuna eklendi, durum "Testing", bildirim açık. Test notu: Dansçı/Mafya kaybolması düzeltildi, kolay başlangıç sürüyor; karakter uçarken kayboldu mu, başlangıç çok mu kolay sorusu.
 Risk: telefonda denenmedi.
+
+## PAKET-BOYUTU-2026-12-17 — paket 231 MB → ~150 MB (karakter görselleri yarı boyut)
+
+### TASK
+Kullanıcı: "önerilerin ile devam et" (1. madde: paket 200 MB altına).
+
+### CHANGED
+- `assets/characters/**`: en uzun kenarı ≥700 px olan 192 PNG yarı boyuta indirildi (Lanczos, RGBA, optimize). Betik `ai_review_evidence/PAKET-BOYUTU-2026-12-17/kucult.py`, dosya listesi ve önce/sonra ölçüler `kucultulen-dosyalar.tsv`.
+- Kod değişmedi: ekrandaki ölçü ve pivot koddaki `w/h/pivotX/pivotY` (kaynak piksel birimi) ile veriliyor, görsel bu kutuya gerilerek çiziliyor.
+
+### Asset alanları
+- **Dosya:** `assets/characters/` altındaki 192 PNG, yerinde değiştirildi; eski hâlleri git geçmişinde (bbdce19).
+- **Ölçü/pivot:** her dosya ×0,5 (ör. amca-ara-itis 858×1833 → 429×917). Koddaki w/h/pivot değerleri değişmedi; bunlar oran olarak kullanılıyor, konum kayması yok.
+- **Katman:** değişmedi.
+- **Risk:** oyunda karakter ~96 pt (3x ekranda ~290 px), en büyük gösterim karakter önizlemesi 120 pt (360 px). Kalan çözünürlük oyunda ~1,9 kat, önizlemede ~1,5 kat. Simülatör 3x ekranda yakın kare net (`sonra-karakter-yakin.jpg`). Telefonda bakılmadı. Görsel ölçüsünü dosyadan okuyan bir eski ölçüm betiği varsa artık yarı değer görür.
+
+### EVIDENCE (ölçüm)
+- build 38 uygulaması zip: 210,0 MB (App Store Connect: 231 MB). Küçültme sonrası: 133,0 MB (`olcum.txt`). App Store tarafında ~150 MB beklenir (oran tahmini, yüklenmedi).
+- Bot (simülatör, Release, amca/disko/mafya/cadi/korsan sırayla 10 oyun): görseller yerinde, kayma yok (`sonra-bot-kareler.jpg`).
+- `npx tsc --noEmit`: yalnız eski 4 theme.ts hatası.
+
+## YAZI-CAKISMA-2026-12-17 — "Mahalle girişi" levhası ile "Bulutlu çatı!" bandı
+- `app/index.tsx` `showKural`: durak levhası ekrandaysa bant bekler, levha kalkınca 300 ms sonra çıkar (tüm kural bantları için).
+- Kanıt: simülatörde "Bulutlu çatı!" tek başına çıktı (`PAKET-BOYUTU-2026-12-17/sonra-bot-kareler.jpg`, k05). Çakışmanın tam tekrar edildiği durum ayrıca denenmedi.
+
+## SIM-BETIK-ONARIM-2026-12-17 — 6 eski simülasyon betiği yeniden çalışıyor
+- Sebep: `procedural-course.ts` sonradan `./stops` modülünü içe aldı; eski betiklerin sahte `require` listesinde yoktu (`DURAK_SEFER` undefined).
+- Düzeltme: `sim_course_variety`, `sim_course_variety_v2`, `sim_geometry_paired`, `sim_geometry_tightening`, `sim_procedural_course`, `sim_sequential` betiklerine gerçek `stops.ts` yüklemesi eklendi.
+- Sonuç (bu turda çalıştırıldı): altısı da çıkış 0. `sim_course_variety_v2`: 24/24 kombinasyon 20 zıplama, failures []. `sim_sequential`: "PASS: all 54 … survived 10 sequential hops".
+- Oyun kodu değişmedi.

@@ -2530,3 +2530,6 @@ KARAR: 2026-12-17 kullanıcı "A+B (orta)" -> ilk 3 durak kule x1.5/1.3/1.15, bo
 TESLIM_HAZIR: TESTFLIGHT-37-KOLAY-BASLANGIC — build 37 (kolay başlangıç açık) Arkadaşlar grubunda, durum Testing (2026-12-17); bekleyen: testçi geri bildirimi, sonra bayrağı kalıcı açma kararı.
 TESLIM_HAZIR: DANSCI-MAFYA-KAYBOLMA-2026-12-17 — kök neden bayat görsel maskesi (Fabric geri dönüşümü); tüm RN görselleri NoClipImage'e geçti; bot denemesi gövdesiz siluet 29/93 -> 0/105 (ai_review_evidence/DANSCI-MAFYA-KAYBOLMA-2026-12-17/); telefonda denenmedi.
 TESLIM_HAZIR: TESTFLIGHT-38 — build 38 (kaybolma düzeltmesi + kolay başlangıç) Arkadaşlar grubunda, durum Testing (2026-12-17); bekleyen: testçi geri bildirimi.
+TESLIM_HAZIR: PAKET-BOYUTU-2026-12-17 — 192 karakter PNG yarı boyut; paket zip 210→133 MB (App Store ~150 MB beklenir); ai_review_evidence/PAKET-BOYUTU-2026-12-17/; telefonda bakılmadı, TestFlight'a gönderilmedi.
+TESLIM_HAZIR: YAZI-CAKISMA-2026-12-17 — kural bandı durak levhası kalkınca çıkıyor (app/index.tsx showKural).
+TESLIM_HAZIR: SIM-BETIK-ONARIM-2026-12-17 — 6 eski simülasyon betiği stops.ts eklenerek onarıldı, hepsi geçiyor.

@@ -1727,6 +1727,11 @@ export default function Game() {
   const setKuralBant = kuralDepo.set;
   const kuralTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const showKural = useCallback((baslik: string, alt: string) => {
+    // Durak levhası ekrandaysa üst üste binmesin: levha kalkınca göster ("Mahalle girişi" + "Bulutlu çatı!").
+    if (stopDepo.get()) {
+      const birak = stopDepo.sub(() => { if (!stopDepo.get()) { birak(); setTimeout(() => showKural(baslik, alt), 300); } });
+      return;
+    }
     setKuralBant({ baslik, alt, k: Date.now() });
     if (kuralTimer.current) clearTimeout(kuralTimer.current);
     kuralTimer.current = setTimeout(() => setKuralBant(null), 2100);
