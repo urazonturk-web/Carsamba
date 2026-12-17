@@ -1335,6 +1335,10 @@ export default function Game() {
   // HAREKET PAKET A: koşu içi tepki sayaçları
   const kusursuzSeriRef = useRef(0);
   const tamSeriRef = useRef(0); // tam isabet ses merdiveni
+  // TAM KIVAM İNİŞTE (editör puanlaması 2026-12-16, kullanıcı: "Evet, senin sıranla başla"): bonus parmak kalkınca
+  // değil, o zıplama yeni kuleye inince verilir; düşülen zıplama puan/rekor kazandırmaz.
+  const kivamRef = useRef(false);
+  const tamIlkRef = useRef(false); // bu oyunda tam isabet yazısı bir kez gösterildi mi
   const ohbeSayRef = useRef(0);
   const rekorKutlandiRef = useRef(false);
   useEffect(() => { storage.getItem<number>(IPUCU_KEY, 0).then((n) => { ipucuSayRef.current = Number(n) || 0; }); }, []);
@@ -2134,6 +2138,17 @@ export default function Game() {
   const effectLeft = useSharedValue(0); // kalan iniş
   const skullBob = useSharedValue(0); // süzülme (0..1 döngü)
   const iksirFaz = useSharedValue(0); // İKSİR: 0..1 döngü; <0,5 kırmızı yanık, ≥0,5 mavi
+  // İKSİR RENGİ SABİT (editör puanlaması 2026-12-16): parmak kalkınca döngü durur, alınan renk o an görünen renktir;
+  // inişte ya da yeni oyunda kaldığı yerden sürer.
+  const iksirDevam = () => {
+    "worklet";
+    const f = iksirFaz.value;
+    iksirFaz.value = withSequence(
+      withTiming(1, { duration: IKSIR_RENK_MS * 2 * (1 - f), easing: Easing.linear }),
+      withTiming(0, { duration: 0 }),
+      withRepeat(withTiming(1, { duration: IKSIR_RENK_MS * 2, easing: Easing.linear }), -1, false),
+    );
+  };
   // MARTI KAPTI (gri kutu): simit, taşınma, deniz bölümü.
   const simitX = useSharedValue(0);
   const simitY = useSharedValue(0);
@@ -2160,7 +2175,7 @@ export default function Game() {
   const flas = useSharedValue(0); // beyaz parlama
   useEffect(() => {
     if (KURUKAFA_ON) skullBob.value = withRepeat(withTiming(1, { duration: 1600, easing: Easing.linear }), -1, false);
-    if (KURUKAFA_ON && IKSIR_ON) iksirFaz.value = withRepeat(withTiming(1, { duration: IKSIR_RENK_MS * 2, easing: Easing.linear }), -1, false);
+    if (KURUKAFA_ON && IKSIR_ON) iksirDevam();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const walkY = useSharedValue(0);
@@ -2597,10 +2612,13 @@ export default function Game() {
         setTimeout(() => setBagaj(true), 450);
       }
     }
+    const kivam = kivamRef.current ? OVER_BONUS : 0;
+    kivamRef.current = false;
     const gained =
       towersCrossed * CONFIG.scorePerLanding +
       (towersCrossed > 1 ? towersCrossed * CONFIG.scoreMultiTowerBonus : 0) +
-      (perfect ? CONFIG.scorePerfectBonus : 0);
+      (perfect ? CONFIG.scorePerfectBonus : 0) +
+      kivam;
     scoreRef.current += gained;
     setScore(scoreRef.current);
     if (ARKADAS_BAYRAK_ON && modeRef.current !== "daily" && !raceRef.current && rakiplerRef.current.length) {
@@ -2760,9 +2778,14 @@ export default function Game() {
     if (perfect && !(HAREKET_ON && durakKonustu) && Platform.OS !== "web") { // HAREKET: inişte tek titreşim
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     }
-    if (REFERENCE_TRIAL ? towersCrossed > 1 : perfect) {
-      setLandingLabel(REFERENCE_TRIAL ? `+${gained}` : "Tam isabet!");
-      setLandingSub(FAZ1_UI && REFERENCE_TRIAL ? multiJumpShout(towersCrossed) : "");
+    // TAM İSABET YAZISI (editör puanlaması 2026-12-16): tek kulede de görünsün ama her inişte değil;
+    // oyundaki ilk tam isabette ve 3'lü seriden itibaren sayaçla. Puan kuralı aynı.
+    const tamYaz = perfect > 0 && (tamSeriRef.current >= 3 || !tamIlkRef.current);
+    if (perfect > 0) tamIlkRef.current = true;
+    if (REFERENCE_TRIAL ? towersCrossed > 1 || kivam > 0 || tamYaz : perfect) {
+      const cok = REFERENCE_TRIAL && towersCrossed > 1;
+      setLandingLabel(cok || (REFERENCE_TRIAL && kivam > 0) ? `+${gained}` : tamSeriRef.current >= 3 ? `Tam isabet ×${tamSeriRef.current}` : "Tam isabet!");
+      setLandingSub(cok ? `${FAZ1_UI ? multiJumpShout(towersCrossed) : ""}${kivam > 0 ? " Tam kıvam" : ""}` : kivam > 0 ? "Tam kıvam" : "");
       setPerfectVisible(true);
       if (perfectTimer.current) clearTimeout(perfectTimer.current);
       perfectTimer.current = setTimeout(() => setPerfectVisible(false), FAZ1_UI ? 1000 : 750);
@@ -2772,12 +2795,12 @@ export default function Game() {
   const onSpecialLaunch = useCallback((mode: number) => {
     // mode 1 = tam kıvam (bonus), 2 = dayanamadı (zorla fırladı)
     if (mode === 1) {
-      scoreRef.current += OVER_BONUS;
-      setScore(scoreRef.current);
+      kivamRef.current = true; // puan inişte (onLanding)
       setLandingLabel("Tam kıvam!");
-      setLandingSub(`+${OVER_BONUS} 👌`);
+      setLandingSub(`İnersen +${OVER_BONUS}`);
       if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
     } else {
+      kivamRef.current = false;
       const kr = KARAKTER_ON ? karakterRef.current : "amca";
       // Gaz lakabı ve "gaz kaçağı" kartı yalnız Amca'da (editör puanlaması 2026-12-16).
       if (kr === "amca") runStatsRef.current.exploded = true;
@@ -3062,6 +3085,9 @@ export default function Game() {
     ILK_KEDI.value = MAHALLE_ON && catsRef.current.length === 0 && !raceRef.current ? 1 : 0; // 5. kulede ara ödül: ilk kedi
     ara5Ref.current = false;
     tamSeriRef.current = 0; // tam isabet ses merdiveni her oyunda baştan
+    kivamRef.current = false;
+    tamIlkRef.current = false;
+    if (KURUKAFA_ON && IKSIR_ON) runOnUI(iksirDevam)();
     kGone.value = [];
     cancelAnimation(tepki);
     tepki.value = 0;
@@ -3935,6 +3961,7 @@ export default function Game() {
       }
       dusus.value = 0;
       phase.value = PHASE.AIRBORNE;
+      if (KURUKAFA_ON && IKSIR_ON) cancelAnimation(iksirFaz); // renk uçuş boyunca sabit
       charge.value = 0;
       if (SFX_ON) runOnJS(stopSfx)("charge");
       if (FART_TRIAL) {
@@ -4705,6 +4732,7 @@ export default function Game() {
             withTiming(-0.2 * sert, { duration: HAREKET_ON ? 85 : 75 }),
             withTiming(0, { duration: HAREKET_ON ? 100 : 80 }),
           );
+          if (KURUKAFA_ON && IKSIR_ON) iksirDevam();
           const offset = cx - (p.x + p.width / 2);
           lastOffset.value = offset;
           const perfect = Math.abs(offset) <= CONFIG.perfectTolerance ? 1 : 0;

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from "react-native";
 import * as GameCenter from "../../modules/byzantion-gamecenter/src";
 import { KARAKTERLER, MAFYA_TEST_ACIK, type Karakter } from "./karakter";
+import { KarakterOnizle } from "./KarakterOnizle";
 
 export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }: {
   styles: any; secili: Karakter; sahip: string[]; onSec: (k: Karakter) => void; onSahip: (ids: string[]) => void; onClose: () => void;
@@ -15,6 +16,7 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
 
   const [fiyatYok, setFiyatYok] = useState(false);
   const [deneme, setDeneme] = useState(0);
+  const [onizle, setOnizle] = useState<Karakter | null>(null);
   useEffect(() => {
     let live = true;
     // Satın alma kapalıysa (Ekran Süresi) fiyat getirme; CayKart ile aynı kural (IAP-88).
@@ -70,11 +72,17 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
           const a = acik(k.urun);
           const sec = secili === k.id;
           return (
-            <View key={k.id} style={{ flexDirection: "row", alignItems: "center", paddingVertical: 8, gap: 10 }}>
+            <View key={k.id}>
+            <View style={{ flexDirection: "row", alignItems: "center", paddingVertical: 8, gap: 10 }}>
               <Image source={k.gorsel} style={{ width: 44, height: 88 }} resizeMode="contain" fadeDuration={0} />
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text style={[styles.albumName, { textAlign: "left", fontSize: 16, marginTop: 0 }]}>{k.ad}</Text>
                 <Text style={[styles.albumSub, { textAlign: "left", marginBottom: 0 }]}>{k.aciklama}</Text>
+                {k.id !== "amca" && (
+                  <Pressable testID={`karakter-onizle-ac-${k.id}`} hitSlop={8} onPress={() => setOnizle(onizle === k.id ? null : k.id)} style={{ alignSelf: "flex-start", marginTop: 4 }}>
+                    <Text style={styles.goLink}>{onizle === k.id ? "Gizle" : "▶ Önizle"}</Text>
+                  </Pressable>
+                )}
               </View>
               {sec ? (
                 <Text style={[styles.albumName, { color: "#2f7d4f" }]}>Seçili ✓</Text>
@@ -89,6 +97,8 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
                   {busy === k.urun ? <ActivityIndicator color="#c0472b" /> : <Text style={[styles.modeBtnText, { color: "#c0472b" }]}>{fiyat[k.urun!] ?? "…"}</Text>}
                 </Pressable>
               )}
+            </View>
+            {onizle === k.id && k.id !== "amca" && <KarakterOnizle id={k.id} />}
             </View>
           );
         })}
