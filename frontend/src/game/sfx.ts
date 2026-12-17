@@ -93,7 +93,7 @@ const VOLUME: Record<SfxName, number> = {
   tam_1: 0.7, tam_2: 0.7, tam_3: 0.7, tam_4: 0.7, tam_5: 0.7, tam_6: 0.7, tam_7: 0.7, tam_8: 0.7, horn_far: 0.14,
   papagan_s: 1.0, papagan_m: 0.87, papagan_l: 0.84, papagan_k: 1.0,
   cadi_s: 1.0, cadi_m: 1.0, cadi_l: 1.0, cadi_a: 0.75, disko_s: 0.86, disko_m: 0.78, disko_l: 0.73, disko_a: 0.82,
-  mafya_s: 0.92, mafya_m: 1.0, mafya_l: 1.0, mafya_a: 0.68,
+  mafya_s: 0.92, mafya_m: 1.0, mafya_l: 1.0, mafya_a: 0.91, // mafya_a: dosya −2,5 dB indirildi (kırpılma), düzey 0.68→0.91 ile aynı kaldı (GEMINI-SES-2026-12-17)
   fart_s1: 0.62, fart_s2: 0.45, fart_m1: 0.58, fart_m2: 0.52, fart_l1: 0.94, fart_l2: 0.84,
   m_islik: 0.35, m_alkis: 0.35, m_panjur: 0.4, m_karga1: 0.3, m_karga2: 0.3, m_iiih: 0.35, m_hooyt: 0.3,
   y_catirti: 0.6, y_gurultu: 0.4, y_pit: 0.22, y_ciz: 0.4, y_ohu: 0.5,

@@ -4729,3 +4729,9 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - EVIDENCE: 47 ses, 9 grup, gemini-3.5-flash, ~26.600 token. Gemini'nin ölçülebilen 4 teknik iddiasından 3'ü yanlış (disko s/m/l "birebir aynı": MD5 farklı, benzerlik 0,12–0,23; cadı-asiri "ani kesilme": son 30 ms −54,7 dB; fart-s2 "baş boşluğu": 6 ms), 1'i hafif doğru (bulut-gurultu son −41 dB). Gemini'nin kaçırdığı iki gerçek sorun ffmpeg'le bulundu: disko-asiri kesik bitiyor (son 30 ms −27,9 dB), mafya-asiri tepe +0,8 dBFS (gerçek tepe +1,1 dBTP).
 - OPEN_ISSUES: disko-asiri sönüm, mafya-asiri −1 dB düzeltmesi kullanıcı onayı bekliyor. Zevk yorumları (record sönük, papağan/charge tiz, fart-m2/l2 tiz) kulakla değerlendirilmeli. Mafya zıplamasının "kağıt hışırtısı" bulunması bilinçli seçim (para tabancası); model bağlamı bilmiyordu.
 - NEXT: Kullanıcı kararı.
+
+## SES-DUZELTME-2026-12-17 — disko ve mafya aşırı basış sesleri
+- TASK: GEMINI-SES kontrolünde ffmpeg'in bulduğu iki sorun düzeltildi (kullanıcı: "Evet, düzelt").
+- CHANGED: assets/sounds/disko/disko-asiri.mp3 son 150 ms'e sönüm (afade); assets/sounds/mafya/mafya-asiri.mp3 −2,5 dB. src/game/sfx.ts VOLUME mafya_a 0.68→0.91 (0.68×10^(2,5/20)=0.907), duyulan düzey aynı. Eski dosyalar: ai_review_evidence/GEMINI-SES-2026-12-17/duzeltme/eski/.
+- Dosya/Ölçü/Katman/Risk: Dosya: iki MP3, mono 44,1 kHz, libmp3lame -q:a 2 ile yeniden kodlandı. Ölçü: disko son 30 ms −27,9→−44,3 dB, LUFS −15,0 aynı, süre 1,61 sn aynı; mafya gerçek tepe +1,1→−1,4 dBTP, LUFS −13,6→−16,1 (VOLUME ile telafi), süre 3,0 sn aynı. Katman: ses; tetikleme değişmedi. Risk: cihazda dinlenmedi; MP3 yeniden kodlama küçük kalite kaybı (tek nesil).
+- EVIDENCE: Release simülatör paketi derlendi (BUILD SUCCEEDED), paketteki iki dosyanın SHA-1'i yenilerle aynı; uygulama açıldı. tsc: yalnız eski 4 theme.ts hatası.
