@@ -4808,3 +4808,9 @@ Kullanıcı: "dar kuleleri seyrekleştir".
 - Ortalama oyuncu (±20–40 ms) skoru değişmiyor. O oyuncu sıradan ~70 ms'lik pencerelerde düşüyor; bu değişiklik yalnız nadir dar kuleleri düzeltiyor.
 - Günlük harita aynı tohumdan yeni yükseklikler üretir; eski TestFlight sürümüyle aynı gün farklı parkur görülür (yayında değil).
 - Görsel: en yüksek tırmanışlar 320'den 220'ye indi; ekranda tepe çeşitliliği biraz azaldı. Cihazda bakılmadı.
+
+## TESTFLIGHT-36 — 2026-12-17
+Kullanıcı: "TestFlight'a yeni sürüm hazırla".
+CHANGED: ios/ CURRENT_PROJECT_VERSION 35 → 36, Info.plist CFBundleVersion 36 (ios/ izlenmiyor). Build 35'ten bu yana 112 commit: test botu (kapalı), yukarı tırmanış tavanı 220 px, ses düzeltmeleri (disko/mafya aşırı basış), Gemini ses incelemesi kayıtları ve önceki oturumların işleri.
+EVIDENCE: arşiv ~/Library/Developer/Xcode/Archives/byzantion-36.xcarchive (CFBundleVersion 36, 1.0.0). Derleme anında hiçbir EXPO_PUBLIC_* değişkeni tanımlı değildi (TEST_BOT, MAFYA_ACIK vb. kapalı). Botsuz simülatör paketinde bot kendiliğinden oynamadı; parmakla basış, Tam kıvam ve iniş çalıştı. Yükleme: "Uploaded frontend", EXPORT SUCCEEDED (manageAppVersionAndBuildNumber false).
+OPEN_ISSUES: Paket telefonda denenmedi. Arkadaşlar grubuna ekleme kullanıcı kararı bekliyor. Apple işlemesinin bittiği App Store Connect'te doğrulanmadı.
