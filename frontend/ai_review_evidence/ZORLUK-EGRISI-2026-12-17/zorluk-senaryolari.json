@@ -1,0 +1,200 @@
+{
+ "bugun": {
+  "pencere_ms_durak": [
+   72,
+   67,
+   64,
+   64,
+   62
+  ],
+  "sabit20": {
+   "skor": 11.1,
+   "ilk_durak_yuzde": 35
+  },
+  "sabit30": {
+   "skor": 3.4,
+   "ilk_durak_yuzde": 3
+  },
+  "sabit40": {
+   "skor": 1.7,
+   "ilk_durak_yuzde": 0
+  },
+  "olcekli-iyi": {
+   "skor": 9.7,
+   "ilk_durak_yuzde": 29
+  },
+  "olcekli-orta": {
+   "skor": 3.5,
+   "ilk_durak_yuzde": 3
+  },
+  "olcekli-acemi": {
+   "skor": 1.7,
+   "ilk_durak_yuzde": 0
+  }
+ },
+ "A genislik 1.5/1.3/1.15": {
+  "pencere_ms_durak": [
+   89,
+   76,
+   68,
+   64,
+   62
+  ],
+  "sabit20": {
+   "skor": 18.9,
+   "ilk_durak_yuzde": 66
+  },
+  "sabit30": {
+   "skor": 5.8,
+   "ilk_durak_yuzde": 12
+  },
+  "sabit40": {
+   "skor": 2.7,
+   "ilk_durak_yuzde": 1
+  },
+  "olcekli-iyi": {
+   "skor": 14.5,
+   "ilk_durak_yuzde": 50
+  },
+  "olcekli-orta": {
+   "skor": 5.2,
+   "ilk_durak_yuzde": 9
+  },
+  "olcekli-acemi": {
+   "skor": 2.4,
+   "ilk_durak_yuzde": 1
+  }
+ },
+ "A2 genislik 2/1.5/1.2": {
+  "pencere_ms_durak": [
+   103,
+   81,
+   70,
+   64,
+   62
+  ],
+  "sabit20": {
+   "skor": 24.6,
+   "ilk_durak_yuzde": 85
+  },
+  "sabit30": {
+   "skor": 8.8,
+   "ilk_durak_yuzde": 28
+  },
+  "sabit40": {
+   "skor": 4,
+   "ilk_durak_yuzde": 5
+  },
+  "olcekli-iyi": {
+   "skor": 18.1,
+   "ilk_durak_yuzde": 66
+  },
+  "olcekli-orta": {
+   "skor": 6.9,
+   "ilk_durak_yuzde": 17
+  },
+  "olcekli-acemi": {
+   "skor": 3,
+   "ilk_durak_yuzde": 2
+  }
+ },
+ "B aralik 0.7/0.8/0.9": {
+  "pencere_ms_durak": [
+   81,
+   72,
+   66,
+   64,
+   62
+  ],
+  "sabit20": {
+   "skor": 14.3,
+   "ilk_durak_yuzde": 49
+  },
+  "sabit30": {
+   "skor": 4.4,
+   "ilk_durak_yuzde": 6
+  },
+  "sabit40": {
+   "skor": 2.2,
+   "ilk_durak_yuzde": 1
+  },
+  "olcekli-iyi": {
+   "skor": 15.2,
+   "ilk_durak_yuzde": 54
+  },
+  "olcekli-orta": {
+   "skor": 5.6,
+   "ilk_durak_yuzde": 11
+  },
+  "olcekli-acemi": {
+   "skor": 2.5,
+   "ilk_durak_yuzde": 1
+  }
+ },
+ "C sarj 1.6/1.35/1.15": {
+  "pencere_ms_durak": [
+   115,
+   90,
+   74,
+   64,
+   62
+  ],
+  "sabit20": {
+   "skor": 29.6,
+   "ilk_durak_yuzde": 93
+  },
+  "sabit30": {
+   "skor": 11.8,
+   "ilk_durak_yuzde": 44
+  },
+  "sabit40": {
+   "skor": 5.4,
+   "ilk_durak_yuzde": 11
+  },
+  "olcekli-iyi": {
+   "skor": 13,
+   "ilk_durak_yuzde": 44
+  },
+  "olcekli-orta": {
+   "skor": 4.9,
+   "ilk_durak_yuzde": 7
+  },
+  "olcekli-acemi": {
+   "skor": 2.2,
+   "ilk_durak_yuzde": 1
+  }
+ },
+ "A+B": {
+  "pencere_ms_durak": [
+   98,
+   81,
+   71,
+   64,
+   62
+  ],
+  "sabit20": {
+   "skor": 22.6,
+   "ilk_durak_yuzde": 78
+  },
+  "sabit30": {
+   "skor": 7.5,
+   "ilk_durak_yuzde": 20
+  },
+  "sabit40": {
+   "skor": 3.4,
+   "ilk_durak_yuzde": 3
+  },
+  "olcekli-iyi": {
+   "skor": 20.7,
+   "ilk_durak_yuzde": 74
+  },
+  "olcekli-orta": {
+   "skor": 8.1,
+   "ilk_durak_yuzde": 23
+  },
+  "olcekli-acemi": {
+   "skor": 3.5,
+   "ilk_durak_yuzde": 3
+  }
+ }
+}

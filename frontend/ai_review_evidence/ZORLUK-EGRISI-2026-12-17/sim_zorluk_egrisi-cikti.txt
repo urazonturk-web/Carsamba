@@ -1,0 +1,8 @@
+bugun                      pencere(durak1-5): 72/67/64/64/62 | sabit20:11.1(35%) sabit30:3.4(3%) sabit40:1.7(0%) olcekli-iyi:9.7(29%) olcekli-orta:3.5(3%) olcekli-acemi:1.7(0%)
+A genislik 1.5/1.3/1.15    pencere(durak1-5): 89/76/68/64/62 | sabit20:18.9(66%) sabit30:5.8(12%) sabit40:2.7(1%) olcekli-iyi:14.5(50%) olcekli-orta:5.2(9%) olcekli-acemi:2.4(1%)
+A2 genislik 2/1.5/1.2      pencere(durak1-5): 103/81/70/64/62 | sabit20:24.6(85%) sabit30:8.8(28%) sabit40:4(5%) olcekli-iyi:18.1(66%) olcekli-orta:6.9(17%) olcekli-acemi:3(2%)
+B aralik 0.7/0.8/0.9       pencere(durak1-5): 81/72/66/64/62 | sabit20:14.3(49%) sabit30:4.4(6%) sabit40:2.2(1%) olcekli-iyi:15.2(54%) olcekli-orta:5.6(11%) olcekli-acemi:2.5(1%)
+C sarj 1.6/1.35/1.15       pencere(durak1-5): 115/90/74/64/62 | sabit20:29.6(93%) sabit30:11.8(44%) sabit40:5.4(11%) olcekli-iyi:13(44%) olcekli-orta:4.9(7%) olcekli-acemi:2.2(1%)
+A+B                        pencere(durak1-5): 98/81/71/64/62 | sabit20:22.6(78%) sabit30:7.5(20%) sabit40:3.4(3%) olcekli-iyi:20.7(74%) olcekli-orta:8.1(23%) olcekli-acemi:3.5(3%)
+A2+B                       pencere(durak1-5): 112/87/72/64/62 | sabit20:27.7(91%) sabit30:10.8(40%) sabit40:5(8%) olcekli-iyi:24.1(85%) olcekli-orta:10.2(35%) olcekli-acemi:4.4(5%)
+A+B2 aralik 0.55/0.7/0.85  pencere(durak1-5): 103/84/72/64/62 | sabit20:24.2(82%) sabit30:8.4(25%) sabit40:3.8(4%) olcekli-iyi:23.8(83%) olcekli-orta:10.1(34%) olcekli-acemi:4.3(5%)

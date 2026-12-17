@@ -4818,3 +4818,33 @@ OPEN_ISSUES: Paket telefonda denenmedi. Arkadaşlar grubuna ekleme kullanıcı k
 ## TESTFLIGHT-36-ARKADASLAR — 2026-12-17
 Kullanıcı: "Evet, ekle". App Store Connect oturumu düşmüştü; kullanıcı Chrome'da giriş yaptı. Build 1.0.0 (36) Apple işlemesini bitirmişti ("Ready to Submit"), Arkadaşlar grubuna eklendi. Türkçe test notu: çok yüksek kulelere tırmanış azaltıldı, bazı karakter sesleri düzeltildi; zorluk, takılma ve ses sorunu sorusu. "Automatically notify testers" açık.
 Doğrulama: Arkadaşlar grubu Builds listesinde 1.0.0 (36) durumu "Testing", grup 8 testçi. Cihazda henüz denenmedi.
+
+## ZORLUK-EGRISI-SIM-2026-12-17 — İlk durakları kolaylaştırma senaryoları (yalnız simülasyon)
+
+### TASK
+Kullanıcı: "Evet, simülasyonla başla" (öneri: oyunun başı kolay, zorluk durak durak artsın).
+
+### CHANGED
+Oyun kodu değişmedi. Yeni: `ai_review_evidence/ZORLUK-EGRISI-2026-12-17/sim_zorluk_egrisi.cjs` (gerçek config/jump/landing/stops/procedural-course; 30 parkur × 90 kule, 440 pt, tırmanış tavanı 220 açık). Çıktı: `sim_zorluk_egrisi-cikti.txt`, `zorluk-senaryolari.json`.
+
+### EVIDENCE
+Simülasyon sonucu. Kollar durak durak (1./2./3. durak, 4. duraktan sonra bugünkü gibi):
+- A: kule genişliği ×1,5/1,3/1,15. A2: ×2/1,5/1,2.
+- B: kuleler arası boşluk ×0,7/0,8/0,9. B2: ×0,55/0,7/0,85.
+- C: şarj ×1,6/1,35/1,15 yavaş.
+İnsan modelleri: sabit sapma (20/30/40 ms) ve ölçekli sapma (std = √(s0² + (w·basış)²); iyi 12 ms + %7, orta 18 ms + %10, acemi 25 ms + %14). Ölçekli model daha gerçekçi kabul edildi (varsayım, doğrulanmadı): uzun basışta hata büyür.
+Beklenen skor (orta oyuncu, ölçekli) / ilk durağı geçme olasılığı:
+- bugün 3,5 / %3.
+- C 4,9 / %7. A 5,2 / %9. B 5,6 / %11. A+B 8,1 / %23.
+- A+B2 10,1 / %34. A2+B 10,2 / %35.
+- İyi oyuncu: bugün 9,7 → A2+B 24,1. Acemi: 1,7 → 4,4.
+- Pencere medyanı (A2+B, durak 1–5): 112/87/72/64/62 ms; bugün 72/67/64/64/62.
+Gözlem: şarjı yavaşlatmak (C) sabit sapma modelinde en iyisi (orta 11,8), ama ölçekli modelde en zayıf. Kararı insanın hatasının basışla büyüyüp büyümediği belirler. Kule genişliği ve aralık iki modelde de işe yarıyor.
+
+### OPEN_ISSUES
+- Görsel: A2'de ilk durakta geniş kuleler 140–180 px olur (çatı görseli gerilir). B2'de kuleler çok yakın, zıplama kısa ve sıkıcı görünebilir. Bakılmadı.
+- Botla ve cihazda doğrulanmadı; uygulama fizik/kule onayı ister.
+- Simülasyon dönüşümü kuleleri üretildikten sonra ölçekliyor; gerçek üretici değişikliği aynı rand akışıyla yapılmalı.
+
+### NEXT
+Kullanıcı bir senaryo seçerse: EXPO_PUBLIC bayrağıyla oyuna koy, simülatörde görsel ve botla dene.

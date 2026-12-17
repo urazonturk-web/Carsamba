@@ -2524,3 +2524,4 @@ TESLIM_HAZIR: TIRMANIS-TAVANI-2026-12-17 — dar pencereli kuleler seyrekleşti 
 KARAR: 2026-12-17 kullanıcı "dar kuleleri seyrekleştir" -> yukarı tırmanış tavanı 220 px (iniş serbest).
 TESLIM_HAZIR: TESTFLIGHT-36 — build 36 TestFlight'a yüklendi (2026-12-17; tırmanış tavanı, ses düzeltmeleri, test botu kapalı); Arkadaşlar grubuna ekleme kullanıcı kararı bekliyor.
 TESLIM_HAZIR: TESTFLIGHT-36-ARKADASLAR — build 36 Arkadaşlar grubunda, durum Testing (2026-12-17); testçilere bildirim gitti. Bekleyen: zorluk/takılma geri bildirimi.
+TESLIM_HAZIR: ZORLUK-EGRISI-SIM-2026-12-17 — ilk 3 durağı kolaylaştırma simülasyonu (ai_review_evidence/ZORLUK-EGRISI-2026-12-17/): orta oyuncu beklenen skoru bugün 3,5, A+B 8,1, A2+B 10,2; senaryo seçimi kullanıcıda.
