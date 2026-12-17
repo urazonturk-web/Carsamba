@@ -115,6 +115,7 @@ function hideOpening() {
 setTimeout(hideOpening, 6000); // güvenlik: bir şey takılırsa açılış ekranında kalmasın
 const MENU_ON = true; // açılış menüsü
 import { REHBER_ON, KEDI_TUTTUM_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU_N, iskaSarj } from "../src/game/rehber";
+import { TEST_BOT_ON, TEST_BOT_SAPMALAR, TEST_BOT_OYUN, TEST_BOT_BEKLE_MS, TEST_BOT_SINIR, normalSapma, botOzet, type BotOyun } from "../src/game/testBot";
 import { MARTI_ON, MARTI_TETIK_ID, SIMIT_LIFT, SIMIT_SIZE, SIMIT_HIT_R, TASIMA_MS, TASIMA_YAY, PHASE_CARRIED, BOLUM_N, KONTEYNER_N, BOLUM_TEMA, bolumSigar, bolumUret, denizX, hareketliListe } from "../src/game/deniz";
 import { KURUKAFA_ON, SKULL_SOURCE, IKSIR_ON, IKSIR_KIRMIZI, IKSIR_MAVI, IKSIR_RENK_MS, iksirEtki, SKULL_SIZE, SKULL_HIT_R, skullTouches, skullAfter, skullLift, skullPoint, scaledPlatforms, rollSkullEffect } from "../src/game/kurukafa";
 import { referencePlatform, referenceTowerWidth } from "../src/game/reference-course";
@@ -1796,6 +1797,10 @@ export default function Game() {
   // cannot survive past the very next legitimate press.
   const poseOverride = useSharedValue(-1);
   const touchStartedAt = useSharedValue(0);
+  // TEST BOTU (yalnız EXPO_PUBLIC_TEST_BOT=1): 0 bekliyor, 1 plan hazır (şarja başlayacak), 2 şarjda; botHold basma süresi (ms).
+  const botDurum = useSharedValue(0);
+  const botHold = useSharedValue(0);
+  const botBosta = useSharedValue(0);
   // Diagnostic only (not read by the charge formula below): records the
   // display-link timestamp of the first frame tick seen while CHARGING, so
   // onPressOut can report how long press-processing took to reach the frame
@@ -3821,27 +3826,36 @@ export default function Game() {
   // Raw responder events avoid Pressability's 130ms minimum press duration.
   // Use native event timestamps so JS/UI queue delays do not add jump power.
   // ------------------------------------------------------------------------
+  const botPlanlaRef = useRef<() => void>(() => {});
+  const botPlanlaCagir = useCallback(() => botPlanlaRef.current(), []);
+  // Basış başlangıcı: parmak (onPressIn) ve TEST BOTU aynı yolu kullanır. true = şarj başladı.
+  const sarjBasla = (startedAt: number) => {
+    "worklet";
+    // 2026-09-22 device-rejection fix (item C): unconditional, before the
+    // early-return below -- guarantees ANY touch-down clears a stuck DEV
+    // pose freeze (see the poseOverride declaration above), even one from
+    // a no-op tap while not IDLE.
+    poseOverride.value = -1;
+    if (running.value !== 1 || phase.value !== PHASE.IDLE) return false;
+    if (doorLock.value === 1) return false; // PİJAMA ANI: kapı animasyonu sürerken şarj başlamaz
+    touchStartedAt.value = startedAt;
+    if (HAREKET_ON) { cancelAnimation(sallan); sallan.value = 0; cancelAnimation(kabar); kabar.value = 0; }
+    charge.value = 0;
+    firstChargeFrameSeen.value = 0;
+    jacketOpen.value = withSpring(0, { damping: 19, stiffness: 220, mass: 0.7 });
+    jacketPopped.value = 0;
+    puffAge.value = 1;
+    phase.value = PHASE.CHARGING;
+    if (SFX_ON) runOnJS(playSfx)("charge");
+    return true;
+  };
   const onPressIn = useCallback((event: GestureResponderEvent) => {
     if (geriSayimRef.current) return; // CANLI YARIŞ: 3-2-1 sırasında dokunuş yok sayılır
     const timestamp = event.nativeEvent.timestamp;
     runOnUI((startedAt: number) => {
       "worklet";
-      // 2026-09-22 device-rejection fix (item C): unconditional, before the
-      // early-return below -- guarantees ANY touch-down clears a stuck DEV
-      // pose freeze (see the poseOverride declaration above), even one from
-      // a no-op tap while not IDLE.
-      poseOverride.value = -1;
-      if (running.value !== 1 || phase.value !== PHASE.IDLE) return;
-      if (doorLock.value === 1) return; // PİJAMA ANI: kapı animasyonu sürerken şarj başlamaz
-      touchStartedAt.value = startedAt;
-      if (HAREKET_ON) { cancelAnimation(sallan); sallan.value = 0; cancelAnimation(kabar); kabar.value = 0; }
-      charge.value = 0;
-      firstChargeFrameSeen.value = 0;
-      jacketOpen.value = withSpring(0, { damping: 19, stiffness: 220, mass: 0.7 });
-      jacketPopped.value = 0;
-      puffAge.value = 1;
-      phase.value = PHASE.CHARGING;
-      if (SFX_ON) runOnJS(playSfx)("charge");
+      if (TEST_BOT_ON && botDurum.value !== 0) return; // bot oynarken parmak karışmaz
+      sarjBasla(startedAt);
     })(timestamp);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -4182,6 +4196,59 @@ export default function Game() {
       doLaunch(cc * CONFIG.maxChargeDuration * 1000, 0);
     })(c);
   };
+  // TEST BOTU planı: sıradaki kuleye inen şarj aralığının ortası (oyunun kendi fiziği) + normal dağılımlı sapma.
+  const botOyunlar = useRef<BotOyun[]>([]);
+  const botKosu = useRef({ zipla: 0, sapmaTop: 0, sinir: false, son: null as null | { from: number; hedef: number } });
+  botPlanlaRef.current = () => {
+    if (!TEST_BOT_ON) return;
+    const k = botKosu.current;
+    const list = platforms.value;
+    const from = lastLandedId.value;
+    if (k.son) console.log(`[BOT] sonuc hedef=${k.son.hedef} indi=${from} ${from === k.son.hedef ? "tamam" : from === k.son.from ? "ayni-kule" : "baska-kule"} skor=${scoreRef.current}`);
+    const sinir = k.zipla >= TEST_BOT_SINIR;
+    if (sinir) k.sinir = true;
+    const c = sinir ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : ortaSarj(list, from, px.value, from + 1, W, CHARACTER_WIDTH * 0.8);
+    if (c < 0) {
+      console.log(`[BOT] plan-yok from=${from}`);
+      k.son = null;
+      runOnUI(() => { "worklet"; botDurum.value = 0; })();
+      return;
+    }
+    const ideal = c * CONFIG.maxChargeDuration * 1000;
+    const sd = TEST_BOT_SAPMALAR[Math.floor(botOyunlar.current.length / TEST_BOT_OYUN)] ?? 0;
+    const sapma = sinir ? 0 : normalSapma(sd);
+    const basis = Math.max(16, ideal + sapma);
+    k.zipla += 1;
+    k.sapmaTop += Math.abs(basis - ideal);
+    k.son = { from, hedef: from + 1 };
+    console.log(`[BOT] ${sinir ? "bilerek-iska" : "zipla"}#${k.zipla} from=${from} hedef=${from + 1} ideal=${ideal.toFixed(0)}ms sapma=${sapma.toFixed(0)}ms basis=${basis.toFixed(0)}ms`);
+    runOnUI((h: number) => { "worklet"; botHold.value = h; botDurum.value = 1; })(basis);
+  };
+  useEffect(() => {
+    if (!TEST_BOT_ON || !assetsReady || !menuOpen || gameOver || botOyunlar.current.length >= TEST_BOT_OYUN * TEST_BOT_SAPMALAR.length) return;
+    const t = setTimeout(() => setMenuOpen(false), 2500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [assetsReady, menuOpen, gameOver]);
+  useEffect(() => {
+    if (!TEST_BOT_ON || !gameOver) return;
+    runOnUI(() => { "worklet"; botDurum.value = 0; })();
+    const k = botKosu.current;
+    if (k.son) console.log(`[BOT] sonuc hedef=${k.son.hedef} dustu skor=${scoreRef.current}`);
+    const o: BotOyun = { skor: scoreRef.current, zipla: k.zipla, dustu: !k.sinir, sapmaOrt: k.zipla ? k.sapmaTop / k.zipla : 0, sinir: k.sinir };
+    botOyunlar.current.push(o);
+    const n = botOyunlar.current.length;
+    console.log(`[BOT] oyun#${n} sapma=${TEST_BOT_SAPMALAR[Math.floor((n - 1) / TEST_BOT_OYUN)]}ms skor=${o.skor} zipla=${o.zipla} ort_sapma=${o.sapmaOrt.toFixed(0)}ms${o.sinir ? " sinira-ulasti" : ""}`);
+    botKosu.current = { zipla: 0, sapmaTop: 0, sinir: false, son: null };
+    if (n % TEST_BOT_OYUN === 0) { // bir sapma değerinin oyunları bitti: özet
+      const i = n / TEST_BOT_OYUN - 1;
+      console.log(botOzet(botOyunlar.current.slice(i * TEST_BOT_OYUN, n), TEST_BOT_SAPMALAR[i]));
+    }
+    if (n >= TEST_BOT_OYUN * TEST_BOT_SAPMALAR.length) { console.log("[BOT] BITTI"); return; }
+    const t = setTimeout(() => restartRef.current(), 1500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameOver]);
   // Kanıt pilotu ortamları: her 2 bulutlu inişte bir sıradaki hava/gece (weatherTest, sceneTest yalnız gösterim).
   const BULUT_OTO_ORTAM: [number, number][] = [[-1, 0], [0, 0], [1, 0], [-1, 1], [8, 0]];
   bulutInisRef.current = (id: number) => {
@@ -4490,6 +4557,30 @@ export default function Game() {
         const k = (heldMs - CONFIG.maxChargeDuration * 1000) / OVER_WINDOW_MS;
         if (k >= 1) doLaunch(frame.timestamp, 2);
         else overT.value = k >= 0 ? k : -1;
+      }
+    }
+
+    // TEST BOTU: inişten TEST_BOT_BEKLE_MS sonra JS'ten plan ister; plan gelince basar, botHold dolunca bırakır.
+    // Bırakış zamanı kare sınırına değil tam botHold'a yazılır (doLaunch endedAt'i kullanır), ms hassasiyeti korunur.
+    if (TEST_BOT_ON && running.value === 1) {
+      if (phase.value !== PHASE.IDLE) botBosta.value = frame.timestamp;
+      if (botDurum.value === 0 && phase.value === PHASE.IDLE && frame.timestamp - botBosta.value > TEST_BOT_BEKLE_MS) {
+        botDurum.value = -1; // plan bekleniyor
+        runOnJS(botPlanlaCagir)();
+      } else if (botDurum.value === 1 && phase.value === PHASE.IDLE) {
+        botDurum.value = sarjBasla(frame.timestamp) ? 2 : 0;
+      } else if (botDurum.value === 2) {
+        if (phase.value !== PHASE.CHARGING) botDurum.value = 0; // aşırı basışta oyun kendisi bıraktı
+        else if (frame.timestamp - touchStartedAt.value >= botHold.value) {
+          const endedAt = touchStartedAt.value + botHold.value;
+          let mode = 0;
+          if (OVERCHARGE) {
+            const k = (botHold.value - CONFIG.maxChargeDuration * 1000) / OVER_WINDOW_MS;
+            if (k >= SWEET_FROM && k < 1) mode = 1;
+          }
+          doLaunch(endedAt, mode);
+          botDurum.value = 0;
+        }
       }
     }
 

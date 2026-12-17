@@ -4735,3 +4735,30 @@ TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osu
 - CHANGED: assets/sounds/disko/disko-asiri.mp3 son 150 ms'e sönüm (afade); assets/sounds/mafya/mafya-asiri.mp3 −2,5 dB. src/game/sfx.ts VOLUME mafya_a 0.68→0.91 (0.68×10^(2,5/20)=0.907), duyulan düzey aynı. Eski dosyalar: ai_review_evidence/GEMINI-SES-2026-12-17/duzeltme/eski/.
 - Dosya/Ölçü/Katman/Risk: Dosya: iki MP3, mono 44,1 kHz, libmp3lame -q:a 2 ile yeniden kodlandı. Ölçü: disko son 30 ms −27,9→−44,3 dB, LUFS −15,0 aynı, süre 1,61 sn aynı; mafya gerçek tepe +1,1→−1,4 dBTP, LUFS −13,6→−16,1 (VOLUME ile telafi), süre 3,0 sn aynı. Katman: ses; tetikleme değişmedi. Risk: cihazda dinlenmedi; MP3 yeniden kodlama küçük kalite kaybı (tek nesil).
 - EVIDENCE: Release simülatör paketi derlendi (BUILD SUCCEEDED), paketteki iki dosyanın SHA-1'i yenilerle aynı; uygulama açıldı. tsc: yalnız eski 4 theme.ts hatası.
+
+## TEST-BOT-2026-12-17 — Oyunu kendi oynayan test botu
+
+### TASK
+Kullanıcı: "test botunu oyuna ekle". Botun bir oyuncu gibi basılı tutup bırakması, sapma ayarıyla farklı beceri düzeylerini denemesi.
+
+### CHANGED
+- `src/game/testBot.ts` (yeni): bayraklar ve yardımcılar. `EXPO_PUBLIC_TEST_BOT=1` botu açar. `EXPO_PUBLIC_TEST_BOT_SAPMA="0,40,80"` basış süresine eklenen normal dağılımlı sapmanın std'si (ms), virgülle birden çok değer. `EXPO_PUBLIC_TEST_BOT_OYUN` her sapma için oyun sayısı (varsayılan 5). Oyun başına en çok 40 zıplama, sonra bilerek ıskalar (`iskaSarj`).
+- `app/index.tsx`: onPressIn gövdesi `sarjBasla(startedAt)` worklet'ine taşındı (içerik aynı); parmak ve bot aynı yolu kullanır. Kare döngüsünde bot: inişten 600 ms sonra JS'ten plan ister, basar, `botHold` dolunca `doLaunch(touchStartedAt + botHold, mode)` ile bırakır (bırakış ms hassas, kare sınırına yuvarlanmaz). Plan: `rehber.ts ortaSarj` (oyunun gerçek fiziğiyle hedef kuleye inen şarj aralığının ortası) + sapma. Menü 2,5 s sonra kendiliğinden kapanır, oyun bitince 1,5 s sonra yeniden başlar. Bot oynarken parmak basışı yok sayılır.
+- Fizik, puan, kule üretimi değişmedi (config/jump/landing/procedural dokunulmadı). Bayrak kapalıyken tek fark onPressIn'in aynı gövdeyi `sarjBasla` üzerinden çağırması.
+
+### EVIDENCE
+- `npx tsc --noEmit`: yalnız eski 4 src/theme.ts hatası.
+- `node ai_review_evidence/TEST-BOT-2026-12-17/test_testBot.cjs`: sapma listesi ayrıştırma, normal dağılım (50 000 örnekte ort≈0, std≈40), özet satırı — geçti.
+- Simülatör (Byz 17 Pro Max, Release, sapma 0/40/80 ms × 3 oyun), log: `ai_review_evidence/TEST-BOT-2026-12-17/simulator-kosu-0-40-80.log`.
+  - Ölçüm: sapma 0 → 3 oyunda 40/40/40 (hepsi sınıra ulaştı, 120 zıplamanın 120'si hedef kuleye). Ekranda "Tam isabet ×13" görüldü.
+  - sapma 40 ms → skor 1/1/0 (ort 0,7). sapma 80 ms → 0/3/0 (ort 1,0).
+  - Gözlem: düşen zıplamaların sapması −42, −45, +46, −47, −77, +155 ms; başarılı olanlarınki en çok ±27 ms. Varsayım (doğrulanmadı): iniş penceresi ortadan yaklaşık ±30–40 ms.
+- Bot kodu ile oyuncu kodu aynı şarj/bırakış yolunu kullandığından bu sayılar oyunun gerçek zorluğunu gösterir; ama bot ideali kesin bilir, insan bilmez — insanın sapması hedef belirsizliğini de içerir.
+
+### OPEN_ISSUES
+- Gerçek iPhone'da denenmedi; yalnız simülatör.
+- Oyun başına 3 oyun az; sayılar kaba. Daha çok oyun için `EXPO_PUBLIC_TEST_BOT_OYUN` artırılabilir.
+- Çıkarım: ±40 ms tipik insan zamanlaması bile 1–2 kulede düşürüyor. Zorluk kararı kullanıcının (fizik/kule değişikliği onaysız yapılmadı).
+
+### NEXT
+Pencere genişliğini kule kule ölçüp (rehber.ts inisPenceresi) zorluk eğrisi çıkarmak; kullanıcı karar verirse.
