@@ -1,6 +1,6 @@
 import { CONFIG, ILK_DURAK_KOLAY, EASY_START } from "./config";
 import { jumpVelocity, flightGravity } from "./jump";
-import { DURAK_SEFER, FIRST_STOP, isStopTower, stopDifficulty } from "./stops";
+import { DURAK_SEFER, FIRST_STOP, isStopTower, stopDifficulty, stopsPassed } from "./stops";
 
 // Extracted from app/index.tsx (was inlined there) so this exact math has a
 // single source of truth that both the live game and offline simulation/test
@@ -129,6 +129,13 @@ export function generateProceduralPlatform(
   const safeMax = Math.max(0, Math.min(gMax, reachableGap));
   const safeMin = Math.min(gMin, safeMax);
   const gap = safeMin + gapSample * (safeMax - safeMin);
+  // KOLAY BAŞLANGIÇ (deneme bayrağı): ilk duraklarda geniş ve yakın kule. rand() akışı aynı; yalnız ölçek.
+  const kb = (CONFIG as { kolayBaslangic?: null | { genislik: number[]; bosluk: number[] } }).kolayBaslangic;
+  if (kb) {
+    const d = stopsPassed(id);
+    const wk = kb.genislik[d] ?? 1, gk = kb.bosluk[d] ?? 1;
+    return { id, x: prev.x + prev.width + gap * gk, topY, width: width * wk, cat };
+  }
   return { id, x: prev.x + prev.width + gap, topY, width, cat };
 }
 

@@ -4848,3 +4848,27 @@ Gözlem: şarjı yavaşlatmak (C) sabit sapma modelinde en iyisi (orta 11,8), am
 
 ### NEXT
 Kullanıcı bir senaryo seçerse: EXPO_PUBLIC bayrağıyla oyuna koy, simülatörde görsel ve botla dene.
+
+## KOLAY-BASLANGIC-DENEME-2026-12-17 — A+B oyunda, bayrakla
+
+### TASK
+Kullanıcı: "A+B (orta)".
+
+### CHANGED
+- `src/game/config.ts`: `CONFIG.kolayBaslangic`. Yalnız `EXPO_PUBLIC_KOLAY_BASLANGIC=1` paketinde dolu ({genislik: [1.5, 1.3, 1.15], bosluk: [0.7, 0.8, 0.9]}), yoksa null.
+- `src/game/procedural-course.ts`: doluysa durak 1/2/3'te genişlik ve boşluk ölçeklenir. rand() akışı aynı. Bayrak kapalıyken davranış değişmez. Günlük harita da aynı üreticiyi kullanır.
+- `sim_zorluk_egrisi.cjs`: gerçek üretici senaryosu.
+
+### EVIDENCE
+- Simülasyon sonucu: gerçek üretici kodu ile sonradan ölçekleme yöntemi birebir aynı. Pencere (durak 1–5) 98/81/71/64/62 ms; orta oyuncu 3,5 → 8,1, ilk durağı geçme %3 → %23.
+- Simülatör (Release, bayrak açık, bot, 5'er oyun), log `ai_review_evidence/ZORLUK-EGRISI-2026-12-17/simulator-bot-kolay-20-30.log`:
+  - sapma 20 ms: skor 43/15/18/19/40, ort. 27 (bugünkü sürümde 3 oyunda ort. 6,3).
+  - sapma 30 ms: 11/1/7/17/17, ort. 10,6 (simülasyon 7,5).
+  - Bazı oyunlarda skor zıplama sayısından büyük: yakın kulelerde bot hedefin ötesindeki kuleye de inebiliyor.
+- Gözlem (ekran görüntüsü `simulator-kolay-ilk-durak.png`): ilk durakta kuleler geniş ve sık; çatı görselleri bozulmadı; aralar dar, zıplama kısa görünüyor.
+- Gözlem, bu değişiklikten bağımsız: "Mahalle girişi" levhası ile "Bulutlu çatı!" yazısı üst üste biniyor.
+- `npx tsc --noEmit`: yalnız eski 4 theme.ts hatası.
+
+### OPEN_ISSUES
+- Bayrak varsayılan kapalı; normal sürüme açmak kullanıcı kararı.
+- Telefonda gerçek parmakla denenmedi; "çok kolay mı, zıplama sıkıcı mı" sorusu açık.

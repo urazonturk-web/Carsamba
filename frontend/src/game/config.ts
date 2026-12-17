@@ -296,6 +296,11 @@ export const CONFIG = REFERENCE_TRIAL ? {
   // 2026-12-17 kullanıcı "dar kuleleri seyrekleştir": yukarı tırmanış tavanı (iniş serbest). 230+ px tırmanışlarda
   // iniş penceresi 5-20 ms'ye düşüyordu (kanıt ai_review_evidence/TEST-BOT-2026-12-17). 9999 = eski davranış. 220: en dar pencere ~5 ms -> ~30 ms.
   maxClimb: 220 as number,
+  // 2026-12-17 kullanıcı "A+B (orta)": ilk 3 durak kolay (DENEME, yalnız EXPO_PUBLIC_KOLAY_BASLANGIC=1 paketinde).
+  // Durak 1/2/3: kule genişliği x1.5/1.3/1.15, kuleler arası boşluk x0.7/0.8/0.9; 4. duraktan sonra değişmez.
+  // Kanıt ai_review_evidence/ZORLUK-EGRISI-2026-12-17 (orta oyuncu beklenen skor 3,5 -> ~8). null = kapalı.
+  kolayBaslangic: ((typeof process !== "undefined" && process.env.EXPO_PUBLIC_KOLAY_BASLANGIC === "1")
+    ? { genislik: [1.5, 1.3, 1.15], bosluk: [0.7, 0.8, 0.9] } : null) as null | { genislik: number[]; bosluk: number[] },
   ...HARDER,
 } as const : PREVIOUS_CONFIG;
 

@@ -18,7 +18,7 @@ function ucus(aday, sx, sy, c) { const v = jumpMod.jumpVelocity(c, W); let x = s
   for (let s = 0; s < 480; s++) { const px = x, pb = y + PH / 2; const f = jumpMod.advanceFlight(x, y, v.vx, vy, 1 / 120, W); x = f.x; y = f.y; vy = f.vy;
     if (vy > 0) { const k = landMod.findFootLanding(aday, px, x, pb, y + PH / 2, FOOT); if (k) return { id: aday[k.index].id, x: k.x }; }
     if (y > 3000) return null; } return null; }
-function parkur(seed, sen) { const rand = procMod.makeRand(seed);
+function parkur(seed, sen) { C.kolayBaslangic = sen.kod ?? null; const rand = procMod.makeRand(seed);
   const ham = [{ id: 0, x: 0, topY: 0, width: C.startTowerWidth, cat: 0 }];
   for (let i = 1; i <= KULE; i++) ham.push(procMod.generateProceduralPlatform(ham[i - 1], i, rand, W));
   // Senaryo dönüşümü: genişlik ve aralık durak durak ölçeklenir, x yeniden dizilir (yükseklik aynı).
@@ -53,6 +53,7 @@ const SEN = {
   "B aralik 0.7/0.8/0.9":    { wS: {}, gS: { 0: 0.7, 1: 0.8, 2: 0.9 }, tS: {} },
   "C sarj 1.6/1.35/1.15":    { wS: {}, gS: {}, tS: { 0: 1.6, 1: 1.35, 2: 1.15 } },
   "A+B":                     { wS: { 0: 1.5, 1: 1.3, 2: 1.15 }, gS: { 0: 0.7, 1: 0.8, 2: 0.9 }, tS: {} },
+  "A+B gercek-uretici (CONFIG.kolayBaslangic)": { wS: {}, gS: {}, tS: {}, kod: { genislik: [1.5, 1.3, 1.15], bosluk: [0.7, 0.8, 0.9] } },
   "A2+B":                    { wS: { 0: 2, 1: 1.5, 2: 1.2 }, gS: { 0: 0.7, 1: 0.8, 2: 0.9 }, tS: {} },
   "A+B2 aralik 0.55/0.7/0.85": { wS: { 0: 1.5, 1: 1.3, 2: 1.15 }, gS: { 0: 0.55, 1: 0.7, 2: 0.85 }, tS: {} },
 };
