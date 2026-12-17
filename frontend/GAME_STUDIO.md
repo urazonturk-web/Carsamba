@@ -2514,3 +2514,5 @@ TESLIM_HAZIR: SES-DUZEY-2026-12-16 — ses düzeyleri dengelendi (VOLUME tablosu
 TESLIM_HAZIR: CAY-KALDIR-2026-12-16 — çay ısmarlama kodu ve görselleri silindi; destek sayfası yerelde güncel, push için kullanıcı onayı bekliyor; App Store Connect ürünleri yayından önce kaldırılmalı.
 - KARAR: ONIZLE-KIVAM (2026-12-17) — Kullanıcı: "Evet, senin sıranla başla". Tam kıvam bonusu inişte; iksir rengi parmak kalkınca sabit; tam isabet yazısı ilk isabet + 3'lü seri; karakter kartında Önizle.
 TESLIM_HAZIR: ONIZLE-KIVAM-2026-12-17 — karakter kartında Önizle, tam kıvam inişte, tam isabet yazısı, iksir rengi sabit; kanıt ai_review_evidence/ONIZLE-KIVAM-2026-12-17/. Bekleyen kullanıcı kararı: tam isabet sesi seçimi (16 aday).
+- KARAR: TAM-ISABET-MARIMBA (2026-12-17) — Kullanıcı tam isabet sesi için "marimba 2" seçti.
+TESLIM_HAZIR: TAM-ISABET-MARIMBA-2026-12-17 — tam isabet merdiveni marimba 2 ile değiştirildi (assets/sounds/tam/); düzey aynı (−15,5 LUFS). Cihazda dinlenmedi.

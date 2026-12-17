@@ -8,7 +8,7 @@ import { createAudioPlayer, setAudioModeAsync, setIsAudioActiveAsync, type Audio
 import { BULUT_ON } from "./BulutYildirim";
 
 export const SFX_ON = true as boolean;
-export const TAM_SES_ON = true as boolean; // tam isabet ses merdiveni (2026-12-06 kullanıcı kabulü: ElevenLabs A3 "iki yükselen nota", 5'e kadar yükselir sonra sabit)
+export const TAM_SES_ON = true as boolean; // tam isabet ses merdiveni; ses 2026-12-17 kullanıcı seçimi "marimba 2" (ElevenLabs v3, TAM-ISABET-SES-2026-12-05/yeni-2026-12-16), 5'e kadar yükselir sonra sabit
 const TAM_NOTALAR = ["tam_1", "tam_2", "tam_3", "tam_4", "tam_5", "tam_6", "tam_7", "tam_8"] as const;
 export const MAHALLE_SES_YUKLE = false as boolean; // mahalle seslerinin oynatıcıları (MAHALLE_SES_ON ile birlikte açılır)
 
