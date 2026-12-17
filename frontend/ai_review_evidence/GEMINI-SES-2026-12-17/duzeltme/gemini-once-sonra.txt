@@ -1,0 +1,15 @@
+**A ve B Çifti:**
+1) **Bitiş:** Ses A doğal bir şekilde sönerek bitiyor. Ses B'nin sonu ise aniden kesiliyor.
+2) **Cızırtı/Bozulma:** İki sürümde de cızırtı veya bozulma duyulmuyor.
+3) **Fark ve Tercih:** Ses A daha iyi; çünkü sesin sonundaki uzama (yankı/sönümleme) doğal bir şekilde bitiyor. Ses B'nin sonu yarım kalmış gibi aniden kesiliyor.
+
+---
+
+**C ve D Çifti:**
+1) **Bitiş:** Ses C'nin sonu aniden kesiliyor. Ses D ise sönerek bitiyor.
+2) **Cızırtı/Bozulma:** İki sürümde de cızırtı veya bozulma duyulmuyor.
+3) **Fark ve Tercih:** Ses D daha iyi; öksürük sesinin sonundaki kuyruk kısmı yumuşakça sönümleniyor. Ses C'nin sonu aniden kesildiği için yapay duruyor.
+['duzeltme', 'eski', 'disko-asiri.mp3'] -20 -22 -20 -25 -25 -26 dB (son 300 ms, 50 ms adım)
+['sounds', 'disko', 'disko-asiri.mp3'] -20 -22 -20 -26 -31 -38 dB (son 300 ms, 50 ms adım)
+['duzeltme', 'eski', 'mafya-asiri.mp3'] -50 -30 -23 -24 -27 -38 dB (son 300 ms, 50 ms adım)
+['sounds', 'mafya', 'mafya-asiri.mp3'] -53 -33 -26 -26 -30 -41 dB (son 300 ms, 50 ms adım)
