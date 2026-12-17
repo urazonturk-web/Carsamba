@@ -2527,3 +2527,4 @@ TESLIM_HAZIR: TESTFLIGHT-36-ARKADASLAR — build 36 Arkadaşlar grubunda, durum 
 TESLIM_HAZIR: ZORLUK-EGRISI-SIM-2026-12-17 — ilk 3 durağı kolaylaştırma simülasyonu (ai_review_evidence/ZORLUK-EGRISI-2026-12-17/): orta oyuncu beklenen skoru bugün 3,5, A+B 8,1, A2+B 10,2; senaryo seçimi kullanıcıda.
 TESLIM_HAZIR: KOLAY-BASLANGIC-DENEME-2026-12-17 — A+B (ilk 3 durak geniş ve yakın kule) EXPO_PUBLIC_KOLAY_BASLANGIC bayrağıyla oyunda; bot ±20 ms ort. 27 (önce 6,3), ±30 ms ort. 10,6; normal sürüme açma kararı kullanıcıda.
 KARAR: 2026-12-17 kullanıcı "A+B (orta)" -> ilk 3 durak kule x1.5/1.3/1.15, boşluk x0.7/0.8/0.9 (bayraklı deneme).
+TESLIM_HAZIR: TESTFLIGHT-37-KOLAY-BASLANGIC — build 37 (kolay başlangıç açık) Arkadaşlar grubunda, durum Testing (2026-12-17); bekleyen: testçi geri bildirimi, sonra bayrağı kalıcı açma kararı.

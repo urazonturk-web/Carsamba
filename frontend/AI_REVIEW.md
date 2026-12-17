@@ -4872,3 +4872,11 @@ Kullanıcı: "A+B (orta)".
 ### OPEN_ISSUES
 - Bayrak varsayılan kapalı; normal sürüme açmak kullanıcı kararı.
 - Telefonda gerçek parmakla denenmedi; "çok kolay mı, zıplama sıkıcı mı" sorusu açık.
+
+## TESTFLIGHT-37-KOLAY-BASLANGIC — 2026-12-17
+Kullanıcı: "Evet, hazırla" (kolay başlangıç açık TestFlight sürümü + Arkadaşlar).
+- ios/ (izlenmiyor): CURRENT_PROJECT_VERSION 37 (2 yer), Info.plist CFBundleVersion 37.
+- Arşiv: `EXPO_PUBLIC_KOLAY_BASLANGIC=1` ile, başka EXPO_PUBLIC yok (test botu kapalı). Ölçüm: main.jsbundle içinde kolayBaslangic/genislik/bosluk dizgeleri, botla doğrulanan simülatör paketiyle aynı sayıda (1/5/5); build 36'da yok.
+- Yükleme: "Uploaded frontend", EXPORT SUCCEEDED. App Store Connect: Binary Validated, şifreleme beyanı No.
+- Arkadaşlar grubuna eklendi, durum "Testing", testçilere bildirim açık. Türkçe test notu: başın kolaylaştırıldığı; çok kolay mı, zıplamalar sıkıcı mı, skor arttı mı sorusu.
+Risk: Canlı yarışta build 36 ve 37 kullanan iki kişinin ilk 3 durağı farklı olur (aynı tohum, farklı kule ölçüsü). Rekor ve sıralama skorları bugünkü sürümle karşılaştırılamaz. Telefonda denenmedi.
