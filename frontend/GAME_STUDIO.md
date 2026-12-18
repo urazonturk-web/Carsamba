@@ -2534,3 +2534,5 @@ TESLIM_HAZIR: PAKET-BOYUTU-2026-12-17 — 192 karakter PNG yarı boyut; paket zi
 TESLIM_HAZIR: YAZI-CAKISMA-2026-12-17 — kural bandı durak levhası kalkınca çıkıyor (app/index.tsx showKural).
 TESLIM_HAZIR: SIM-BETIK-ONARIM-2026-12-17 — 6 eski simülasyon betiği stops.ts eklenerek onarıldı, hepsi geçiyor.
 TESLIM_HAZIR: TESTFLIGHT-39 — build 39 (paket 150 MB + yazı çakışması düzeltmesi) Arkadaşlar grubunda, durum Testing (2026-12-17); bekleyen: testçi geri bildirimi (karakter netliği).
+KARAR: SES-REKOR-PAPAGAN (2026-12-18) — kullanıcı "Rekor A, papağan A": yeni rekora marimba merdiveni + rekor sesi, papağan tizliği −4 dB.
+TESLIM_HAZIR: SES-REKOR-PAPAGAN — ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/RAPOR.md; telefonda dinleme bekliyor.

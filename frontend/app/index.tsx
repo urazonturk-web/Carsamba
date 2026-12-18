@@ -2928,7 +2928,7 @@ export default function Game() {
       }
     }
     if (SFX_ON && FART_TRIAL) stopFart();
-    if (SFX_ON) playSfx(scoreRef.current > bestRef.current && scoreRef.current > 0 ? "record" : "fall");
+    if (SFX_ON) playSfx(scoreRef.current > bestRef.current && scoreRef.current > 0 ? "rekor" : "fall");
     if (SFX_ON) mahalleSes({ tur: "oyunSonu", rekor: scoreRef.current > bestRef.current && scoreRef.current > 0 });
     if (FAZ1_UI) {
       const prevBest = bestRef.current;

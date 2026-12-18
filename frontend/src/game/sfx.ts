@@ -17,6 +17,8 @@ const SOURCES = {
   land: require("@/assets/sounds/land.wav"),
   multi: require("@/assets/sounds/multi.wav"),
   record: require("@/assets/sounds/record.wav"),
+  // YENİ REKOR (2026-12-18, kullanıcı: "Rekor A"): marimba 1-3-5-8 merdiveni + record.wav; yalnız oyun sonu yeni rekorda.
+  rekor: require("@/assets/sounds/rekor.wav"),
   fall: require("@/assets/sounds/fall.wav"),
   // TERLİK ÇARPMA (2026-12-05, kullanıcı: "çarpma anına ses ekleyelim"): kodla sentez, terlik şaplağı + cam çatlağı.
   terlik: require("@/assets/sounds/terlik-carpma.wav"),
@@ -89,7 +91,7 @@ export type SfxName = keyof typeof SOURCES;
 const VOLUME: Record<SfxName, number> = {
   // SES-DUZEY (2026-12-16, editör puanı): etkin düzey = dosya LUFS + 20·log10(düzey). Bant: zıplama kısa −21, orta −19,5,
   // uzun −18, aşırı basış −17 LU; düşüş/rekor −18, terlik −21, iniş −25 (en sık ses). Ölçüm: ai_review_evidence/SES-DUZEY-2026-12-16.
-  charge: 0.28, land: 1.0, multi: 0.9, record: 0.47, fall: 0.3, terlik: 1.0,
+  charge: 0.28, land: 1.0, multi: 0.9, record: 0.47, rekor: 0.47, fall: 0.3, terlik: 1.0,
   tam_1: 0.7, tam_2: 0.7, tam_3: 0.7, tam_4: 0.7, tam_5: 0.7, tam_6: 0.7, tam_7: 0.7, tam_8: 0.7, horn_far: 0.14,
   papagan_s: 1.0, papagan_m: 0.87, papagan_l: 0.84, papagan_k: 1.0,
   cadi_s: 1.0, cadi_m: 1.0, cadi_l: 1.0, cadi_a: 0.75, disko_s: 0.86, disko_m: 0.78, disko_l: 0.73, disko_a: 0.82,

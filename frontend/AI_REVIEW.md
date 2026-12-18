@@ -4957,3 +4957,14 @@ Kullanıcı: "Evet, gönder" (paket küçültme + yazı çakışması).
 - Ölçüm: App Store Connect "Compressed File Size" 150 MB (build 38: 231 MB). Uygulama klasörü 158 MB (önce 236 MB).
 - Apple işlemesi ~65 dk. Arkadaşlar grubuna eklendi, durum "Testing", bildirim açık. Test notu: boyut 231→150 MB, Bulutlu çatı yazısı levhaya binmiyor; karakterler bulanık ya da bozuk mu sorusu.
 Risk: telefonda bakılmadı; karakter netliği testçi yorumuyla doğrulanacak.
+
+## SES-REKOR-PAPAGAN — 2026-12-18
+TASK: Gemini dinleme turundaki iki öneri: yeni rekor sesi sönük, papağan tiz. Kullanıcı "Rekor A, papağan A" seçti.
+CHANGED:
+- assets/sounds/rekor.wav (yeni): tam-1/3/5/8 marimba 90 ms arayla + record.wav (380 ms gecikme); −11,0 LUFS / −1,5 dBFS (record.wav −10,8 / −1,4).
+- assets/sounds/papagan/*.wav: highshelf 3,5 kHz −4 dB + lowpass 9 kHz, LUFS eskiyle ±0,1. Spektral merkez orta 3793→3296 Hz, uzun 3218→2758 Hz.
+- src/game/sfx.ts: `rekor` anahtarı, düzey 0.47 (record ile aynı). app/index.tsx: yalnız oyun sonu yeni rekorda "record" → "rekor". record.wav öteki 5 yerde aynı.
+- Dosya: eski sürümler ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/eski/. Ölçü/pivot: 44,1 kHz mono WAV; rekor 1,48 sn. Katman: ses, görsel katman yok. Risk: telefonda dinlenmedi; papağan ses düzeyi korunduğu için denge değişmemeli.
+EVIDENCE: ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/RAPOR.md, dinle-rekor-papagan.m4a, sim-korsan-oyun-sonu.png. tsc: yalnız eski 4 theme.ts hatası.
+OPEN_ISSUES: yeni rekor dalı simde tetiklenmedi (kayıtlı rekor 96); sim logunda coremedia err=-12864, kaynağı karşılaştırılmadı.
+NEXT: TestFlight'ta telefonla dinlemek.
