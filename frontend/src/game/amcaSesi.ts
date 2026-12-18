@@ -163,15 +163,22 @@ const LAKAP: Record<string, string[]> = {
   kapida: ["paspasta kalan", "terliği ısınmayan"],
   gaz: ["fokurdayan", "tüpü sızdıran"],
   rekor: ["efsane bıyık", "mahallenin manşeti"],
-  seyyah: ["durak atlayan", "vapur kıskandıran"],
+  seyyah: ["durak atlayan", "şoför kıskandıran"],
   nisanci: ["cetvel ayaklı", "terzi ölçülü"],
   aceleci: ["freni tutmayan", "çayı beklemeyen"],
   cambaz: ["çatı kedisi", "ip cambazı"],
   temkinli: ["kiremit sayan", "üç kere ölçen"],
   keyifli: ["ıslık çalan", "eşofmanı ütülü"],
 };
+// KARAKTER LAKAPLARI (2026-12-18, kullanıcı: "olduğu gibi girsin"): Amca'ya özgü (bıyık, terlik, eşofman) üç kümenin karşılığı.
+const KARAKTER_LAKAP: Record<string, Partial<Record<string, string[]>>> = {
+  mafya: { kapida: ["kapıda enselenen", "ilk işte yanan"], rekor: ["bölgeyi kapatan", "işi bağlayan"], keyifli: ["ceketi kırışmayan", "hesabı temiz"] },
+  cadi: { kapida: ["süpürgesi çalışmayan", "büyüsü tutmayan"], rekor: ["süpürgesi turbo", "kazanı kaynayan"], keyifli: ["kıkırdayan", "çalısı taranmış"] },
+  korsan: { kapida: ["limandan çıkamayan", "demir alamayan"], rekor: ["çatıları yağmalayan", "hazineyi bulan"], keyifli: ["rotası sağlam", "papağanı susmayan"] },
+  disko: { kapida: ["pistte donan", "ilk adımda kayan"], rekor: ["pisti kapatan", "afrosu yerinde"], keyifli: ["ritmi kaçırmayan", "gömleği parlayan"] },
+};
 let lastLakap = "";
-export function lakap(s: RunStats, score: number, stops: number, newRecord: boolean): string | null {
+export function lakap(s: RunStats, score: number, stops: number, newRecord: boolean, karakter = "amca"): string | null {
   if (!LAKAP_ON) return null;
   const where = placeLocative(stops);
   let k: string;
@@ -184,8 +191,9 @@ export function lakap(s: RunStats, score: number, stops: number, newRecord: bool
   else if (s.landings >= 5 && s.edge >= s.landings * 0.3) k = "cambaz";
   else if (s.landings >= 5 && s.center >= s.landings * 0.6) k = "temkinli";
   else k = "keyifli";
-  const opts = LAKAP[k].filter((x) => x !== lastLakap); // aynı lakap üst üste gelmesin (video: 3 kez aynısı)
-  const sifat = pick(opts.length ? opts : LAKAP[k]);
+  const havuz = KARAKTER_LAKAP[karakter]?.[k] ?? LAKAP[k];
+  const opts = havuz.filter((x) => x !== lastLakap); // aynı lakap üst üste gelmesin (video: 3 kez aynısı)
+  const sifat = pick(opts.length ? opts : havuz);
   lastLakap = sifat;
   return `${where} ${sifat}`;
 }

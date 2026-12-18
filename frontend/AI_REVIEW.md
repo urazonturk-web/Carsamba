@@ -4968,3 +4968,9 @@ CHANGED:
 EVIDENCE: ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/RAPOR.md, dinle-rekor-papagan.m4a, sim-korsan-oyun-sonu.png. tsc: yalnız eski 4 theme.ts hatası.
 OPEN_ISSUES: yeni rekor dalı simde tetiklenmedi (kayıtlı rekor 96); sim logunda coremedia err=-12864, kaynağı karşılaştırılmadı.
 NEXT: TestFlight'ta telefonla dinlemek.
+
+## KARAKTER-LAKAP — 2026-12-18
+TASK: Oyun sonu lakabı karaktere göre; Amca'ya özgü kapida/rekor/keyifli kümeleri Mafya, Cadı, Korsan, Dansçı için ayrı. Kullanıcı taslağı "olduğu gibi girsin" dedi.
+CHANGED: src/game/amcaSesi.ts — KARAKTER_LAKAP tablosu, lakap() 5. parametre karakter (varsayılan "amca"); "vapur kıskandıran" → "şoför kıskandıran" (yasaklı kelime). app/index.tsx — çağrıya KARAKTER_ON ? karakterRef.current : "amca". Diğer kümeler (seyyah, nişancı, aceleci, cambaz, temkinli, gaz) ortak kaldı; gaz yalnız Amca'da tetikleniyor.
+EVIDENCE: ai_review_evidence/KARAKTER-LAKAP-2026-12-18/test_lakap.cjs (gerçek amcaSesi.ts, transpile+vm) → "PASS 300 çağrı". tsc: yalnız eski theme.ts hataları. Lakap satırı numberOfLines=1 + adjustsFontSizeToFit; en uzun yeni lakap 38 karakter, eski uzun lakaplarla aynı boyda.
+OPEN_ISSUES: Simde/telefonda ekranda görülmedi. amcaSesi.ts'te iç ses ("Vapur gitti…") ve Hanım ("vapura bin") satırlarında "vapur" hâlâ var; kapsam dışı, kullanıcıya soruldu.

@@ -2536,3 +2536,5 @@ TESLIM_HAZIR: SIM-BETIK-ONARIM-2026-12-17 — 6 eski simülasyon betiği stops.t
 TESLIM_HAZIR: TESTFLIGHT-39 — build 39 (paket 150 MB + yazı çakışması düzeltmesi) Arkadaşlar grubunda, durum Testing (2026-12-17); bekleyen: testçi geri bildirimi (karakter netliği).
 KARAR: SES-REKOR-PAPAGAN (2026-12-18) — kullanıcı "Rekor A, papağan A": yeni rekora marimba merdiveni + rekor sesi, papağan tizliği −4 dB.
 TESLIM_HAZIR: SES-REKOR-PAPAGAN — ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/RAPOR.md; telefonda dinleme bekliyor.
+KARAR: KARAKTER-LAKAP (2026-12-18) — kullanıcı lakap taslağı için "olduğu gibi girsin"; Mafya/Cadı/Korsan/Dansçı'ya kendi kapıda/rekor/sakin lakapları, "vapur kıskandıran" → "şoför kıskandıran".
+TESLIM_HAZIR: KARAKTER-LAKAP — src/game/amcaSesi.ts, test ai_review_evidence/KARAKTER-LAKAP-2026-12-18/test_lakap.cjs; iç ses ve Hanım satırlarındaki "vapur" için kullanıcı kararı bekleniyor.

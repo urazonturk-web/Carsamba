@@ -2949,7 +2949,7 @@ export default function Game() {
       if (QUIP_ON) setQuip(oyunSonuSozu(sc, prevBest, gecilenAd));
       const rec = sc > prevBest && sc > 0;
       const stopsNow = DURAK_SEFER ? stopsPassed(lastTowerRef.current) : 0;
-      setLakapText(LAKAP_ON ? lakap(runStatsRef.current, sc, stopsNow, rec) : null);
+      setLakapText(LAKAP_ON ? lakap(runStatsRef.current, sc, stopsNow, rec, KARAKTER_ON ? karakterRef.current : "amca") : null);
       setRunsDone((n) => n + 1);
       setThought(null);
       if (IPUCU_ON && !challengeRef.current && ipucuSayRef.current < IPUCU_MAX) {
