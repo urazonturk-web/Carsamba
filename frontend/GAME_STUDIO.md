@@ -2547,3 +2547,4 @@ KARAR: TAM-ISABET-OLCUM (2026-12-18) — kullanıcı "Olduğu gibi kalsın": per
 TESLIM_HAZIR: TAM-ISABET-OLCUM — ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/cikti.txt; değişiklik yok.
 TESLIM_HAZIR: TESTFLIGHT-40-GRUP — build 40 Arkadaşlar grubunda (Testing), not ve görüş ricasıyla.
 TESLIM_HAZIR: VIDEO-DENEME — Mafya/polis deneme videosu üç altyazı tarzıyla, ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/; kullanıcı tarz seçecek.
+TESLIM_HAZIR: EDITOR-PUAN-2026-12-18 — ikinci tur puan (ortalama 7,0) ve altyazı önerileri, ai_review_evidence/EDITOR-PUAN-2026-12-18/RAPOR.md; kullanıcı altyazı ve düzeltme sırası seçecek.

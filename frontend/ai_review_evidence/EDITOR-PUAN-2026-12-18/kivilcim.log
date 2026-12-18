@@ -1,0 +1,2312 @@
+Reading additional input from stdin. Close stdin to start the turn.
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.178.0-alpha.5
+--------
+workdir: /Users/bekirurazonturk/Projeler/Carsamba/frontend
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a288cc-f541-79c0-a782-7da8cd2a1cbe
+--------
+user
+Sen Byzantion oyununun bağımsız editörüsün (Kıvılcım). İki iş yap, sırayla. Çalışma klasörü: frontend/.
+1) `ai_review_evidence/EDITOR-PUAN-2026-12-18/ALTYAZI-BRIF.md` dosyasını oku ve istenen altyazı dosyasını `ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md` olarak yaz.
+2) `ai_review_evidence/EDITOR-PUAN-2026-12-18/BRIF.md` dosyasını oku. Bütün oyunu (oynanış, görsel, mizah, karakter/satış, ses, mağaza sayfası, teknik) puanla; ilk turdaki kendi dosyan `ai_review_evidence/EDITOR-PUAN-2026-12-16/editor-kivilcim.md`. Raporu `ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-kivilcim.md` olarak yaz.
+Başka hiçbir dosyayı değiştirme. Türkçe, kısa ve düz cümleler.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Kıvılcım olarak önce altyazı brifini tamamlayacağım. Ardından oyunu kendi ilk tur raporum ve güncel kanıtlar üzerinden puanlayacağım. Yalnızca istenen iki dosyayı yazacağım.
+exec
+/bin/zsh -lc 'cat ai_review_evidence/EDITOR-PUAN-2026-12-18/ALTYAZI-BRIF.md' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+# Tanıtım videosu altyazısı — Byzantion (2026-12-18)
+
+Kullanıcı: "altyazıları değiştirelim hatta diğer editörlerden tekrar yazmalarını isteyelim".
+
+## Video
+Dosya: `ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/mafya-polis-yazisiz.mp4` (16 sn, dikey, sesli). Kareleri görmek için: `ffmpeg -ss <sn> -i <dosya> -frames:v 1 kare.jpg` (geçici klasöre yaz).
+Akış:
+- 0–3 sn: Mafya Babası (takım elbise, kelepçeli çanta) İstanbul çatılarında art arda zıplıyor, "Tam isabet ×4… ×6" yazısı.
+- 3–6 sn: bulutun altında yıldırım çarpıyor (yarı hız).
+- 6–12 sn: birkaç zıplama daha, sonra kısa basıp düşüyor; dev bir banknot ekrana yapışıyor.
+- 12–14 sn: polis kelepçeyle geliyor, balonda "Tutuklusun!" yazıyor; görüntü polisin üstünde duruyor.
+- 14–16 sn: kapanış kartı: oyun simgesi, "Byzantion", "iPhone'da yakında".
+Yer: Instagram Reels, TikTok, YouTube Shorts; Türk izleyici. Altyazı ekranın üstünde, skorun altında duruyor.
+
+## Neden yeniden yazılıyor
+Kullanıcı önceki altyazıları beğenmedi. Yapay zekâ yazmış gibi duruyorlar. Kullanıcının oyun yazıları için sözü: "çok yapay zeka anlatımları oluyor bunlar… oynayana yapay zeka duygusunu vermeyelim".
+Reddedilen örnekler (bunlara benzeme):
+- "Fazla bastım.", "Az bastım.", "Kırmızıyı alma.", "Tutuklusun!", "Mallar gitti!", "Bulutun altında beklenmez.", "Karda da çıkıyor."
+- Denenen üç tarz: "Bu skoru kimseye gösterme." (oyunun kendi oyun sonu satırı), "Sen kaçıncı kulede düşerdin?", yazısız.
+Kaçınılacaklar: uydurma sıfat tamlaması, kelime oyunu, imge ve benzetme, "X'de Y'en" kalıbı, ünlem yağmuru, emoji, reklam dili ("hemen indir", "efsane", "bağımlılık yapan"). Gerçek bir insanın telefondan yazdığı gibi düz olsun.
+
+## İstenen
+`ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-<adın>.md` dosyasına:
+1. 8 altyazı önerisi, iyiden kötüye sıralı. Her biri 2–7 kelime. Yanına tek cümle: neden işe yarar.
+2. Altyazı tek mi kalsın (bütün video boyunca) yoksa iki parça mı (başta bir, polis anında bir)? İki parça önerirsen çiftleri yaz.
+3. Gönderinin açıklama metni için 1 öneri (en çok 2 kısa cümle, 3–5 etiket).
+4. En iyi seçimin ve nedeni, 2 cümle.
+## Kısıtlar
+Bunlar oyunun kurallarıdır; öneriler bunlara uymalı.
+- Fizik, kamera, kule üretimi, skor ve zorluk değişikliği kullanıcı onayı ister. Öneri olarak yazılabilir.
+- İçerik:
+  - Gaz ve osuruk yalnız Amca'da olur.
+  - Teyze, kapıcı, muhtar, martı ve vapur karakteri yok.
+  - Din, siyaset, gerçek marka ya da kişi yok.
+  - Çocukça ya da müstehcen değil.
+- Oyun içi lafların uzunluğu 2–6 kelime olmalı. Düz konuşma olsun, imge ve süs olmasın.
+- Hiçbir dosyayı değiştirme. Yalnız kendi rapor dosyanı yaz.
+- Türkçe, kısa ve düz cümleler.
+
+exec
+/bin/zsh -lc "rg -n -i 'Byzantion|Kıvılcım|EDITOR-PUAN|altyazı' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+349:- Dansçı kaybolma, AI_REVIEW.md, ai_review_evidence/DANSCI-KAYBOLMA-2026-12-16, beş editör, çay ısmarlama, byzantion-destek
+485:## Task 1: Amca poses and Byzantion asset delivery
+732:## Task 2: Byzantion Xcode archive retention
+741:- byzantion-14, byzantion-31, byzantion-32, byzantion-35, Xcode archives, dSYM, TestFlight, disk cleanup
+746:- User selected deleting Byzantion archives 14–31 while retaining 32–35, approximately 6 GB estimated; deletion completion was not observed. Older local crash symbolication may depend on those archives. Verify exact paths, dSYM availability and current scope before acting. [Task 2] [skysight memory]
+1111:- Byzantion gelir planı, yaratıcı fikirler, absürt, sunucu gerektirmeyen, VAR tekrar kamerası, sadece kendi telefonumda, Metro
+1289:# Task Group: Byzantion build 31–32, editor review and moving fog
+1372:# Task Group: Byzantion fog performance and TestFlight build 30
+1387:- Byzantion, build 30, sis, takılma, AI_REVIEW.md, 48–53 fps, 32 fps, TestFlight, Arkadaşlar, Ekip, 5d2c65a
+1586:# Task Group: Byzantion perfect-hit sound selection
+1603:- Byzantion, tam isabet sesi, pizzicato, ElevenLabs, Stable Audio Open, Gemini, Candy Crush, Gardenscapes
+
+exec
+/bin/zsh -lc "rg --files -g AGENTS.md -g '"'!node_modules'"' -g '"'!vendor'"' -g '"'!dist'"' -g '"'!*lock*'"' . ai_review_evidence/EDITOR-PUAN-2026-12-18" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ exited 1 in 0ms:
+exec
+/bin/zsh -lc 'git status --short --untracked-files=normal' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+ M ai_review_evidence/TEST-BOT-2026-12-17/inis-penceresi.json
+?? ai_review_evidence/BULUTLU-KULE-2026-12-09/codex-1.log
+?? ai_review_evidence/BULUTLU-KULE-2026-12-09/codex-2.log
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/
+?? ai_review_evidence/GELIR-ABSURT-2026-12-09/codex-1.log
+?? ai_review_evidence/GELIR-ABSURT-2026-12-09/codex-2.log
+?? ai_review_evidence/GELIR-ABSURT-2026-12-09/codex-soru-2.md
+?? ai_review_evidence/GELIR-VAR-2026-12-09/codex-1.log
+?? ai_review_evidence/GELIR-VAR-2026-12-09/codex-2.log
+?? ai_review_evidence/GELIR-VAR-2026-12-09/codex-soru-2.md
+?? ai_review_evidence/GELIR-YARATICI-2026-12-09/codex-1.log
+?? ai_review_evidence/GELIR-YARATICI-2026-12-09/codex-2.log
+?? ai_review_evidence/GELIR-YARATICI-2026-12-09/codex-soru-2.md
+?? ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.mp4
+?? ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-cali-don.mp4
+?? ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-cali-uzun.mp4
+?? ai_review_evidence/KARAKTER-SES-2026-12-12/paket/mafya-para-tabancasi.mp4
+?? ai_review_evidence/KC-KAR-2026-12-06/serit/kaynak-serit.png
+?? ai_review_evidence/KC-KAR-2026-12-06/serit/ref-kar.jpg
+?? ai_review_evidence/KC-KAR-2026-12-06/uzak/kaynak-uzak.jpg
+?? ai_review_evidence/KC-KAR-2026-12-06/uzak/ref-kar.jpg
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/kis-serit/kaynak-serit.png
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/kis-serit/ref.jpg
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/kis-uzak/kaynak-uzak.jpg
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/kis-uzak/ref.jpg
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/sonbahar-serit/kaynak-serit.png
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/sonbahar-serit/ref.jpg
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/sonbahar-uzak/kaynak-uzak.jpg
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/sonbahar-uzak/ref.jpg
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-serit/kaynak-serit.png
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-serit/ref.jpg
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-uzak/kaynak-uzak.jpg
+?? ai_review_evidence/KC-MEVSIM-2026-12-06/yagmur-uzak/ref.jpg
+?? "ai_review_evidence/KEDI-REHBER-2026-11-28/sim-kedi-v2 2.mp4"
+?? "ai_review_evidence/KEDI-REHBER-2026-11-28/sim-kedi-v2 3.mp4"
+?? "ai_review_evidence/KEDI-REHBER-2026-11-28/v2-kareler 2.jpg"
+?? ai_review_evidence/MAFYA-POLIS-2026-12-16/sim-kayit.mp4
+?? ai_review_evidence/TAM-ISABET-SES-2026-12-05/yeni-2026-12-16/dinle/
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/ipad/01-ziplama-korsan.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/ipad/02-iksir-yagmur.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/ipad/03-yildirim-sis.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/ipad/05-kar.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/ipad/06-korsan-dusus-kar.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/01-ziplama-mafya.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/01b-ziplama-amca-gazli.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/02-iksir-sim-eski-yazili.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/02-iksir-yagmur.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/02b-iksir-kar.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/02c-iksir-telefon-degme.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/03-yildirim-amca.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/03b-yildirim-mafya.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/05-kar.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/05b-yagmur.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/05c-sonbahar.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/06-mafya-dusus-sonbahar.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/07-gece-dolunay.png
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/iksir-aday.jpg
+?? ai_review_evidence/TANITIM-GORSEL-2026-12-15/klip/
+?? ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/
+?? ai_review_evidence/VIDEO-DENEME-2026-12-18/ham/video.mp4
+?? ai_review_evidence/VIDEO-DENEME-2026-12-18/kaydet.out
+?? ai_review_evidence/VIDEO-DENEME-2026-12-18/kurgu-serit.jpg
+?? ai_review_evidence/VIDEO-DENEME-2026-12-18/kurgu-serit2.jpg
+?? ai_review_evidence/VIDEO-DENEME-2026-12-18/senk.jpg
+?? ai_review_evidence/VIDEO-DENEME-2026-12-18/serit.jpg
+?? ai_review_evidence/YAGMURLU-KULE-SENARYO-2026-12-09/codex-1.log
+?? ai_review_evidence/YAGMURLU-KULE-SENARYO-2026-12-09/codex-2.log
+?? ai_review_evidence/YAGMURLU-KULE-SENARYO-2026-12-09/codex-soru-1.md
+?? ai_review_evidence/YAGMURLU-KULE-SENARYO-2026-12-09/codex-soru-2.md
+?? "../reports/Oyunu test eden yapay zeka ajanlar\304\261.md"
+?? "../research_notes/Oyunu test eden yapay zeka ajanlar\304\261/"
+
+exec
+/bin/zsh -lc 'for d in . .. ai_review_evidence ai_review_evidence/EDITOR-PUAN-2026-12-18; do if test -f "$d/AGENTS.md"; then cat "$d/AGENTS.md"; fi; done' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "sed -n '1289,1347p' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+# Task Group: Byzantion build 31–32, editor review and moving fog
+
+scope: Fall stutter, TestFlight, editor review and fog direction.
+applies_to: cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend; reuse_rule=reported December 8 status; verify current code, TestFlight and phone testing.
+
+## Task 1: Fall stutter and builds 31–32
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-08T13-00-00-gZIT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-08T13-00-00-gZIT-10min-memory-summary.md, updated_at=2026-12-08T13:00:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-08T12-40-00-lADn-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-08T12-40-00-lADn-10min-memory-summary.md, updated_at=2026-12-08T12:40:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-08T12-00-00-jpsl-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-08T12-00-00-jpsl-10min-memory-summary.md, updated_at=2026-12-08T12:00:00+00:00) [skysight memory]
+
+### keywords
+
+- build 31, build 32, düşüş takılması, TestFlight, Arkadaşlar, 0744cb5, 2244745, EDITOR-INCELEME-2026-12-08, 7,6
+
+## Task 2: Paket B, moving fog and rainy tower assessment
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-08T13-10-00-HTqt-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-08T13-10-00-HTqt-10min-memory-summary.md, updated_at=2026-12-08T13:10:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-08T13-00-00-gZIT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-08T13-00-00-gZIT-10min-memory-summary.md, updated_at=2026-12-08T13:00:00+00:00) [skysight memory]
+
+### keywords
+
+- paket b den gidelim, sis, yavaş hareket eden bulutlar, yağmurlu kule, zorluk eğrisi, sarı çatı çizgisi, terlik
+
+## User preferences
+
+- User chose “paket b den gidelim”, then wanted natural, scattered fog moving slowly like clouds, and asked other editors to assess and report possible effects of landing on a constantly rainy tower. [Task 2] [skysight memory]
+
+## Reusable knowledge
+
+- Fall fix reportedly baked transparency into glass, simplified result-card layers and preloaded assets; simulator checked and `0744cb5` reportedly pushed. Seventh editor round averaged 7.6; `ai_review_evidence/EDITOR-INCELEME-2026-12-08/RAPOR.md` was reported committed. End-card crack and Harem notification fixes were approved; build 32 was later reported in Arkadaşlar Testing. Verify phone results and current push status. [Task 1] [skysight memory]
+- Yellow roof line reportedly disappears while waiting and appears on press, but roofs remained visible through fog; rainy-tower report and new fog implementation were not observed. No choice was observed for difficulty or slipper options. [Task 2] [skysight memory]
+
+# Task Group: Adel–Alpi BOOK-03 visual plan and fifth-round review
+
+scope: BOOK-03 page plan, pilot art and independent editor/character reviews.
+applies_to: cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series; reuse_rule=reported December 8 work in progress; inspect current files and actual reviews.
+
+## Task 1: Visual plan and independent reviews through round five
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-08T13-10-00-HTqt-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=extensions/skysight/resources/2026-12-08T13-10-00-HTqt-10min-memory-summary.md, updated_at=2026-12-08T13:10:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-08T12-40-00-lADn-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=extensions/skysight/resources/2026-12-08T12-40-00-lADn-10min-memory-summary.md, updated_at=2026-12-08T12:40:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-08T12-00-00-jpsl-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Documents/Codex/2026-10-05/adel-alpi-childrens-book-series, rollout_path=extensions/skysight/resources/2026-12-08T12-00-00-jpsl-10min-memory-summary.md, updated_at=2026-12-08T12:00:00+00:00) [skysight memory]
+
+### keywords
+
+- BOOK-03, T165, T166, T167, t165-mira-book03-gorsel-plan-v3.md, pano-r5.jpg, karakter panosu v4, beş editör, Alpi saç kulak, Adel boy oranı
+
+## User preferences
+
+- When Arda scored the visual plan low, the user asked other editors to assess why independently; wait for actual reports. [Task 1] [skysight memory]
+
+## Reusable knowledge
+
+exec
+/bin/zsh -lc 'ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of compact ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/mafya-polis-yazisiz.mp4' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+stream|codec_type=video|width=1080|height=1920|r_frame_rate=30/1
+stream|codec_type=audio|r_frame_rate=0/0
+format|duration=16.066667
+
+exec
+/bin/zsh -lc 'mktemp -d /private/tmp/byzantion-kivilcim.XXXXXXXX' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+/private/tmp/byzantion-kivilcim.KfG5KIpU
+
+exec
+/bin/zsh -lc "ffmpeg -nostdin -v error -i ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/mafya-polis-yazisiz.mp4 -vf 'fps=1,scale=180:-2,tile=8x2' -frames:v 1 '/private/tmp/byzantion-kivilcim.KfG5KIpU/klip.jpg'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 268ms:
+apply patch
+patch: completed
+/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+diff --git a/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md b/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..4b0309bb6f3fdaad1257931167e1733ef7f1ad0c
+--- /dev/null
++++ b/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+@@ -0,0 +1,24 @@
++# Tanıtım videosu altyazısı — Kıvılcım
++
++1. **Başını da koy bari.** Sanki videoyu çeken bir arkadaşına söylüyor ve sonunu açık etmiyor.
++2. **Başta iyiydim ama.** Tam isabet serisi bu savunmayı kendi başına doğruluyor.
++3. **Bir daha çekelim mi?** Polis gelince bu soruyu niye sorduğu anlaşılıyor.
++4. **Ben burada iyiyim aslında.** İlk zıplamalarda inandırıcı, düşünce komik geliyor.
++5. **Daha yeni başlamıştım.** Oyun tam hızını almışken bitince gündelik bir itiraz gibi duruyor.
++6. **Böyle bitsin istemedim.** Oyuncunun düşüşten sonraki tepkisi gibi okunuyor.
++7. **Ben bunu iyi oynuyordum.** Başlangıçtaki seri sözü destekliyor.
++8. **Bir şansım daha var mı?** Polis gelince sanki ona sorulmuş gibi okunuyor.
++
++## Yerleşim
++
++Tek satır. Oyun görüntüsü boyunca aynı yazı kalsın. Kapanış kartında kendi yazısı görünsün.
++
++## Gönderi açıklaması
++
++Çatılarda işler bir süre yolunda gitti. Byzantion yakında iPhone’da.
++
++#Byzantion #İstanbul #MobilOyun
++
++## Seçimim
++
++«Başını da koy bari.» İlk zıplamalarda sıradan bir rica gibi duruyor, polis gelince neden söylendiği anlaşılıyor.
+
+apply patch
+patch: completed
+/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+diff --git a/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md b/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..23a679b8888fd44c73a7f81f3402ccb7bbae0c1b
+--- /dev/null
++++ b/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+@@ -0,0 +1,24 @@
++# Tanıtım videosu altyazısı — Kıvılcım
++
++1. **Başını da koy bari.** Sanki videoyu çeken bir arkadaşına söylüyor ve sonunu açık etmiyor.
++2. **Başta iyiydim ama.** Tam isabet serisi bu savunmayı kendi başına doğruluyor.
++3. **Bir daha çekelim mi?** Polis gelince bu soruyu niye sorduğu anlaşılıyor.
++4. **Ben burada iyiyim aslında.** İlk zıplamalarda inandırıcı, düşünce komik geliyor.
++5. **Daha yeni başlamıştım.** Oyun tam hızını almışken bitince gündelik bir itiraz gibi duruyor.
++6. **Böyle bitsin istemedim.** Oyuncunun düşüşten sonraki tepkisi gibi okunuyor.
++7. **Ben bunu iyi oynuyordum.** Başlangıçtaki seri sözü destekliyor.
++8. **Bir şansım daha var mı?** Polis gelince sanki ona sorulmuş gibi okunuyor.
++
++## Yerleşim
++
++Tek satır. Oyun görüntüsü boyunca aynı yazı kalsın. Kapanış kartında kendi yazısı görünsün.
++
++## Gönderi açıklaması
++
++Çatılarda işler bir süre yolunda gitti. Byzantion yakında iPhone’da.
++
++#Byzantion #İstanbul #MobilOyun
++
++## Seçimim
++
++Seçimim “Başını da koy bari” çünkü ilk zıplamalarda sıradan bir rica gibi duruyor. Polis gelince oyuncunun iyi oynadığı kısmı niye hatırlatmak istediği anlaşılıyor.
+
+exec
+/bin/zsh -lc 'cat ai_review_evidence/EDITOR-PUAN-2026-12-16/editor-kivilcim.md' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+# Byzantion — Kıvılcım’ın bağımsız editör raporu
+
+**16 Aralık 2026 · Genel puan 7,4/10.** Yedi başlığın eşit ağırlıklı ortalaması. Oyunu gerçek iPhone’da oynamadım. Kod, ekran görüntüleri ve klip karelerini inceledim. Dokunma hissi, telefon hoparlöründeki ses dengesi, canlı yarış ve gerçek satın alma akışı **doğrulanmadı**.
+
+### Oynanış — 8/10
+
+- **Güzel olan.** Basılı tutup bırakma kuralı kısa bir cümleyle anlaşılıyor. İksir, aynı hareketin üstüne yeni bir karar ekliyor. Mevcut iksir testini çalıştırdım. Kırmızının daralttığı, mavinin genişlettiği 11.144 durumun tamamında geçti. [İlk oyun ipucu](/Users/bekirurazonturk/Projeler/Carsamba/frontend/app/index.tsx:6444) · [İksir testi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/IKSIR-KIVILCIM-2026-12-11/test_iksir_etki.cjs:6)
+- **Olmamış olan.** Tek kuleye tam isabette parçacık, ses ve titreşim var. Yazı ise çoklu atlayışa ayrılmış. Sessiz oynayan biri merkez inişinin değerini kaçırabilir. İlk tek kule tam isabetinde kısa bir **“Tam isabet!”** yazısı göster. Puan ve zamanlama aynı kalsın. [İniş geri bildirimi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/app/index.tsx:2772) · [Aktif puan ayarı](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/config.ts:198)
+
+### Görsel — 8,5/10
+
+- **Güzel olan.** Renkli cumbalar ve kiremitler, Boğaz fonunun önünde çatıyı belirgin kılıyor. Karda beyaz çatı kenarları, sonbaharda sarı ışık ve yapraklar şehri iki ayrı hâle sokuyor. [Kar](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/05-mevsim.png) · [Sonbahar](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/05b-mevsim-sonbahar.png)
+- **Olmamış olan.** Yıldırım bulutunun kalın siyah çizgisi ve düz gri dolgusu, ayrıntılı Boğaz manzarasının üstünde çıkartma gibi duruyor. Kenarı yumuşat ve dolguya hafif ton farkı ver. Sarı şimşek belirgin kalsın. [Yıldırım karesi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/03-bulut.png)
+
+### Mizah — 8/10
+
+- **Güzel olan.** Cadı’nın mavi **“BÜYÜ HATASI”** ekranı ve Korsan’ın cama yapışan haritası, düşüşü karakterin şakasına çeviriyor. Haritadaki X, lafı okumadan da anlaşılıyor. [Cadı klibi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.mp4) · [Korsan klibi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TANITIM-GORSEL-2026-12-15/klip/03-korsan-dusus.mp4)
+- **Olmamış olan.** “Sil bu oyunu. Sana göre değil.” şakayı oyuncuya yöneltiyor. “Tutuklusun!” da tek kelimeyle kalıyor. İlkini **“Bu atlayış olmadı.”**, polisinkini **“Şimdi tutuklusun.”** yap. [Oyun sonu lafları](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/copy.ts:16) · [Polis repliği](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/karakter.ts:30)
+
+### Karakterler ve satış — 7,5/10
+
+- **Güzel olan.** Dört ücretli karakterin ayrı davranışı var. Dansçı’nın peruğu ve Cadı’nın süpürgesi, çizim farkının ötesinde satın alma sebebi veriyor. Kart, zıplama ve puanın aynı kaldığını açıkça söylüyor. [Dansçı kaydı](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/DISKO-TUR3-2026-12-15/sim-kayit.mp4) · [Karakter kartı](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/KarakterKart.tsx:54)
+- **Olmamış olan.** Kartta sabit resim ve açıklama var. Oyuncu 79,99 TL vermeden önce şakanın nasıl oynadığını göremiyor. Her ücretli karaktere zıplama ve düşüşü gösteren kısa bir **“Önizle”** düğmesi ekle. Mağazadan gelen fiyat ve satın alma **doğrulanmadı**. [Fiyat kararları](/Users/bekirurazonturk/Projeler/Carsamba/frontend/GAME_STUDIO.md:2470) · [Kartın satın alma akışı](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/KarakterKart.tsx:60)
+
+### Ses — 7/10
+
+- **Güzel olan.** Kod, kısa ve uzun basışa göre karakter sesi seçiyor. Korsan’da papağan var. Osuruk sesleri Amca’nın dalında kalıyor. Bu ayrım karakteri sesle de tanıtabilir. [Ses seçimi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/sfx.ts:179)
+- **Olmamış olan.** Eski tam isabet sesi hâlâ bağlı. Yeni adaylar hazır. İniş sesi, karakter sesi ve tam isabetin telefonda ne kadar ayırt edildiği **doğrulanmadı**. Mevcut sesle iki adayı, arka arkaya beş tam isabette aynı ses düzeyinde karşılaştır. İlk vuruşu rahat duyulan ve tekrarında yormayanı seç. [Mevcut ses](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/sfx.ts:23) · [Adaylar](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TAM-ISABET-SES-2026-12-05/yeni-2026-12-16/DINLE.html)
+
+### Mağaza sayfası — 6,5/10
+
+- **Güzel olan.** İlk görsel İstanbul’u ve zıplamayı tek karede anlatıyor. Üçüncü görsel, beklemenin sonucunu yıldırım ve kömürleşen Amca ile gösteriyor. [İlk görsel](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/01-tek-dokunus.png) · [Yıldırım görseli](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/03-bulut.png)
+- **Olmamış olan.** İksir görseli iki etkiyi söylüyor, yalnız daralmayı gösteriyor ve Amca’nın gaz izi kadrajda. Karakter görselinde başlık dört diyor, ekranda beş kişi ve test paketine ait “Seç” düğmeleri var. İlkini gaz izi görünmeyen gerçek daralma ve genişleme kareleriyle yenile. İkincide güncel karakter sahnelerini göster ve başlığı **“Dört ek karakter”** yap. Tanıtım metnindeki “pijamalı” sözü de karakter kartındaki eşofmanla uyuşmuyor. [İksir görseli](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/02-iksir.png) · [Karakter görseli](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/04-karakterler.png) · [Mağaza metni](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md:9)
+
+### Teknik sağlık — 6,5/10
+
+- **Güzel olan.** Skor ve kısa bildirimlerin güncellenmesi için ayrı abonelik kullanılmış. Önceki 13 koşuluk telefon kaydında oyun içinde UI kare düşüşü raporlanmamış. Güncel paketin performansı **doğrulanmadı**. [Güncelleme kodu](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/hudDepo.ts:1) · [Telefon ölçümü](/Users/bekirurazonturk/Projeler/Carsamba/frontend/AI_REVIEW.md:4272)
+- **Olmamış olan.** Uzun açık kalan simülatör oturumunda Dansçı ve Mafya uçuşta kaybolmuş. Dansçıdan ince bir şerit kaldığını kayıtta gördüm. Sebep ve iPhone’da tekrarı **doğrulanmadı**. Uzun bir Release oturumunda karakter değiştirerek tekrarla ve uçuş katmanının boyutuyla kırpma alanını kaydet. Ayrıca çalıştırdığım `tsc --noEmit` kontrolü `theme.ts` içindeki dört tip hatasıyla durdu. [Uçuş karesi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/DANSCI-KAYBOLMA-2026-12-16/ucus-serit-yakin.png) · [Olay kaydı](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/DANSCI-KAYBOLMA-2026-12-16/NOT.md:5) · [Tip hataları](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/theme.ts:116)
+
+### En iyi 3 şey
+
+1. **Boğaz ve çatılar.** Kar ve sonbahar aynı şehre ayrı bir görünüm veriyor. [Mevsim kareleri](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TANITIM-GORSEL-2026-12-15/NOTLAR.md:23)
+2. **Cadı’nın mavi ekranı.** Tek karede hem karakteri hem şakayı anlatıyor. [Büyü ekranı](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.jpg)
+3. **Kartpostal biçimindeki bitiş kartı.** Skoru, mahalleyi ve “Bir daha” düğmesini tek yerde topluyor. [Koşu sonu klibi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/TANITIM-GORSEL-2026-12-15/klip/03-korsan-dusus.mp4)
+
+### En acil 3 düzeltme
+
+1. **Uçuşta kaybolmayı çöz.** İki ücretli karakterde temel hareketi görünmez kılan hatayı önce tekrarla. [Olay kaydı](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/DANSCI-KAYBOLMA-2026-12-16/NOT.md:5)
+2. **Satın alma hatasını görünür yap.** Fiyat gelmezse düğmede `…` kalıyor. Kısa bir hata mesajı ve **“Tekrar dene”** ekle. Dört üründe satın alma ve geri yüklemeyi Sandbox’ta doğrula. [Fiyat yükleme](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/KarakterKart.tsx:16) · [Satın alma düğmesi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/KarakterKart.tsx:79)
+3. **İlk tam isabeti sessizken de anlaşılır yap.** Mevcut parçacığı kısa yazıyla destekle. [İniş geri bildirimi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/app/index.tsx:2772)
+
+### Satışı en çok artırmasını beklediğim 1 şey
+
+- **Ücretli karakter kartına 5–7 saniyelik oyun içi önizleme koy.** İlk denemeyi Cadı’yla yap. Dönen çalı, uzun basış ve mavi ekran aynı klipte ücretin karşılığını gösterir. Satışa etkisi **doğrulanmadı**. [Cadı klibi](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.mp4) · [Mevcut kart](/Users/bekirurazonturk/Projeler/Carsamba/frontend/src/game/KarakterKart.tsx:60)
+
+
+
+exec
+/bin/zsh -lc 'cat ai_review_evidence/EDITOR-PUAN-2026-12-18/BRIF.md' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+# Editör puanlaması, ikinci tur — Byzantion (2026-12-18)
+
+Kullanıcı: "oyunu puanlatalım" (ikinci tur). İlk tur 16 Aralık'taydı, ortalama 6,5/10: `ai_review_evidence/EDITOR-PUAN-2026-12-16/RAPOR.md` ve editör dosyaları. O günden beri yapılanlar aşağıda.
+
+## Oyun kısaca
+- Byzantion: iPhone oyunu, Expo/React Native. Sunucu yok, Türkçe. Şu an TestFlight'ta, App Store'a çıkmadı. Kullanıcı yayına geçmek istemiyor, test ve ekleme sürüyor.
+- Oynanış:
+  - Tek dokunuş. Basılı tut, şarj olsun, bırakınca karakter bir sonraki İstanbul çatısına zıplar.
+  - Tam ortaya iniş "tam isabet" sayılır, seri olarak yükselir.
+  - Fazla basınca karakter düşer.
+  - Bulutlu kulede fazla beklersen yıldırım çarpar.
+  - Kırmızı iksir kuleleri daraltır, mavi genişletir.
+  - Hava değişir: kar, yağmur, sonbahar, gece.
+  - Ayrıca kediler, kartpostallar, günlük hedef, sıralama ve canlı yarış var.
+- Karakterler:
+  - Amca (ücretsiz): eşofman, bıyık, terlik. Zıplarken gaz çıkarır; gaz yalnız onda var.
+  - Kalıcı satın alınan dört karakter, her biri 79,99 TL:
+    - Mafya Babası: çanta bileğine kelepçeli. Düşerse paralar cama yapışır, polis gelir.
+    - Süpürgeli Cadı: basılı tutunca çalı döner. Fazla basarsa ekran mavi "BÜYÜ HATASI" ekranına döner.
+    - Korsan: papağanı var. Düşerse hazine haritası cama yapışır.
+    - Diskodan Çıkamayan Dansçı: afro peruk. Fazla basarsa peruk havada kalır.
+  - Satın alınan karakterler yalnız görünüşü değiştirir; zıplama ve puan aynı.
+- Sesler: her satılık karakterin kendi zıplama ve uzun atlayış sesi var. Amca'da osuruk var. Tam isabet sesi marimba merdiveni.
+
+
+## 16 Aralık'tan beri değişenler (git log ve AI_REVIEW.md sonundaki bölümler)
+- "Amcaya çay ısmarla" bahşişi tamamen kaldırıldı.
+- Karakter kartında "Önizle" (satın almadan şakayı görme), tam isabet yazısı (ilk isabette ve 3'lü seriden sonra), tam kıvam bonusu yalnız inişte, iksir rengi parmak kalkınca sabit.
+- Gaz lakabı yalnız Amca'da; satın alınan karakter silinmez; geri yükleme ve fiyat hataları söyleniyor.
+- Ses düzeyleri dengelendi; Mafya/Dansçı aşırı basış sesleri düzeltildi; tam isabet sesi marimba; yeni rekor sesi; papağan sesi yumuşatıldı.
+- Dar kuleler seyrekleşti (tırmanış tavanı 220). İlk 3 durakta kolay başlangıç (geniş ve yakın kule) TestFlight'ta açık, deneniyor.
+- Dansçı ve Mafya'nın uçuşta kaybolma hatası düzeltildi. Paket 150 MB'a indi.
+- Karaktere göre oyun sonu lakapları; oyun yazıları sadeleştirildi (kullanıcı yapay zekâ havasını sevmedi).
+- Üsküdar kartpostalı yenilendi.
+- Tam isabet şeridi ölçüldü: isabetli inişlerin %30'u tam isabet, dar kulede %44 (`ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/cikti.txt`). Kullanıcı şeridi değiştirmedi.
+- Kendi kendine oynayan test botu var (yalnız test paketinde).
+- Yeni deneme tanıtım videosu: `ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/mafya-polis-yazisiz.mp4`.
+- TestFlight build 40: 8 dış testçi; şimdiye kadar çökme ve geri bildirim yok.
+
+## Bakılacak yerler (frontend/ klasörüne göre)
+- Kod:
+  - `app/index.tsx`: ana oyun, büyük dosya; ilgili yerleri ara.
+  - `src/game/`: karakterler, hava, iksir, ses, kart ve diğer oyun parçaları.
+  - `src/game/karakter.ts`: karakter listesi ve açıklamalar.
+  - `src/game/copy.ts`: oyun içi yazılar.
+- Kararlar ve geçmiş: `GAME_STUDIO.md` (uzun, KARAR ve RED notları var) ve `AI_REVIEW.md`.
+- Görüntü:
+  - Mağaza görselleri: `ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/*.png`.
+  - Ham ekranlar: `ai_review_evidence/TANITIM-GORSEL-2026-12-15/ham/iphone/*.png`.
+  - Klipler: `ai_review_evidence/TANITIM-GORSEL-2026-12-15/klip/`.
+  - Cadı: `ai_review_evidence/KARAKTER-SES-2026-12-12/paket/*.jpg` ve `*.mp4`.
+  - Video kareleri gerekirse ffmpeg ile çıkarılabilir.
+- Mağaza metni: `ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md` ve `ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md`.
+
+## İstenen
+Kendi alanına göre oyunu puanla. Her başlık 1–10 puan alsın, sonunda genel puan ver. İlk turdaki kendi alanının dosyasını oku; her başlıkta önceki puanı ve değişimin nedenini yaz. İlk turdaki düzeltmeler gerçekten yapılmış mı, kodda kontrol et.
+
+Her puanın yanına iki şey yaz:
+- **Güzel olan:** neden güzel olduğuyla birlikte.
+- **Olmamış olan:** nedeniyle ve somut bir düzeltme önerisiyle birlikte.
+
+Her iddiayı dayandığı dosyaya ya da görüntüye bağla. Görmediğin, yalnız tahmin ettiğin şeyi "doğrulanmadı" diye işaretle. Gerçek cihazda oynamadın; bunu unutma.
+
+Sonda şu üç listeyi ver:
+- En iyi 3 şey.
+- En acil 3 düzeltme.
+- Satışı en çok artıracak 1 şey.
+
+## Kısıtlar
+Bunlar oyunun kurallarıdır; öneriler bunlara uymalı.
+- Fizik, kamera, kule üretimi, skor ve zorluk değişikliği kullanıcı onayı ister. Öneri olarak yazılabilir.
+- İçerik:
+  - Gaz ve osuruk yalnız Amca'da olur.
+  - Teyze, kapıcı, muhtar, martı ve vapur karakteri yok.
+  - Din, siyaset, gerçek marka ya da kişi yok.
+  - Çocukça ya da müstehcen değil.
+- Oyun içi lafların uzunluğu 2–6 kelime olmalı. Düz konuşma olsun, imge ve süs olmasın.
+- Hiçbir dosyayı değiştirme. Yalnız kendi rapor dosyanı yaz: `ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-<alan>.md`.
+- Türkçe, kısa ve düz cümleler.
+
+exec
+/bin/zsh -lc "rg -n 'tamIsabet|Tam isabet|tam kıvam|Tam kıvam|kolayBaslangic|220|liveRace|canliYaris|canlı yarış|yildirim|iksirRenk' app/index.tsx | tail -115" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+192:      opacity: withTiming(yakin ? 0 : dev ? 0.6 : 1, { duration: 220 }),
+379:const HOUSE_FACADE_H = 2200;
+380:const HOUSE_DEFAULT_GAP = 220;
+453:  { a: 200, r: 26, d: 13, c: "rgba(236,220,194,0.95)" },
+455:  { a: 255, r: 14, d: 9, c: "rgba(236,220,194,0.9)" },
+456:  { a: 285, r: 14, d: 9, c: "rgba(236,220,194,0.9)" },
+458:  { a: 340, r: 26, d: 13, c: "rgba(236,220,194,0.95)" },
+507:// 2200-pt facade gradients sized 18%/28% of the house were re-drawn on every
+684:// son SWEET_FROM kısmında bırakmak "Tam kıvam" (+OVER_BONUS puan). Pencereyi
+769:const PAPAGAN_UCUS_MS = 2200;
+928:        pop.value = withSequence(withTiming(1.14, { duration: 110 }), withSpring(1, { damping: 9, stiffness: 220 }));
+1010:      if (!rc.canli && left <= 0) { onTimeUp(); return; } // canlı yarışta süre yok
+1270:  // TAKILMA: "Tam isabet!" yazısı depoda (Game yeniden çizilmez).
+1271:  const popDepo = useRef(depo<PopDurum>({ vis: false, label: "Tam isabet!", sub: "", n: 0 })).current;
+1312:  const [yildirimSay, setYildirimSay] = useState(0);
+1313:  const yildirimSayRef = useRef(0);
+1361:    speechTimer.current = setTimeout(() => setSpeech(null), 2200);
+1683:  // ARKADAŞ SKOR TABLOSU: canlı yarış galibiyetleri rakip başına (telefonda).
+2041:    const t = setTimeout(() => setRekorFlash(false), 2200);
+2765:          kabar.value = withSequence(withTiming(1, { duration: 130, easing: Easing.out(Easing.quad) }), withDelay(220, withTiming(0, { duration: 260, easing: Easing.inOut(Easing.quad) })));
+2797:      setLandingLabel(cok || (REFERENCE_TRIAL && kivam > 0) ? `+${gained}` : tamSeriRef.current >= 3 ? `Tam isabet ×${tamSeriRef.current}` : "Tam isabet!");
+2798:      setLandingSub(cok ? `${FAZ1_UI ? multiJumpShout(towersCrossed) : ""}${kivam > 0 ? " Tam kıvam" : ""}` : kivam > 0 ? "Tam kıvam" : "");
+2806:    // mode 1 = tam kıvam (bonus), 2 = dayanamadı (zorla fırladı)
+2809:      setLandingLabel("Tam kıvam!");
+3019:      setYildirimSay(yildirimSayRef.current);
+3156:      yildirimSayRef.current = 0; setYildirimSay(0); setSimsek(null); dikenKalanRef.current = 0;
+3257:        if (gMode.value === 1) { gInis.value = 1; gInis.value = withTiming(0, { duration: 220 }); }
+3270:        // Eski hayalet kayıtlarında kule = TEST_START_TOWER; canlı yarışta doğuş kulesi olayda gelir.
+3704:  // Uygulama arka plana geçince canlı yarış/arama biter (bağlantı kesilir).
+3715:      showToast("Uygulama arka plana geçti, canlı yarış bitti");
+3850:    jacketOpen.value = withSpring(0, { damping: 19, stiffness: 220, mass: 0.7 });
+3868:  // mode: 0 normal, 1 tam kıvam, 2 dayanamadı (zorla). Hem parmak kalkınca hem
+4108:  const yildirimCak = (id: number) => {
+4132:      yildirimSayRef.current += 1;
+4141:  const yildirimVur = (id: number) => {
+4147:    if (!ustunde) { yildirimCak(id); return; }
+4288:        bulutTimer.current = setTimeout(() => yildirimCak(cid), 140);
+4295:      bulutTimer.current = setTimeout(() => yildirimVur(id), BULUT_BEKLE_MS);
+4360:      jacketOpen.value = withSpring(0, { damping: 19, stiffness: 220, mass: 0.7 });
+4795:          jacketOpen.value = withSpring(0, { damping: 19, stiffness: 220, mass: 0.7 });
+5900:            <LinearGradient colors={["rgba(190,220,235,0)", "rgba(190,220,235,0.08)", "rgba(190,220,235,0)"]}
+6148:            <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: 220, alignItems: "center" }, ghostLabelStyle]}>
+6585:        <Animated.View key={`kural-${kuralBant.k}`} entering={FadeInDown.duration(220)} exiting={FadeOut.duration(320)} pointerEvents="none"
+6603:        <Animated.View key={`arr-${arrivalCard}`} entering={FadeIn.duration(220)} exiting={FadeOut.duration(300)} pointerEvents="none"
+6669:        <Animated.View key={`dusus-${fallMsg.k}`} entering={FadeIn.duration(140)} exiting={FadeOut.duration(220)} pointerEvents="none"
+6698:                {BULUT_ON && (yildirimSay > 0 || vurSay > 0) && (
+6699:                  <Text style={{ color: "#8a8a8a", fontSize: 11, textAlign: "center", marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit testID="yildirim-satiri">{yildirimSay === 0 ? `Yıldırım ${vurSay} kez çarptı.` : vurSay > 0 ? `Yıldırım ${yildirimSay} kez ıskaladı, ${vurSay} kez çarptı.` : `Yıldırım ${yildirimSay} kez ıskaladı.`}</Text>
+7033:                          <Text style={styles.playBtnText}>{c.test ? "Tekrar yarış" : "Yeni canlı yarış"}</Text>
+7110:                {yok && !kisitli && <Text style={styles.friendMsg}>Bu sürümde Game Center canlı yarışı yok.</Text>}
+8387:  puPageFloor: { position: "absolute", top: PAGE_FLOOR_Y, height: 2200, backgroundColor: PU_PAPER, borderTopWidth: 3, borderColor: "#2a1c16" },
+8532:  bigCardStamp: { position: "absolute", left: 10, top: 10, backgroundColor: "rgba(246,238,220,0.92)", borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
+
+exec
+/bin/zsh -lc "rg -n '2026-12-1[678]|build 40|Build 40|150 MB|marimba|Önizle|kaybolma|kolay başlangıç' AI_REVIEW.md | tail -72" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+4661:## SES-DENEME kaldırıldı (2026-12-16)
+4670:## TAM-ISABET yeni adaylar (2026-12-16)
+4671:- Kullanıcı: "tam isabet için yeni sesler üretelim". Eski retler okundu (çay bardağı, tavla, zar, Hah; sentetik ses sevilmiyor; kabul edilen kalıp iki yükselen nota). Bağlama, kanun, marimba, arp: 4'er ElevenLabs adayı (272 kredi), oyundaki 8 basamak tarifiyle hazırlandı. Dinleme: ai_review_evidence/TAM-ISABET-SES-2026-12-05/yeni-2026-12-16/DINLE.html (oyundaki gibi iniş + 8 tam isabet; şimdiki ses de var). Oyun kodu değişmedi; seçim bekleniyor. Ses kulakla dinlenmedi.
+4673:## DANSCI-KAYBOLMA inceleme (2026-12-16)
+4676:- Kod değişmedi. Tetikleyen adım bulunamadı. Kanıt: ai_review_evidence/DANSCI-KAYBOLMA-2026-12-16/NOT.md.
+4678:## EDITOR-PUAN-2026-12-16 — beş editörle oyun puanlaması
+4680:- CHANGED: Kod değişmedi. Yeni: `ai_review_evidence/EDITOR-PUAN-2026-12-16/` (BRIF, 5 editör raporu, RAPOR.md sentez, kivilcim.log).
+4682:- OPEN_ISSUES: Hiçbir editör cihazda oynamadı, ses dinlemedi. Ses düzeyi (18 LU fark) ölçüm; StoreKit boş liste kilidi doğrulanmadı; Dansçı/Mafya uçuşta kaybolma tekrar üretilmedi.
+4685:## EDITOR-DUZELTME-2026-12-16 — puanlamadan çıkan onaysız kısa düzeltmeler
+4686:- TASK: Kullanıcı "Evet, başla" (EDITOR-PUAN-2026-12-16 önerdiği kısa işler).
+4693:- EVIDENCE: `tsc --noEmit` yalnız eski src/theme.ts hataları. Release simülatör paketi (bayraksız, Byz 17 Pro Max): kartta "Fiyatlar gelmedi. Tekrar dene" göründü, Tekrar dene çalıştı; geri yüklemede Apple giriş penceresi → Vazgeç → "Şu an olmadı…" mesajı, liste silinmedi (`ai_review_evidence/EDITOR-DUZELTME-2026-12-16/kart-geri-yukle-hata.png`).
+4696:## SES-DUZEY (2026-12-16)
+4699:- Ölçüm (etkin LU, önce → sonra): düşüş −14,6 → −18,2; terlik −30,1 → −21,0; iniş −28,0 → −24,9; Mafya s/m/l −23,4/−25,6/−29,5 → −21,0/−19,6/−18,2; Amca gaz l −21,9 → −18,0, s −22,1 → −21,1. Toplam fark 15,5 → 8 LU. Tam tablo: ai_review_evidence/SES-DUZEY-2026-12-16/NOT.md.
+4702:## CAY-KALDIR-2026-12-16 — "Amcaya çay ısmarla" kaldırıldı
+4705:- EVIDENCE: `tsc --noEmit` yalnız eski theme.ts hataları. Release simülatör paketi açıldı; menüde çay satırı yok; Amca ile oyun bitti, bitiş kartı sorunsuz (`ai_review_evidence/CAY-KALDIR-2026-12-16/oyun-sonu.png`; Amca'da "fokurdayan" lakabı doğru yerde).
+4708:## ONIZLE-KIVAM-2026-12-17 — editör puanlamasından: Önizle, tam kıvam inişte, tam isabet yazısı, iksir rengi sabit
+4711:  - src/game/KarakterOnizle.tsx (yeni) + KarakterKart.tsx: satılık karakterlerde "▶ Önizle" bağlantısı; satırın altında ~4 sn döngü (şarj → uçuş → düşüş → şaka: Mafya polis + "Tutuklusun!", Cadı BÜYÜ HATASI ekranı, Korsan harita, Dansçı havada peruk). Yeni görsel yok; mevcut karakter kareleri.
+4715:- Dosya/Ölçü/Katman/Risk (Önizle): Dosya: assets/characters/{mafya,cadi,korsan,disko}/ sarj, ucus, dusus kareleri + mafya-polis, mafya-banknot-1/2, korsan-harita, disko-peruk-cam (hepsi zaten pakette). Ölçü: kutu 240×190 pt, karakter 120 pt, contain. Katman: kartın ScrollView'ında satırın altında; zemin şeridi → karakter → şaka nesneleri. Risk: JS setTimeout ile kare değiştirir (kart açıkken yalnız); Dansçı uçuşu kel kareler (peruk zaten düşmüş gibi).
+4716:- EVIDENCE: `tsc --noEmit` yalnız eski theme.ts hataları. Release simülatör (EXPO_PUBLIC_MAFYA_ACIK=1, Byz 17 Pro Max): dört önizleme görüldü (`ai_review_evidence/ONIZLE-KIVAM-2026-12-17/onizle-*.png`); 0,85 sn basış = tam kıvam: 3 kule inişi +8 (3+3+2) (`kivam-inis-3kule-plus8.png`), düşülen tam kıvam skor 0 (`kivam-dusus-skor0.png`, önceden 2 olurdu).
+4719:## TAM-ISABET-MARIMBA-2026-12-17 — tam isabet sesi değişti
+4720:- TASK: Kullanıcı DINLE.html'den "marimba 2" seçti (lisans: önceki ses ElevenLabs ücretsiz planla üretilmişti).
+4721:- CHANGED: assets/sounds/tam/tam-1..8.wav ← ai_review_evidence/TAM-ISABET-SES-2026-12-05/yeni-2026-12-16/seri/marimba-2/ (hazirla.sh: 8 basamak, +0/2/4/5/7/7/7/7 yarım ton). sfx.ts yalnız yorum; VOLUME (0,7) ve merdiven kodu aynı.
+4724:- LİSANS KONTROLÜ (2026-12-17, ElevenLabs hesabı Chrome'da okundu): Şimdiki plan Starter ($6/ay, "Commercial License for Speech and Music"), yenileme 12 Ocak 2027. Faturalar: 28 Eyl $7,20, 28 Eki $0, 12 Ara 16:43 $7,20. Yani 12 Ara 16:43'ten beri ücretli. Marimba 2 dosyası 16 Ara 13:01'de üretildi → ücretli dönemde. Karakter sesleri (Korsan 12 Ara 16:46–13 Ara, Mafya/Cadı/Dansçı paketi 15–16 Ara) de ücretli dönemde. Eski tam isabet (5–6 Ara) ücretsiz dönemdeydi; artık oyunda yok. Not: Korsan'ın ilk partisi faturadan 3 dk sonra; fatura saatinin yerel saat olduğu varsayıldı.
+4726:## GEMINI-SES-2026-12-17 — oyun sesleri Gemini'ye dinletildi
+4728:- CHANGED: Oyun kodu ve sesler değişmedi. Yalnız kanıt klasörü: ai_review_evidence/GEMINI-SES-2026-12-17/ (dinlet.py, kontrol.py, ffmpeg-olcum.txt, gemini-sonuc.json, rapor.md). Anahtar ~/.zshrc'de, depoda yok.
+4733:## SES-DUZELTME-2026-12-17 — disko ve mafya aşırı basış sesleri
+4735:- CHANGED: assets/sounds/disko/disko-asiri.mp3 son 150 ms'e sönüm (afade); assets/sounds/mafya/mafya-asiri.mp3 −2,5 dB. src/game/sfx.ts VOLUME mafya_a 0.68→0.91 (0.68×10^(2,5/20)=0.907), duyulan düzey aynı. Eski dosyalar: ai_review_evidence/GEMINI-SES-2026-12-17/duzeltme/eski/.
+4739:## TEST-BOT-2026-12-17 — Oyunu kendi oynayan test botu
+4751:- `node ai_review_evidence/TEST-BOT-2026-12-17/test_testBot.cjs`: sapma listesi ayrıştırma, normal dağılım (50 000 örnekte ort≈0, std≈40), özet satırı — geçti.
+4752:- Simülatör (Byz 17 Pro Max, Release, sapma 0/40/80 ms × 3 oyun), log: `ai_review_evidence/TEST-BOT-2026-12-17/simulator-kosu-0-40-80.log`.
+4766:## TEST-BOT-PENCERE-2026-12-17 — Kule kule iniş penceresi ve zorluk eğrisi
+4772:Oyun kodu değişmedi. Yeni betik: `ai_review_evidence/TEST-BOT-2026-12-17/sim_inis_penceresi.cjs` (gerçek config/jump/landing/stops/procedural-course kodu, ts.transpileModule + vm). Çıktı: `sim_inis_penceresi-cikti.txt`, `inis-penceresi.json`.
+4790:## TIRMANIS-TAVANI-2026-12-17 — Dar pencereli kuleleri seyrekleştirme
+4812:## TESTFLIGHT-36 — 2026-12-17
+4818:## TESTFLIGHT-36-ARKADASLAR — 2026-12-17
+4822:## ZORLUK-EGRISI-SIM-2026-12-17 — İlk durakları kolaylaştırma senaryoları (yalnız simülasyon)
+4828:Oyun kodu değişmedi. Yeni: `ai_review_evidence/ZORLUK-EGRISI-2026-12-17/sim_zorluk_egrisi.cjs` (gerçek config/jump/landing/stops/procedural-course; 30 parkur × 90 kule, 440 pt, tırmanış tavanı 220 açık). Çıktı: `sim_zorluk_egrisi-cikti.txt`, `zorluk-senaryolari.json`.
+4852:## KOLAY-BASLANGIC-DENEME-2026-12-17 — A+B oyunda, bayrakla
+4864:- Simülatör (Release, bayrak açık, bot, 5'er oyun), log `ai_review_evidence/ZORLUK-EGRISI-2026-12-17/simulator-bot-kolay-20-30.log`:
+4876:## TESTFLIGHT-37-KOLAY-BASLANGIC — 2026-12-17
+4877:Kullanıcı: "Evet, hazırla" (kolay başlangıç açık TestFlight sürümü + Arkadaşlar).
+4884:## DANSCI-MAFYA-KAYBOLMA-2026-12-17 — Dansçı ve Mafya uçuşta kaybolma: kök neden ve düzeltme
+4887:Kullanıcı: "Dansçı ve Mafya kaybolma hatasını düzelt" (ilk inceleme DANSCI-KAYBOLMA 2026-12-16, tekrar üretilememişti).
+4916:## TESTFLIGHT-38 — 2026-12-17
+4917:Kullanıcı: "Evet, gönder" (kaybolma düzeltmesi testçilere).
+4921:- Arkadaşlar grubuna eklendi, durum "Testing", bildirim açık. Test notu: Dansçı/Mafya kaybolması düzeltildi, kolay başlangıç sürüyor; karakter uçarken kayboldu mu, başlangıç çok mu kolay sorusu.
+4924:## PAKET-BOYUTU-2026-12-17 — paket 231 MB → ~150 MB (karakter görselleri yarı boyut)
+4930:- `assets/characters/**`: en uzun kenarı ≥700 px olan 192 PNG yarı boyuta indirildi (Lanczos, RGBA, optimize). Betik `ai_review_evidence/PAKET-BOYUTU-2026-12-17/kucult.py`, dosya listesi ve önce/sonra ölçüler `kucultulen-dosyalar.tsv`.
+4940:- build 38 uygulaması zip: 210,0 MB (App Store Connect: 231 MB). Küçültme sonrası: 133,0 MB (`olcum.txt`). App Store tarafında ~150 MB beklenir (oran tahmini, yüklenmedi).
+4944:## YAZI-CAKISMA-2026-12-17 — "Mahalle girişi" levhası ile "Bulutlu çatı!" bandı
+4946:- Kanıt: simülatörde "Bulutlu çatı!" tek başına çıktı (`PAKET-BOYUTU-2026-12-17/sonra-bot-kareler.jpg`, k05). Çakışmanın tam tekrar edildiği durum ayrıca denenmedi.
+4948:## SIM-BETIK-ONARIM-2026-12-17 — 6 eski simülasyon betiği yeniden çalışıyor
+4954:## TESTFLIGHT-39 — 2026-12-17
+4957:- Ölçüm: App Store Connect "Compressed File Size" 150 MB (build 38: 231 MB). Uygulama klasörü 158 MB (önce 236 MB).
+4958:- Apple işlemesi ~65 dk. Arkadaşlar grubuna eklendi, durum "Testing", bildirim açık. Test notu: boyut 231→150 MB, Bulutlu çatı yazısı levhaya binmiyor; karakterler bulanık ya da bozuk mu sorusu.
+4961:## SES-REKOR-PAPAGAN — 2026-12-18
+4964:- assets/sounds/rekor.wav (yeni): tam-1/3/5/8 marimba 90 ms arayla + record.wav (380 ms gecikme); −11,0 LUFS / −1,5 dBFS (record.wav −10,8 / −1,4).
+4967:- Dosya: eski sürümler ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/eski/. Ölçü/pivot: 44,1 kHz mono WAV; rekor 1,48 sn. Katman: ses, görsel katman yok. Risk: telefonda dinlenmedi; papağan ses düzeyi korunduğu için denge değişmemeli.
+4968:EVIDENCE: ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/RAPOR.md, dinle-rekor-papagan.m4a, sim-korsan-oyun-sonu.png. tsc: yalnız eski 4 theme.ts hatası.
+4972:## KARAKTER-LAKAP — 2026-12-18
+4975:EVIDENCE: ai_review_evidence/KARAKTER-LAKAP-2026-12-18/test_lakap.cjs (gerçek amcaSesi.ts, transpile+vm) → "PASS 300 çağrı". tsc: yalnız eski theme.ts hataları. Lakap satırı numberOfLines=1 + adjustsFontSizeToFit; en uzun yeni lakap 38 karakter, eski uzun lakaplarla aynı boyda.
+4978:## METIN-SADE — 2026-12-18
+4989:EVIDENCE: ai_review_evidence/METIN-SADE-2026-12-18/ — envanter.md (açık/kapalı metin listesi), taslak.md (eski→yeni), test_metin.cjs (gerçek kod) → test-cikti.txt "PASS 150 lakap çağrısı". tsc: yalnız eski theme.ts hataları.
+4993:## KART-USKUDAR — 2026-12-18
+4995:- Dosya: ai_review_evidence/KART-USKUDAR-2026-12-18/kart-02-yeni.png (1536×1024) → assets/postcards/v2/kart-02.jpg (eski: kart-02-eski.jpg).
+5001:## TESTFLIGHT-40 — 2026-12-18
+5003:CHANGED: ios/ build 40 (CURRENT_PROJECT_VERSION ×2, CFBundleVersion; ios/ izlenmiyor). Push: GitHub Desktop, uzak main = e74b849 (ls-remote doğrulandı).
+5006:Apple işlemesi ~45 dk; build 40 Arkadaşlar grubunda "Testing" (18 Ara). Neyi test etmeli notu: "Yeni: rekor sesi, papağan sesi, karaktere göre lakaplar, sadeleşen yazılar, yeni Üsküdar kartı. Sevmediğin ya da zor gelen yerde ekran görüntüsü al, TestFlight'tan bir cümle yaz." (kullanıcı "Notu da ekle").
+5009:## TAM-ISABET-OLCUM — 2026-12-18
+5011:EVIDENCE: ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/sim_tam_isabet.cjs → cikti.txt. Simülasyon sonucu: gerçek config/jump/landing/procedural-course, KOLAY_BASLANGIC=1, ekran 402, 20 tohum × 60 kule = 1200 iniş; 1 ms basış adımı; tam isabet = |ayak x − kule ortası| ≤ tol (app/index.tsx:4838-4840 ile aynı).
+5019:## VIDEO-DENEME — 2026-12-18
+5022:EVIDENCE: ai_review_evidence/VIDEO-DENEME-2026-12-18/
+
+exec
+/bin/zsh -lc 'rg --files ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9 ai_review_evidence/TANITIM-GORSEL-2026-12-15/klip ai_review_evidence/KARAKTER-SES-2026-12-12/paket ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18 ai_review_evidence/TEST-BOT-2026-12-17' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+ai_review_evidence/TEST-BOT-2026-12-17/sim_inis_penceresi.cjs
+ai_review_evidence/TEST-BOT-2026-12-17/test_testBot.cjs
+ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/sim_tam_isabet.cjs
+ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/cikti.txt
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-cali-uzun.mp4
+ai_review_evidence/TANITIM-GORSEL-2026-12-15/klip/03-korsan-dusus.mp4
+ai_review_evidence/TANITIM-GORSEL-2026-12-15/klip/01-tam-isabet-kar.mp4
+ai_review_evidence/TANITIM-GORSEL-2026-12-15/klip/onizleme-iphone-6.9-886x1920.mp4
+ai_review_evidence/TANITIM-GORSEL-2026-12-15/klip/02-fazla-basis-dusus.mp4
+ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/05b-mevsim-sonbahar.png
+ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/04-karakterler.png
+ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/01-tek-dokunus.png
+ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/03-bulut.png
+ai_review_evidence/TEST-BOT-2026-12-17/simulator-kosu-0-40-80.log
+ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/05-mevsim.png
+ai_review_evidence/TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/02-iksir.png
+ai_review_evidence/TEST-BOT-2026-12-17/inis-penceresi.json
+ai_review_evidence/TEST-BOT-2026-12-17/sim_inis_penceresi-cikti-ONCE.txt
+ai_review_evidence/TEST-BOT-2026-12-17/simulator-kosu-tavan220-0-20.log
+ai_review_evidence/TEST-BOT-2026-12-17/tirmanis-tavani-karsilastirma.txt
+ai_review_evidence/TEST-BOT-2026-12-17/sim_inis_penceresi-cikti.txt
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/hazirla.sh
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.mp4
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/mafya-para-tabancasi.mp4
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/mafya-zipla-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/index.html
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/cadi-zipla-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-plak2-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-topuk-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/DINLE/disko-zipla-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-cali-don.mp4
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a2-5.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-cigl-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-uzun-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-can-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a4-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a4-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-can-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-uzun-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a2-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a2-6.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-uzun-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-can-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a4-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a2-7.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a2-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-uzun-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-can-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a4-5.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a4-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a2-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a4-6.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a4-7.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a2-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a1-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a3-6.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-durbun-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a3-7.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/sesDeneme-yuvalar.ts.txt
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a1-5.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a5-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a5-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a1-7.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a3-5.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a3-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-zincir-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a1-6.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-gemi-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-kisa-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a5-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a5-6.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a1-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-orta-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-kisik-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-altin-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-altin-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-kisik-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-cigl-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a4-8.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-altin-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-kisik-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-rom-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a3-8.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-rom-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a1-8.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-kanca-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-rom-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-kisa-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a5-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-kanca-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-paratab-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a5-8.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-rom-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-asiri-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-kanca-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-kanca-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-kisa-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-zipla-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a1-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-gemi-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-zincir-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a3-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-zipla-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-agiz-zipla-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-durbun-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-asiri-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a3-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-zincir-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-gemi-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-kaching-4-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a1-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-kisa-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-2-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a5-7.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-durbun-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a5-5.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-durbun-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a3-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-zincir-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-gemi-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-cigl-asiri-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-3-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-orta-1.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-cigl-asiri-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/tam-a2-8.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-1-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-orta-2.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-3-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-plak2-4-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-agiz-zipla-2-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-kisik-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-altin-4.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-patron-zipla-3-l.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-topuk-2-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/korsan-papagan-orta-3.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/cadi-agiz-zipla-1-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/mafya-parasay-1-s.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/adaylar/disko-zipla-4-m.mp3
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/mafya-para-tabancasi.jpg
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/ISTEMLER.md
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-cali-sarj-yakin.jpg
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/sim-yuva-cadi.png
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.jpg
+ai_review_evidence/KARAKTER-SES-2026-12-12/paket/sim-disko-oyun.png
+
+exec
+/bin/zsh -lc 'git log -24 --oneline' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+358e3ed Tanıtım deneme videosu: bot ses kaydı ve kurgu
+f182ccd Build 40 Arkadaşlar grubunda
+73a140d Tam isabet kararı: değişmedi
+a83cf50 Tam isabet şeridi ölçümü
+d6dfc50 TestFlight build 40 kayıtları
+e74b849 Üsküdar kartpostalı martısız yenilendi
+11874ee Oyun metinleri sadeleşti: lakap, hava, kartpostal, menü, ipucu, paylaşım
+b2a8991 Karaktere göre oyun sonu lakapları
+2267888 Yeni rekor sesi (marimba merdiveni) ve papağan tizliği azaltıldı
+3084cb4 TestFlight build 39: paket 150 MB, Arkadaşlar grubunda
+1013cfb Paket küçültme, yazı çakışması ve eski sim betikleri
+bbdce19 TestFlight build 38: kaybolma düzeltmesi, Arkadaşlar grubunda
+1ddbf6c Dansçı ve Mafya uçuşta kaybolma düzeltildi: tüm görseller kırpmasız
+541bb40 TestFlight build 37: kolay başlangıç açık, Arkadaşlar grubunda
+b5a1605 Kolay başlangıç denemesi (A+B): ilk 3 durak geniş ve yakın kule, bayrakla
+79ec6c4 Zorluk eğrisi simülasyonu: ilk durakları kolaylaştırma senaryoları
+604cbe8 TestFlight build 36 Arkadaşlar grubuna eklendi
+ffd2536 TestFlight build 36 kaydı
+14262a6 Dar pencereli kuleler seyrekleşti: yukarı tırmanış tavanı 220 px
+e886b5a Kule kule iniş penceresi ölçümü ve beklenen skor eğrisi
+ba63b40 Test botu: bayrakla açılan, oyunu kendi oynayan bot (sapma ayarlı)
+cc1843e Gemini önce/sonra kör dinleme sonucu (ölçümle çelişiyor)
+32ce47c Disko ve mafya aşırı basış sesleri: kesik son sönümlendi, kırpılma giderildi
+3a8b978 Oyun sesleri Gemini'ye dinletildi, ffmpeg ile çapraz kontrol (rapor)
+
+exec
+/bin/zsh -lc "rg -n '\"scripts\"|check|test|typecheck' package.json; ls -ld node_modules node_modules/.bin/tsc; cat ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/cikti.txt" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+5:  "scripts": {
+drwxr-xr-x@ 531 bekirurazonturk  staff  16992 Nov 16 15:12 node_modules
+lrwxr-xr-x@   1 bekirurazonturk  staff     21 Nov  8 10:24 node_modules/.bin/tsc -> ../typescript/bin/tsc
+tohum=20 kule=60 ekran=402 perfectTolerance=22 ölçülen iniş=1200
+Kule genişliği: en dar 38 en geniş 144
+
+Tam isabet payı = tam isabet basış penceresi / iniş basış penceresi (rastgele isabetli basışta tam isabet olasılığı)
+grup              n  sabit22 (şimdiki)            sabit18            sabit15             gen%20             gen%25             gen%30
+dar (<50)       116                44%                36%                30%                18%                22%                26%
+orta (50-75)    234                36%                30%                25%                22%                27%                32%
+geniş (>=75)    850                27%                22%                19%                26%                32%                39%
+hepsi          1200                30%                24%                20%                25%                31%                37%
+
+Tam isabet basış penceresi (ms, medyan) — oyuncunun tutturması gereken süre aralığı
+dar (<50)      iniş penceresi  55 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 10 · gen%25 12 · gen%30 15
+orta (50-75)   iniş penceresi  67 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 14 · gen%25 18 · gen%30 22
+geniş (>=75)   iniş penceresi  89 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 23 · gen%25 29 · gen%30 34
+
+exec
+/bin/zsh -lc "rg -n 'pijam|eşofman|79,99|App Store|Tek dokunuş|dört|Dört|polis|çay' ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md; git status --short --untracked-files=all -- ai_review_evidence/EDITOR-PUAN-2026-12-18" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md:1:# Byzantion — App Store sayfa metni taslağı (2026-12-12)
+ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md:3:Kaynak: RAPOR.md, "Lansman öncesi" 1 ve 9. maddeler. Karakter sınırları python ile ölçüldü. Bu metinler henüz App Store Connect'e girilmedi. Uygulama adının değişmesi kullanıcının kararı.
+ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md:11:| Anahtar kelimeler | oyun,tek,dokunuş,atlama,kule,rekor,komik,absürt,eşofman,terlik,iksir,yıldırım,boğaz,mahalle,arcade | 98 / 100 |
+ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md:12:| Tanıtım metni | Eşofmanlı Amca İstanbul çatılarında! Tek dokunuşla zıpla, iksirle kuleleri daralt ya da genişlet, bulut gelince bekleme: yıldırım düşebilir. Rekorunu kır. | 155 / 170 |
+ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md:26:1. Zıplama anı, Boğaz silüeti, büyük yazı: "Tek dokunuş. İstanbul çatıları."
+ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md:29:4. Karakterler yan yana (fiyat yazmadan): "Dört absürt karakter."
+ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md:34:- Gizlilik politikası ve destek adresi yok; App Store Connect bunları ister (bekleyen kullanıcı kararı).
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:4:App Store sayfa metni ve inceleme notu ayrı dosyada: ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md.
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:12:## 1. Apple öne çıkarma başvurusu (App Store Connect → Featuring Nominations)
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:23:  The game is made by a solo developer in Türkiye and is built around Istanbul: its rooftops, domes and neighbourhood life, drawn in a hand-made postcard style. All in-game text is written in everyday Turkish street speech. It is a small, polished, offline game with no ads, no account and no data collection.
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:30:App Store Connect → Pricing and Availability → Pre-Orders. Yayından 2–180 gün önce açılabilir, oyun çıkış günü kendiliğinden iner. Videolardaki link buraya gider. Açılınca link: [APP STORE LİNKİ].
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:41:**Konu:** Tek kişilik Türk yapımı Byzantion: eşofmanlı amca İstanbul çatılarında
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:44:Bağımsız geliştirici [ADIN], iPhone için hazırladığı Byzantion'u [ÇIKIŞ TARİHİ] tarihinde App Store'da yayınlıyor. Oyunda eşofmanlı ve terlikli bir amca, İstanbul çatıları arasında zıplıyor. Oyuncu ekrana basılı tutarak güç topluyor, bırakınca amca zıplıyor. Her oyunda kuleler yeniden diziliyor.
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:52:Byzantion ücretsiz. App Store: [APP STORE LİNKİ]
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:61:**Ne veriyoruz:** Bir karakter kodu yerine, karakterleri açık TestFlight sürümü ya da çıkıştan sonra hediye ettiğimiz karakter. (App Store'da karakter hediye etme özelliği yok; promosyon kodu uygulama içi ürünler için kullanılabilir mi, App Store Connect'te kontrol edilmeli.)
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:84:| 9 | Mafya düşüş, paralar cama yapışır, polis gelir | Tutuklusun! |
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:96:| 21 | Dört karakter yan yana | Hangisi senin? |
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:107:**Video açıklaması şablonu:** Byzantion — İstanbul çatılarında zıplayan amca. iPhone için App Store'da. #byzantion #mobiloyun #iphoneoyun #istanbul #indieoyun
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:108:Not: "App Store" çevrilmez; "Byzantion, iPhone için" yazılır. Apple rozeti kullanılırsa resmî rozet kullanılır.
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:110:## 7. App Store Connect'te kullanıcının yapacakları (hesap işlemi, onay ister)
+ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md:116:5. Fiyat ayarı: karakterler 79,99 TL; 3 Aralık 2026 otomatik kur değişikliği fiyatı kaydırmış mı bak.
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/ALTYAZI-BRIF.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/BRIF.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/kivilcim-soru.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/kivilcim.log
+
+codex
+Altyazı dosyasını yazdım. İlk tercihim “Başını da koy bari.” Şimdi ilk turdaki önerileri güncel kodla, mağaza kareleriyle ve test kayıtlarıyla karşılaştırıyorum.
+exec
+/bin/zsh -lc 'rg --files ai_review_evidence/ONIZLE-KIVAM-2026-12-17 ai_review_evidence/KART-USKUDAR-2026-12-18 ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18 ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti; command -v magick; command -v montage' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ exited 1 in 0ms:
+ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/mafya-polis-soru.mp4
+ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/mafya-polis-igne.mp4
+ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/mafya-polis-yazisiz.mp4
+ai_review_evidence/ONIZLE-KIVAM-2026-12-17/onizle-korsan.png
+ai_review_evidence/ONIZLE-KIVAM-2026-12-17/onizle-cadi.png
+ai_review_evidence/ONIZLE-KIVAM-2026-12-17/kivam-inis-3kule-plus8.png
+ai_review_evidence/ONIZLE-KIVAM-2026-12-17/onizle-mafya.png
+ai_review_evidence/ONIZLE-KIVAM-2026-12-17/kivam-dusus-skor0.png
+ai_review_evidence/ONIZLE-KIVAM-2026-12-17/onizle-disko.png
+ai_review_evidence/KART-USKUDAR-2026-12-18/kart-02-eski.jpg
+ai_review_evidence/KART-USKUDAR-2026-12-18/brief.md
+ai_review_evidence/KART-USKUDAR-2026-12-18/kart-02-yeni.png
+ai_review_evidence/KART-USKUDAR-2026-12-18/codex.log
+ai_review_evidence/KART-USKUDAR-2026-12-18/karsilastir.jpg
+ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/dinle-rekor-papagan.m4a
+ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/RAPOR.md
+ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/sim-korsan-oyun-sonu.png
+
+exec
+/bin/zsh -lc "nl -ba src/game/KarakterKart.tsx | sed -n '1,190p'; rg -n 'restorePurchases|tryPurchase|onRestore|onBuy|fiyatlar gelmedi|setKilit' app/index.tsx src/game/KarakterKart.tsx" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ exited 1 in 0ms:
+     1	// SATILIK KARAKTER kartı (2026-12-11): menüden açılır. Amca her zaman seçilebilir; Mafya Babası kalıcı satın almayla açılır.
+     2	// Ödeme Apple'ın kendi sayfasında (CayKart ile aynı yol). Yalnız görünüş; oyunu kolaylaştırmaz.
+     3	import { useEffect, useState } from "react";
+     4	import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
+     5	import { NoClipImage as Image } from "./NoClipImage";
+     6	import * as GameCenter from "../../modules/byzantion-gamecenter/src";
+     7	import { KARAKTERLER, MAFYA_TEST_ACIK, type Karakter } from "./karakter";
+     8	import { KarakterOnizle } from "./KarakterOnizle";
+     9	
+    10	export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }: {
+    11	  styles: any; secili: Karakter; sahip: string[]; onSec: (k: Karakter) => void; onSahip: (ids: string[]) => void; onClose: () => void;
+    12	}) {
+    13	  const [fiyat, setFiyat] = useState<Record<string, string>>({});
+    14	  const [busy, setBusy] = useState<string | null>(null);
+    15	  const [not, setNot] = useState("");
+    16	  const urunler = KARAKTERLER.flatMap((k) => (k.urun ? [k.urun] : []));
+    17	
+    18	  const [fiyatYok, setFiyatYok] = useState(false);
+    19	  const [deneme, setDeneme] = useState(0);
+    20	  const [onizle, setOnizle] = useState<Karakter | null>(null);
+    21	  useEffect(() => {
+    22	    let live = true;
+    23	    // Satın alma kapalıysa (Ekran Süresi) fiyat getirme; CayKart ile aynı kural (IAP-88).
+    24	    if (!GameCenter.storeCanPay()) {
+    25	      setNot("Bu cihazda satın alma kapalı (Ekran Süresi). Ayarlardan açılabilir.");
+    26	      return;
+    27	    }
+    28	    setFiyatYok(false);
+    29	    GameCenter.storeProducts(urunler).then((ps) => {
+    30	      if (!live) return;
+    31	      const m: Record<string, string> = {};
+    32	      ps.forEach((p) => { m[p.id] = p.price; });
+    33	      setFiyat(m);
+    34	      // Fiyat gelmezse düğmede "…" kalıp susmasın (editör puanlaması 2026-12-16).
+    35	      setFiyatYok(ps.length === 0 && urunler.some((u) => !sahip.includes(u)));
+    36	    });
+    37	    return () => { live = false; };
+    38	    // eslint-disable-next-line react-hooks/exhaustive-deps
+    39	  }, [deneme]);
+    40	
+    41	  const acik = (urun?: string) => !urun || MAFYA_TEST_ACIK || sahip.includes(urun);
+    42	
+    43	  const al = async (k: Karakter, urun: string) => {
+    44	    if (busy) return;
+    45	    setBusy(urun); setNot("");
+    46	    const r = await GameCenter.storePurchase(urun);
+    47	    setBusy(null);
+    48	    if (r.status === "purchased") { onSahip(Array.from(new Set([...sahip, urun]))); onSec(k); }
+    49	    else if (r.status === "pending") setNot("Onay bekleniyor. Onaylanınca karakter açılır.");
+    50	    else if (r.status === "error") setNot("Şu an olmadı. Biraz sonra yine dene.");
+    51	  };
+    52	
+    53	  const geriYukle = async () => {
+    54	    if (busy) return;
+    55	    setBusy("restore"); setNot("");
+    56	    const r = await GameCenter.storeRestore();
+    57	    setBusy(null);
+    58	    if (r === null) { setNot("Şu an olmadı. Bağlantıyı kontrol edip yine dene."); return; }
+    59	    const ids = r.filter((i) => urunler.includes(i));
+    60	    // Yalnız ekler; iade onStoreUpdate (revoked) ile düşer.
+    61	    onSahip(Array.from(new Set([...sahip, ...ids])));
+    62	    setNot(ids.length ? "Karakterlerin geri geldi." : "Bu hesapta satın alınmış karakter bulunamadı.");
+    63	  };
+    64	
+    65	  return (
+    66	    <View style={styles.albumOverlay} testID="karakter-kart">
+    67	      <View style={styles.albumCard}>
+    68	        <Text style={styles.albumTitle}>Karakter</Text>
+    69	        <Text style={[styles.albumSub, { textAlign: "center" }]}>Yalnız görünüş değişir; zıplama ve puan aynı.</Text>
+    70	        {/* DISKO-KOD (2026-12-12): beş karakter kartın %82 sınırını aşabilir; liste kayar, başlık ve Kapat sabit kalır. */}
+    71	        <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
+    72	        {KARAKTERLER.map((k) => {
+    73	          const a = acik(k.urun);
+    74	          const sec = secili === k.id;
+    75	          return (
+    76	            <View key={k.id}>
+    77	            <View style={{ flexDirection: "row", alignItems: "center", paddingVertical: 8, gap: 10 }}>
+    78	              <Image source={k.gorsel} style={{ width: 44, height: 88 }} resizeMode="contain" fadeDuration={0} />
+    79	              <View style={{ flex: 1, minWidth: 0 }}>
+    80	                <Text style={[styles.albumName, { textAlign: "left", fontSize: 16, marginTop: 0 }]}>{k.ad}</Text>
+    81	                <Text style={[styles.albumSub, { textAlign: "left", marginBottom: 0 }]}>{k.aciklama}</Text>
+    82	                {k.id !== "amca" && (
+    83	                  <Pressable testID={`karakter-onizle-ac-${k.id}`} hitSlop={8} onPress={() => setOnizle(onizle === k.id ? null : k.id)} style={{ alignSelf: "flex-start", marginTop: 4 }}>
+    84	                    <Text style={styles.goLink}>{onizle === k.id ? "Gizle" : "▶ Önizle"}</Text>
+    85	                  </Pressable>
+    86	                )}
+    87	              </View>
+    88	              {sec ? (
+    89	                <Text style={[styles.albumName, { color: "#2f7d4f" }]}>Seçili ✓</Text>
+    90	              ) : a ? (
+    91	                <Pressable testID={`karakter-sec-${k.id}`} onPress={() => onSec(k.id)}
+    92	                  style={({ pressed }) => [styles.modeBtn, { width: undefined, marginTop: 0, paddingVertical: 8, paddingHorizontal: 14, minWidth: 92 }, pressed && styles.playBtnPressed]}>
+    93	                  <Text style={[styles.modeBtnText, { color: "#c0472b" }]}>Seç</Text>
+    94	                </Pressable>
+    95	              ) : (
+    96	                <Pressable testID={`karakter-al-${k.id}`} disabled={!fiyat[k.urun!] || !!busy} onPress={() => al(k.id, k.urun!)}
+    97	                  style={({ pressed }) => [styles.modeBtn, { width: undefined, marginTop: 0, paddingVertical: 8, paddingHorizontal: 14, minWidth: 92, opacity: fiyat[k.urun!] ? 1 : 0.5 }, pressed && styles.playBtnPressed]}>
+    98	                  {busy === k.urun ? <ActivityIndicator color="#c0472b" /> : <Text style={[styles.modeBtnText, { color: "#c0472b" }]}>{fiyat[k.urun!] ?? "…"}</Text>}
+    99	                </Pressable>
+   100	              )}
+   101	            </View>
+   102	            {onizle === k.id && k.id !== "amca" && <KarakterOnizle id={k.id} />}
+   103	            </View>
+   104	          );
+   105	        })}
+   106	        </ScrollView>
+   107	        {!!not && <Text style={[styles.albumSub, { textAlign: "center", marginTop: 6 }]}>{not}</Text>}
+   108	        {fiyatYok && (
+   109	          <Pressable onPress={() => setDeneme((n) => n + 1)} hitSlop={8} testID="karakter-fiyat-tekrar" style={{ alignSelf: "center", marginTop: 6 }}>
+   110	            <Text style={[styles.albumSub, { textAlign: "center", marginBottom: 0 }]}>Fiyatlar gelmedi. <Text style={styles.goLink}>Tekrar dene</Text></Text>
+   111	          </Pressable>
+   112	        )}
+   113	        <Pressable onPress={geriYukle} hitSlop={8} testID="karakter-geri-yukle" style={{ alignSelf: "center", marginTop: 8 }}>
+   114	          {busy === "restore" ? <ActivityIndicator color="#6e4632" /> : <Text style={styles.goLink}>Satın alımları geri yükle</Text>}
+   115	        </Pressable>
+   116	        <Pressable style={({ pressed }) => [styles.trPlayBtn, { marginTop: 12 }, pressed && styles.playBtnPressed]} onPress={onClose}>
+   117	          <Text style={styles.playBtnText}>Kapat</Text>
+   118	        </Pressable>
+   119	      </View>
+   120	    </View>
+   121	  );
+   122	}
+
+exec
+/bin/zsh -lc "nl -ba AI_REVIEW.md | sed -n '4884,4915p;4993,5026p'; cat tsconfig.json; rg -n 'writeFile|mkdir|exec|spawn|process.argv|readFile' ai_review_evidence/{IKSIR-KIVILCIM-2026-12-11/test_iksir_etki.cjs,TEST-BOT-2026-12-17/test_testBot.cjs,TAM-ISABET-OLCUM-2026-12-18/sim_tam_isabet.cjs,METIN-SADE-2026-12-18/test_metin.cjs}" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+  4884	## DANSCI-MAFYA-KAYBOLMA-2026-12-17 — Dansçı ve Mafya uçuşta kaybolma: kök neden ve düzeltme
+  4885	
+  4886	### TASK
+  4887	Kullanıcı: "Dansçı ve Mafya kaybolma hatasını düzelt" (ilk inceleme DANSCI-KAYBOLMA 2026-12-16, tekrar üretilememişti).
+  4888	
+  4889	### CHANGED
+  4890	- `src/game/NoClipImage.tsx`: neden notu + `AnimatedNoClipImage` (Animated.Image yerine).
+  4891	- `src/game/{KarakterKart,AmbientEvents,KarakterOnizle,DiskoPeruk,RigAmca,CadiCali}.tsx`: react-native `Image` yerine `NoClipImage`.
+  4892	- `src/game/ChargePoses.tsx` (düşüş katmanı, 4 yer) ve `app/index.tsx` (iksir, 2 yer): `Animated.Image` yerine `AnimatedNoClipImage`.
+  4893	- `src/game/testBot.ts` + `app/index.tsx`: bota hata avı seçenekleri: `EXPO_PUBLIC_TEST_BOT_KARAKTER` (her oyunda karakter değiştir), `EXPO_PUBLIC_TEST_BOT_ASIRI` (her N. zıplamada aşırı basış), `EXPO_PUBLIC_TEST_BOT_SINIR`. Yalnız bot paketinde.
+  4894	- Fizik, kule, puan değişmedi.
+  4895	
+  4896	### KÖK NEDEN (kaynak okuması; RN 0.88.1 `RCTViewComponentView.mm` "clipping" bloğu)
+  4897	- Kırpmalı (varsayılan `overflow: hidden`) bir Image'de Fabric, iç UIImageView'ın katmanına o anki boyutla bir maske takar.
+  4898	- Kırpma kapalıyken yalnız kap maskesini sıfırlar; iç UIImageView maskesine dokunmaz. `prepareForRecycle` de temizlemez.
+  4899	- Fabric görünümleri geri dönüştürür. Kırpmalı bir Image'den gelen görünüm, karakter katmanında `NoClipImage` (overflow visible, REVIZYON-075) olarak yeniden kullanılınca eski boyuttaki bayat maskeyi taşır.
+  4900	- Sonuç: gövde görseli çizilmez ya da sol üstten dar bir şerit kalır (12-16'daki afro şeridi). Hale kopyaları ayrı görünümler, onlar kalabilir.
+  4901	- Oyunda kırpmalı kalan görseller: 6 dosyada RN Image ve 6 `Animated.Image` (4'ü düşüş katmanı). Karakter değişimi ve düşüş görselleri sık takılıp söküldüğü için uzun oturumda birikiyordu.
+  4902	- RN hazır ikili (`RCT_USE_PREBUILT_RNCORE`), kaynağa yama işe yaramaz. Düzeltme oyun tarafında: tüm RN görselleri kırpmasız, havuza maskeli görünüm girmez.
+  4903	
+  4904	### EVIDENCE
+  4905	- Gözlem (simülatör, Release, bot, 40 oyun, karakter sırası mafya/disko/amca/disko/cadi/mafya/korsan, her 3. zıplama aşırı basış): Dansçı/Mafya zıplamalarında 0,35–1,75 sn arası 5 ekran görüntüsü (`yakala.py`).
+  4906	- Düzeltmeden önce: uçuşta gövdesiz krem hale silueti (`once-govdesiz-hale-yakin.jpg`, `once-isaretli-kareler.jpg`); bazı karelerde karakter hiç yok.
+  4907	- Ölçüm (`tara_siluet.py`, orta bant krem piksel > 4000, parlak kareler hariç; `siluet-sayimi.txt`): önce 29/93 zıplama siluetli. Sonra 4/105 işaretli; 6 kareye gözle bakıldı, hepsi yanlış alarm (şimşek parıltısı, "+6", etiket, cam; `sonra-kalan-6-kare.jpg`). Gerçek siluet 0/105.
+  4908	- `test_noclip.cjs`: eski kodda KALDI (Animated.Image, RN Image), yeni kodda GEÇTİ (85 dosya).
+  4909	- `npx tsc --noEmit`: yalnız eski 4 theme.ts hatası.
+  4910	
+  4911	### OPEN_ISSUES
+  4912	- Telefonda denenmedi. Kök neden RN kaynak okuması ve simülatör deneyine dayanıyor.
+  4913	- Video kaydı denemesinde simülatörde süren başka bir kayıt vardı; `pkill -INT -f recordVideo` komutu yalnız bu oturumun sürecini hedeflemedi. Başka bir oturumun kaydı kesilmiş olabilir.
+  4914	- Yeni eklenen her görselin NoClipImage'den geçmesi gerekir; `test_noclip.cjs` bunu denetler.
+  4915	
+  4993	## KART-USKUDAR — 2026-12-18
+  4994	TASK: METIN-SADE sonrası Üsküdar notu ("Simit aldım, bayattı.") resimle uyuşmuyordu; resimde yasaklı martı vardı. Kullanıcı "Resim yenilensin" → Kıvılcım 1 görsel (gpt-6.2-sol, eski kartı düzenleme) → "Evet, girsin".
+  4995	- Dosya: ai_review_evidence/KART-USKUDAR-2026-12-18/kart-02-yeni.png (1536×1024) → assets/postcards/v2/kart-02.jpg (eski: kart-02-eski.jpg).
+  4996	- Ölçü/pivot: 1536×1024 ortadan yatay kırpma (1463 px, sol 36) → 1200×840 Lanczos, JPEG q85, 213 KB (eski 227 KB). Köşe pikselleri kontrol edildi, şerit yok. Pivot yok (tam kart).
+  4997	- Katman: kartpostal albümü ve durak varış kartı; kod değişmedi (postcards.ts aynı dosyayı gösteriyor).
+  4998	- Risk: karşı kıyı ve bulutlar eskiden biraz farklı; resimde kuş yok. Simde/telefonda albümde görülmedi.
+  4999	EVIDENCE: karsilastir.jpg (üst eski, alt yeni), brief.md, codex.log.
+  5000	
+  5001	## TESTFLIGHT-40 — 2026-12-18
+  5002	TASK: Kullanıcı "Push et, TestFlight 40". İçerik: SES-REKOR-PAPAGAN, KARAKTER-LAKAP, METIN-SADE, KART-USKUDAR.
+  5003	CHANGED: ios/ build 40 (CURRENT_PROJECT_VERSION ×2, CFBundleVersion; ios/ izlenmiyor). Push: GitHub Desktop, uzak main = e74b849 (ls-remote doğrulandı).
+  5004	EVIDENCE: Arşiv ~/Library/Developer/Xcode/Archives/byzantion-40.xcarchive (EXPO_PUBLIC_KOLAY_BASLANGIC=1, TEST_BOT yok). "Uploaded frontend / EXPORT SUCCEEDED"; uyarı: hermesvm dSYM yüklenmedi (önceki sürümlerde de). Paket içi: CFBundleVersion 40, rekor.wav var, "Rekortmen", "Çatıdan çatıya", "Simit aldım, bayattı." var, "Sevgili amca" yok, EXPO_PUBLIC_TEST_BOT yok.
+  5005	TestFlight verisi (18 Ara, build 39): 8 anonim testçi (genel bağlantı), oturum 2–245; çökme 0, yorum 0, ekran görüntüsü yorumu 0. Geliştiricinin telefonunda build 33 kurulu (o build'de 1 çökme kaydı).
+  5006	Apple işlemesi ~45 dk; build 40 Arkadaşlar grubunda "Testing" (18 Ara). Neyi test etmeli notu: "Yeni: rekor sesi, papağan sesi, karaktere göre lakaplar, sadeleşen yazılar, yeni Üsküdar kartı. Sevmediğin ya da zor gelen yerde ekran görüntüsü al, TestFlight'tan bir cümle yaz." (kullanıcı "Notu da ekle").
+  5007	Simülatör: "Byz 18 Pro Max" (6A7C9685-8471-47E5-A6A2-7578D27957F9, 1320×2868) oluşturuldu; "Byz 17 Pro Max" kullanıcı isteğiyle silindi (4,7 GB).
+  5008	
+  5009	## TAM-ISABET-OLCUM — 2026-12-18
+  5010	TASK: Kullanıcı "tam isabet şeridini ölç". Oyun kodu değişmedi (ölçüm).
+  5011	EVIDENCE: ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/sim_tam_isabet.cjs → cikti.txt. Simülasyon sonucu: gerçek config/jump/landing/procedural-course, KOLAY_BASLANGIC=1, ekran 402, 20 tohum × 60 kule = 1200 iniş; 1 ms basış adımı; tam isabet = |ayak x − kule ortası| ≤ tol (app/index.tsx:4838-4840 ile aynı).
+  5012	- Şimdiki ±22: isabetli basışların %30'u tam isabet; dar (<50) %44, orta %36, geniş %27. Tam isabet basış penceresi her genişlikte ~24 ms (medyan).
+  5013	- Editör raporundaki "dar kulede neredeyse her iniş tam isabet" iddiası ölçümle doğrulanmadı (%44).
+  5014	- Adaylar: ±18 → %24 (dar 36, geniş 22), ±15 → %20; genişliğe oranlı %20/%25/%30 → %25/%31/%37 ama dar kulede pencere 10–15 ms'ye iner (en zor kulede en dar hedef).
+  5015	- Not: scorePerfectBonus 0 (REFERENCE_TRIAL), tam isabet skora dokunmuyor; ses merdiveni, yazı, titreşim ve "Nişancı" lakabını etkiler.
+  5016	- Varsayım: oyuncunun basışı iniş penceresi içinde düzgün dağılır (gerçek dağılım ölçülmedi). Cihazda test edilmedi.
+  5017	OPEN_ISSUES: Kullanıcı kararı bekleniyor (değiştirme / ±18 / oranlı). config.ts korumalı çekirdek.
+  5018	
+  5019	## VIDEO-DENEME — 2026-12-18
+  5020	TASK: Kullanıcı "video serisine başlayalım", telefon kaydı yerine daha profesyonel olsun; "Evet, başla" (deneme videosu, Mafya düşer polis gelir, üç altyazı tarzı).
+  5021	CHANGED: src/game/sfx.ts — yalnız TEST_BOT_ON iken her çalınan ses `[BOT] ses <ad>#<i>`, çalarken durdurulan ses `[BOT] dur <ad>` olarak loglanır. Oyuncuya giden pakette (TEST_BOT yok) davranış değişmez.
+  5022	EVIDENCE: ai_review_evidence/VIDEO-DENEME-2026-12-18/
+  5023	- kaydet.py: "Byz 18 Pro Max" (1320×2868) simülatöründe bot (Mafya, sapma 0, 9 zıplama sonra bilerek ıskalama, 3 oyun) oynarken simctl recordVideo + log stream. Durum çubuğu 9:41/şarj dolu olarak sabitlendi. Ham video 192 MB, diskte (commit edilmedi): ham/video.mp4.
+  5024	- olaylar.tsv: olayların kayıt başlangıcına göre saniyesi. Ölçüm: "Tam isabet" yazısı tam_7 log satırından 0,12 sn sonra kareye giriyor; sesler 0,10 sn geciktirilerek yerleştirildi.
+  5025	- kurgu.py: 1080×1920, 30 kare/sn, 16,05 sn: 3,25 sn normal, yıldırım yarı hız (2,9 sn), düşüş + paralar + polis (6,7 sn), polis karesinde donma ve %12 yakınlaşma (1,2 sn), kapanış kartı (uygulama simgesi, "Byzantion", "iPhone'da yakında", 2 sn). Ses: sfx.ts'teki dosyalar ve VOLUME düzeyleri olay saatlerine konup karıştırıldı, -16 LUFS ölçüldü.
+  5026	- cikti/mafya-polis-{igne,soru,yazisiz}.mp4 (8 MB, diskte, commit edilmedi). Altyazılar: "Bu skoru kimseye gösterme." (oyunun kendi oyun sonu satırı), "Sen kaçıncı kulede düşerdin?", yazısız.
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "babel.config.js",
+    "metro.config.js",
+    "jest.config.js",
+    "android",
+    "ios",
+    "backups"
+  ]
+}
+ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/sim_tam_isabet.cjs:10:  vm.runInNewContext(ts.transpileModule(fs.readFileSync(root + p, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports, require: (id) => imp[id], Math, process: proc });
+ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/sim_tam_isabet.cjs:19:const TOHUM = +process.argv[2] || 20, KULE = +process.argv[3] || 60, W = 402;
+ai_review_evidence/TEST-BOT-2026-12-17/test_testBot.cjs:3:const src = fs.readFileSync(__dirname + "/../../src/game/testBot.ts", "utf8");
+ai_review_evidence/METIN-SADE-2026-12-18/test_metin.cjs:4:const load = (f, req) => { const out = ts.transpileModule(fs.readFileSync(path.join(root, f), "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.React } }).outputText; const m = { exports: {} }; vm.runInNewContext(out, { module: m, exports: m.exports, require: (r) => req[r] ?? {}, console }); return m.exports; };
+ai_review_evidence/METIN-SADE-2026-12-18/test_metin.cjs:28:  const t = fs.readFileSync(path.join(root, f), "utf8").split("\n").filter((l) => !l.trim().startsWith("//")).join("\n"); for (const y of ["martı", "vapurlar", "yakamoz", "ömrüme", "eşofman dayanmıyor", "aydınlansın"]) assert(!t.includes(y), `${f}: ${y}`); }
+ai_review_evidence/IKSIR-KIVILCIM-2026-12-11/test_iksir_etki.cjs:2:const src=fs.readFileSync('src/game/kurukafa.ts','utf8');
+
+exec
+/bin/zsh -lc "rg -n 'Sil bu oyunu|Sana göre değil|Bu atlayış olmadı|Tutuklusun|çay ısmarla|çay|gaz|BÜYÜ HATASI' src/game/copy.ts src/game/karakter.ts src/game/amcaSesi.ts src/game/KarakterOnizle.tsx; rg -n 'MAX_RISE|KOLAY_BASLANGIC|PERFECT_TOLERANCE|TEST_BOT|trimmed|FIT|tam-[18]|rekor.wav|papagan' src/game/config.ts src/game/procedural-course.ts src/game/sfx.ts app/index.tsx | rg 'src/game|TEST_BOT|trimmed' | head -90" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+src/game/KarakterOnizle.tsx:82:          <Text style={{ color: "#fff", fontFamily: "Menlo", fontSize: 18, fontWeight: "700", marginBottom: 8 }}>BÜYÜ HATASI</Text>
+src/game/copy.ts:18:  "Sil bu oyunu. Sana göre değil.",
+src/game/karakter.ts:3:// Ürün kimliği App Store Connect'te AYNEN oluşturulmalı (çay ürünleriyle aynı yol, ai_review_evidence/CAY-2026-11-25/APP-STORE-CONNECT.md).
+src/game/karakter.ts:31:export const MAFYA_REPLIK = "Tutuklusun!";
+src/game/amcaSesi.ts:68:const IC_NEAR_RECORD = ["Rekor bir kiremit ötede.", "Sakin ol bıyık, sakin.", "Bir tane daha, sonra çay."];
+src/game/amcaSesi.ts:132:  if (c.exploded) special.push(`Komşu "gaz kaçağı var" diye aradı. Sendin değil mi?`, `Koku senden önce eve geldi!`);
+src/game/amcaSesi.ts:154:  gaz: ["Tüpçü", "Kaçak gaz"],
+src/game/amcaSesi.ts:174:  if (score === 0) k = s.exploded ? "gaz" : "kapida";
+src/game/amcaSesi.ts:175:  else if (s.exploded) k = "gaz";
+src/game/config.ts:299:  // 2026-12-17 kullanıcı "A+B (orta)": ilk 3 durak kolay (DENEME, yalnız EXPO_PUBLIC_KOLAY_BASLANGIC=1 paketinde).
+src/game/config.ts:302:  kolayBaslangic: ((typeof process !== "undefined" && process.env.EXPO_PUBLIC_KOLAY_BASLANGIC === "1")
+src/game/sfx.ts:9:import { TEST_BOT_ON } from "./testBot";
+src/game/sfx.ts:22:  rekor: require("@/assets/sounds/rekor.wav"),
+src/game/sfx.ts:30:  tam_1: require("@/assets/sounds/tam/tam-1.wav"),
+src/game/sfx.ts:37:  tam_8: require("@/assets/sounds/tam/tam-8.wav"),
+src/game/sfx.ts:43:  // trimmed and normalized. The first in-house synthesis was rejected by the user.
+src/game/sfx.ts:45:  papagan_s: require("@/assets/sounds/papagan/papagan-kisa.wav"),
+src/game/sfx.ts:46:  papagan_m: require("@/assets/sounds/papagan/papagan-orta.wav"),
+src/game/sfx.ts:47:  papagan_l: require("@/assets/sounds/papagan/papagan-uzun.wav"),
+src/game/sfx.ts:48:  papagan_k: require("@/assets/sounds/papagan/papagan-kisik.wav"), // aşırı basış: ses kısılır (Amca'nın pislenmesinin karşılığı)
+src/game/sfx.ts:97:  papagan_s: 1.0, papagan_m: 0.87, papagan_l: 0.84, papagan_k: 1.0,
+src/game/sfx.ts:104:const FARTS: SfxName[] = ["fart_s1", "fart_s2", "fart_m1", "fart_m2", "fart_l1", "fart_l2", "papagan_s", "papagan_m", "papagan_l", "cadi_s", "cadi_m", "cadi_l", "cadi_a", "disko_s", "disko_m", "disko_l", "mafya_s", "mafya_m", "mafya_l", "mafya_a", "disko_a"];
+src/game/sfx.ts:165:  if (TEST_BOT_ON) console.log(`[BOT] ses ${name}#${i}`); // tanıtım videosu için sesler sonradan bu kayda göre eşlenir
+src/game/sfx.ts:180:    if (TEST_BOT_ON && p.playing) console.log(`[BOT] dur ${name}`);
+src/game/sfx.ts:197:  if (gazKarakter === "korsan") return playSfx(asiri ? "papagan_k" : charge < 0.35 ? "papagan_s" : charge < 0.85 ? "papagan_m" : "papagan_l");
+app/index.tsx:118:import { TEST_BOT_ON, TEST_BOT_SAPMALAR, TEST_BOT_OYUN, TEST_BOT_BEKLE_MS, TEST_BOT_SINIR, TEST_BOT_KARAKTERLER, TEST_BOT_ASIRI, normalSapma, botOzet, type BotOyun } from "../src/game/testBot";
+app/index.tsx:1805:  // TEST BOTU (yalnız EXPO_PUBLIC_TEST_BOT=1): 0 bekliyor, 1 plan hazır (şarja başlayacak), 2 şarjda; botHold basma süresi (ms).
+app/index.tsx:3862:      if (TEST_BOT_ON && botDurum.value !== 0) return; // bot oynarken parmak karışmaz
+app/index.tsx:4208:    if (!TEST_BOT_ON) return;
+app/index.tsx:4213:    const sinir = k.zipla >= TEST_BOT_SINIR;
+app/index.tsx:4223:    const sd = TEST_BOT_SAPMALAR[Math.floor(botOyunlar.current.length / TEST_BOT_OYUN)] ?? 0;
+app/index.tsx:4225:    const asiri = TEST_BOT_ASIRI > 0 && !sinir && (k.zipla + 1) % TEST_BOT_ASIRI === 0;
+app/index.tsx:4234:    if (!TEST_BOT_ON || !assetsReady || !menuOpen || gameOver || botOyunlar.current.length >= TEST_BOT_OYUN * TEST_BOT_SAPMALAR.length) return;
+app/index.tsx:4240:    if (!TEST_BOT_ON || !gameOver) return;
+app/index.tsx:4247:    console.log(`[BOT] oyun#${n} sapma=${TEST_BOT_SAPMALAR[Math.floor((n - 1) / TEST_BOT_OYUN)]}ms skor=${o.skor} zipla=${o.zipla} ort_sapma=${o.sapmaOrt.toFixed(0)}ms${o.sinir ? " sinira-ulasti" : ""}`);
+app/index.tsx:4249:    if (n % TEST_BOT_OYUN === 0) { // bir sapma değerinin oyunları bitti: özet
+app/index.tsx:4250:      const i = n / TEST_BOT_OYUN - 1;
+app/index.tsx:4251:      console.log(botOzet(botOyunlar.current.slice(i * TEST_BOT_OYUN, n), TEST_BOT_SAPMALAR[i]));
+app/index.tsx:4253:    if (n >= TEST_BOT_OYUN * TEST_BOT_SAPMALAR.length) { console.log("[BOT] BITTI"); return; }
+app/index.tsx:4254:    if (TEST_BOT_KARAKTERLER.length) {
+app/index.tsx:4255:      const yeni = TEST_BOT_KARAKTERLER[n % TEST_BOT_KARAKTERLER.length] as Karakter;
+app/index.tsx:4574:    // TEST BOTU: inişten TEST_BOT_BEKLE_MS sonra JS'ten plan ister; plan gelince basar, botHold dolunca bırakır.
+app/index.tsx:4576:    if (TEST_BOT_ON && running.value === 1) {
+app/index.tsx:4578:      if (botDurum.value === 0 && phase.value === PHASE.IDLE && frame.timestamp - botBosta.value > TEST_BOT_BEKLE_MS) {
+
+exec
+/bin/zsh -lc "rg -n 'gameOverLine|endLine|gameOverCopy|from .*copy|mafyaReplik|MAFYA_REPLIK|lakap\\(' app/index.tsx src/game; nl -ba src/game/copy.ts | sed -n '1,82p'; nl -ba src/game/config.ts | sed -n '285,314p'; rg -n 'test_noclip\\.cjs|storeProducts|storeRestore' modules/byzantion-gamecenter/src; rg --files ai_review_evidence | rg 'test_noclip\\.cjs|sonra-kalan-6|siluet-sayimi|kart-geri-yukle-hata'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+app/index.tsx:57:import { GAME_OVER_LINE, QUIP_ON, multiJumpShout, oyunSonuSozu } from "../src/game/copy";
+app/index.tsx:2952:      setLakapText(LAKAP_ON ? lakap(runStatsRef.current, sc, stopsNow, rec, KARAKTER_ON ? karakterRef.current : "amca") : null);
+app/index.tsx:7329:            <Text style={styles.gameOverLine} testID="game-over-line">
+app/index.tsx:8753:  gameOverLine: {
+src/game/amcaSesi.ts:171:export function lakap(s: RunStats, score: number, stops: number, newRecord: boolean, karakter = "amca"): string | null {
+src/game/KarakterOnizle.tsx:7:import { MAFYA_REPLIK } from "./karakter";
+src/game/KarakterOnizle.tsx:78:        <Text style={[yazi, { position: "absolute", right: 8, top: 8, backgroundColor: "#1d2b4a", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 }]}>{MAFYA_REPLIK}</Text>
+src/game/karakter.ts:31:export const MAFYA_REPLIK = "Tutuklusun!";
+src/game/MafyaAdamlar.tsx:11:import { MAFYA_REPLIK } from "./karakter";
+src/game/MafyaAdamlar.tsx:39:          <Text style={{ fontSize: 17, fontWeight: "800", color: "#2b2320" }}>{MAFYA_REPLIK}</Text>
+     1	// Centralized game-facing copy/flavor text. Kept here (not inlined in JSX)
+     2	// so a future localization pass has one place to look, per the dialogue
+     3	// workshop's integration package (dialog-mizah/entegrasyon-teslimi-2026-09-18.md,
+     4	// Paket 2 / D6-2). No i18n system exists yet -- this is plain string exports,
+     5	// not a translation table.
+     6	
+     7	// D6-2: the approved result-screen line.
+     8	export const GAME_OVER_LINE = "Havada emindin, yerde şaşkındın.";
+     9	
+    10	// OYUNSONU-IGNE (2026-12-12, kullanıcı: "güzel olmuş ... çeşitlendirelim, sürekli aynıları dönmesin").
+    11	// Ton: sokak ağzı küçümseme; hakaret sözcüğü yok, imge/mahalle süsü yok, kısa ve düz.
+    12	// Düşüşte iğne, rekorda ya da arkadaş geçince övgü.
+    13	// 2026-12-13 kullanıcı: "Evet, aç" → normal sürümde açık; kapatmak için derlemede EXPO_PUBLIC_IGNE=0.
+    14	export const QUIP_ON = process.env.EXPO_PUBLIC_IGNE !== "0";
+    15	
+    16	export const IGNE: readonly string[] = [
+    17	  "Bu skoru kimseye gösterme.",
+    18	  "Sil bu oyunu. Sana göre değil.",
+    19	  "Boşuna uğraşma kardeşim, sende yok.",
+    20	  "Kimse senden bişey beklemiyodu zaten.",
+    21	  "Bu oyun sana fazla gelir kanka.",
+    22	  "Bırak kanka, olmuyo.",
+    23	  "Yok yok, sende o iş yok.",
+    24	  "Bunu da mı beceremedin?",
+    25	  "Hiç zorlama kardeşim.",
+    26	  "Bu muydu yani?",
+    27	  "Sen başka bişeyle uğraş bence.",
+    28	  "Ciddi ciddi denedin mi bunu?",
+    29	  "Napıyosun kardeşim ya?",
+    30	  "Hadi kanka, sil şunu.",
+    31	  "Bu skorla bi daha gelme.",
+    32	  "Kimseye söylemem, merak etme.",
+    33	  "Telefonu ters mi tutuyosun?",
+    34	  "Bunu ilk kez oynayan da yapar.",
+    35	  "Emek vermişsin, belli. Olmamış ama.",
+    36	  "Ben olsam utanırdım.",
+    37	  "Kafana takma, herkes yapamaz.",
+    38	  "Bi dene daha, belki şans döner.",
+    39	];
+    40	
+    41	export const REKOR: readonly string[] = [
+    42	  "Bak bu oldu işte.",
+    43	  "Rekor kırdın kanka. Gösterebilirsin artık.",
+    44	  "Sonunda be. Rekor.",
+    45	  "Tamam, kabul. İyiydi.",
+    46	  "Bunu herkese göster.",
+    47	  "Kimse beklemiyodu. Yaptın.",
+    48	];
+    49	
+    50	/** Arkadaşı geçince; ad eksiz kullanılır (Türkçe ek sorunu olmasın). */
+    51	export const ARKADAS: readonly ((ad: string) => string)[] = [
+    52	  (ad) => `${ad} geride kaldı kanka.`,
+    53	  (ad) => `${ad} bunu görmesin, üzülür.`,
+    54	  (ad) => `Söyle ${ad} da görsün.`,
+    55	  (ad) => `${ad} şimdi düşünsün.`,
+    56	];
+    57	
+    58	// Son kullanılanlar: havuzun yarısı dolmadan aynı cümle tekrar gelmez.
+    59	const son = new Map<string, number[]>();
+    60	function sec(havuz: string, n: number): number {
+    61	  const gecmis = son.get(havuz) ?? [];
+    62	  const bos = Array.from({ length: n }, (_, i) => i).filter((i) => !gecmis.includes(i));
+    63	  const i = bos[Math.floor(Math.random() * bos.length)];
+    64	  son.set(havuz, [...gecmis, i].slice(-Math.floor(n / 2)));
+    65	  return i;
+    66	}
+    67	
+    68	/** Oyun sonu sözü: arkadaş geçildiyse o, rekorsa övgü, yoksa iğne. */
+    69	export function oyunSonuSozu(score: number, prevBest: number, gecilenAd?: string): string {
+    70	  if (gecilenAd) return ARKADAS[sec("arkadas", ARKADAS.length)](gecilenAd);
+    71	  if (score > prevBest && prevBest > 0) return REKOR[sec("rekor", REKOR.length)];
+    72	  return IGNE[sec("igne", IGNE.length)];
+    73	}
+    74	
+    75	// FAZ1: emoji under the "+N" of a multi-tower jump. 2026-11-11 user: the word
+    76	// shouts ("Oha!") read too crude -- use emoji instead of words.
+    77	export function multiJumpShout(towers: number): string {
+    78	  if (towers >= 5) return "🧿🚀";
+    79	  if (towers === 4) return "🚀";
+    80	  if (towers === 3) return "🔥";
+    81	  return "👏";
+    82	}
+   285	  // two values now ACTUALLY drive the late-game gap/height ceiling (see
+   286	  // procedural-course.ts, gMax/swing -- previously they were wired to a
+   287	  // hardcoded 300/150 there, so this override was a no-op for real
+   288	  // gameplay difficulty; that dead-config situation is fixed as part of
+   289	  // this change, not just these two numbers). 340/220 -- see GAME_STUDIO.md
+   290	  // for the full reasoning and the min/max table.
+   291	  gapLate: EXPERIMENTAL_COURSE ? { min: PREVIOUS_CONFIG.gapLate.min, max: 260 } : PREVIOUS_CONFIG.gapLate,
+   292	  heightVarLate: EXPERIMENTAL_COURSE ? (ZORLUK_KADEMESI ? 210 : 320) : PREVIOUS_CONFIG.heightVarLate, // 2026-12-09 kullanıcı "Evet, D uygula": etkin dal (ZORLUK_KADEMESI kapalı) 180 -> 320 (yükseklik farkı durak durak artsın; kanıt ai_review_evidence/YUKSEKLIK-OLCUM-2026-12-08)
+   293	  // 2026-11-16 kullanıcı (video 13-45-25): "hala ilk başlarda çok dar kolonlar var" ->
+   294	  // dar kule 2. duraktan (Üsküdar, 30. kule) önce hiç çıkmaz; önce 6. kuleden sonra.
+   295	  noNarrowBeforeId: ILK_DURAK_KOLAY ? 29 : PREVIOUS_CONFIG.noNarrowBeforeId,
+   296	  // 2026-12-17 kullanıcı "dar kuleleri seyrekleştir": yukarı tırmanış tavanı (iniş serbest). 230+ px tırmanışlarda
+   297	  // iniş penceresi 5-20 ms'ye düşüyordu (kanıt ai_review_evidence/TEST-BOT-2026-12-17). 9999 = eski davranış. 220: en dar pencere ~5 ms -> ~30 ms.
+   298	  maxClimb: 220 as number,
+   299	  // 2026-12-17 kullanıcı "A+B (orta)": ilk 3 durak kolay (DENEME, yalnız EXPO_PUBLIC_KOLAY_BASLANGIC=1 paketinde).
+   300	  // Durak 1/2/3: kule genişliği x1.5/1.3/1.15, kuleler arası boşluk x0.7/0.8/0.9; 4. duraktan sonra değişmez.
+   301	  // Kanıt ai_review_evidence/ZORLUK-EGRISI-2026-12-17 (orta oyuncu beklenen skor 3,5 -> ~8). null = kapalı.
+   302	  kolayBaslangic: ((typeof process !== "undefined" && process.env.EXPO_PUBLIC_KOLAY_BASLANGIC === "1")
+   303	    ? { genislik: [1.5, 1.3, 1.15], bosluk: [0.7, 0.8, 0.9] } : null) as null | { genislik: number[]; bosluk: number[] },
+   304	  ...HARDER,
+   305	} as const : PREVIOUS_CONFIG;
+   306	
+   307	// ============================================================================
+   308	// DEBUG MODE
+   309	// Flip to false for production. When true, an on-screen overlay shows live
+   310	// physics telemetry (charge %, velocities, platform distance/width, landing
+   311	// offset, FPS).
+   312	// ============================================================================
+   313	export const DEBUG_MODE = false;
+   314	
+modules/byzantion-gamecenter/src/index.ts:25:  storeProducts?(ids: string[]): Promise<StoreProduct[]>;
+modules/byzantion-gamecenter/src/index.ts:28:  storeRestore?(): Promise<string[]>;
+modules/byzantion-gamecenter/src/index.ts:180:export async function storeProducts(ids: string[]): Promise<StoreProduct[]> {
+modules/byzantion-gamecenter/src/index.ts:181:  if (!native?.storeProducts) return [];
+modules/byzantion-gamecenter/src/index.ts:182:  try { return await native.storeProducts(ids); } catch { return []; }
+modules/byzantion-gamecenter/src/index.ts:193:export async function storeRestore(): Promise<string[] | null> {
+modules/byzantion-gamecenter/src/index.ts:194:  if (!native?.storeRestore) return null;
+modules/byzantion-gamecenter/src/index.ts:195:  try { return await native.storeRestore(); } catch { return null; }
+ai_review_evidence/DANSCI-MAFYA-KAYBOLMA-2026-12-17/sonra-kalan-6-kare.jpg
+ai_review_evidence/DANSCI-MAFYA-KAYBOLMA-2026-12-17/test_noclip.cjs
+ai_review_evidence/DANSCI-MAFYA-KAYBOLMA-2026-12-17/siluet-sayimi.txt
+ai_review_evidence/EDITOR-DUZELTME-2026-12-16/kart-geri-yukle-hata.png
+
+exec
+/bin/zsh -lc "nl -ba app/index.tsx | sed -n '2780,2845p;4825,4862p'; nl -ba src/game/KarakterOnizle.tsx | sed -n '12,100p'; python3 -c 'import PIL; print(PIL.__version__)'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+  2780	          tepkiP.value = withTiming(1, { duration: 180, easing: Easing.out(Easing.quad) });
+  2781	          tepki.value = withDelay(k === 3 ? 1100 : 900, withTiming(0, { duration: 0 }));
+  2782	        }
+  2783	      }
+  2784	    }
+  2785	    // TAM İSABET MERDİVENİ: art arda tam isabetler bir nota yükselir, ıska sayacı sıfırlar (yalnız ses).
+  2786	    tamSeriRef.current = perfect > 0 ? tamSeriRef.current + 1 : 0;
+  2787	    if (SFX_ON && perfect > 0) playTam(tamSeriRef.current);
+  2788	    if (perfect && !(HAREKET_ON && durakKonustu) && Platform.OS !== "web") { // HAREKET: inişte tek titreşim
+  2789	      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+  2790	    }
+  2791	    // TAM İSABET YAZISI (editör puanlaması 2026-12-16): tek kulede de görünsün ama her inişte değil;
+  2792	    // oyundaki ilk tam isabette ve 3'lü seriden itibaren sayaçla. Puan kuralı aynı.
+  2793	    const tamYaz = perfect > 0 && (tamSeriRef.current >= 3 || !tamIlkRef.current);
+  2794	    if (perfect > 0) tamIlkRef.current = true;
+  2795	    if (REFERENCE_TRIAL ? towersCrossed > 1 || kivam > 0 || tamYaz : perfect) {
+  2796	      const cok = REFERENCE_TRIAL && towersCrossed > 1;
+  2797	      setLandingLabel(cok || (REFERENCE_TRIAL && kivam > 0) ? `+${gained}` : tamSeriRef.current >= 3 ? `Tam isabet ×${tamSeriRef.current}` : "Tam isabet!");
+  2798	      setLandingSub(cok ? `${FAZ1_UI ? multiJumpShout(towersCrossed) : ""}${kivam > 0 ? " Tam kıvam" : ""}` : kivam > 0 ? "Tam kıvam" : "");
+  2799	      setPerfectVisible(true);
+  2800	      if (perfectTimer.current) clearTimeout(perfectTimer.current);
+  2801	      perfectTimer.current = setTimeout(() => setPerfectVisible(false), FAZ1_UI ? 1000 : 750);
+  2802	    }
+  2803	  }, []);
+  2804	
+  2805	  const onSpecialLaunch = useCallback((mode: number) => {
+  2806	    // mode 1 = tam kıvam (bonus), 2 = dayanamadı (zorla fırladı)
+  2807	    if (mode === 1) {
+  2808	      kivamRef.current = true; // puan inişte (onLanding)
+  2809	      setLandingLabel("Tam kıvam!");
+  2810	      setLandingSub(`İnersen +${OVER_BONUS}`);
+  2811	      if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
+  2812	    } else {
+  2813	      kivamRef.current = false;
+  2814	      const kr = KARAKTER_ON ? karakterRef.current : "amca";
+  2815	      // Gaz lakabı ve "gaz kaçağı" kartı yalnız Amca'da (editör puanlaması 2026-12-16).
+  2816	      if (kr === "amca") runStatsRef.current.exploded = true;
+  2817	      sonPatladiRef.current = true;
+  2818	      // Amca dışı karakterlerde pislenme/gaz yok; kendi karşılıkları kullanıcı seçimini bekliyor (şimdilik düz yazı).
+  2819	      setLandingLabel(kr === "korsan" ? "Sesi kısıldı!" : kr === "mafya" ? "Mallar gitti!" : kr === "cadi" ? "Yaktın süpürgeyi!" : kr === "disko" ? "Peruğum gitti!" : kr !== "amca" ? "Dayanamadı!" : SPLAT_ON ? "PATLADI!" : "Dayanamadı!");
+  2820	      setLandingSub(kr === "korsan" ? "🦜" : kr === "mafya" ? "💸" : kr === "cadi" ? "🔥" : kr === "disko" ? "" : kr !== "amca" ? "" : SPLAT_ON ? "💩" : "💨");
+  2821	      if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+  2822	    }
+  2823	    setPerfectVisible(true);
+  2824	    if (perfectTimer.current) clearTimeout(perfectTimer.current);
+  2825	    perfectTimer.current = setTimeout(() => setPerfectVisible(false), 900);
+  2826	  }, []);
+  2827	
+  2828	  // KURUKAFA: alınınca tabela + sayaç; her inişte sayaç.
+  2829	  // TAKILMA: zar türü de depoda; rozet açılıp kapanınca dünya ağacı yeniden çizilmez.
+  2830	  const skullKDepo = useRef(depo(0)).current;
+  2831	  // TAKILMA: kalan zıplama sayacı depoda; Game (ve dünya ağacı) yalnız olay başlayınca/bitince yeniden çizilir.
+  2832	  const skullSolDepo = useRef(depo(0)).current;
+  2833	  const skullKRef = useRef(0);
+  2834	  const setSkullHud = useCallback((v: { k: number; left: number } | null) => {
+  2835	    if (v) skullSolDepo.set(v.left);
+  2836	    const k = v ? v.k : 0;
+  2837	    if (k !== skullKRef.current) { skullKRef.current = k; skullKDepo.set(k); }
+  2838	  }, [skullSolDepo, skullKDepo]);
+  2839	  const onSkull = useCallback((k: number, left: number, renk = 0) => {
+  2840	    if (PERF_KAYIT_ON) perfOlay("iksir", undefined, `${renk === 1 ? "kirmizi" : renk === 2 ? "mavi" : "zar"} k=${k.toFixed(2)} n=${left}`);
+  2841	    setSkullHud({ k, left });
+  2842	    // EDITOR-DUZELTME-2: küçük iniş yazısı yerine büyük kural bandı.
+  2843	    // EDITOR-INCELEME TUR 5 (3/3): bant "7 zıplama boyunca" derken ilk inişte sayaç 6'ya düşüyor, üst şerit ve
+  2844	    // baş üstü rozet de aynı sayıyı tekrar ediyordu. Bantta sayı yok; tek sayaç Amca'nın başındaki rozet.
+  2845	    showKural(k > 1 ? "Geniş kuleler!" : "Dar kuleler!", "Sayaç Amca'nın başında");
+  4825	            const cok = sonAtis.value < 0.25 ? 0.25 : sert > 1 ? 0.5 : 0.375; // releasedCharge bu noktada zaten 0 (eskiden hep 0,25 seçiliyordu)
+  4826	            cancelAnimation(inisCok);
+  4827	            inisCok.value = cok;
+  4828	            inisCok.value = withDelay(INIS_TUT, withTiming(0, { duration: INIS_SURE, easing: Easing.out(Easing.quad) }));
+  4829	            telafi.value = 0;
+  4830	          }
+  4831	          if (pgTakip.value === 1) { pgTakip.value = 0; yalnizSV.value = 0; pgFaz.value = 0; } // papağan omza kondu
+  4832	          landPulse.value = withSequence(
+  4833	            withTiming(HAREKET_ON ? sert * 0.6 : sert, { duration: HAREKET_ON ? 45 : 35 }),
+  4834	            withTiming(-0.2 * sert, { duration: HAREKET_ON ? 85 : 75 }),
+  4835	            withTiming(0, { duration: HAREKET_ON ? 100 : 80 }),
+  4836	          );
+  4837	          if (KURUKAFA_ON && IKSIR_ON) iksirDevam();
+  4838	          const offset = cx - (p.x + p.width / 2);
+  4839	          lastOffset.value = offset;
+  4840	          const perfect = Math.abs(offset) <= CONFIG.perfectTolerance ? 1 : 0;
+  4841	          // Score only the first time we reach a new (higher id) platform.
+  4842	          if (p.id > lastLandedId.value) {
+  4843	            const towersCrossed = p.id - lastLandedId.value;
+  4844	            lastLandedId.value = p.id;
+  4845	            if (KIS_ON && snowingSV.value > 0) snowAmt.value = Math.min(1, snowAmt.value + 0.06);
+  4846	            if (FAZ2_DUST) {
+  4847	              dustX.value = cx;
+  4848	              dustY.value = p.topY;
+  4849	              dust.value = 0;
+  4850	              dust.value = withTiming(1, { duration: 420 });
+  4851	            }
+  4852	            if (perfect) {
+  4853	              burstX.value = cx;
+  4854	              burstY.value = p.topY;
+  4855	              burst.value = 0;
+  4856	              burst.value = withTiming(1, { duration: 620 });
+  4857	            }
+  4858	            // PİJAMA ANI: gecenin başladığı ilk iniş (Ortaköy). Yalnız çizim; fizik aynı.
+  4859	            if (PIJAMA_ON && DURAK_SEFER && pajama.value === 0 && stopsPassed(p.id - towersCrossed) < (PIJAMA_TEST_EARLY ? 1 : NIGHT_STOP) && stopsPassed(p.id) >= (PIJAMA_TEST_EARLY ? 1 : NIGHT_STOP)) {
+  4860	              // HAYALET YARIŞ: kullanıcı "pijama giymesi değiştirilmemeli, ikisi için de aynı süre geçecek" -> kapı anı yarışta da aynı.
+  4861	              doorLock.value = 1;
+  4862	              const doorCx = p.x + p.width / 2; // kapı kulenin ortasında
+    12	const seri = (imgs: number[], ms: number, y0: number, y1: number): Kare[] =>
+    13	  imgs.map((img, i) => ({ img, ms, y: y0 + ((y1 - y0) * i) / Math.max(1, imgs.length - 1) }));
+    14	
+    15	const KARELER: Record<Exclude<Karakter, "amca">, { sarj: number[]; ucus: number[]; dusus: number[] }> = {
+    16	  mafya: {
+    17	    sarj: [require("@/assets/characters/mafya/mafya-sarj-0.png"), require("@/assets/characters/mafya/mafya-sarj-2.png"), require("@/assets/characters/mafya/mafya-sarj-4.png"), require("@/assets/characters/mafya/mafya-sarj-6.png"), require("@/assets/characters/mafya/mafya-sarj-8.png")],
+    18	    ucus: [require("@/assets/characters/mafya/mafya-ucus-1.png"), require("@/assets/characters/mafya/mafya-ucus-3.png"), require("@/assets/characters/mafya/mafya-ucus-5.png")],
+    19	    dusus: [require("@/assets/characters/mafya/mafya-dusus-1.png"), require("@/assets/characters/mafya/mafya-dusus-2.png")],
+    20	  },
+    21	  cadi: {
+    22	    sarj: [require("@/assets/characters/cadi/cadi-sarj-0.png"), require("@/assets/characters/cadi/cadi-sarj-2.png"), require("@/assets/characters/cadi/cadi-sarj-4.png"), require("@/assets/characters/cadi/cadi-sarj-6.png"), require("@/assets/characters/cadi/cadi-sarj-8.png")],
+    23	    ucus: [require("@/assets/characters/cadi/cadi-ucus-1.png"), require("@/assets/characters/cadi/cadi-ucus-3.png"), require("@/assets/characters/cadi/cadi-ucus-5.png")],
+    24	    dusus: [require("@/assets/characters/cadi/cadi-dusus-1.png"), require("@/assets/characters/cadi/cadi-dusus-2.png")],
+    25	  },
+    26	  korsan: {
+    27	    sarj: [require("@/assets/characters/korsan/korsan-sarj-0.png"), require("@/assets/characters/korsan/korsan-sarj-2.png"), require("@/assets/characters/korsan/korsan-sarj-4.png"), require("@/assets/characters/korsan/korsan-sarj-6.png"), require("@/assets/characters/korsan/korsan-sarj-8.png")],
+    28	    ucus: [require("@/assets/characters/korsan/korsan-ucus-1.png"), require("@/assets/characters/korsan/korsan-ucus-3.png"), require("@/assets/characters/korsan/korsan-ucus-5.png")],
+    29	    dusus: [require("@/assets/characters/korsan/korsan-dusus-1.png"), require("@/assets/characters/korsan/korsan-dusus-2.png")],
+    30	  },
+    31	  disko: {
+    32	    sarj: [require("@/assets/characters/disko/disko-sarj-0.png"), require("@/assets/characters/disko/disko-sarj-2.png"), require("@/assets/characters/disko/disko-sarj-4.png"), require("@/assets/characters/disko/disko-sarj-6.png"), require("@/assets/characters/disko/disko-sarj-8.png")],
+    33	    ucus: [require("@/assets/characters/disko/disko-kel-ucus-1.png"), require("@/assets/characters/disko/disko-kel-ucus-3.png"), require("@/assets/characters/disko/disko-kel-ucus-5.png")],
+    34	    dusus: [require("@/assets/characters/disko/disko-kel-dusus-1.png"), require("@/assets/characters/disko/disko-kel-dusus-2.png")],
+    35	  },
+    36	};
+    37	const POLIS = require("@/assets/characters/mafya/mafya-polis.png");
+    38	const BANKNOT = [require("@/assets/characters/mafya/mafya-banknot-1.png"), require("@/assets/characters/mafya/mafya-banknot-2.png")];
+    39	const HARITA = require("@/assets/characters/korsan/korsan-harita.png");
+    40	const PERUK = require("@/assets/characters/disko/disko-peruk-cam.png");
+    41	
+    42	const SAKA_MS = 2200;
+    43	
+    44	/** Döngünün kareleri: şarj, uçuş (yükselir), düşüş (aşağı iner), sonda şaka karesi. */
+    45	function dongu(id: Exclude<Karakter, "amca">): Kare[] {
+    46	  const k = KARELER[id];
+    47	  const d = [...k.dusus, ...k.dusus, ...k.dusus];
+    48	  return [
+    49	    ...seri(k.sarj, 110, 0, 0),
+    50	    { img: k.sarj[k.sarj.length - 1], ms: 300, y: 0 },
+    51	    ...seri(k.ucus, 110, -20, -40),
+    52	    ...seri(d, 90, -30, 35),
+    53	    { img: k.dusus[1], ms: SAKA_MS, y: 35 },
+    54	  ];
+    55	}
+    56	
+    57	export function KarakterOnizle({ id }: { id: Exclude<Karakter, "amca"> }) {
+    58	  const [i, setI] = useState(0);
+    59	  const kareler = useMemo(() => dongu(id), [id]);
+    60	  useEffect(() => {
+    61	    const t = setTimeout(() => setI((n) => (n + 1) % kareler.length), kareler[i].ms);
+    62	    return () => clearTimeout(t);
+    63	  }, [i, kareler]);
+    64	  const k = kareler[i];
+    65	  const saka = i === kareler.length - 1;
+    66	  const yazi = { color: "#fff", fontWeight: "700" as const, textAlign: "center" as const };
+    67	  return (
+    68	    <View testID={`karakter-onizle-${id}`} style={{ width: W, height: H, alignSelf: "center", borderRadius: 14, overflow: "hidden", backgroundColor: "#7fb3d8" }}>
+    69	      <View style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 34, backgroundColor: "#a5512f" }} />
+    70	      {!(saka && id === "cadi") && (
+    71	        <Image source={k.img} fadeDuration={0} resizeMode="contain"
+    72	          style={{ position: "absolute", width: BOY, height: BOY, left: (W - BOY) / 2, top: H - 34 - BOY + 8 + k.y }} />
+    73	      )}
+    74	      {saka && id === "mafya" && (<>
+    75	        <Image source={BANKNOT[0]} fadeDuration={0} resizeMode="contain" style={{ position: "absolute", width: 44, height: 30, left: 18, top: 24, transform: [{ rotate: "-14deg" }] }} />
+    76	        <Image source={BANKNOT[1]} fadeDuration={0} resizeMode="contain" style={{ position: "absolute", width: 44, height: 30, left: 70, top: 58, transform: [{ rotate: "11deg" }] }} />
+    77	        <Image source={POLIS} fadeDuration={0} resizeMode="contain" style={{ position: "absolute", width: 56, height: 145, right: 14, bottom: 26 }} />
+    78	        <Text style={[yazi, { position: "absolute", right: 8, top: 8, backgroundColor: "#1d2b4a", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 }]}>{MAFYA_REPLIK}</Text>
+    79	      </>)}
+    80	      {saka && id === "cadi" && (
+    81	        <View style={{ flex: 1, backgroundColor: "#2337b8", justifyContent: "center", paddingHorizontal: 14 }}>
+    82	          <Text style={{ color: "#fff", fontFamily: "Menlo", fontSize: 18, fontWeight: "700", marginBottom: 8 }}>BÜYÜ HATASI</Text>
+    83	          <Text style={{ color: "#fff", fontFamily: "Menlo", fontSize: 10, lineHeight: 14 }}>{"Ekranınız bir cadı tarafından büyülendi.\n\nDurum: kurbağaya dönüştürülüyor... %13"}</Text>
+    84	        </View>
+    85	      )}
+    86	      {saka && id === "korsan" && (
+    87	        <Image source={HARITA} fadeDuration={0} resizeMode="contain" style={{ position: "absolute", width: 150, height: 126, left: (W - 150) / 2, top: 10, transform: [{ rotate: "-6deg" }] }} />
+    88	      )}
+    89	      {saka && id === "disko" && (
+    90	        <Image source={PERUK} fadeDuration={0} resizeMode="contain" style={{ position: "absolute", width: 92, height: 78, left: (W - 92) / 2, top: 6 }} />
+    91	      )}
+    92	    </View>
+    93	  );
+    94	}
+12.3.0
+
+exec
+/bin/zsh -lc 'node ai_review_evidence/IKSIR-KIVILCIM-2026-12-11/test_iksir_etki.cjs && node ai_review_evidence/METIN-SADE-2026-12-18/test_metin.cjs && node ai_review_evidence/TEST-BOT-2026-12-17/test_testBot.cjs && node ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/sim_tam_isabet.cjs' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+exec
+/bin/zsh -lc './node_modules/.bin/tsc --noEmit --incremental false' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ exited 2 in 3148ms:
+src/theme.ts(116,31): error TS2345: Argument of type 'ColorScheme | null' is not assignable to parameter of type 'ColorSchemeOverride'.
+  Type 'null' is not assignable to type 'ColorSchemeOverride'.
+src/theme.ts(132,49): error TS2694: Namespace '"/Users/bekirurazonturk/Projeler/Carsamba/frontend/node_modules/react-native/types_generated/Libraries/StyleSheet/StyleSheetExports"' has no exported member 'NamedStyles'.
+src/theme.ts(132,77): error TS2694: Namespace '"/Users/bekirurazonturk/Projeler/Carsamba/frontend/node_modules/react-native/types_generated/Libraries/StyleSheet/StyleSheetExports"' has no exported member 'NamedStyles'.
+src/theme.ts(133,52): error TS2694: Namespace '"/Users/bekirurazonturk/Projeler/Carsamba/frontend/node_modules/react-native/types_generated/Libraries/StyleSheet/StyleSheetExports"' has no exported member 'NamedStyles'.
+
+ succeeded in 11894ms:
+durum 11144 / 11144 kırmızı daraltır, mavi genişletir, oran ve süre zarla aynı
+PASS 150 lakap çağrısı; Hava açık. | Bu gece dolunay. | Sis var. | Byzantion'da 12 yaptım, Harem'e kadar geldim. Lakabım: Gezgin. Geç bakalım: https://testflight.apple.com/join/rTMbjKcS
+tamam: [BOT] OZET sapma=40ms oyun=3 skor_ort=5.7 medyan=5 en_az=3 en_cok=9 zipla_ort=6.7 sinira_ulasan=1
+tohum=20 kule=60 ekran=402 perfectTolerance=22 ölçülen iniş=1200
+Kule genişliği: en dar 38 en geniş 144
+
+Tam isabet payı = tam isabet basış penceresi / iniş basış penceresi (rastgele isabetli basışta tam isabet olasılığı)
+grup              n  sabit22 (şimdiki)            sabit18            sabit15             gen%20             gen%25             gen%30
+dar (<50)       116                44%                36%                30%                18%                22%                26%
+orta (50-75)    234                36%                30%                25%                22%                27%                32%
+geniş (>=75)    850                27%                22%                19%                26%                32%                39%
+hepsi          1200                30%                24%                20%                25%                31%                37%
+
+Tam isabet basış penceresi (ms, medyan) — oyuncunun tutturması gereken süre aralığı
+dar (<50)      iniş penceresi  55 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 10 · gen%25 12 · gen%30 15
+orta (50-75)   iniş penceresi  67 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 14 · gen%25 18 · gen%30 22
+geniş (>=75)   iniş penceresi  89 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 23 · gen%25 29 · gen%30 34
+
+exec
+/bin/zsh -lc "rg -n 'writeFile|exec|spawn|mkdir' ai_review_evidence/DANSCI-MAFYA-KAYBOLMA-2026-12-17/test_noclip.cjs; node ai_review_evidence/DANSCI-MAFYA-KAYBOLMA-2026-12-17/test_noclip.cjs; diff -qr assets/sounds/tam ai_review_evidence/TAM-ISABET-SES-2026-12-05/yeni-2026-12-16/seri/marimba-2; rg -n 'bulut.*(png|webp)|bulut.*Gorsel|yildirim.*(png|webp)' app/index.tsx src/game | head -28" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+GECTI: 85 dosya, doğrudan react-native Image / Animated.Image yok
+
+exec
+/bin/zsh -lc "python3 - '/private/tmp/byzantion-kivilcim.KfG5KIpU' <<'PY'
+from pathlib import Path
+from PIL import Image, ImageOps, ImageDraw
+import sys
+
+root = Path(\"ai_review_evidence\")
+cards = root / \"TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9\"
+preview = root / \"ONIZLE-KIVAM-2026-12-17\"
+sets = {
+    \"magaza\": sorted(cards.glob(\"*.png\")),
+    \"ekran\": sorted(preview.glob(\"onizle-*.png\")) + [
+        root / \"EDITOR-DUZELTME-2026-12-16/kart-geri-yukle-hata.png\",
+        root / \"KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.jpg\",
+    ],
+}
+for label, paths in sets.items():
+    sheet = Image.new(\"RGB\", (len(paths) * 220, 479), \"#eee\")
+    draw = ImageDraw.Draw(sheet)
+    for index, path in enumerate(paths):
+        with Image.open(path) as source:
+            frame = ImageOps.contain(source.convert(\"RGB\"), (214, 451))
+        x = index * 220 + (220 - frame.width) // 2
+        sheet.paste(frame, (x, 21))
+        draw.text((index * 220 + 3, 4), path.stem, fill=\"#222\")
+    sheet.save(Path(sys.argv[1]) / (label + \".jpg\"), quality=92)
+PY" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+exec
+/bin/zsh -lc "ffmpeg -nostdin -v error -ss 3.25 -t 2.9 -i ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/mafya-polis-yazisiz.mp4 -vf 'fps=6,scale=132:-2,tile=9x2' -frames:v 1 '/private/tmp/byzantion-kivilcim.KfG5KIpU/yildirim.jpg'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 79ms:
+ succeeded in 364ms:
+exec
+/bin/zsh -lc "nl -ba src/game/amcaSesi.ts | sed -n '146,199p'; nl -ba AI_REVIEW.md | sed -n '4685,4694p;4953,4959p'; rg -n 'Tutuklusun|BÜYÜ HATASI|paras|saç|kel|bıyık' src/game/karakter.ts" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+   146	  hanimSkip = true;
+   147	  return msg;
+   148	}
+   149	
+   150	// ---------- Lakap damgası ----------
+   151	const LAKAP: Record<string, string[]> = {
+   152	  // METIN-SADE (2026-12-18, kullanıcı: "yapay zeka modundan çıkaralım"): tek kelime lakap, yer öneki yok.
+   153	  kapida: ["Paspas", "Kapıda kalan"],
+   154	  gaz: ["Tüpçü", "Kaçak gaz"],
+   155	  rekor: ["Rekortmen", "Usta"],
+   156	  seyyah: ["Gezgin", "Durakçı"],
+   157	  nisanci: ["Nişancı", "Cetvel"],
+   158	  aceleci: ["Aceleci", "Frensiz"],
+   159	  cambaz: ["Cambaz", "Kenarcı"],
+   160	  temkinli: ["Garantici", "Temkinli"],
+   161	  keyifli: ["Keyifçi", "Ağır abi"],
+   162	};
+   163	// Karakterler: Amca'ya özgü üç kümenin karşılığı (hiç geçemedi / rekor / diğer).
+   164	const KARAKTER_LAKAP: Record<string, Partial<Record<string, string[]>>> = {
+   165	  mafya: { kapida: ["Enselenen"], rekor: ["Baba"], keyifli: ["Sakin baba"] },
+   166	  cadi: { kapida: ["Acemi cadı"], rekor: ["Baş cadı"], keyifli: ["Keyifli cadı"] },
+   167	  korsan: { kapida: ["Karaya oturan"], rekor: ["Kaptan"], keyifli: ["Tayfa"] },
+   168	  disko: { kapida: ["Ritimsiz"], rekor: ["Dans kralı"], keyifli: ["Dansçı"] },
+   169	};
+   170	let lastLakap = "";
+   171	export function lakap(s: RunStats, score: number, stops: number, newRecord: boolean, karakter = "amca"): string | null {
+   172	  if (!LAKAP_ON) return null;
+   173	  let k: string;
+   174	  if (score === 0) k = s.exploded ? "gaz" : "kapida";
+   175	  else if (s.exploded) k = "gaz";
+   176	  else if (newRecord && score >= 10) k = "rekor";
+   177	  else if (stops >= 4) k = "seyyah";
+   178	  else if (s.landings >= 5 && s.perfect >= Math.max(4, s.landings * 0.4)) k = "nisanci";
+   179	  else if (s.maxMulti >= 4 || s.multi >= 3) k = "aceleci";
+   180	  else if (s.landings >= 5 && s.edge >= s.landings * 0.3) k = "cambaz";
+   181	  else if (s.landings >= 5 && s.center >= s.landings * 0.6) k = "temkinli";
+   182	  else k = "keyifli";
+   183	  const havuz = KARAKTER_LAKAP[karakter]?.[k] ?? LAKAP[k];
+   184	  const opts = havuz.filter((x) => x !== lastLakap); // aynı lakap üst üste gelmesin (video: 3 kez aynısı)
+   185	  const sifat = pick(opts.length ? opts : havuz);
+   186	  lastLakap = sifat;
+   187	  return sifat;
+   188	}
+  4685	## EDITOR-DUZELTME-2026-12-16 — puanlamadan çıkan onaysız kısa düzeltmeler
+  4686	- TASK: Kullanıcı "Evet, başla" (EDITOR-PUAN-2026-12-16 önerdiği kısa işler).
+  4687	- CHANGED (61f53a7):
+  4688	  - app/index.tsx: `runStats.exploded` yalnız Amca'da kurulur → "fokurdayan/tüpü sızdıran" lakabı ve "gaz kaçağı" kartı artık Mafya/Cadı/Korsan/Dansçı'da çıkmaz.
+  4689	  - Satın alma: açılışta ve onStoreUpdate'te Apple listesi yerel kaydı yalnız büyütür (birleşim); iade yalnız `revoked` olayıyla düşer. Karakter ve çay için aynı.
+  4690	  - Geri yükleme: `AppStore.sync()` hatası artık yutulmaz (Swift reject → JS `null`); kart "Şu an olmadı. Bağlantıyı kontrol edip yine dene." der, listeyi silmez. Başarılıysa da yalnız ekler.
+  4691	  - KarakterKart: fiyat gelmezse "Fiyatlar gelmedi. Tekrar dene".
+  4692	  - Tanıtım metinleri: pijamalı → eşofmanlı (bülten, e-posta, App Store tanıtım metni, anahtar kelime 98/100); video planı 9/11/13/14. satırlar polis, büyü ekranı, peruk, disko topu.
+  4693	- EVIDENCE: `tsc --noEmit` yalnız eski src/theme.ts hataları. Release simülatör paketi (bayraksız, Byz 17 Pro Max): kartta "Fiyatlar gelmedi. Tekrar dene" göründü, Tekrar dene çalıştı; geri yüklemede Apple giriş penceresi → Vazgeç → "Şu an olmadı…" mesajı, liste silinmedi (`ai_review_evidence/EDITOR-DUZELTME-2026-12-16/kart-geri-yukle-hata.png`).
+  4694	- OPEN_ISSUES: Lakap düzeltmesi simülatörde oynanarak görülmedi (kod okuması). Gerçek satın alma/iade Sandbox'ta denenmedi; kapalıyken yapılan iadenin bir sonraki açılışta `Transaction.updates` ile geldiği varsayılıyor (Apple davranışı, cihazda doğrulanmadı). Telefona kurulmadı. Ses düzeyleri ses oturumunda.
+  4953	
+  4954	## TESTFLIGHT-39 — 2026-12-17
+  4955	Kullanıcı: "Evet, gönder" (paket küçültme + yazı çakışması).
+  4956	- ios/ (izlenmiyor): build 39. Arşiv `EXPO_PUBLIC_KOLAY_BASLANGIC=1`, test botu kapalı; main.jsbundle'da `AnimatedNoClipImage` ve `kolayBaslangic` var.
+  4957	- Ölçüm: App Store Connect "Compressed File Size" 150 MB (build 38: 231 MB). Uygulama klasörü 158 MB (önce 236 MB).
+  4958	- Apple işlemesi ~65 dk. Arkadaşlar grubuna eklendi, durum "Testing", bildirim açık. Test notu: boyut 231→150 MB, Bulutlu çatı yazısı levhaya binmiyor; karakterler bulanık ya da bozuk mu sorusu.
+  4959	Risk: telefonda bakılmadı; karakter netliği testçi yorumuyla doğrulanacak.
+21:  { id: "amca", ad: "Amca", aciklama: "Bildiğin Amca. Eşofman, bıyık, terlik.", gorsel: require("@/assets/characters/charge-000-r12.png") },
+22:  { id: "mafya", ad: "Mafya Babası", aciklama: "Çantası bileğine kelepçeli. Düşerse paralar cama yapışır, polis gelir.", gorsel: require("@/assets/characters/mafya/mafya-sarj-0.png"), urun: MAFYA_URUN },
+31:export const MAFYA_REPLIK = "Tutuklusun!";
+
+exec
+/bin/zsh -lc "nl -ba src/game/sfx.ts | sed -n '181,233p'; nl -ba ai_review_evidence/SES-DUZEY-2026-12-16/NOT.md | sed -n '1,70p'; nl -ba ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/RAPOR.md | sed -n '1,65p'; nl -ba ai_review_evidence/PAZARLAMA-2026-12-12/APP-STORE-METIN.md | sed -n '6,32p'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+   181	    try {
+   182	      p.pause();
+   183	    } catch {}
+   184	  }
+   185	}
+   186	
+   187	// GAZ trial: size follows the released charge (short tap = small "pıt", full
+   188	// charge = the long one); never the same variant twice in a row.
+   189	let lastFart: SfxName | null = null;
+   190	// Zıplama sesi karaktere göre: osuruk yalnız Amca'da (2026-12-15 kullanıcı: "osuruk sadece amcaya özgü").
+   191	// Korsan'da papağan; paketi henüz olmayan karakter sessiz zıplar.
+   192	let gazKarakter = "amca";
+   193	export function setGazKarakter(k: string) {
+   194	  gazKarakter = k;
+   195	}
+   196	export function playFart(charge: number, asiri = false) {
+   197	  if (gazKarakter === "korsan") return playSfx(asiri ? "papagan_k" : charge < 0.35 ? "papagan_s" : charge < 0.85 ? "papagan_m" : "papagan_l");
+   198	  if (gazKarakter === "cadi") return playSfx(asiri ? "cadi_a" : charge < 0.35 ? "cadi_s" : charge < 0.85 ? "cadi_m" : "cadi_l");
+   199	  if (gazKarakter === "mafya") return playSfx(asiri ? "mafya_a" : charge < 0.35 ? "mafya_s" : charge < 0.85 ? "mafya_m" : "mafya_l");
+   200	  if (gazKarakter === "disko") return playSfx(asiri ? "disko_a" : charge < 0.35 ? "disko_s" : charge < 0.85 ? "disko_m" : "disko_l");
+   201	  if (gazKarakter !== "amca") return; // paketi henüz olmayan karakter sessiz zıplar
+   202	  const group: SfxName[] = charge < 0.35 ? ["fart_s1", "fart_s2"] : charge < 0.85 ? ["fart_m1", "fart_m2"] : ["fart_l1", "fart_l2"];
+   203	  const choices = group.filter((n) => n !== lastFart);
+   204	  const pick = choices[Math.floor(Math.random() * choices.length)] ?? group[0];
+   205	  lastFart = pick;
+   206	  playSfx(pick);
+   207	}
+   208	
+   209	export function stopFart() {
+   210	  for (const n of FARTS) stopSfx(n);
+   211	}
+   212	
+   213	/** Tam isabet merdiveni: seri = art arda kaçıncı tam isabet (1'den başlar). 8'den sonra tavanda kalır. */
+   214	export function playTam(seri: number) {
+   215	  if (!TAM_SES_ON || seri < 1) return;
+   216	  playSfx(TAM_NOTALAR[Math.min(seri, TAM_NOTALAR.length) - 1]);
+   217	}
+     1	# Ses düzeyi dengeleme (2026-12-16)
+     2	
+     3	Kaynak: teknik editör puanı (`ai_review_evidence/EDITOR-PUAN-2026-12-16/editor-teknik-ses.md`, başlık 6).
+     4	Kullanıcı Oyun yöneticisi üzerinden "Evet, başla" dedi. Yeni ses seçilmedi, yeni ses üretilmedi. Tam isabet sesine dokunulmadı.
+     5	
+     6	## Yöntem
+     7	- Etkin düzey = dosyanın tümleşik LUFS değeri + 20·log10(koddaki çalma düzeyi). Ölçüm: `ffmpeg ebur128`; kısa dosyalara 2 sn sessizlik eklendi.
+     8	- Önce `src/game/sfx.ts` içindeki `VOLUME` tablosu kullanıldı. expo-audio 1,0'dan yükseğe çıkamıyor. Hedefe 1,0 ile ulaşamayan 5 dosya yeniden seviyelendi: kazanç + sınırlayıcı (−1 dBFS). Betik: `seviyele.sh`.
+     9	- Hedef bant (LU): zıplama kısa −21, orta −19,5, uzun −18, aşırı basış −17. Düşüş ve rekor −18. Terlik −21. Şarj −20,5. İniş −25; en sık duyulan ses olduğu için kısık kaldı.
+    10	
+    11	## Yeniden seviyelenen dosyalar
+    12	| Dosya | Önce LUFS | Sonra LUFS | Tepe önce → sonra (dBTP) |
+    13	|---|---|---|---|
+    14	| terlik-carpma.wav | −27,0 | −21,0 | −1,8 → −0,4 |
+    15	| cadi/cadi-zipla-m.mp3 | −20,8 | −19,5 | −1,5 → −1,1 |
+    16	| cadi/cadi-zipla-l.mp3 | −20,8 | −18,0 | −1,4 → −1,2 |
+    17	| mafya/mafya-zipla-m.mp3 | −22,5 | −19,6 | +1,5 → −1,0 |
+    18	| mafya/mafya-zipla-l.mp3 | −26,4 | −18,2 | +1,5 → −0,9 |
+    19	
+    20	- Mafya dosyalarının 0 dBFS üstündeki tepeleri de sınırlandı (editörün çatırtı uyarısı).
+    21	- land.wav da denendi: +6 dB kazançtan yalnız +2,3 LU kaldı, darbe ezildi. Geri alındı; iniş yalnız düzeyle (0,7 → 1,0) yükseltildi.
+    22	
+    23	## Etkin düzey (LU), önce → sonra
+    24	| Ses | Önce (düzey) | Sonra (düzey) |
+    25	|---|---|---|
+    26	| fall (düşüş) | −14,6 (0,45) | −18,2 (0,3) |
+    27	| record | −16,7 (0,55) | −18,1 (0,47) |
+    28	| charge (şarj) | −18,5 (0,35) | −20,5 (0,28) |
+    29	| multi | −23,5 (0,6) | −20,0 (0,9) |
+    30	| land (iniş) | −28,0 (0,7) | −24,9 (1,0) |
+    31	| terlik | −30,1 (0,7) | −21,0 (1,0, dosya +6) |
+    32	| tam isabet | −19,4 (0,7) | değişmedi |
+    33	| Amca gaz s1 / s2 | −22,1 / −19,3 | −21,1 / −21,0 |
+    34	| Amca gaz m1 / m2 | −20,0 / −19,0 | −19,5 / −19,5 |
+    35	| Amca gaz l1 / l2 | −21,9 / −20,9 | −18,0 / −18,0 |
+    36	| Papağan s / m / l / kısık | −27,3 / −23,5 / −20,9 / −22,8 | −21,3 / −19,5 / −18,0 / −18,4 |
+    37	| Cadı s / m / l / aşırı | −24,3 / −23,9 / −23,9 / −17,6 | −21,2 / −19,5 / −18,0 / −17,0 |
+    38	| Dansçı s / m / l / aşırı | −22,8 / −20,4 / −18,4 / −18,4 | −21,0 / −19,5 / −18,0 / −17,0 |
+    39	| Mafya s / m / l / aşırı | −23,4 / −25,6 / −29,5 / −16,7 | −21,0 / −19,6 / −18,2 / −16,9 |
+    40	
+    41	- Fark: önce −14,6 ile −30,1 arası (15,5 LU). Sonra −16,9 ile −24,9 arası (8 LU). İniş dışında bütün sesler −16,9 ile −21,3 arasında.
+    42	- Mafya ve Amca'da ve diğer karakterlerde artık uzun zıplama kısadan daha yüksek. Cadı'da da kısa, orta ve uzun ayrıldı.
+    43	- Ölçümlerim editörün tablosundan 0,5–2 LU sapıyor: o sessizlik eklemeden ölçtü, ben 2 sn ekledim. Sıralama aynı.
+    44	
+    45	## Sınır
+    46	Sesleri dinlemedim; değerler ölçüme dayanıyor. Sınırlayıcı terlik ve Mafya uzun sesinde 1–3 dB tepe kırptı. Dinlerken boğuk gelirse geri alınabilir (eski dosyalar git geçmişinde).
+     1	# Rekor ve papağan sesi — 2026-12-18
+     2	
+     3	Kaynak: Gemini dinleme turu (GEMINI-SES-2026-12-17): record.wav "yeni rekor için sönük", papağan "tiz, uzun oyunda kulak yorar".
+     4	Kullanıcı iki adaydan "Rekor A, papağan A" seçti (dinleme: dinle-rekor-papagan.m4a).
+     5	
+     6	- Rekor A: tam-1, tam-3, tam-5, tam-8 marimba notaları 90 ms arayla, ardından record.wav (380 ms). Yeni dosya assets/sounds/rekor.wav, yalnız oyun sonu yeni rekorda (app/index.tsx). record.wav öteki yerlerde (durak, kural bandı, galibiyet, uzak düdük) değişmedi.
+     7	- Papağan A: highshelf 3,5 kHz −4 dB + lowpass 9 kHz, sonra LUFS eskiye eşitlendi (sfx.ts düzey tablosu geçerli kalsın).
+     8	- Ölçüm (ffmpeg ebur128, LUFS / tepe dBFS): record −10,8/−1,4 → rekor −11,0/−1,5. Papağan kısa −20,1, kısık −18,2, orta −18,1, uzun −16,0 (eskiyle ±0,1).
+     9	- Spektral merkez (aspectralstats): papağan orta 3793 → 3296 Hz, uzun 3218 → 2758 Hz.
+    10	- Eski dosyalar: eski/. Adaylar: aday/.
+    11	- Cihazda/telefonda dinlenmedi; kullanıcı seçimi dinleme dosyasından.
+    12	
+    13	## Simülatör kontrolü
+    14	- Release sim derlemesi (TEST_BOT=1, KARAKTER=korsan, SINIR=8, ASIRI=0.2): rekor.wav ve yeni papağan dosyaları pakette (SHA eşleşti).
+    15	- Bot Korsan'la oynadı, skor 8'de oyun sonu ekranı geldi, çökme yok (sim-korsan-oyun-sonu.png).
+    16	- Simdeki kayıtlı rekor 96 olduğu için "yeni rekor" dalı bu turda TETİKLENMEDİ; rekor.wav'ın çaldığı sim'de görülmedi.
+    17	- Sim log'unda coremedia err=-12864 satırları var; önceki turlarla karşılaştırma yapılmadı, bu değişiklikten mi bilinmiyor (oynatıcılar err=0 ile oluştu).
+     6	## Türkçe (Türkiye ana dil)
+     7	| Alan | Metin | Uzunluk / sınır |
+     8	|---|---|---|
+     9	| Ad | Byzantion: Çatıda Amca | 22 / 30 |
+    10	| Alt başlık | İstanbul çatılarında zıpla | 26 / 30 |
+    11	| Anahtar kelimeler | oyun,tek,dokunuş,atlama,kule,rekor,komik,absürt,eşofman,terlik,iksir,yıldırım,boğaz,mahalle,arcade | 98 / 100 |
+    12	| Tanıtım metni | Eşofmanlı Amca İstanbul çatılarında! Tek dokunuşla zıpla, iksirle kuleleri daralt ya da genişlet, bulut gelince bekleme: yıldırım düşebilir. Rekorunu kır. | 155 / 170 |
+    13	
+    14	## English (U.K.) — Türkiye mağazasında da aranır
+    15	| Alan | Metin | Uzunluk / sınır |
+    16	|---|---|---|
+    17	| Name | Byzantion: Rooftop Uncle | 24 / 30 |
+    18	| Subtitle | Jump across Istanbul roofs | 26 / 30 |
+    19	| Keywords | tap,hop,tower,arcade,funny,casual,grandpa,pajamas,slipper,potion,lightning,turkey,city,score,bounce | 99 / 100 |
+    20	| Promotional text | An uncle in pajamas jumps across Istanbul rooftops. One tap to jump, grab potions that shrink or widen the towers, and don't linger under storm clouds. Beat your best. | 167 / 170 |
+    21	
+    22	## App Review notları (İngilizce, 4.3(b) savunması)
+    23	Byzantion is a one-tap skill game set on the rooftops of Istanbul. Hold to charge, release to jump between towers of varying width and height generated for each run. Core systems: a perfect-landing streak with escalating feedback; red/blue potions that narrow or widen upcoming towers depending on the colour when collected; storm-cloud towers where waiting too long brings a lightning strike; seasonal weather (snow, rain, autumn) changing the scene; personal best and Game Center leaderboard. Optional non-consumable in-app purchases unlock cosmetic characters, each with its own animation set and fall scene; purchases can be restored from the character card ("Satın alımları geri yükle"). The game contains light slapstick humour; it is not a sound-effect or prank app. No account, no server, no ads.
+    24	
+    25	## Görsel sırası önerisi (dikey, ilk 3 arama sonucunda görünür)
+    26	1. Zıplama anı, Boğaz silüeti, büyük yazı: "Tek dokunuş. İstanbul çatıları."
+    27	2. İksir ve daralan/genişleyen kule: "Kırmızı daraltır, mavi genişletir."
+    28	3. Bulut ve yıldırım: "Bulutun altında oyalanma."
+    29	4. Karakterler yan yana (fiyat yazmadan): "Dört absürt karakter."
+    30	Görseller gerçek oyun ekranından alınmalı (2.3.3).
+    31	
+    32	## Açık noktalar
+
+exec
+/bin/zsh -lc "rg -n -i 'rengini|rengi sabit|renk sabit|renk kilit|renk.*don|parmak kalk|günlük hedef|Kedi defteri|kartpostal albümü|canlı yarış|oyunSonuSozu\\(|kivamRef.current|çay ısmarla' app/index.tsx | rg -v '883|DEBUG' | head -65; rg -n 'cloudPath|BulutGorsel|bulutPath|stroke.*2b|stroke.*222|bulutGolge' app/index.tsx src/game | head -35; git log -1 --oneline -- src/game/CayKart.tsx; rg -n 'maxClimb|kolayBaslangic' src/game/procedural-course.ts; nl -ba src/game/NoClipImage.tsx | sed -n '1,58p'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+1010:      if (!rc.canli && left <= 0) { onTimeUp(); return; } // canlı yarışta süre yok
+1339:  // TAM KIVAM İNİŞTE (editör puanlaması 2026-12-16, kullanıcı: "Evet, senin sıranla başla"): bonus parmak kalkınca
+1683:  // ARKADAŞ SKOR TABLOSU: canlı yarış galibiyetleri rakip başına (telefonda).
+1749:    if (!menuOpen) { const t = setTimeout(() => showToast("🐈 Tekir ile tanıştın! Kedi defteri: 3"), 700); return () => clearTimeout(t); }
+1756:  // KARTPOSTAL ALBÜMÜ
+2151:  // İKSİR RENGİ SABİT (editör puanlaması 2026-12-16): parmak kalkınca döngü durur, alınan renk o an görünen renktir;
+2625:    const kivam = kivamRef.current ? OVER_BONUS : 0;
+2626:    kivamRef.current = false;
+2717:              setTimeout(() => showToast(`🐈 ${name} ile tanıştın! Kedi defteri: ${catsRef.current.length}`), 900);
+2808:      kivamRef.current = true; // puan inişte (onLanding)
+2813:      kivamRef.current = false;
+2949:      if (QUIP_ON) setQuip(oyunSonuSozu(sc, prevBest, gecilenAd));
+3098:    kivamRef.current = false;
+3270:        // Eski hayalet kayıtlarında kule = TEST_START_TOWER; canlı yarışta doğuş kulesi olayda gelir.
+3453:    // Soru açıkken saat durur; "Devam et" ile kaldığı yerden sürer. Canlı yarışta rakip sürdüğü için saat durmaz.
+3461:      online ? "Canlı yarış biter, rakibine \"ayrıldı\" görünür." : rc.matchID ? "Yarış yarıda kalır, arkadaşına sonuç gitmez." : "Bu yarış sayılmaz.",
+3506:    if (!p.authenticated) { setCanliLobi({ asama: "secim", kalan: 0, not: "Canlı yarış için Game Center'a giriş yap (Ayarlar > Game Center)." }); return; }
+3527:    setCanliLobi({ asama: "secim", kalan: 0, not: r.message === "not_signed_in" ? "Canlı yarış için Game Center'a giriş yap." : `Eşleşme açılamadı${r.message ? `: ${r.message}` : ""}` });
+3704:  // Uygulama arka plana geçince canlı yarış/arama biter (bağlantı kesilir).
+3715:      showToast("Uygulama arka plana geçti, canlı yarış bitti");
+3717:      agBitirLobi("Canlı yarış iptal: uygulama arka plana geçti");
+3868:  // mode: 0 normal, 1 tam kıvam, 2 dayanamadı (zorla). Hem parmak kalkınca hem
+6941:                      <Text style={[styles.modeBtnText, { color: "#1f4e79" }]}>Canlı yarış</Text>
+7009:                        <Text style={styles.pcGreetingC} numberOfLines={1} adjustsFontSizeToFit>Canlı yarış · 25. kule</Text>
+7033:                          <Text style={styles.playBtnText}>{c.test ? "Tekrar yarış" : "Yeni canlı yarış"}</Text>
+7107:                <Text style={styles.albumTitle}>Canlı yarış</Text>
+7110:                {yok && !kisitli && <Text style={styles.friendMsg}>Bu sürümde Game Center canlı yarışı yok.</Text>}
+7249:            <Text style={styles.albumTitle}>🐈 Kedi defteri</Text>
+f40a9ee Çay ısmarlama kaldırıldı (menü, oyun sonu önerisi, kart, rozetler)
+78:  const climb = Math.min(easy ? Math.min(hv, EASY_START.maxClimb) : hv, (CONFIG as { maxClimb?: number }).maxClimb ?? Infinity);
+133:  const kb = (CONFIG as { kolayBaslangic?: null | { genislik: number[]; bosluk: number[] } }).kolayBaslangic;
+     1	// REVIZYON-075 (one variable, render cost): React Native's Image clips its
+     2	// outer view by default, and under Fabric RCTViewComponentView then puts a
+     3	// CAShapeLayer MASK on the inner UIImageView even with no corner radius
+     4	// (RCTViewComponentView.mm "clipping"). A masked layer is drawn through a Core
+     5	// Animation offscreen pass every frame. On-device LayerDiag inventory (R074):
+     6	// 95 image layers, every one MASK(CAShapeLayer); Xcode "Color Offscreen-
+     7	// Rendered" painted the whole game yellow, and removing those clips at run
+     8	// time ("noclip") cleared it with no visible change.
+     9	// This wrapper is React Native's Image plus overflow "visible", so the outer
+    10	// view does not clip and no mask is added. All game images use "stretch"
+    11	// (or are fully covered), so nothing can draw outside its box.
+    12	// DANSCI-MAFYA-KAYBOLMA (2026-12-17): kırpmalı bir Image'in iç UIImageView'ına Fabric maske takar
+    13	// (RCTViewComponentView "clipping"); kırpma kapalıyken bu iç maskeyi hiç temizlemez. Fabric görünümü geri
+    14	// dönüştürünce bayat maske (eski boyut) karakter katmanına geçer: gövde görünmez ya da sol üstten dar şerit kalır.
+    15	// Bu yüzden oyundaki HER React Native görseli bu sarmalayıcıdan geçer (Animated sürümü dahil); havuza maskeli görünüm girmez.
+    16	// Kural ai_review_evidence/DANSCI-MAFYA-KAYBOLMA-2026-12-17/test_noclip.cjs ile denetlenir.
+    17	import { type ComponentRef, forwardRef } from "react";
+    18	import { Image, type ImageProps } from "react-native";
+    19	import Animated from "react-native-reanimated";
+    20	
+    21	export const NO_IMAGE_CLIP = true as boolean;
+    22	const VISIBLE = { overflow: "visible" as const };
+    23	
+    24	export const NoClipImage = forwardRef<ComponentRef<typeof Image>, ImageProps>(function NoClipImage(props, ref) {
+    25	  return <Image ref={ref} {...props} style={NO_IMAGE_CLIP ? [props.style, VISIBLE] : props.style} />;
+    26	});
+    27	
+    28	/** Animated.Image yerine: Reanimated stilli, kırpmasız görsel. */
+    29	export const AnimatedNoClipImage = Animated.createAnimatedComponent(NoClipImage);
+
+exec
+/bin/zsh -lc "rg -n 'Günlük|günlük|Sıralama|Kartpostallar|Bir daha' app/index.tsx | tail -30; rg -n '\\bplaySfx\\(\"rekor\"\\)|bulut.*stroke|stroke.*bulut|Bulutlu çatı' app/index.tsx src/game; nl -ba app/index.tsx | sed -n '2150,2174p;2620,2640p;2944,2957p'; git status --porcelain=v1 -uall -- ai_review_evidence/EDITOR-PUAN-2026-12-18" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+154:// Skor iki tabloya birden gider; "Sıralama" düğmesi haftalık tabloyu açar.
+3128:    // Hanım bildirimi yeni koşuya geçerken de süresini doldurur (video: hızlı "Bir daha" onu hiç göstermiyordu).
+3173:      // Gün değiştiyse günlük kayıt sıfırlanır; harita o günün tohumuyla kurulur.
+6775:                  <Text style={styles.playBtnText}>{MEYDAN_ON && challenge ? "Aynı haritada tekrar" : "Bir daha"}</Text>
+6798:                      <Text style={styles.pcIconLabel}>Sıralama</Text>
+6954:                        <Text style={styles.pcIconLabel}>Sıralama</Text>
+7278:            <Text style={styles.albumTitle}>📮 Kartpostallar</Text>
+app/index.tsx:1730:    // Durak levhası ekrandaysa üst üste binmesin: levha kalkınca göster ("Mahalle girişi" + "Bulutlu çatı!").
+app/index.tsx:4276:      setTimeout(() => showKural("Bulutlu çatı!", ""), 450);
+  2150	  const iksirFaz = useSharedValue(0); // İKSİR: 0..1 döngü; <0,5 kırmızı yanık, ≥0,5 mavi
+  2151	  // İKSİR RENGİ SABİT (editör puanlaması 2026-12-16): parmak kalkınca döngü durur, alınan renk o an görünen renktir;
+  2152	  // inişte ya da yeni oyunda kaldığı yerden sürer.
+  2153	  const iksirDevam = () => {
+  2154	    "worklet";
+  2155	    const f = iksirFaz.value;
+  2156	    iksirFaz.value = withSequence(
+  2157	      withTiming(1, { duration: IKSIR_RENK_MS * 2 * (1 - f), easing: Easing.linear }),
+  2158	      withTiming(0, { duration: 0 }),
+  2159	      withRepeat(withTiming(1, { duration: IKSIR_RENK_MS * 2, easing: Easing.linear }), -1, false),
+  2160	    );
+  2161	  };
+  2162	  // MARTI KAPTI (gri kutu): simit, taşınma, deniz bölümü.
+  2163	  const simitX = useSharedValue(0);
+  2164	  const simitY = useSharedValue(0);
+  2165	  const simitVis = useSharedValue(0);
+  2166	  const simitAlindi = useSharedValue(0);
+  2167	  const martiIzin = useSharedValue(1); // yarış/meydan okumada 0
+  2168	  const tasT0 = useSharedValue(0);
+  2169	  const tasX0 = useSharedValue(0);
+  2170	  const tasY0 = useSharedValue(0);
+  2171	  const tasX1 = useSharedValue(0);
+  2172	  const tasY1 = useSharedValue(0);
+  2173	  const tasId = useSharedValue(-1);
+  2174	  const tasU = useSharedValue(-1); // -1 taşınmıyor, 0..1 taşınma ilerleyişi (martı çizimi)
+  2620	          if (FART_TRIAL) { fartPuffs.value = []; fartOn.value = 0; }
+  2621	        })();
+  2622	        setTimeout(() => setBagaj(true), 450);
+  2623	      }
+  2624	    }
+  2625	    const kivam = kivamRef.current ? OVER_BONUS : 0;
+  2626	    kivamRef.current = false;
+  2627	    const gained =
+  2628	      towersCrossed * CONFIG.scorePerLanding +
+  2629	      (towersCrossed > 1 ? towersCrossed * CONFIG.scoreMultiTowerBonus : 0) +
+  2630	      (perfect ? CONFIG.scorePerfectBonus : 0) +
+  2631	      kivam;
+  2632	    scoreRef.current += gained;
+  2633	    setScore(scoreRef.current);
+  2634	    if (ARKADAS_BAYRAK_ON && modeRef.current !== "daily" && !raceRef.current && rakiplerRef.current.length) {
+  2635	      // ARKADAŞI GEÇME ANI (editör tur 4): bu inişte, önceki rekorun yetmediği bir arkadaş geçildiyse bant + bayrak devrilir.
+  2636	      const sc = scoreRef.current, once = sc - gained;
+  2637	      const gecilen = rakiplerRef.current.filter((r) => r.score >= once && r.score < sc && r.score >= bestRef.current).sort((a, b) => b.score - a.score)[0];
+  2638	      if (gecilen) {
+  2639	        const sonraki = rakiplerRef.current.filter((r) => r.score >= sc).sort((a, b) => a.score - b.score)[0];
+  2640	        const bant = () => showKural(`${adEki(gecilen.ad, "i")} geçtin!`, sonraki ? `Sıradaki: ${sonraki.ad} · ${sonraki.score}` : "Arkadaşlarının hepsinin önündesin!");
+  2944	        if (gecilen) { parca.push(`${adEki(gecilen.ad, "i")} geçtin!`); gecilenAd = gecilen.ad; }
+  2945	        if (sonraki) parca.push(sonraki.score === sc ? `${adEki(sonraki.ad, "le")} berabere!` : `${adEki(sonraki.ad, "e")} ${sonraki.score - sc + 1} kule kaldı`);
+  2946	        setRakipSonuc(parca.length ? parca.join(" · ") : null);
+  2947	        if (gecilen) bayraklariKur();
+  2948	      }
+  2949	      if (QUIP_ON) setQuip(oyunSonuSozu(sc, prevBest, gecilenAd));
+  2950	      const rec = sc > prevBest && sc > 0;
+  2951	      const stopsNow = DURAK_SEFER ? stopsPassed(lastTowerRef.current) : 0;
+  2952	      setLakapText(LAKAP_ON ? lakap(runStatsRef.current, sc, stopsNow, rec, KARAKTER_ON ? karakterRef.current : "amca") : null);
+  2953	      setRunsDone((n) => n + 1);
+  2954	      setThought(null);
+  2955	      if (IPUCU_ON && !challengeRef.current && ipucuSayRef.current < IPUCU_MAX) {
+  2956	        const lt = lastTowerRef.current;
+  2957	        const nx = platforms.value.find((q: any) => q.id === lt + 1);
+?? frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/ALTYAZI-BRIF.md
+?? frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/BRIF.md
+?? frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+?? frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-oynanis.md
+?? frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/kivilcim-soru.md
+?? frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/kivilcim.log
+
+codex
+Karakter önizlemeleri ve ilk tam isabet yazısı eklenmiş. Mağaza görselleri ise eski akışı gösteriyor. Bir ayrımı da rapora işliyorum. Sekiz testçi ve sıfır çökme kaydı, Build 40’a değil Build 39’a ait.
+exec
+/bin/zsh -lc "rg -n 'if.*busy|revoke|sync\\(' modules/byzantion-gamecenter/ios -g '*.swift' | head -26; rg -n 'game-over|fallMsg|BULUT_BEKLE_MS|Basılı tut' app/index.tsx | tail -18; rg --files ai_review_evidence/MAFYA-POLIS-2026-12-16 | head -18" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+modules/byzantion-gamecenter/ios/ByzantionGameCenterModule.swift:286:          self?.sendEvent("onStoreUpdate", ["id": tx.productID, "revoked": tx.revocationDate != nil])
+modules/byzantion-gamecenter/ios/ByzantionGameCenterModule.swift:465:        do { try await AppStore.sync() } catch { promise.reject("E_RESTORE", error.localizedDescription); return }
+75:import { BULUT_ON, BULUT_OTO, BULUT_BEKLE_MS, BULUT_DIKEN_ZIPLAMA, BULUT_FLAS_ARA_MS, BULUT_SAHNE_MS, bulutluMu, simsekKur, flasTepe,
+1281:  const [fallMsg, setFallMsg] = useState<{ text: string; x: number; k: number } | null>(null);
+1326:  // Hava satırı koşunun ilk inişinden sonra gelir (ilk anda yalnız "Basılı tut" ipucu).
+4106:  // BULUTLU KULE · YILDIRIM: bulutlu kuleye inişten BULUT_BEKLE_MS sonra şimşek Amca'yı ıskalayıp antene düşer.
+4295:      bulutTimer.current = setTimeout(() => yildirimVur(id), BULUT_BEKLE_MS);
+5484:  // EDITOR-DUZELTME-2: ŞARJ ÇUBUĞU. Basılı tutarken Amca'nın solunda kalın, konturlu dikey dolum çubuğu.
+6557:              <Text style={styles.hintPillText}>Basılı tut… bırak, zıpla!</Text>
+6668:      {fallMsg && gameOver && (
+6669:        <Animated.View key={`dusus-${fallMsg.k}`} entering={FadeIn.duration(140)} exiting={FadeOut.duration(220)} pointerEvents="none"
+6670:          style={[styles.fallMsgWrap, { left: Math.max(12, Math.min(W - 192, fallMsg.x - 90)), top: H * 0.62 }]}>
+6671:          <Text style={styles.fallMsgText}>{fallMsg.text}</Text>
+6675:        <Pressable style={[styles.overlay, styles.goOverlay, { paddingTop: insets.top + 70 }]} testID="game-over-overlay"
+6763:              <Text style={styles.bubbleText} testID="game-over-line">{quip}</Text>
+7319:        <View style={styles.overlay} testID="game-over-overlay">
+7329:            <Text style={styles.gameOverLine} testID="game-over-line">
+8469:  fallMsgWrap: { position: "absolute", width: 180, alignItems: "center", zIndex: 90 },
+8470:  fallMsgText: { backgroundColor: "rgba(32,20,12,0.86)", color: "#fff8ec", fontSize: 22, fontWeight: "900", paddingHorizontal: 16, paddingVertical: 8,
+ai_review_evidence/MAFYA-POLIS-2026-12-16/polis-ref.png
+ai_review_evidence/MAFYA-POLIS-2026-12-16/brief.md
+ai_review_evidence/MAFYA-POLIS-2026-12-16/adamlar-ref.png
+ai_review_evidence/MAFYA-POLIS-2026-12-16/onizleme-v1-serit.jpg
+ai_review_evidence/MAFYA-POLIS-2026-12-16/mafya-polis-v1-serit.png
+ai_review_evidence/MAFYA-POLIS-2026-12-16/onizleme.jpg
+ai_review_evidence/MAFYA-POLIS-2026-12-16/codex-v1.log
+ai_review_evidence/MAFYA-POLIS-2026-12-16/brief-2.md
+ai_review_evidence/MAFYA-POLIS-2026-12-16/mafya-polis.png
+ai_review_evidence/MAFYA-POLIS-2026-12-16/polis-yakin.jpg
+ai_review_evidence/MAFYA-POLIS-2026-12-16/mozaik.jpg
+ai_review_evidence/MAFYA-POLIS-2026-12-16/codex.log
+ai_review_evidence/MAFYA-POLIS-2026-12-16/NOT.md
+ai_review_evidence/MAFYA-POLIS-2026-12-16/sim-kayit.mp4
+
+exec
+/bin/zsh -lc "rg -n 'cancelAnimation\\(iksirFaz\\)|storeEntitlements|storeOwned|revoked|\\[\\.\\.\\.prev, \\.\\.\\.ids\\]|playSfx\\(\"rekor\"\\)|newRecord.*rekor|playSfx\\(rec' app/index.tsx; rg -n 'tanıtım|79,99' GAME_STUDIO.md | rg '79,99|test düğ' | tail -8; nl -ba ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/cikti.txt | sed -n '1,14p'; git show --stat --oneline f40a9ee | head -18" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+1608:    // (editör puanlaması 2026-12-16). İade yalnız revoked olayıyla düşer.
+1616:    }).then(() => GameCenter.storeOwned()).then((ids) => { if (GameCenter.gameCenterAvailable) ekle(ids); });
+1618:      if (e.revoked) setKarakterSahip(karakterSahipRef.current.filter((i) => i !== e.id));
+1619:      else GameCenter.storeOwned().then(ekle);
+1718:      if (!e.revoked) return;
+3983:      if (KURUKAFA_ON && IKSIR_ON) cancelAnimation(iksirFaz); // renk uçuş boyunca sabit
+2065:TESLIM_HAZIR: CAY-URUN-2026-11-25 — App Store Connect'te byzantion.cay/demlik/semaver (29,99/79,99/199,99 TL) oluşturuldu, kod kimlikleri güncellendi; satın alma denemesi Ücretli Uygulamalar sözleşmesi + banka/vergi (kullanıcı) bekliyor.
+2470:KARAR: MAFYA-FIYAT-2026-12-12 — Mafya Babası (byzantion.karakter.mafya) fiyatı 79,99 TL. Fiyatı kullanıcı App Store Connect'te ürünü açarken girecek; kodda fiyat yok, mağazadan gelir.
+2472:KARAR: CADI-FIYAT-2026-12-12 — Süpürgeli Cadı (byzantion.karakter.cadi) fiyatı 79,99 TL (Mafya ile aynı). Fiyatı kullanıcı App Store Connect'te ürünü açarken girecek; kodda fiyat yok, mağazadan gelir.
+2474:KARAR: KORSAN-FIYAT-2026-12-12 — Korsan (byzantion.karakter.korsan) fiyatı 79,99 TL (Mafya ve Cadı ile aynı). Fiyatı kullanıcı App Store Connect'te ürünü açarken girecek; kodda fiyat yok, mağazadan gelir.
+2476:KARAR: DISKO-FIYAT-2026-12-12 — Diskodan Çıkamayan Dansçı (byzantion.karakter.disko) fiyatı 79,99 TL (Mafya, Cadı ve Korsan ile aynı). Fiyatı kullanıcı App Store Connect'te ürünü açarken girecek; kodda fiyat yok, mağazadan gelir.
+     1	tohum=20 kule=60 ekran=402 perfectTolerance=22 ölçülen iniş=1200
+     2	Kule genişliği: en dar 38 en geniş 144
+     3	
+     4	Tam isabet payı = tam isabet basış penceresi / iniş basış penceresi (rastgele isabetli basışta tam isabet olasılığı)
+     5	grup              n  sabit22 (şimdiki)            sabit18            sabit15             gen%20             gen%25             gen%30
+     6	dar (<50)       116                44%                36%                30%                18%                22%                26%
+     7	orta (50-75)    234                36%                30%                25%                22%                27%                32%
+     8	geniş (>=75)    850                27%                22%                19%                26%                32%                39%
+     9	hepsi          1200                30%                24%                20%                25%                31%                37%
+    10	
+    11	Tam isabet basış penceresi (ms, medyan) — oyuncunun tutturması gereken süre aralığı
+    12	dar (<50)      iniş penceresi  55 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 10 · gen%25 12 · gen%30 15
+    13	orta (50-75)   iniş penceresi  67 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 14 · gen%25 18 · gen%30 22
+    14	geniş (>=75)   iniş penceresi  89 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 23 · gen%25 29 · gen%30 34
+f40a9ee Çay ısmarlama kaldırıldı (menü, oyun sonu önerisi, kart, rozetler)
+ frontend/AI_REVIEW.md                              |   6 ++
+ frontend/GAME_STUDIO.md                            |   2 +
+ .../CAY-KALDIR-2026-12-16/oyun-sonu.png            | Bin 0 -> 518537 bytes
+ frontend/app/index.tsx                             |  54 ----------
+ frontend/assets/cay/cay-tesekkur.png               | Bin 379590 -> 0 bytes
+ frontend/assets/cay/rozet-cay.png                  | Bin 33156 -> 0 bytes
+ frontend/assets/cay/rozet-demlik.png               | Bin 47286 -> 0 bytes
+ frontend/assets/cay/rozet-semaver.png              | Bin 32454 -> 0 bytes
+ frontend/src/game/CayKart.tsx                      | 113 ---------------------
+ frontend/src/game/cay.ts                           |  31 ------
+ 10 files changed, 8 insertions(+), 198 deletions(-)
+
+apply patch
+patch: completed
+/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-kivilcim.md
+diff --git a/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md b/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..23a679b8888fd44c73a7f81f3402ccb7bbae0c1b
+--- /dev/null
++++ b/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+@@ -0,0 +1,24 @@
++# Tanıtım videosu altyazısı — Kıvılcım
++
++1. **Başını da koy bari.** Sanki videoyu çeken bir arkadaşına söylüyor ve sonunu açık etmiyor.
++2. **Başta iyiydim ama.** Tam isabet serisi bu savunmayı kendi başına doğruluyor.
++3. **Bir daha çekelim mi?** Polis gelince bu soruyu niye sorduğu anlaşılıyor.
++4. **Ben burada iyiyim aslında.** İlk zıplamalarda inandırıcı, düşünce komik geliyor.
++5. **Daha yeni başlamıştım.** Oyun tam hızını almışken bitince gündelik bir itiraz gibi duruyor.
++6. **Böyle bitsin istemedim.** Oyuncunun düşüşten sonraki tepkisi gibi okunuyor.
++7. **Ben bunu iyi oynuyordum.** Başlangıçtaki seri sözü destekliyor.
++8. **Bir şansım daha var mı?** Polis gelince sanki ona sorulmuş gibi okunuyor.
++
++## Yerleşim
++
++Tek satır. Oyun görüntüsü boyunca aynı yazı kalsın. Kapanış kartında kendi yazısı görünsün.
++
++## Gönderi açıklaması
++
++Çatılarda işler bir süre yolunda gitti. Byzantion yakında iPhone’da.
++
++#Byzantion #İstanbul #MobilOyun
++
++## Seçimim
++
++Seçimim “Başını da koy bari” çünkü ilk zıplamalarda sıradan bir rica gibi duruyor. Polis gelince oyuncunun iyi oynadığı kısmı niye hatırlatmak istediği anlaşılıyor.
+diff --git a/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-kivilcim.md b/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-kivilcim.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..e801e648ebdf9cebf32e61db389dd9eb80df1903
+--- /dev/null
++++ b/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-kivilcim.md
+@@ -0,0 +1,55 @@
++# Byzantion — Kıvılcım’ın bağımsız editör raporu
++
++**18 Aralık 2026 · Genel puan 7,9/10 · Önceki puan 7,4/10.** Yedi başlık eşit ağırlıklı. Güncel kodu, mağaza görsellerini, simülatör kayıtlarını ve ses ölçümlerini inceledim. Gerçek iPhone’da oynamadım. [İlk tur](../EDITOR-PUAN-2026-12-16/editor-kivilcim.md)
++
++## Oynanış — 8,5/10 · Önceki 8/10
++
++- **Güzel olan.** İlk tek kule tam isabeti artık yazıyla anlaşılıyor. Tam kıvam puanı inişte geliyor. İksir rengi parmak kalkınca sabitleniyor. Yeniden çalıştırdığım iksir testi 11.144 durumda geçti. [Tam isabet kodu](../../app/index.tsx#L2785) · [İniş puanı](../../app/index.tsx#L2625) · [İksir rengi](../../app/index.tsx#L3983) · [İksir testi](../IKSIR-KIVILCIM-2026-12-11/test_iksir_etki.cjs)
++- **Olmamış olan.** İlk üç durağın geniş ve yakın kuleleri, dördüncü durakta normal ölçülere dönüyor. Geçişin yeni oyuncuya sert gelip gelmediği **doğrulanmadı**. İlk kez oynayan beş kişide ilk düşülen kuleyi kaydet. Dokunma hissi, günlük hedef, sıralama ve canlı yarış iPhone’da **doğrulanmadı**. [Kule ayarları](../../src/game/config.ts#L296) · [Günlük oyun](../../app/index.tsx#L3173) · [Canlı yarış](../../app/index.tsx#L3506)
++- Yeniden çalıştırdığım simülasyonda tam isabet penceresi, iniş penceresinin genelde %30’u, dar kulelerde %44’ü. Gerçek oyuncu oranı **doğrulanmadı**. Fizik, kamera, kule üretimi, skor ve zorluk ayarı kullanıcı onayı ister. [1.200 inişlik ölçüm](../TAM-ISABET-OLCUM-2026-12-18/cikti.txt)
++
++## Görsel — 8,5/10 · Önceki 8,5/10
++
++- **Güzel olan.** Boğaz fonunun önünde kiremitli çatılar kolay seçiliyor. Kar ve sonbahar aynı şehri farklı gösteriyor. Yeni Üsküdar kartında Amca’nın elindeki simit, kartın yazısıyla uyumlu. [Kar](../TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/05-mevsim.png) · [Sonbahar](../TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/05b-mevsim-sonbahar.png) · [Üsküdar karşılaştırması](../KART-USKUDAR-2026-12-18/karsilastir.jpg)
++- **Olmamış olan.** Kalın kenarlı, düz dolgulu yıldırım bulutu güncel klipte de manzaranın üstünde ayrı duruyor. İlk turdaki sorun sürüyor. Kenarı incelt, dolguya hafif ton farkı ver. [Güncel klip, 3–6. saniye](../VIDEO-DENEME-2026-12-18/cikti/mafya-polis-yazisiz.mp4)
++
++## Mizah — 8/10 · Önceki 8/10
++
++- **Güzel olan.** Ekrana yapışan para ve ardından gelen polis, düşüşü küçük bir sahneye çeviriyor. Cadı’nın mavi ekranı da hemen anlaşılabiliyor. Lakaplar kısalmış ve karaktere göre değişiyor. Gaz tepkisi kodda Amca’ya ayrılmış. [Mafya klibi, 11–14. saniye](../VIDEO-DENEME-2026-12-18/cikti/mafya-polis-yazisiz.mp4) · [Cadı ekranı](../KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.jpg) · [Lakaplar](../../src/game/amcaSesi.ts#L150) · [Gaz koşulu](../../app/index.tsx#L2813)
++- **Olmamış olan.** “Sil bu oyunu. Sana göre değil.” hâlâ aktif havuzda. Düşüş şakasını oyuncuya yüklenmeye çeviriyor. “Bu atlayış olmadı.” daha iyi oturur. Polis hâlâ tek kelime söylüyor. “Şimdi tutuklusun.” iki kelimede aynı işi görür. [Oyun sonu havuzu](../../src/game/copy.ts#L14) · [Polis repliği](../../src/game/karakter.ts#L30)
++
++## Karakterler ve satış — 8,5/10 · Önceki 7,5/10
++
++- **Güzel olan.** Dört ücretli karakterin önizlemesi kodda ve simülatör karelerinde var. Cadı’nın mavi ekranını ve Dansçı’nın peruğunu ödeme öncesi görmek, karttaki açıklamaya anlam katıyor. Çay bahşişi menüden ve oyun sonundan kaldırılmış. [Önizleme kodu](../../src/game/KarakterOnizle.tsx#L44) · [Dört önizleme](../ONIZLE-KIVAM-2026-12-17/) · [Bahşiş değişikliği](../../AI_REVIEW.md#L4702)
++- **Olmamış olan.** Boş fiyat listesinde “Tekrar dene” var. Liste kısmi gelirse eksik ürünün düğmesi hâlâ `…` olarak kalabilir. Eksik ürünün yanında “Fiyat gelmedi” ve “Tekrar dene” göster. Geri yükleme hatası mesajı ve sahipliği koruyan kod var. 79,99 TL fiyatın mağazadan gelişi, satın alma, geri yükleme ve iade iPhone’da **doğrulanmadı**. [Fiyat ve geri yükleme](../../src/game/KarakterKart.tsx#L21) · [Eksik fiyat düğmesi](../../src/game/KarakterKart.tsx#L95) · [Fiyat kararı](../../GAME_STUDIO.md#L2470)
++
++## Ses — 8/10 · Önceki 7/10
++
++- **Güzel olan.** Oyundaki sekiz tam isabet dosyası seçilen marimba serisiyle birebir eşleşiyor. Seri ilerledikçe nota yükseliyor. Ses düzeyi farkı dengeleme turunda 15,5 LU’dan 8 LU’ya inmiş. [Seri kodu](../../src/game/sfx.ts#L213) · [Marimba kaydı](../../AI_REVIEW.md#L4719) · [Ses ölçümü](../SES-DUZEY-2026-12-16/NOT.md#L23)
++- **Olmamış olan.** Yeni rekor dosyası bağlı, kaydedilen simülatör koşusunda rekor dalı tetiklenmemiş. Gündelik ses düzeyinde inişin, marimbanın ve rekorun birbirinden ayrılması **doğrulanmadı**. Temiz bir test kaydında, telefon hoparlöründen beş tam isabet ve bir yeni rekor dinle. [Ses bağlantısı](../../src/game/sfx.ts#L22) · [Rekor ve papağan kaydı](../SES-REKOR-PAPAGAN-2026-12-18/RAPOR.md#L13)
++
++## Mağaza sayfası — 6,5/10 · Önceki 6,5/10
++
++- **Güzel olan.** İlk görsel, İstanbul’u ve zıplamayı tek karede anlatıyor. Yıldırım görseli, çatıdaki tehlikeyi gösteriyor. Türkçe tanıtımda “eşofmanlı” düzeltilmiş. [İlk görsel](../TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/01-tek-dokunus.png) · [Yıldırım görseli](../TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/03-bulut.png) · [Mağaza metni](../PAZARLAMA-2026-12-12/APP-STORE-METIN.md#L12)
++- **Olmamış olan.** İksir görselinde yalnız daralma ve gaz izi görünüyor. Karakter görseli dört diyor, beş kişiyi eski test düğmeleriyle gösteriyor. İngilizce metinde “pajamas” kalmış. İksirin iki etkisini temiz oyun kareleriyle göster. Karakter görseline “Dört ek karakter” yaz ve güncel sahneleri kullan. İngilizce metindeki kıyafeti de düzelt. [İksir görseli](../TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/02-iksir.png) · [Karakter görseli](../TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/04-karakterler.png) · [İngilizce metin](../PAZARLAMA-2026-12-12/APP-STORE-METIN.md#L19)
++
++## Teknik — 7,5/10 · Önceki 6,5/10
++
++- **Güzel olan.** Kırpmasız görsel düzeltmesi kodda. Çalıştırdığım kontrol 85 dosyada geçti. Release simülatör kaydında uçuş silueti 29/93’ten 0/105’e düşmüş. Sıkıştırılmış paket Build 39’da 231 MB’tan 150 MB’a inmiş. [Görsel kodu](../../src/game/NoClipImage.tsx#L12) · [Önce ve sonra](../../AI_REVIEW.md#L4904) · [Paket ölçümü](../../AI_REVIEW.md#L4954)
++- **Olmamış olan.** `tsc --noEmit` hâlâ `theme.ts` dosyasındaki dört hatayla duruyor. Tipleri düzelt ve kontrolü yeniden geçir. Sekiz testçi ve sıfır çökme kaydı Build 39’a ait. Build 40’ta uçuş, düşüş ve bitiş kartı akıcılığı **doğrulanmadı**. Bir iPhone’da Dansçı ve Mafya arasında geçerek uzun bir oturum kaydet. [Tip hataları](../../src/theme.ts#L116) · [Sürüm kayıtları](../../AI_REVIEW.md#L5001)
++
++## En iyi 3 şey
++
++1. Boğaz ve mevsimler. İstanbul oyun içinde hemen tanınıyor. [Kar ve Boğaz](../TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/05-mevsim.png)
++2. Cadı’nın büyü hatası. Düşüş bile karakteri tanıtıyor. [Cadı karesi](../KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.jpg)
++3. İlk tam isabet yazısı. Sessiz oynayan da doğru inişi görüyor. [İniş kodu](../../app/index.tsx#L2791)
++
++## En acil 3 düzeltme
++
++1. Kısmi fiyat listesini görünür yap. Dört üründe fiyat, satın alma, geri yükleme ve iadeyi iPhone’da Sandbox ile doğrula. [Karakter kartı](../../src/game/KarakterKart.tsx#L29)
++2. Build 40’ta Dansçı ve Mafya’yla art arda koşu yap. Uçuş görünürlüğünü ve düşüş anındaki akıcılığı kaydet. [Simülatör karşılaştırması](../../AI_REVIEW.md#L4904)
++3. Mağazadaki iksir ve karakter karelerini güncelle. [Mevcut set](../TANITIM-GORSEL-2026-12-15/appstore/iphone-6.9/)
++
++## Satışı en çok artırmasını beklediğim 1 şey
++
++- Cadı’nın kartındaki hazır kare döngüsünü 5–7 saniyelik gerçek oyun kaydıyla değiştir. Dönen çalı, zıplama ve mavi ekran aynı kayıtta görünsün. Oyuncu 79,99 TL karşılığında oyunda ne göreceğini anlar. Satışa etkisi **doğrulanmadı**. [Mevcut önizleme](../../src/game/KarakterOnizle.tsx#L44) · [Cadı oyun kaydı](../KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.mp4)
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import re
+from statistics import mean
+
+folder = Path(\"ai_review_evidence/EDITOR-PUAN-2026-12-18\")
+subtitle = (folder / \"altyazi-kivilcim.md\").read_text()
+report = (folder / \"editor-kivilcim.md\").read_text()
+items = re.findall(r\""'^'"\\d+\\. \\*\\*(.+?)\\*\\* (.+)"'$", subtitle, re.M)
+assert len(items) == 8
+assert all(2 <= len(line.split()) <= 7 and reason.endswith(".") for line, reason in items)
+assert 3 <= len(re.findall(r"(?<!'"\\S)#["'^'"\\s#]+\", next(line for line in subtitle.splitlines() if line.startswith(\"#Byzantion\")))) <= 5
+assert len(subtitle.split(\"## Seçimim\", 1)[1].strip().split(\".\")) == 3
+scores = re.findall(r\""'^## .*? — (['"\\d,]+)/10 · Önceki ([\\d,]+)/10"'$", report, re.M)
+assert len(scores) == 7
+now, prior = ([float(value.replace(",", ".")) for value in column] for column in zip(*scores))
+assert (round(mean(now), 1), round(mean(prior), 1)) == (7.9, 7.4)
+assert report.count("**Güzel olan.**") == report.count("**Olmamış olan.**") == 7
+for heading, count in (("## En iyi 3 şey", 3), ("## En acil 3 düzeltme", 3), ("## Satışı en çok artırmasını beklediğim 1 şey", 1)):
+    section = report.split(heading, 1)[1].split("'"\\n## \", 1)[0]
+    assert len(re.findall(r\""'^(?:'"\\d+\\.|-) \", section, re.M)) == count
+links = re.findall(r\"\\]\\((["'^)]+)'"\\)\", report)
+for link in links:
+    relative, _, anchor = link.partition(\"#L\")
+    target = folder / relative
+    assert target.exists(), link
+    if anchor:
+        assert 1 <= int(anchor) <= len(target.read_text().splitlines()), link
+print(f\"8 altyazı, 7 puan, 3 kapanış listesi ve {len(links)} kaynak bağlantısı doğrulandı.\")
+PY" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+8 altyazı, 7 puan, 3 kapanış listesi ve 49 kaynak bağlantısı doğrulandı.
+
+exec
+/bin/zsh -lc "ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of compact ai_review_evidence/KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.mp4; rg -n 'cadi-buyu-ekran|cadi-cali-don|record.*playSfx|\"rekor\"' AI_REVIEW.md app/index.tsx | tail -24; git status --short --untracked-files=all -- ai_review_evidence/EDITOR-PUAN-2026-12-18" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+stream|codec_type=video|width=1206|height=2622
+format|duration=15.893333
+AI_REVIEW.md:4631:- Kullanıcı: "süpürgesini attığında … cam kırılması olmasın ekran büyülensin … mavi ekran … o hale gelse". `TerlikFirlat` yeni `buyu` seçeneği (yalnız Cadı): çatlak yerine kodla çizilen mavi "BÜYÜ HATASI" ekranı, çarpmada mor/yeşil şeritler kayar, mor parlama; kart açılınca ekran temizlenir (Cadı'da kart arkası çatlak izi yok). Görsel dosya yok; gerçek marka/işletim sistemi adı ya da logosu yok. Kanıt: `paket/cadi-buyu-ekran.jpg`, `cadi-buyu-ekran.mp4`.
+AI_REVIEW.md:4966:- src/game/sfx.ts: `rekor` anahtarı, düzey 0.47 (record ile aynı). app/index.tsx: yalnız oyun sonu yeni rekorda "record" → "rekor". record.wav öteki 5 yerde aynı.
+app/index.tsx:2931:    if (SFX_ON) playSfx(scoreRef.current > bestRef.current && scoreRef.current > 0 ? "rekor" : "fall");
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/ALTYAZI-BRIF.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/BRIF.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-gorsel.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-mizah-satis.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-oynanis.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-teknik-ses.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-gorsel.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-kivilcim.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-mizah-satis.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-oynanis.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/kivilcim-soru.md
+?? ai_review_evidence/EDITOR-PUAN-2026-12-18/kivilcim.log
+
+codex
+1. [Altyazı önerileri](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md) — Sekiz öneri arasından **“Başını da koy bari.”** satırını seçtim.
+2. [Kıvılcım’ın ikinci tur raporu](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-kivilcim.md) — Genel puan **7,4’ten 7,9/10’a** çıktı. En çok karakter önizlemeleri, ses ve teknik düzeltmeler katkı sağladı.
+
+Gerçek iPhone’da oynamadım. Tip denetiminde mevcut dört hata sürüyor. Çalışma klasöründe yalnızca bu iki dosyayı yazdım.
+
+
+tokens used
+94.530
+1. [Altyazı önerileri](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md) — Sekiz öneri arasından **“Başını da koy bari.”** satırını seçtim.
+2. [Kıvılcım’ın ikinci tur raporu](/Users/bekirurazonturk/Projeler/Carsamba/frontend/ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-kivilcim.md) — Genel puan **7,4’ten 7,9/10’a** çıktı. En çok karakter önizlemeleri, ses ve teknik düzeltmeler katkı sağladı.
+
+Gerçek iPhone’da oynamadım. Tip denetiminde mevcut dört hata sürüyor. Çalışma klasöründe yalnızca bu iki dosyayı yazdım.
+
+

@@ -5025,3 +5025,9 @@ EVIDENCE: ai_review_evidence/VIDEO-DENEME-2026-12-18/
 - kurgu.py: 1080×1920, 30 kare/sn, 16,05 sn: 3,25 sn normal, yıldırım yarı hız (2,9 sn), düşüş + paralar + polis (6,7 sn), polis karesinde donma ve %12 yakınlaşma (1,2 sn), kapanış kartı (uygulama simgesi, "Byzantion", "iPhone'da yakında", 2 sn). Ses: sfx.ts'teki dosyalar ve VOLUME düzeyleri olay saatlerine konup karıştırıldı, -16 LUFS ölçüldü.
 - cikti/mafya-polis-{igne,soru,yazisiz}.mp4 (8 MB, diskte, commit edilmedi). Altyazılar: "Bu skoru kimseye gösterme." (oyunun kendi oyun sonu satırı), "Sen kaçıncı kulede düşerdin?", yazısız.
 OPEN_ISSUES: Ses senkronu tek olayla ölçüldü (±1 kare olabilir). Simülatör kaydı, gerçek cihaz değil. Kapanış kartında mağaza linki yok (yayın beklemede). Paylaşım yapılmadı.
+
+## EDITOR-PUAN-2026-12-18 — ikinci tur puanlama ve video altyazısı
+TASK: Kullanıcı "altyazıları değiştirelim hatta diğer editörlerden tekrar yazmalarını isteyelim. sonrasındada oyunu puanlatalım".
+CHANGED: Kod değişmedi. Yeni: ai_review_evidence/EDITOR-PUAN-2026-12-18/ (iki brif, 5 editör puan raporu, 5 altyazı dosyası, RAPOR.md sentez, kivilcim.log).
+EVIDENCE: Ortalama 6,5 → 7,0. Kontrol edilen: yıldırım CHARGING sırasında da çarpıyor (yildirimCak), OPEN_METEO_FALLBACK=true (istanbul.ts:72). Yıldırım ses düzeyi iddiası editör ölçümü, dosyalar −19,7…−26,8 LUFS (benim ölçümüm), VOLUME 0,4–0,6.
+OPEN_ISSUES: Kimse cihazda oynamadı. Altyazı seçimi ve düzeltme sırası kullanıcı kararı.
