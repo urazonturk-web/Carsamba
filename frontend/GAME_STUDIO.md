@@ -2540,3 +2540,5 @@ KARAR: KARAKTER-LAKAP (2026-12-18) — kullanıcı lakap taslağı için "olduğ
 TESLIM_HAZIR: KARAKTER-LAKAP — src/game/amcaSesi.ts, test ai_review_evidence/KARAKTER-LAKAP-2026-12-18/test_lakap.cjs; iç ses ve Hanım satırlarındaki "vapur" için kullanıcı kararı bekleniyor.
 KARAR: METIN-SADE (2026-12-18) — kullanıcı "olduğu gibi girsin": lakaplar tek kelime, hava/kartpostal/menü/ipucu/paylaşım metinleri sade; Paskalya menüden kalktı.
 TESLIM_HAZIR: METIN-SADE — ai_review_evidence/METIN-SADE-2026-12-18/taslak.md; kapalı özelliklerin metinleri bu turda elden geçmedi.
+KARAR: KART-USKUDAR (2026-12-18) — kullanıcı "Evet, girsin": Üsküdar kartpostalı martısız, Amca bayat simide bakıyor.
+TESLIM_HAZIR: KART-USKUDAR — assets/postcards/v2/kart-02.jpg, ai_review_evidence/KART-USKUDAR-2026-12-18/karsilastir.jpg.

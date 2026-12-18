@@ -4989,3 +4989,11 @@ CHANGED:
 EVIDENCE: ai_review_evidence/METIN-SADE-2026-12-18/ — envanter.md (açık/kapalı metin listesi), taslak.md (eski→yeni), test_metin.cjs (gerçek kod) → test-cikti.txt "PASS 150 lakap çağrısı". tsc: yalnız eski theme.ts hataları.
 Sim (Release, bot Korsan): oyun sonu "Lakabın: Cetvel", menü "Çatıdan çatıya" ve "Sevgili amca" satırı yok, kart düzeni bozulmadı, albüm alt yazısı ve Üsküdar notu yeni hâliyle (sim-oyun-sonu.jpg, sim-menu.jpg, sim-kartpostal.jpg).
 OPEN_ISSUES: Kapalı özelliklerdeki metinler (iki "vapur" satırı dahil) elden geçmedi. Telefonda görülmedi. Üsküdar kartpostal resminde martı simidi kapıyor: yeni not ("Simit aldım, bayattı.") resme tam uymuyor, resimdeki martı da yasaklı listede (resim bu turda değişmedi).
+
+## KART-USKUDAR — 2026-12-18
+TASK: METIN-SADE sonrası Üsküdar notu ("Simit aldım, bayattı.") resimle uyuşmuyordu; resimde yasaklı martı vardı. Kullanıcı "Resim yenilensin" → Kıvılcım 1 görsel (gpt-6.2-sol, eski kartı düzenleme) → "Evet, girsin".
+- Dosya: ai_review_evidence/KART-USKUDAR-2026-12-18/kart-02-yeni.png (1536×1024) → assets/postcards/v2/kart-02.jpg (eski: kart-02-eski.jpg).
+- Ölçü/pivot: 1536×1024 ortadan yatay kırpma (1463 px, sol 36) → 1200×840 Lanczos, JPEG q85, 213 KB (eski 227 KB). Köşe pikselleri kontrol edildi, şerit yok. Pivot yok (tam kart).
+- Katman: kartpostal albümü ve durak varış kartı; kod değişmedi (postcards.ts aynı dosyayı gösteriyor).
+- Risk: karşı kıyı ve bulutlar eskiden biraz farklı; resimde kuş yok. Simde/telefonda albümde görülmedi.
+EVIDENCE: karsilastir.jpg (üst eski, alt yeni), brief.md, codex.log.
