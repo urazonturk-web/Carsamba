@@ -2538,3 +2538,5 @@ KARAR: SES-REKOR-PAPAGAN (2026-12-18) — kullanıcı "Rekor A, papağan A": yen
 TESLIM_HAZIR: SES-REKOR-PAPAGAN — ai_review_evidence/SES-REKOR-PAPAGAN-2026-12-18/RAPOR.md; telefonda dinleme bekliyor.
 KARAR: KARAKTER-LAKAP (2026-12-18) — kullanıcı lakap taslağı için "olduğu gibi girsin"; Mafya/Cadı/Korsan/Dansçı'ya kendi kapıda/rekor/sakin lakapları, "vapur kıskandıran" → "şoför kıskandıran".
 TESLIM_HAZIR: KARAKTER-LAKAP — src/game/amcaSesi.ts, test ai_review_evidence/KARAKTER-LAKAP-2026-12-18/test_lakap.cjs; iç ses ve Hanım satırlarındaki "vapur" için kullanıcı kararı bekleniyor.
+KARAR: METIN-SADE (2026-12-18) — kullanıcı "olduğu gibi girsin": lakaplar tek kelime, hava/kartpostal/menü/ipucu/paylaşım metinleri sade; Paskalya menüden kalktı.
+TESLIM_HAZIR: METIN-SADE — ai_review_evidence/METIN-SADE-2026-12-18/taslak.md; kapalı özelliklerin metinleri bu turda elden geçmedi.

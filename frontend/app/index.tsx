@@ -2047,7 +2047,7 @@ export default function Game() {
     if (!ISTANBUL_ON) return;
     if (batteryMood === "low" && !lowBatteryToldRef.current) {
       lowBatteryToldRef.current = true;
-      showToast("Amca: Senin şarjın da bitiyor, benim de…");
+      showToast("Amca: Şarjın bitiyor.");
       return;
     }
     const today = trDayKey();
@@ -6090,7 +6090,7 @@ export default function Game() {
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: BUBBLE_W, height: BUBBLE_H, justifyContent: "flex-start" }, bubbleStyle]} testID="amca-bubble">
             <View style={styles.amcaBubble}>
               <Ico name={batteryMood === "low" ? "battery.25" : "cup.and.saucer.fill"} size={56} color={batteryMood === "low" ? "#c0472b" : "#6e4632"} />
-              <Text style={styles.amcaBubbleText}>{batteryMood === "low" ? "Senin şarjın da bitiyor, benim de…" : "Şarja takıldık, çay demleniyor."}</Text>
+              <Text style={styles.amcaBubbleText}>{batteryMood === "low" ? "Şarjın bitiyor." : "Şarjdayız."}</Text>
             </View>
           </Animated.View>
         )}
@@ -6865,7 +6865,7 @@ export default function Game() {
         <View style={[styles.menuOverlay, { paddingTop: insets.top + (H < 760 ? 22 : 38) }]} testID="start-menu">
           {/* TASARIM 2026-11-16: başlık gökyüzünde, kart küçük; amca ve kuleler aşağıda görünür kalır. */}
           <Text style={styles.menuTitle} onPress={OZEL_GUN_TEST_TAP ? () => { setEventTest((v) => (v + 1 >= OZEL_GUN_TEST_ORDER.length ? -1 : v + 1)); setEventDay(todaysEvent()); } : undefined} suppressHighlighting>BYZANTION</Text>
-          {curEvent ? null : <Text style={styles.menuSub}>Amcayla İstanbul çatılarında</Text>}
+          {curEvent ? null : <Text style={styles.menuSub}>Çatıdan çatıya</Text>}
           {BUILD_TAG !== "" && <Text style={styles.menuTag}>{BUILD_TAG}</Text>}
           {curEvent && (
             <Animated.View key={curEvent.id} entering={FadeIn.duration(320)} style={styles.eventPill} testID="event-pill">
@@ -6882,7 +6882,6 @@ export default function Game() {
                   {Array.from({ length: 18 }).map((_, k) => <View key={k} style={[styles.pcStripe, { backgroundColor: k % 2 ? "#1f4e79" : "#c0472b" }]} />)}
                 </View>
                 <View style={[styles.pcInner, { paddingTop: 10, paddingBottom: 8 }]}>
-                  <Text style={[styles.pcHand, styles.pcMenuNote]} numberOfLines={1} adjustsFontSizeToFit>Sevgili amca, bugün hangi durağa?</Text>
                   {/* EDITOR-DUZELTME-2: rekor ve hava ayrı satırlarda; hava yazısı okunur boyutta. */}
                   {best > 0 && (
                     <View style={styles.pcMenuRow}>
@@ -7248,7 +7247,7 @@ export default function Game() {
         <View style={styles.albumOverlay} testID="cat-book">
           <View style={styles.albumCard}>
             <Text style={styles.albumTitle}>🐈 Kedi defteri</Text>
-            <Text style={styles.albumSub}>{cats.length}/{KEDI_ADLARI.length} · çatılardaki kedilerin yanına in, tanış</Text>
+            <Text style={styles.albumSub}>{cats.length}/{KEDI_ADLARI.length} · kedilerin yanına in</Text>
             <ScrollView contentContainerStyle={styles.albumGrid}>
               {KEDI_ADLARI.map((name, n) => {
                 const met = cats.includes(name);
@@ -7277,7 +7276,7 @@ export default function Game() {
         <View style={styles.albumOverlay} testID="album">
           <View style={styles.albumCard}>
             <Text style={styles.albumTitle}>📮 Kartpostallar</Text>
-            <Text style={styles.albumSub}>{unlocked.length}/{POSTCARDS.length} · her yeni durak bir kartpostal</Text>
+            <Text style={styles.albumSub}>{unlocked.length}/{POSTCARDS.length} · her durakta bir kart</Text>
             <ScrollView contentContainerStyle={styles.albumGrid}>
               {POSTCARDS.map((pc) => {
                 const open = unlocked.includes(pc.stop);

@@ -40,7 +40,7 @@ export const OZEL_GUNLER: Record<string, OzelGun> = {
     hanim: ["Komşu boyalı yumurta getirdi. En sağlamı bende, gel tokuşturalım.", "Yumurtalardan birine bıyık çizdim. Kimi andırıyor acaba?"] },
   cocuk: { id: "cocuk", title: "🎈 23 Nisan Çocuk Bayramı kutlu olsun!", hat: HAT_23NISAN,
     hanim: ["Torunun gösterisi başladı, ön sıraya yer tuttum. Çatıda kalma!", "Çocuk bayramı diye sen de çocuk mu oldun? {N} kule!"] },
-  hidrellez: { id: "hidrellez", title: "🌸 Hıdrellez: dileğini gül dalına as!", hat: HAT_BAHAR,
+  hidrellez: { id: "hidrellez", title: "🌸 Hıdrellez kutlu olsun!", hat: HAT_BAHAR,
     hanim: ["Gül dalına dilek astım. Seninkini de yazdım: 'Çatıdan insin.'", "Ateşin üstünden atlayacağız. Madem bu kadar zıplıyorsun, gel!"] },
 };
 
@@ -63,10 +63,11 @@ export function todaysEvent(now = Date.now()): OzelGun | null {
     const easter = Date.UTC(y, p[0] - 1, p[1]);
     const today = Date.UTC(y, m - 1, d);
     const diff = Math.round((today - easter) / 86400000);
-    if (diff >= -2 && diff <= 1) return OZEL_GUNLER.paskalya;
+    // METIN-SADE (2026-12-18): Paskalya dini gün, kullanıcı onayıyla menüden kalktı (veri ve şapka duruyor).
+    if (false && diff >= -2 && diff <= 1) return OZEL_GUNLER.paskalya;
   }
   return null;
 }
 
 /** Önizleme sırası (test dokunuşu): -1 = gerçek tarih. */
-export const OZEL_GUN_TEST_ORDER = ["yilbasi", "cadilar", "cumhuriyet", "sevgililer", "paskalya", "cocuk", "hidrellez"] as const;
+export const OZEL_GUN_TEST_ORDER = ["yilbasi", "cadilar", "cumhuriyet", "sevgililer", "cocuk", "hidrellez"] as const;

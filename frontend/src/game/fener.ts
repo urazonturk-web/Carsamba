@@ -30,7 +30,7 @@ export const FENER_KAYNAK = require("@/assets/environment/fener-sis-83.png");
 // EDITOR-DUZELTME (2026-12-03): kural bildirimleri ≤6 kelime.
 // EDITOR-DUZELTME-2: emoji (🌫️) iPhone'da boş kare çiziliyordu; kaldırıldı. Kural bandı başlık + alt satır.
 export const FENER_BASLIK = "Sis bastı!";
-export const FENER_ALT = "Basılı tut, yol aydınlansın.";
+export const FENER_ALT = "Basılı tut, fener yanar.";
 export const FENER_MESAJ = `${FENER_BASLIK} ${FENER_ALT}`;
 
 export function fenerAktif(id: number) {

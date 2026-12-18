@@ -4974,3 +4974,18 @@ TASK: Oyun sonu lakabı karaktere göre; Amca'ya özgü kapida/rekor/keyifli kü
 CHANGED: src/game/amcaSesi.ts — KARAKTER_LAKAP tablosu, lakap() 5. parametre karakter (varsayılan "amca"); "vapur kıskandıran" → "şoför kıskandıran" (yasaklı kelime). app/index.tsx — çağrıya KARAKTER_ON ? karakterRef.current : "amca". Diğer kümeler (seyyah, nişancı, aceleci, cambaz, temkinli, gaz) ortak kaldı; gaz yalnız Amca'da tetikleniyor.
 EVIDENCE: ai_review_evidence/KARAKTER-LAKAP-2026-12-18/test_lakap.cjs (gerçek amcaSesi.ts, transpile+vm) → "PASS 300 çağrı". tsc: yalnız eski theme.ts hataları. Lakap satırı numberOfLines=1 + adjustsFontSizeToFit; en uzun yeni lakap 38 karakter, eski uzun lakaplarla aynı boyda.
 OPEN_ISSUES: Simde/telefonda ekranda görülmedi. amcaSesi.ts'te iç ses ("Vapur gitti…") ve Hanım ("vapura bin") satırlarında "vapur" hâlâ var; kapsam dışı, kullanıcıya soruldu.
+
+## METIN-SADE — 2026-12-18
+TASK: Kullanıcı: "yazdıklarımızı yapay zeka modundan çıkaralım, oynayana yapay zeka duygusunu vermeyelim". Açık özelliklerdeki oyuncu metinleri envanterlendi, imgeli/kelime oyunlu satırlar sadeleştirildi; taslak "olduğu gibi girsin" ile onaylandı.
+CHANGED:
+- src/game/amcaSesi.ts: lakaplar tek kelime ("Gezgin", "Nişancı", "Baş cadı"…), yer öneki kalktı; kullanılmayan STOP_LOCATIVE/placeLocative silindi. KARAKTER-LAKAP turundaki karakter lakapları da yenilendi (eski test_lakap.cjs artık geçerli değil; yerine test_metin.cjs).
+- src/game/istanbul.ts: günün hava satırı ("Hava açık.", "Sis var."…).
+- src/game/postcards.ts: 12 kartpostal notu (Üsküdar notundaki yasaklı "martı" da gitti).
+- src/game/fener.ts, ipucu.ts: sis bandı ve 4 ipucu satırı.
+- src/game/ozelGun.ts: Hıdrellez başlığı sade; Paskalya tarih tetiği kapalı (dini gün), önizleme sırasından çıktı, veri/şapka duruyor.
+- src/game/ShareCard.tsx: paylaşım mesajı "Byzantion'da 12 yaptım, Harem'e kadar geldim. Lakabım: X. Geç bakalım: link"; kart etiketi "Sen de dene."
+- app/index.tsx: menü alt başlığı "Çatıdan çatıya", menü kartpostalındaki "Sevgili amca…" satırı kalktı, pil balonu/bildirimi, iki albüm alt yazısı.
+- Dokunulmadı: copy.ts iğne/övgü (zaten doğal), düğmeler, durak adları, canlı yarış; kapalı özellikler (Hanım, iç ses, komşu balonu, martı).
+EVIDENCE: ai_review_evidence/METIN-SADE-2026-12-18/ — envanter.md (açık/kapalı metin listesi), taslak.md (eski→yeni), test_metin.cjs (gerçek kod) → test-cikti.txt "PASS 150 lakap çağrısı". tsc: yalnız eski theme.ts hataları.
+Sim (Release, bot Korsan): oyun sonu "Lakabın: Cetvel", menü "Çatıdan çatıya" ve "Sevgili amca" satırı yok, kart düzeni bozulmadı, albüm alt yazısı ve Üsküdar notu yeni hâliyle (sim-oyun-sonu.jpg, sim-menu.jpg, sim-kartpostal.jpg).
+OPEN_ISSUES: Kapalı özelliklerdeki metinler (iki "vapur" satırı dahil) elden geçmedi. Telefonda görülmedi. Üsküdar kartpostal resminde martı simidi kapıyor: yeni not ("Simit aldım, bayattı.") resme tam uymuyor, resimdeki martı da yasaklı listede (resim bu turda değişmedi).

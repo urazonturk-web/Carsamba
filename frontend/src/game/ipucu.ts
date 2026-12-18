@@ -7,10 +7,10 @@ export type IpucuTur = "kisa" | "uzun" | "patladi";
 // Metin: "evlat" seti (IPUCU-METIN-2026-11-26; diyalog editörü favorisi, kullanıcı: "\"Evlat\" seti").
 // Her durumda iki satır sırayla çıkar; ilk satır favori.
 export const IPUCU_METIN: Record<IpucuTur, readonly string[]> = {
-  kisa: ["Az bastın evlat! Biraz daha tut.", "Bu dizlere güven evlat, daha uzun bas."],
+  kisa: ["Az bastın evlat! Biraz daha tut.", "Daha uzun bas evlat."],
   // EDITOR-INCELEME TUR 4: "Fren de var" ayrı bir fren düğmesi sanıldı (3/4 editör).
-  uzun: ["Fazla bastın evlat, biraz erken bırak.", "Kuleyi aştın evlat, daha kısa bas."],
-  patladi: ["Bırak artık evlat, eşofman dayanmıyor!", "Çok bekletme evlat, gaz birikiyor!"],
+  uzun: ["Fazla bastın evlat, biraz erken bırak.", "Uçtun gittin evlat, kısa bas."],
+  patladi: ["Çok tuttun evlat, bırak.", "Çok bekletme evlat, patlıyor."],
 };
 /** EDITOR-INCELEME TUR 6: ilk IPUCU_MAX oyundan sonra kartta kalan kısa neden satırı. */
 export const IPUCU_KISA: Record<IpucuTur, string> = { kisa: "Az bastın.", uzun: "Fazla bastın.", patladi: "Çok beklettin." };

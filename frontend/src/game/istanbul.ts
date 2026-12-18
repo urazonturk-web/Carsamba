@@ -170,14 +170,14 @@ export function weatherStamp(w: IstWeather, months: readonly string[], now = Dat
 /** Günün ilk koşusunda tek satır. */
 // EDITOR-DUZELTME (2026-12-03): bildirimler kısa (≤6 kelime).
 export function weatherLine(w: IstWeather, night: boolean, fullMoon: boolean) {
-  if (w.kind === "kar") return "İstanbul'a kar yağıyor!";
-  if (w.kind === "yagmur") return w.light ? "Yağmur çiseliyor, şemsiyeni unutma!" : "Yağmur var, şemsiyeni unutma!";
-  if (w.kind === "sis") return "Boğaz'da sis var, vapurlar düdükte.";
-  if (w.wind === "lodos") return "Lodos var, çamaşırları topla!";
-  if (w.wind === "poyraz") return "Poyraz esiyor, atkını tak!";
-  if (night && fullMoon) return "Bu gece dolunay, Boğaz'da yakamoz.";
-  if (w.kind === "bulutlu") return "Hava kapalı, tam çay havası.";
-  return night ? "Gece oldu, yıldızlar çatılarda." : "Hava açık, tam zıplamalık!";
+  if (w.kind === "kar") return "Kar yağıyor.";
+  if (w.kind === "yagmur") return w.light ? "Yağmur çiseliyor." : "Yağmur var.";
+  if (w.kind === "sis") return "Sis var.";
+  if (w.wind === "lodos") return "Lodos var.";
+  if (w.wind === "poyraz") return "Poyraz var, soğuk.";
+  if (night && fullMoon) return "Bu gece dolunay.";
+  if (w.kind === "bulutlu") return "Hava kapalı.";
+  return night ? "Gece oldu." : "Hava açık.";
 }
 
 // MEVSİM (2026-11-17, kullanıcı: "mevsimine göre de"; ai_review_evidence/MEVSIM-2026-11-17/RAPOR.md):

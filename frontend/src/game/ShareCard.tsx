@@ -29,7 +29,7 @@ export type ShareCardProps = {
 export function shareMessage(score: number, place: string | null, lakap?: string | null) {
   const where = place ? `, ${place}` : "";
   const nick = lakap ? ` Lakabım: ${lakap}.` : "";
-  return `Byzantion'da amcayla İstanbul çatılarında ${score} puan yaptım${where}!${nick} Sen de dene: ${SHARE_LINK}`;
+  return `Byzantion'da ${score} yaptım${where}.${nick} Geç bakalım: ${SHARE_LINK}`;
 }
 
 export function ShareSheet({ score, newRecord, place, photo, sticker, stamp, time, lakap, onClose }: ShareCardProps) {
@@ -81,7 +81,7 @@ export function ShareSheet({ score, newRecord, place, photo, sticker, stamp, tim
         </View>
         <View style={s.footer}>
           <Text style={s.brand}>BYZANTION</Text>
-          <Text style={s.tag}>Amcayla İstanbul çatılarında · Sen de dene!</Text>
+          <Text style={s.tag}>Sen de dene.</Text>
         </View>
       </View>
       {note && <Text style={s.note}>{note}</Text>}

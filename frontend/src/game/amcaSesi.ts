@@ -17,28 +17,17 @@ function pick<T>(a: readonly T[]): T {
   return a[Math.floor(Math.random() * a.length)];
 }
 
-// Duraklarda bulunma hâli (ünlü uyumu elle; STOP_NAMES ile aynı sıra).
-const STOP_LOCATIVE = [
-  "Harem'de", "Üsküdar'da", "Kuzguncuk'ta", "Beylerbeyi'nde",
-  "Ortaköy'de", "Arnavutköy'de", "Bebek'te", "Rumeli Hisarı'nda",
-  "Kanlıca'da", "Beykoz'da", "Anadolu Kavağı'nda", "Rumeli Feneri'nde",
-] as const;
+// Duraklara yönelme hâli (ünlü uyumu elle; STOP_NAMES ile aynı sıra).
 const STOP_DATIVE_SHORT = [
   "Harem'e", "Üsküdar'a", "Kuzguncuk'a", "Beylerbeyi'ne",
   "Ortaköy'e", "Arnavutköy'e", "Bebek'e", "Rumeli Hisarı'na",
   "Kanlıca'ya", "Beykoz'a", "Anadolu Kavağı'na", "Rumeli Feneri'ne",
 ] as const;
-const START_LOCATIVE = "Kadıköy'de";
-if (STOP_LOCATIVE.length !== STOP_NAMES.length || START_NAME !== "Kadıköy") {
+if (STOP_DATIVE_SHORT.length !== STOP_NAMES.length || START_NAME !== "Kadıköy") {
   // Durak listesi değişirse burası da güncellenmeli (yalnız geliştirmede görünür).
-  console.warn("[amcaSesi] durak listesi değişmiş: STOP_LOCATIVE güncellenmeli");
+  console.warn("[amcaSesi] durak listesi değişmiş: STOP_DATIVE_SHORT güncellenmeli");
 }
 
-function placeLocative(stops: number) {
-  if (stops <= 0) return START_LOCATIVE;
-  if (stops <= STOP_LOCATIVE.length) return STOP_LOCATIVE[stops - 1];
-  return "Gece seferinde";
-}
 
 // ---------- Koşu istatistiği (lakap ve iç ses için) ----------
 export type RunStats = {
@@ -160,27 +149,27 @@ export function hanimMessage(c: HanimCtx): string | null {
 
 // ---------- Lakap damgası ----------
 const LAKAP: Record<string, string[]> = {
-  kapida: ["paspasta kalan", "terliği ısınmayan"],
-  gaz: ["fokurdayan", "tüpü sızdıran"],
-  rekor: ["efsane bıyık", "mahallenin manşeti"],
-  seyyah: ["durak atlayan", "şoför kıskandıran"],
-  nisanci: ["cetvel ayaklı", "terzi ölçülü"],
-  aceleci: ["freni tutmayan", "çayı beklemeyen"],
-  cambaz: ["çatı kedisi", "ip cambazı"],
-  temkinli: ["kiremit sayan", "üç kere ölçen"],
-  keyifli: ["ıslık çalan", "eşofmanı ütülü"],
+  // METIN-SADE (2026-12-18, kullanıcı: "yapay zeka modundan çıkaralım"): tek kelime lakap, yer öneki yok.
+  kapida: ["Paspas", "Kapıda kalan"],
+  gaz: ["Tüpçü", "Kaçak gaz"],
+  rekor: ["Rekortmen", "Usta"],
+  seyyah: ["Gezgin", "Durakçı"],
+  nisanci: ["Nişancı", "Cetvel"],
+  aceleci: ["Aceleci", "Frensiz"],
+  cambaz: ["Cambaz", "Kenarcı"],
+  temkinli: ["Garantici", "Temkinli"],
+  keyifli: ["Keyifçi", "Ağır abi"],
 };
-// KARAKTER LAKAPLARI (2026-12-18, kullanıcı: "olduğu gibi girsin"): Amca'ya özgü (bıyık, terlik, eşofman) üç kümenin karşılığı.
+// Karakterler: Amca'ya özgü üç kümenin karşılığı (hiç geçemedi / rekor / diğer).
 const KARAKTER_LAKAP: Record<string, Partial<Record<string, string[]>>> = {
-  mafya: { kapida: ["kapıda enselenen", "ilk işte yanan"], rekor: ["bölgeyi kapatan", "işi bağlayan"], keyifli: ["ceketi kırışmayan", "hesabı temiz"] },
-  cadi: { kapida: ["süpürgesi çalışmayan", "büyüsü tutmayan"], rekor: ["süpürgesi turbo", "kazanı kaynayan"], keyifli: ["kıkırdayan", "çalısı taranmış"] },
-  korsan: { kapida: ["limandan çıkamayan", "demir alamayan"], rekor: ["çatıları yağmalayan", "hazineyi bulan"], keyifli: ["rotası sağlam", "papağanı susmayan"] },
-  disko: { kapida: ["pistte donan", "ilk adımda kayan"], rekor: ["pisti kapatan", "afrosu yerinde"], keyifli: ["ritmi kaçırmayan", "gömleği parlayan"] },
+  mafya: { kapida: ["Enselenen"], rekor: ["Baba"], keyifli: ["Sakin baba"] },
+  cadi: { kapida: ["Acemi cadı"], rekor: ["Baş cadı"], keyifli: ["Keyifli cadı"] },
+  korsan: { kapida: ["Karaya oturan"], rekor: ["Kaptan"], keyifli: ["Tayfa"] },
+  disko: { kapida: ["Ritimsiz"], rekor: ["Dans kralı"], keyifli: ["Dansçı"] },
 };
 let lastLakap = "";
 export function lakap(s: RunStats, score: number, stops: number, newRecord: boolean, karakter = "amca"): string | null {
   if (!LAKAP_ON) return null;
-  const where = placeLocative(stops);
   let k: string;
   if (score === 0) k = s.exploded ? "gaz" : "kapida";
   else if (s.exploded) k = "gaz";
@@ -195,5 +184,5 @@ export function lakap(s: RunStats, score: number, stops: number, newRecord: bool
   const opts = havuz.filter((x) => x !== lastLakap); // aynı lakap üst üste gelmesin (video: 3 kez aynısı)
   const sifat = pick(opts.length ? opts : havuz);
   lastLakap = sifat;
-  return `${where} ${sifat}`;
+  return sifat;
 }
