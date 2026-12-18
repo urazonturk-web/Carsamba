@@ -5004,3 +5004,13 @@ CHANGED: ios/ build 40 (CURRENT_PROJECT_VERSION ×2, CFBundleVersion; ios/ izlen
 EVIDENCE: Arşiv ~/Library/Developer/Xcode/Archives/byzantion-40.xcarchive (EXPO_PUBLIC_KOLAY_BASLANGIC=1, TEST_BOT yok). "Uploaded frontend / EXPORT SUCCEEDED"; uyarı: hermesvm dSYM yüklenmedi (önceki sürümlerde de). Paket içi: CFBundleVersion 40, rekor.wav var, "Rekortmen", "Çatıdan çatıya", "Simit aldım, bayattı." var, "Sevgili amca" yok, EXPO_PUBLIC_TEST_BOT yok.
 TestFlight verisi (18 Ara, build 39): 8 anonim testçi (genel bağlantı), oturum 2–245; çökme 0, yorum 0, ekran görüntüsü yorumu 0. Geliştiricinin telefonunda build 33 kurulu (o build'de 1 çökme kaydı).
 OPEN_ISSUES: Apple işlemesi ve Arkadaşlar grubuna ekleme bekleniyor.
+
+## TAM-ISABET-OLCUM — 2026-12-18
+TASK: Kullanıcı "tam isabet şeridini ölç". Oyun kodu değişmedi (ölçüm).
+EVIDENCE: ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/sim_tam_isabet.cjs → cikti.txt. Simülasyon sonucu: gerçek config/jump/landing/procedural-course, KOLAY_BASLANGIC=1, ekran 402, 20 tohum × 60 kule = 1200 iniş; 1 ms basış adımı; tam isabet = |ayak x − kule ortası| ≤ tol (app/index.tsx:4838-4840 ile aynı).
+- Şimdiki ±22: isabetli basışların %30'u tam isabet; dar (<50) %44, orta %36, geniş %27. Tam isabet basış penceresi her genişlikte ~24 ms (medyan).
+- Editör raporundaki "dar kulede neredeyse her iniş tam isabet" iddiası ölçümle doğrulanmadı (%44).
+- Adaylar: ±18 → %24 (dar 36, geniş 22), ±15 → %20; genişliğe oranlı %20/%25/%30 → %25/%31/%37 ama dar kulede pencere 10–15 ms'ye iner (en zor kulede en dar hedef).
+- Not: scorePerfectBonus 0 (REFERENCE_TRIAL), tam isabet skora dokunmuyor; ses merdiveni, yazı, titreşim ve "Nişancı" lakabını etkiler.
+- Varsayım: oyuncunun basışı iniş penceresi içinde düzgün dağılır (gerçek dağılım ölçülmedi). Cihazda test edilmedi.
+OPEN_ISSUES: Kullanıcı kararı bekleniyor (değiştirme / ±18 / oranlı). config.ts korumalı çekirdek.

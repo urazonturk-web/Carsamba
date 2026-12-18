@@ -1,0 +1,14 @@
+tohum=20 kule=60 ekran=402 perfectTolerance=22 ölçülen iniş=1200
+Kule genişliği: en dar 38 en geniş 144
+
+Tam isabet payı = tam isabet basış penceresi / iniş basış penceresi (rastgele isabetli basışta tam isabet olasılığı)
+grup              n  sabit22 (şimdiki)            sabit18            sabit15             gen%20             gen%25             gen%30
+dar (<50)       116                44%                36%                30%                18%                22%                26%
+orta (50-75)    234                36%                30%                25%                22%                27%                32%
+geniş (>=75)    850                27%                22%                19%                26%                32%                39%
+hepsi          1200                30%                24%                20%                25%                31%                37%
+
+Tam isabet basış penceresi (ms, medyan) — oyuncunun tutturması gereken süre aralığı
+dar (<50)      iniş penceresi  55 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 10 · gen%25 12 · gen%30 15
+orta (50-75)   iniş penceresi  67 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 14 · gen%25 18 · gen%30 22
+geniş (>=75)   iniş penceresi  89 ms | sabit22 (şimdiki) 24 · sabit18 20 · sabit15 17 · gen%20 23 · gen%25 29 · gen%30 34
