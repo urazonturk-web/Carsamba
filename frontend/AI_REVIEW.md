@@ -5003,7 +5003,8 @@ TASK: Kullanıcı "Push et, TestFlight 40". İçerik: SES-REKOR-PAPAGAN, KARAKTE
 CHANGED: ios/ build 40 (CURRENT_PROJECT_VERSION ×2, CFBundleVersion; ios/ izlenmiyor). Push: GitHub Desktop, uzak main = e74b849 (ls-remote doğrulandı).
 EVIDENCE: Arşiv ~/Library/Developer/Xcode/Archives/byzantion-40.xcarchive (EXPO_PUBLIC_KOLAY_BASLANGIC=1, TEST_BOT yok). "Uploaded frontend / EXPORT SUCCEEDED"; uyarı: hermesvm dSYM yüklenmedi (önceki sürümlerde de). Paket içi: CFBundleVersion 40, rekor.wav var, "Rekortmen", "Çatıdan çatıya", "Simit aldım, bayattı." var, "Sevgili amca" yok, EXPO_PUBLIC_TEST_BOT yok.
 TestFlight verisi (18 Ara, build 39): 8 anonim testçi (genel bağlantı), oturum 2–245; çökme 0, yorum 0, ekran görüntüsü yorumu 0. Geliştiricinin telefonunda build 33 kurulu (o build'de 1 çökme kaydı).
-OPEN_ISSUES: Apple işlemesi ve Arkadaşlar grubuna ekleme bekleniyor.
+Apple işlemesi ~45 dk; build 40 Arkadaşlar grubunda "Testing" (18 Ara). Neyi test etmeli notu: "Yeni: rekor sesi, papağan sesi, karaktere göre lakaplar, sadeleşen yazılar, yeni Üsküdar kartı. Sevmediğin ya da zor gelen yerde ekran görüntüsü al, TestFlight'tan bir cümle yaz." (kullanıcı "Notu da ekle").
+Simülatör: "Byz 18 Pro Max" (6A7C9685-8471-47E5-A6A2-7578D27957F9, 1320×2868) oluşturuldu; "Byz 17 Pro Max" kullanıcı isteğiyle silindi (4,7 GB).
 
 ## TAM-ISABET-OLCUM — 2026-12-18
 TASK: Kullanıcı "tam isabet şeridini ölç". Oyun kodu değişmedi (ölçüm).

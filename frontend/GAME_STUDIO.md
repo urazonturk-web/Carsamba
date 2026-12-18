@@ -2545,3 +2545,4 @@ TESLIM_HAZIR: KART-USKUDAR — assets/postcards/v2/kart-02.jpg, ai_review_eviden
 TESLIM_HAZIR: TESTFLIGHT-40 — build 40 yüklendi (ses, lakap, sade metin, Üsküdar kartı); Arkadaşlar grubuna ekleme Apple işlemesinden sonra.
 KARAR: TAM-ISABET-OLCUM (2026-12-18) — kullanıcı "Olduğu gibi kalsın": perfectTolerance ±22 değişmedi (ölçüm: isabetli inişlerin %30'u tam isabet, her genişlikte ~24 ms pencere).
 TESLIM_HAZIR: TAM-ISABET-OLCUM — ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/cikti.txt; değişiklik yok.
+TESLIM_HAZIR: TESTFLIGHT-40-GRUP — build 40 Arkadaşlar grubunda (Testing), not ve görüş ricasıyla.
