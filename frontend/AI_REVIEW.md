@@ -5031,3 +5031,9 @@ TASK: Kullanıcı "altyazıları değiştirelim hatta diğer editörlerden tekra
 CHANGED: Kod değişmedi. Yeni: ai_review_evidence/EDITOR-PUAN-2026-12-18/ (iki brif, 5 editör puan raporu, 5 altyazı dosyası, RAPOR.md sentez, kivilcim.log).
 EVIDENCE: Ortalama 6,5 → 7,0. Kontrol edilen: yıldırım CHARGING sırasında da çarpıyor (yildirimCak), OPEN_METEO_FALLBACK=true (istanbul.ts:72). Yıldırım ses düzeyi iddiası editör ölçümü, dosyalar −19,7…−26,8 LUFS (benim ölçümüm), VOLUME 0,4–0,6.
 OPEN_ISSUES: Kimse cihazda oynamadı. Altyazı seçimi ve düzeltme sırası kullanıcı kararı.
+
+## VIDEO-DENEME-2 — 2026-12-18
+TASK: Kullanıcı altyazı tarzını düzeltti ("ilkokul çocuğu gibi… yetişkin, güncel, sokak ağzı"; komedyen üslubu; İngilizce espriyi Türkçeye uyarlama) ve "Nazar değdi ve avukat birlikte çek" dedi.
+CHANGED: Oyun kodu değişmedi. Yeni ai_review_evidence/VIDEO-DENEME-2026-12-18/kurgu2.py → cikti/mafya-polis-nazar.mp4 (16,75 sn, diskte; commit edilmedi).
+EVIDENCE: Aynı ham kayıt. "Dokuz tam isabet. Nazar değdi." 9,8–12,35 sn (kedi bildirimi kalktıktan sonra, üstte); "Avukatım gelmeden konuşmam." polis donmasında 12,35–14,75 sn (altta, "Tutuklusun!" balonu açık). Düşüş sonrası 0,3 sn boş an kesildi; donma 2,4 sn, yakınlaşma %6, banknot kadrajda. Ses loudnorm -14 hedefli; ölçüm aşağıda. Kareler kontrol edildi.
+OPEN_ISSUES: Polis anı ve kapanış kartı sessiz (oyunda o an ses yok). Paylaşım yapılmadı.
