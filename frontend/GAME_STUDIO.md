@@ -2543,3 +2543,5 @@ TESLIM_HAZIR: METIN-SADE — ai_review_evidence/METIN-SADE-2026-12-18/taslak.md;
 KARAR: KART-USKUDAR (2026-12-18) — kullanıcı "Evet, girsin": Üsküdar kartpostalı martısız, Amca bayat simide bakıyor.
 TESLIM_HAZIR: KART-USKUDAR — assets/postcards/v2/kart-02.jpg, ai_review_evidence/KART-USKUDAR-2026-12-18/karsilastir.jpg.
 TESLIM_HAZIR: TESTFLIGHT-40 — build 40 yüklendi (ses, lakap, sade metin, Üsküdar kartı); Arkadaşlar grubuna ekleme Apple işlemesinden sonra.
+KARAR: TAM-ISABET-OLCUM (2026-12-18) — kullanıcı "Olduğu gibi kalsın": perfectTolerance ±22 değişmedi (ölçüm: isabetli inişlerin %30'u tam isabet, her genişlikte ~24 ms pencere).
+TESLIM_HAZIR: TAM-ISABET-OLCUM — ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/cikti.txt; değişiklik yok.
