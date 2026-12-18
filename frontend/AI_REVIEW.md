@@ -4997,3 +4997,10 @@ TASK: METIN-SADE sonrası Üsküdar notu ("Simit aldım, bayattı.") resimle uyu
 - Katman: kartpostal albümü ve durak varış kartı; kod değişmedi (postcards.ts aynı dosyayı gösteriyor).
 - Risk: karşı kıyı ve bulutlar eskiden biraz farklı; resimde kuş yok. Simde/telefonda albümde görülmedi.
 EVIDENCE: karsilastir.jpg (üst eski, alt yeni), brief.md, codex.log.
+
+## TESTFLIGHT-40 — 2026-12-18
+TASK: Kullanıcı "Push et, TestFlight 40". İçerik: SES-REKOR-PAPAGAN, KARAKTER-LAKAP, METIN-SADE, KART-USKUDAR.
+CHANGED: ios/ build 40 (CURRENT_PROJECT_VERSION ×2, CFBundleVersion; ios/ izlenmiyor). Push: GitHub Desktop, uzak main = e74b849 (ls-remote doğrulandı).
+EVIDENCE: Arşiv ~/Library/Developer/Xcode/Archives/byzantion-40.xcarchive (EXPO_PUBLIC_KOLAY_BASLANGIC=1, TEST_BOT yok). "Uploaded frontend / EXPORT SUCCEEDED"; uyarı: hermesvm dSYM yüklenmedi (önceki sürümlerde de). Paket içi: CFBundleVersion 40, rekor.wav var, "Rekortmen", "Çatıdan çatıya", "Simit aldım, bayattı." var, "Sevgili amca" yok, EXPO_PUBLIC_TEST_BOT yok.
+TestFlight verisi (18 Ara, build 39): 8 anonim testçi (genel bağlantı), oturum 2–245; çökme 0, yorum 0, ekran görüntüsü yorumu 0. Geliştiricinin telefonunda build 33 kurulu (o build'de 1 çökme kaydı).
+OPEN_ISSUES: Apple işlemesi ve Arkadaşlar grubuna ekleme bekleniyor.

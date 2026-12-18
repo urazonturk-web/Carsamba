@@ -2542,3 +2542,4 @@ KARAR: METIN-SADE (2026-12-18) — kullanıcı "olduğu gibi girsin": lakaplar t
 TESLIM_HAZIR: METIN-SADE — ai_review_evidence/METIN-SADE-2026-12-18/taslak.md; kapalı özelliklerin metinleri bu turda elden geçmedi.
 KARAR: KART-USKUDAR (2026-12-18) — kullanıcı "Evet, girsin": Üsküdar kartpostalı martısız, Amca bayat simide bakıyor.
 TESLIM_HAZIR: KART-USKUDAR — assets/postcards/v2/kart-02.jpg, ai_review_evidence/KART-USKUDAR-2026-12-18/karsilastir.jpg.
+TESLIM_HAZIR: TESTFLIGHT-40 — build 40 yüklendi (ses, lakap, sade metin, Üsküdar kartı); Arkadaşlar grubuna ekleme Apple işlemesinden sonra.
