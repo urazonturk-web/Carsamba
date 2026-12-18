@@ -5015,3 +5015,13 @@ EVIDENCE: ai_review_evidence/TAM-ISABET-OLCUM-2026-12-18/sim_tam_isabet.cjs → 
 - Not: scorePerfectBonus 0 (REFERENCE_TRIAL), tam isabet skora dokunmuyor; ses merdiveni, yazı, titreşim ve "Nişancı" lakabını etkiler.
 - Varsayım: oyuncunun basışı iniş penceresi içinde düzgün dağılır (gerçek dağılım ölçülmedi). Cihazda test edilmedi.
 OPEN_ISSUES: Kullanıcı kararı bekleniyor (değiştirme / ±18 / oranlı). config.ts korumalı çekirdek.
+
+## VIDEO-DENEME — 2026-12-18
+TASK: Kullanıcı "video serisine başlayalım", telefon kaydı yerine daha profesyonel olsun; "Evet, başla" (deneme videosu, Mafya düşer polis gelir, üç altyazı tarzı).
+CHANGED: src/game/sfx.ts — yalnız TEST_BOT_ON iken her çalınan ses `[BOT] ses <ad>#<i>`, çalarken durdurulan ses `[BOT] dur <ad>` olarak loglanır. Oyuncuya giden pakette (TEST_BOT yok) davranış değişmez.
+EVIDENCE: ai_review_evidence/VIDEO-DENEME-2026-12-18/
+- kaydet.py: "Byz 18 Pro Max" (1320×2868) simülatöründe bot (Mafya, sapma 0, 9 zıplama sonra bilerek ıskalama, 3 oyun) oynarken simctl recordVideo + log stream. Durum çubuğu 9:41/şarj dolu olarak sabitlendi. Ham video 192 MB, diskte (commit edilmedi): ham/video.mp4.
+- olaylar.tsv: olayların kayıt başlangıcına göre saniyesi. Ölçüm: "Tam isabet" yazısı tam_7 log satırından 0,12 sn sonra kareye giriyor; sesler 0,10 sn geciktirilerek yerleştirildi.
+- kurgu.py: 1080×1920, 30 kare/sn, 16,05 sn: 3,25 sn normal, yıldırım yarı hız (2,9 sn), düşüş + paralar + polis (6,7 sn), polis karesinde donma ve %12 yakınlaşma (1,2 sn), kapanış kartı (uygulama simgesi, "Byzantion", "iPhone'da yakında", 2 sn). Ses: sfx.ts'teki dosyalar ve VOLUME düzeyleri olay saatlerine konup karıştırıldı, -16 LUFS ölçüldü.
+- cikti/mafya-polis-{igne,soru,yazisiz}.mp4 (8 MB, diskte, commit edilmedi). Altyazılar: "Bu skoru kimseye gösterme." (oyunun kendi oyun sonu satırı), "Sen kaçıncı kulede düşerdin?", yazısız.
+OPEN_ISSUES: Ses senkronu tek olayla ölçüldü (±1 kare olabilir). Simülatör kaydı, gerçek cihaz değil. Kapanış kartında mağaza linki yok (yayın beklemede). Paylaşım yapılmadı.

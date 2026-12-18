@@ -6,6 +6,7 @@ import { PERF_KAYIT_ON, perfIz } from "./perfKayit";
 // (press, release, landing, game over) -- nothing per frame.
 import { createAudioPlayer, setAudioModeAsync, setIsAudioActiveAsync, type AudioPlayer } from "expo-audio";
 import { BULUT_ON } from "./BulutYildirim";
+import { TEST_BOT_ON } from "./testBot";
 
 export const SFX_ON = true as boolean;
 export const TAM_SES_ON = true as boolean; // tam isabet ses merdiveni; ses 2026-12-17 kullanıcı seçimi "marimba 2" (ElevenLabs v3, TAM-ISABET-SES-2026-12-05/yeni-2026-12-16), 5'e kadar yükselir sonra sabit
@@ -161,6 +162,7 @@ function playSfxIc(name: SfxName) {
   const i = (turn[name] ?? 0) % list.length;
   turn[name] = i + 1;
   const p = list[i];
+  if (TEST_BOT_ON) console.log(`[BOT] ses ${name}#${i}`); // tanıtım videosu için sesler sonradan bu kayda göre eşlenir
   try {
     if (p.playing) p.pause();
     p.seekTo(0)
@@ -175,6 +177,7 @@ function playSfxIc(name: SfxName) {
 
 export function stopSfx(name: SfxName) {
   for (const p of players?.[name] ?? []) {
+    if (TEST_BOT_ON && p.playing) console.log(`[BOT] dur ${name}`);
     try {
       p.pause();
     } catch {}

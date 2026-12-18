@@ -1,0 +1,248 @@
+8.731	zipla#1 from=0 hedef=1 ideal=191ms sapma=0ms basis=191ms
+8.944	ses charge#0
+9.354	dur charge
+9.354	ses fart_m2#0
+9.951	ses land#0
+9.952	dur fart_m2
+9.955	ses tam_1#0
+10.554	sonuc hedef=1 indi=1 tamam skor=1
+10.563	zipla#2 from=1 hedef=2 ideal=146ms sapma=0ms basis=146ms
+10.568	ses charge#0
+10.718	dur charge
+10.718	ses fart_s2#0
+11.418	ses land#1
+11.423	ses tam_2#0
+12.022	sonuc hedef=2 indi=2 tamam skor=2
+12.034	zipla#3 from=2 hedef=3 ideal=241ms sapma=0ms basis=241ms
+12.034	ses charge#0
+12.284	dur charge
+12.285	ses fart_m1#0
+13.035	ses land#0
+13.035	dur fart_m1
+13.039	ses tam_3#0
+13.654	sonuc hedef=3 indi=3 tamam skor=3
+13.664	zipla#4 from=3 hedef=4 ideal=234ms sapma=0ms basis=234ms
+13.668	ses charge#0
+13.918	dur charge
+13.919	ses fart_m2#1
+14.851	ses land#1
+14.858	ses tam_4#0
+15.471	sonuc hedef=4 indi=4 tamam skor=4
+15.482	zipla#5 from=4 hedef=5 ideal=234ms sapma=0ms basis=234ms
+15.484	ses charge#0
+15.734	dur charge
+15.735	ses fart_m1#1
+16.334	ses land#0
+16.336	dur fart_m1
+16.339	ses tam_5#0
+16.939	sonuc hedef=5 indi=5 tamam skor=5
+16.951	zipla#6 from=5 hedef=6 ideal=209ms sapma=0ms basis=209ms
+16.968	ses charge#0
+17.185	dur charge
+17.185	ses fart_m2#0
+17.955	ses land#1
+17.962	ses tam_6#0
+18.571	sonuc hedef=6 indi=6 tamam skor=6
+18.581	zipla#7 from=6 hedef=7 ideal=230ms sapma=0ms basis=230ms
+18.584	ses charge#0
+18.822	ses y_catirti#0
+18.828	dur charge
+18.829	ses fart_m1#0
+19.334	ses y_gurultu#0
+19.551	ses land#0
+19.552	dur fart_m1
+19.556	ses tam_7#0
+20.172	sonuc hedef=7 indi=7 tamam skor=7
+20.183	zipla#8 from=7 hedef=8 ideal=236ms sapma=0ms basis=236ms
+20.184	ses charge#0
+20.435	dur charge
+20.435	ses fart_m2#1
+21.318	ses land#1
+21.324	ses tam_8#0
+21.938	sonuc hedef=8 indi=8 tamam skor=8
+21.949	zipla#9 from=8 hedef=9 ideal=236ms sapma=0ms basis=236ms
+21.951	ses charge#0
+22.201	dur charge
+22.201	ses fart_m1#1
+23.085	ses land#0
+23.096	ses tam_8#0
+23.722	sonuc hedef=9 indi=9 tamam skor=9
+23.726	bilerek-iska#10 from=9 hedef=10 ideal=158ms sapma=0ms basis=158ms
+23.735	ses charge#0
+23.902	dur charge
+23.902	ses fart_m2#0
+25.022	ses rekor#0
+25.038	sonuc hedef=10 dustu skor=9
+25.038	oyun#1 sapma=0ms skor=9 zipla=10 ort_sapma=0ms sinira-ulasti
+25.038	karakter=mafya
+25.751	ses terlik#0
+26.590	zipla#1 from=0 hedef=1 ideal=209ms sapma=0ms basis=209ms
+26.601	ses charge#0
+26.801	dur charge
+26.802	ses mafya_m#0
+27.585	ses land#1
+27.588	dur mafya_m
+27.590	ses tam_1#0
+28.220	sonuc hedef=1 indi=1 tamam skor=1
+28.230	zipla#2 from=1 hedef=2 ideal=245ms sapma=0ms basis=245ms
+28.235	ses charge#0
+28.485	dur charge
+28.485	ses mafya_m#1
+29.151	ses land#0
+29.154	dur mafya_m
+29.157	ses tam_2#0
+29.772	sonuc hedef=2 indi=2 tamam skor=2
+29.782	zipla#3 from=2 hedef=3 ideal=250ms sapma=0ms basis=250ms
+29.785	ses charge#0
+30.035	dur charge
+30.035	ses mafya_m#0
+30.668	ses land#1
+30.672	dur mafya_m
+30.676	ses tam_3#0
+31.271	sonuc hedef=3 indi=3 tamam skor=3
+31.280	zipla#4 from=3 hedef=4 ideal=187ms sapma=0ms basis=187ms
+31.285	ses charge#0
+31.485	dur charge
+31.485	ses mafya_m#1
+32.301	ses land#0
+32.304	dur mafya_m
+32.306	ses tam_4#0
+32.920	sonuc hedef=4 indi=4 tamam skor=4
+32.930	zipla#5 from=4 hedef=5 ideal=248ms sapma=0ms basis=248ms
+32.935	ses charge#0
+33.185	dur charge
+33.185	ses mafya_m#0
+34.035	ses land#1
+34.037	dur mafya_m
+34.040	ses tam_5#0
+34.654	sonuc hedef=5 indi=5 tamam skor=5
+34.665	zipla#6 from=5 hedef=6 ideal=227ms sapma=0ms basis=227ms
+34.677	ses charge#0
+34.901	dur charge
+34.902	ses mafya_m#1
+35.735	ses land#0
+35.738	dur mafya_m
+35.741	ses tam_6#0
+36.354	sonuc hedef=6 indi=6 tamam skor=6
+36.365	zipla#7 from=6 hedef=7 ideal=254ms sapma=0ms basis=254ms
+36.368	ses charge#0
+36.607	ses y_catirti#1
+36.635	dur charge
+36.635	ses mafya_m#0
+36.738	ses y_ciz#0
+37.222	ses y_gurultu#1
+37.374	ses y_ohu#0
+37.374	ses land#1
+37.377	dur mafya_m
+37.379	ses tam_7#0
+37.971	sonuc hedef=7 indi=7 tamam skor=7
+37.983	zipla#8 from=7 hedef=8 ideal=230ms sapma=0ms basis=230ms
+37.985	ses charge#0
+38.202	dur charge
+38.202	ses mafya_m#1
+39.118	ses land#0
+39.122	dur mafya_m
+39.126	ses tam_8#0
+39.721	sonuc hedef=8 indi=8 tamam skor=8
+39.730	zipla#9 from=8 hedef=9 ideal=225ms sapma=0ms basis=225ms
+39.735	ses charge#0
+39.968	dur charge
+39.968	ses mafya_m#0
+40.818	ses land#1
+40.821	dur mafya_m
+40.822	ses tam_8#0
+41.438	sonuc hedef=9 indi=9 tamam skor=9
+41.439	bilerek-iska#10 from=9 hedef=10 ideal=110ms sapma=0ms basis=110ms
+41.451	ses charge#0
+41.568	dur charge
+41.568	ses mafya_s#0
+42.621	ses fall#0
+42.639	sonuc hedef=10 dustu skor=9
+42.639	oyun#2 sapma=0ms skor=9 zipla=10 ort_sapma=0ms sinira-ulasti
+42.640	karakter=mafya
+43.351	ses terlik#1
+44.190	zipla#1 from=0 hedef=1 ideal=225ms sapma=0ms basis=225ms
+44.235	ses charge#0
+44.468	dur charge
+44.468	ses mafya_m#1
+45.185	ses land#0
+45.188	dur mafya_m
+45.191	ses tam_1#0
+45.805	sonuc hedef=1 indi=1 tamam skor=1
+45.816	zipla#2 from=1 hedef=2 ideal=207ms sapma=0ms basis=207ms
+45.818	ses charge#0
+46.035	dur charge
+46.035	ses mafya_m#0
+46.718	ses land#1
+46.722	dur mafya_m
+46.724	ses tam_2#0
+47.338	sonuc hedef=2 indi=2 tamam skor=2
+47.350	zipla#3 from=2 hedef=3 ideal=187ms sapma=0ms basis=187ms
+47.352	ses charge#0
+47.552	dur charge
+47.552	ses mafya_m#1
+48.218	ses land#0
+48.221	dur mafya_m
+48.226	ses tam_3#0
+48.839	sonuc hedef=3 indi=3 tamam skor=3
+48.850	zipla#4 from=3 hedef=4 ideal=182ms sapma=0ms basis=182ms
+48.852	ses charge#0
+49.035	dur charge
+49.035	ses mafya_m#0
+49.652	ses land#1
+49.654	dur mafya_m
+49.657	ses tam_4#0
+50.273	sonuc hedef=4 indi=4 tamam skor=4
+50.285	zipla#5 from=4 hedef=5 ideal=241ms sapma=0ms basis=241ms
+50.302	ses charge#0
+50.552	dur charge
+50.552	ses mafya_m#1
+51.185	ses land#0
+51.188	dur mafya_m
+51.192	ses tam_5#0
+51.806	sonuc hedef=5 indi=5 tamam skor=5
+51.817	zipla#6 from=5 hedef=6 ideal=173ms sapma=0ms basis=173ms
+51.818	ses charge#0
+52.002	dur charge
+52.002	ses mafya_m#0
+52.785	ses land#1
+52.788	dur mafya_m
+52.793	ses tam_6#0
+53.407	sonuc hedef=6 indi=6 tamam skor=6
+53.422	zipla#7 from=6 hedef=7 ideal=257ms sapma=0ms basis=257ms
+53.435	ses charge#0
+53.659	ses y_catirti#0
+53.702	dur charge
+53.702	ses mafya_m#1
+53.785	ses y_ciz#1
+54.273	ses y_gurultu#0
+54.441	ses y_ohu#1
+54.552	ses land#0
+54.555	dur mafya_m
+54.559	ses tam_7#0
+55.171	sonuc hedef=7 indi=7 tamam skor=7
+55.182	zipla#8 from=7 hedef=8 ideal=275ms sapma=0ms basis=275ms
+55.185	ses charge#0
+55.486	dur charge
+55.486	ses mafya_m#0
+56.202	ses land#1
+56.205	dur mafya_m
+56.206	ses tam_8#0
+56.822	sonuc hedef=8 indi=8 tamam skor=8
+56.835	zipla#9 from=8 hedef=9 ideal=196ms sapma=0ms basis=196ms
+56.852	ses charge#0
+57.052	dur charge
+57.052	ses mafya_m#1
+57.819	ses land#0
+57.822	dur mafya_m
+57.825	ses tam_8#0
+58.439	sonuc hedef=9 indi=9 tamam skor=9
+58.442	bilerek-iska#10 from=9 hedef=10 ideal=140ms sapma=0ms basis=140ms
+58.452	ses charge#0
+58.602	dur charge
+58.602	ses mafya_s#1
+59.839	ses fall#1
+59.852	sonuc hedef=10 dustu skor=9
+59.852	oyun#3 sapma=0ms skor=9 zipla=10 ort_sapma=0ms sinira-ulasti
+59.852	OZET sapma=0ms oyun=3 skor_ort=9.0 medyan=9 en_az=9 en_cok=9 zipla_ort=10.0 sinira_ulasan=3
+59.852	BITTI
