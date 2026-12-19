@@ -1,5 +1,5 @@
 # Deneme videosu: ham/video.mp4 + olaylar.tsv → 1080x1920 dikey klip, oyunun kendi sesleri olay saatlerine yerleştirilir.
-# Kullanım: python3 kurgu2.py  → cikti/mafya-polis-nazar.mp4 (2. sürüm: iki zamanlı altyazı, boş an kesildi, uzun donma, -14 LUFS)
+# Kullanım: python3 kurgu2.py [altyazi.json [çıkış.mp4]]; argümansız  → cikti/mafya-polis-nazar.mp4 (2. sürüm: iki zamanlı altyazı, boş an kesildi, uzun donma, -14 LUFS)
 import re, subprocess, os, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 R = os.path.dirname(os.path.abspath(__file__)); FE = os.path.abspath(os.path.join(R, "../.."))
@@ -16,6 +16,12 @@ def esle(t):
         if a_ <= t < b_: return c + (t - a_) / h
     return None
 ALTYAZI = [("Dokuz tam isabet. Nazar değdi.", esle(58.45), OYUN, 330), ("Avukatım gelmeden konuşmam.", OYUN, OYUN + DON, 1530)]
+import sys, json
+CIKTI = "mafya-polis-nazar.mp4"
+if len(sys.argv) > 1:  # altyazi.json: [{"metin","bas","bit","y"}] (altyazi-ajani becerisi)
+    ALTYAZI = [(x["metin"], float(x["bas"]), float(x["bit"]), int(x["y"])) for x in json.load(open(sys.argv[1]))]
+    assert all(0 <= b < e <= OYUN + DON for _, b, e, _ in ALTYAZI), f"süreler 0–{OYUN + DON:.2f} içinde olmalı"
+    CIKTI = sys.argv[2] if len(sys.argv) > 2 else "mafya-polis-altyazi.mp4"
 # --- ses: sfx.ts'teki dosya ve düzey tablosu
 sfx = open(f"{FE}/src/game/sfx.ts").read()
 yol = dict(re.findall(r'(\w+): require\("@/assets/sounds/([^"]+)"\)', sfx))
@@ -71,5 +77,5 @@ giris = ["-i", f"{R}/ham/video.mp4", "-loop", "1", "-i", f"{TMP}/kart.png"]
 for i in range(len(ALTYAZI)): giris += ["-loop", "1", "-i", f"{TMP}/yazi{i}.png"]
 subprocess.run(["ffmpeg", "-v", "error", "-y", *giris, "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", f"{TMP}/ses.f32",
                 "-filter_complex", fc, "-map", "[o]", "-map", "[s]", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-r", "30",
-                "-c:a", "aac", "-b:a", "256k", "-ac", "2", "-ar", "48000", "-t", f"{TOPLAM:.2f}", "-movflags", "+faststart", f"{R}/cikti/mafya-polis-nazar.mp4"], check=True)
+                "-c:a", "aac", "-b:a", "256k", "-ac", "2", "-ar", "48000", "-t", f"{TOPLAM:.2f}", "-movflags", "+faststart", f"{R}/cikti/{CIKTI}"], check=True)
 print(f"süre {TOPLAM:.2f} sn, altyazı", [(m, round(a, 2), round(b, 2)) for m, a, b, _ in ALTYAZI])
