@@ -5037,3 +5037,9 @@ TASK: Kullanıcı altyazı tarzını düzeltti ("ilkokul çocuğu gibi… yetiş
 CHANGED: Oyun kodu değişmedi. Yeni ai_review_evidence/VIDEO-DENEME-2026-12-18/kurgu2.py → cikti/mafya-polis-nazar.mp4 (16,75 sn, diskte; commit edilmedi).
 EVIDENCE: Aynı ham kayıt. "Dokuz tam isabet. Nazar değdi." 9,8–12,35 sn (kedi bildirimi kalktıktan sonra, üstte); "Avukatım gelmeden konuşmam." polis donmasında 12,35–14,75 sn (altta, "Tutuklusun!" balonu açık). Düşüş sonrası 0,3 sn boş an kesildi; donma 2,4 sn, yakınlaşma %6, banknot kadrajda. Ses loudnorm -14 hedefli; ölçüm aşağıda. Kareler kontrol edildi.
 OPEN_ISSUES: Polis anı ve kapanış kartı sessiz (oyunda o an ses yok). Paylaşım yapılmadı.
+
+## VIDEO-DENEME-3 — 2026-12-19
+TASK: Kullanıcı "altyazı hiç olmasın sadece iğnelemeli sözler olsun".
+CHANGED: Oyun kodu değişmedi. Yeni ai_review_evidence/VIDEO-DENEME-2026-12-18/kurgu3.py → cikti/mafya-polis-igne-kart.mp4 (18,65 sn, diskte; commit edilmedi).
+EVIDENCE: Aynı ham kayıt. Üstüne yazı yok; polis sahnesi akar (≈1,3 sn), sonra oyunun kendi oyun sonu kartı gelir ("Bu skoru kimseye gösterme.", "Lakabın: Cetvel"); kart karesinde 3 sn donup iğneye %35 yakınlaşır, sonra kapanış kartı. Kareler kontrol edildi.
+OPEN_ISSUES: Kartın son 5 sn'si sessiz (oyunda da sessiz). Kartta ipucu "Fazla bastın evlat, biraz erken bırak." yazıyor; bot ideal 196 ms yerine 140 ms bastı (az basış) — ipucu yanlış yönde olabilir, incelenmedi. İğne rastgele seçiliyor; bu kayıtta "Bu skoru kimseye gösterme." çıktı.
