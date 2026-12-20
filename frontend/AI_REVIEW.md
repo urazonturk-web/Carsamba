@@ -5043,3 +5043,9 @@ TASK: Kullanıcı "altyazı hiç olmasın sadece iğnelemeli sözler olsun".
 CHANGED: Oyun kodu değişmedi. Yeni ai_review_evidence/VIDEO-DENEME-2026-12-18/kurgu3.py → cikti/mafya-polis-igne-kart.mp4 (18,65 sn, diskte; commit edilmedi).
 EVIDENCE: Aynı ham kayıt. Üstüne yazı yok; polis sahnesi akar (≈1,3 sn), sonra oyunun kendi oyun sonu kartı gelir ("Bu skoru kimseye gösterme.", "Lakabın: Cetvel"); kart karesinde 3 sn donup iğneye %35 yakınlaşır, sonra kapanış kartı. Kareler kontrol edildi.
 OPEN_ISSUES: Kartın son 5 sn'si sessiz (oyunda da sessiz). Kartta ipucu "Fazla bastın evlat, biraz erken bırak." yazıyor; bot ideal 196 ms yerine 140 ms bastı (az basış) — ipucu yanlış yönde olabilir, incelenmedi. İğne rastgele seçiliyor; bu kayıtta "Bu skoru kimseye gösterme." çıktı.
+
+## VIDEO-DENEME-4 — 2026-12-20
+TASK: Kullanıcı 9 tam isabetli seriden emin değil; "1'i deneyelim" (sıradan oyun, sonra felaket).
+CHANGED: Oyun kodu değişmedi. Bot sürümü EXPO_PUBLIC_TEST_BOT_SAPMA=20 (insan gibi ±20 ms), OYUN=5, SINIR=10 ile derlendi. Yeni ham2/ kaydı (olay.log, basla.txt; video.mp4 294 MB diskte), olaylar2.tsv, kurgu4.py → cikti/mafya-polis-dogal.mp4 (21,95 sn, −15,6 LUFS; diskte, commit edilmedi).
+EVIDENCE: Kullanılan oyun 5 (Mafya): 10 inişin yalnız 2'si tam isabet, yıldırım 6. kulede çarptı, 11. zıplamada bot bilerek az bastı ve düştü; banknot, polis, oyun sonu kartı. Kartta iğne "Sil bu oyunu. Sana göre değil.", lakap "Nişancı". Kareler kontrol edildi.
+OPEN_ISSUES: Yıldırım anında oyunun "Tarçın ile tanıştın! Kedi defteri: 7" bildirimi görünüyor. Son düşüş botun bilerek ıskalaması (gerçek hatayla aynı fizik). Oyun 3'te doğal düşüş de var (4 kule) ama "Dar kuleler!" bildirimi üstte.

@@ -2549,3 +2549,4 @@ TESLIM_HAZIR: TESTFLIGHT-40-GRUP — build 40 Arkadaşlar grubunda (Testing), no
 TESLIM_HAZIR: VIDEO-DENEME — Mafya/polis deneme videosu üç altyazı tarzıyla, ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/; kullanıcı tarz seçecek.
 TESLIM_HAZIR: EDITOR-PUAN-2026-12-18 — ikinci tur puan (ortalama 7,0) ve altyazı önerileri, ai_review_evidence/EDITOR-PUAN-2026-12-18/RAPOR.md; kullanıcı altyazı ve düzeltme sırası seçecek.
 TESLIM_HAZIR: ALTYAZI-AJANI — .claude/skills/altyazi-ajani/ + ilk deneme ai_review_evidence/ALTYAZI-AJANI-2026-12-19/yargi.md; kullanıcı örnek ekleyecek.
+TESLIM_HAZIR: VIDEO-DENEME-4 — doğal inişli tanıtım videosu, ai_review_evidence/VIDEO-DENEME-2026-12-18/cikti/mafya-polis-dogal.mp4 (diskte); kullanıcı beğenisi bekleniyor.
