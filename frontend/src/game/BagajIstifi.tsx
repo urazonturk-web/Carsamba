@@ -233,7 +233,7 @@ export default function BagajIstifi({ onBitti }: { onBitti: (kazandi: boolean | 
           <View style={st.kart}>
             <Text style={st.ust}>Harem · Mola</Text>
             <Text style={st.baslik}>Bagaj İstifi</Text>
-            <Text style={st.metin}>Muavin bağırıyor: "Kalkıyoruz amca!" Eşyaları otobüsün bagaj gözüne sığdır.</Text>
+            <Text style={st.metin}>Muavin bağırıyor: "Kalkıyoruz, hadi!" Eşyaları otobüsün bagaj gözüne sığdır.</Text>
             <Text style={st.ipucu}>Sürükle: yerleştir · Dokun: döndür · {BAGAJ_SURE} saniye</Text>
             <Pressable testID="bagaj-oyna" style={({ pressed }) => [st.btn, pressed && { opacity: 0.8 }]} onPress={() => { setKalan(BAGAJ_SURE); setAsama("oyun"); }}>
               <Text style={st.btnT}>Oyna</Text>
@@ -260,7 +260,7 @@ export default function BagajIstifi({ onBitti }: { onBitti: (kazandi: boolean | 
                 <Text style={st.sureT}>{Math.max(0, kalan)} sn</Text>
               </View>
             </View>
-            <Text style={st.muavinK}>{kalan > 15 ? "Muavin: \"Sıkıştır amca, sıkıştır!\"" : "Muavin: \"Kalkıyoruz, kalkıyoruz!\""}</Text>
+            <Text style={st.muavinK}>{kalan > 15 ? "Muavin: \"Sıkıştır, sıkıştır!\"" : "Muavin: \"Kalkıyoruz, kalkıyoruz!\""}</Text>
           </View>
           {/* Bagaj gözü ızgarası: otobüsün altındaki bölme (sıcak koyu kahve) */}
           <View style={{ position: "absolute", left: gridX - 6, top: gridY - 6, width: gridW + 12, height: cell * ROWS + 12, borderRadius: 10, backgroundColor: "#4a3a2e", borderWidth: 3, borderColor: "#3a281c" }} />
@@ -294,7 +294,7 @@ export default function BagajIstifi({ onBitti }: { onBitti: (kazandi: boolean | 
         <View style={st.kartWrap}>
           <View style={st.kart}>
             <Text style={st.baslik}>{kazandi ? "Bagaj tamam!" : "Otobüs kalktı!"}</Text>
-            <Text style={st.metin}>{kazandi ? `Muavin: "Süpersin amca, geç arkaya!" (${BAGAJ_SURE - kalan} sn)` : "Bagaj sende kaldı amca. Neyse, yola devam."}</Text>
+            <Text style={st.metin}>{kazandi ? `Muavin: "Süpersin, geç arkaya!" (${BAGAJ_SURE - kalan} sn)` : "Bagaj sende kaldı. Neyse, yola devam."}</Text>
             <Pressable testID="bagaj-devam" style={({ pressed }) => [st.btn, pressed && { opacity: 0.8 }]} onPress={() => onBitti(kazandi)}>
               <Text style={st.btnT}>Yola devam</Text>
             </Pressable>

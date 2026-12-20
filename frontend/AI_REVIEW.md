@@ -5049,3 +5049,12 @@ TASK: Kullanıcı 9 tam isabetli seriden emin değil; "1'i deneyelim" (sıradan 
 CHANGED: Oyun kodu değişmedi. Bot sürümü EXPO_PUBLIC_TEST_BOT_SAPMA=20 (insan gibi ±20 ms), OYUN=5, SINIR=10 ile derlendi. Yeni ham2/ kaydı (olay.log, basla.txt; video.mp4 294 MB diskte), olaylar2.tsv, kurgu4.py → cikti/mafya-polis-dogal.mp4 (21,95 sn, −15,6 LUFS; diskte, commit edilmedi).
 EVIDENCE: Kullanılan oyun 5 (Mafya): 10 inişin yalnız 2'si tam isabet, yıldırım 6. kulede çarptı, 11. zıplamada bot bilerek az bastı ve düştü; banknot, polis, oyun sonu kartı. Kartta iğne "Sil bu oyunu. Sana göre değil.", lakap "Nişancı". Kareler kontrol edildi.
 OPEN_ISSUES: Yıldırım anında oyunun "Tarçın ile tanıştın! Kedi defteri: 7" bildirimi görünüyor. Son düşüş botun bilerek ıskalaması (gerçek hatayla aynı fizik). Oyun 3'te doğal düşüş de var (4 kule) ama "Dar kuleler!" bildirimi üstte.
+
+## AMCA-YAZI + VIDEO-DENEME-5 + AMCA-SENDELEME — 2026-12-20
+TASK: Kullanıcı: "oyunda amca geçen ibareleri düzeltelim", "reklam yapacağımız karakter amca olmalı", kenarda sallanma yerine gerçekçi çizim (bütün karakterler). Onay: "İkisine de evet" (9 yazı + Amca için 1 Kıvılcım görseli).
+CHANGED:
+- Yazılar (karakterden bağımsız): app/index.tsx "Sayaç Amca'nın başında" → "Sayaç kafanın üstünde", "Amca: Şarjın bitiyor." → "Şarjın bitiyor."; src/game/mahalle.ts çocuk lafları ("Tam ortaya bastı!", "Bunu nasıl yaptın ya?", "Bana da öğretsene!"); src/game/BagajIstifi.tsx muavin lafları "amca"sız. tsc: bu dosyalarda hata yok.
+- Video: ham3/ (Amca, bot sapma 20 ms), olaylar3.tsv, kurgu5.py → cikti/amca-terlik-dogal.mp4 (20,80 sn, −15,0 LUFS; diskte). Oyun 5: yıldırım, 10. kuleden sonra düşüş, terlik ekrana, cam çatlar, kartta iğne "Bunu ilk kez oynayan da yapar.", lakap "Nişancı". Yeni "Sayaç kafanın üstünde" yazısı bu kayıtta çıkmadı.
+- AMCA-SENDELEME-2026-12-20/: Kıvılcım 1 üretim, amca-sendeleme.png 1536×1024, 3×2 hücre, şeffaf (%76 alfa<8). sendeleme.gif önizleme (ön ayak ucu alfa ile hizalandı). Oyuna BAĞLANMADI; kullanıcı kabulü bekleniyor.
+Asset (bağlanınca doldurulacak): Dosya amca-sendeleme.png; Ölçü/pivot: ön ayak ucu, Kıvılcım hizalayamadı, kesimde alfa ile hizalanacak; Katman: ReactionLayer tepki 2 (denge) yerine; Risk: baş/gövde oranı oyundaki duruş karesinden biraz küçük, kıyafet (pijama/kış/yağmur) çeşitleri yok.
+OPEN_ISSUES: Telefonda denenmedi. Öteki 4 karakter için çizim yok.

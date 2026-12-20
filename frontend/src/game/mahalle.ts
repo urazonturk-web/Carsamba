@@ -182,9 +182,9 @@ const AMCA_ORTA = ["Ben de gençken böyleydim be!", "On numara, beş yıldız!"
 const AMCA_KENAR = ["Ayak parmağınla mı tutundun?", "Az daha bizim balkona!", "Topuğu kiremitten çek be!"];
 const AMCA_GENEL = ["Tavla var, in de oynayalım!", "Bizde merdiven vardı be!", "Haberlere çıkacaksın be!"];
 // Çocuk: harfiyen anlar, soru sorar, hayran kalır.
-const COCUK_ORTA = ["Amca tam ortaya bastı!", "Amca, bunu nasıl yaptın?", "Çatıya nokta koydu!"];
+const COCUK_ORTA = ["Tam ortaya bastı!", "Bunu nasıl yaptın ya?", "Çatıya nokta koydu!"];
 const COCUK_KENAR = ["Ben gözümü kapattım!", "Ayakkabın kaçtı az kalsın!", "O kiremit sallanıyor!"];
-const COCUK_GENEL = ["Amca bana da öğretir misin?", "Sen dedemden hızlısın!", "Vapurdan hızlı gittin!"];
+const COCUK_GENEL = ["Bana da öğretsene!", "Sen dedemden hızlısın!", "Vapurdan hızlı gittin!"];
 /** Penceredekinin inişe göre lafı (kind 1 teyze, 3 komşu amca, 4 çocuk; ratio 0..1, 0.5 = orta). */
 export function pencereLafi(kind: number, ratio: number) {
   const [orta, kenar, genel] = kind === 3 ? [AMCA_ORTA, AMCA_KENAR, AMCA_GENEL] : kind === 4 ? [COCUK_ORTA, COCUK_KENAR, COCUK_GENEL] : [TEYZE_ORTA, TEYZE_KENAR, TEYZE_GENEL];

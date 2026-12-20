@@ -1,0 +1,297 @@
+1797764144.210	Filtering the log data using "composedMessage CONTAINS "[BOT]""
+1797764149.534	Timestamp               Ty Process[PID:TID]
+1797764149.534	2026-12-20 13:55:49.533 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#1 from=0 hedef=1 ideal=250ms sapma=22ms basis=272ms
+1797764150.547	2026-12-20 13:55:50.531 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764150.986	2026-12-20 13:55:50.984 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#0
+1797764151.686	2026-12-20 13:55:51.685 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764151.686	2026-12-20 13:55:51.685 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764152.305	2026-12-20 13:55:52.304 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=1 indi=1 tamam skor=1
+1797764152.317	2026-12-20 13:55:52.316 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#2 from=1 hedef=2 ideal=218ms sapma=15ms basis=233ms
+1797764152.319	2026-12-20 13:55:52.318 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764152.569	2026-12-20 13:55:52.568 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764152.569	2026-12-20 13:55:52.568 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#0
+1797764153.302	2026-12-20 13:55:53.301 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764153.307	2026-12-20 13:55:53.306 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764153.923	2026-12-20 13:55:53.922 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=2 indi=2 tamam skor=2
+1797764153.940	2026-12-20 13:55:53.939 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#3 from=2 hedef=3 ideal=185ms sapma=11ms basis=195ms
+1797764153.953	2026-12-20 13:55:53.952 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764154.153	2026-12-20 13:55:54.152 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764154.153	2026-12-20 13:55:54.152 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#1
+1797764154.869	2026-12-20 13:55:54.868 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764154.870	2026-12-20 13:55:54.869 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764154.874	2026-12-20 13:55:54.873 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_2#0
+1797764155.489	2026-12-20 13:55:55.488 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=3 indi=3 tamam skor=3
+1797764155.501	2026-12-20 13:55:55.500 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#4 from=3 hedef=4 ideal=279ms sapma=-20ms basis=259ms
+1797764155.502	2026-12-20 13:55:55.501 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764155.769	2026-12-20 13:55:55.768 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764155.770	2026-12-20 13:55:55.768 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#1
+1797764156.494	2026-12-20 13:55:56.493 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764157.122	2026-12-20 13:55:57.121 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=4 indi=4 tamam skor=4
+1797764157.134	2026-12-20 13:55:57.133 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#5 from=4 hedef=5 ideal=230ms sapma=-6ms basis=223ms
+1797764157.135	2026-12-20 13:55:57.135 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764157.369	2026-12-20 13:55:57.368 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764157.369	2026-12-20 13:55:57.368 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#0
+1797764158.252	2026-12-20 13:55:58.251 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764158.258	2026-12-20 13:55:58.256 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764158.871	2026-12-20 13:55:58.870 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=5 indi=5 tamam skor=5
+1797764158.882	2026-12-20 13:55:58.881 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#6 from=5 hedef=6 ideal=261ms sapma=-26ms basis=235ms
+1797764158.885	2026-12-20 13:55:58.885 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764159.136	2026-12-20 13:55:59.135 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764159.136	2026-12-20 13:55:59.135 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#0
+1797764159.836	2026-12-20 13:55:59.835 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764160.455	2026-12-20 13:56:00.454 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=6 indi=6 tamam skor=6
+1797764160.464	2026-12-20 13:56:00.463 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#7 from=6 hedef=7 ideal=293ms sapma=-4ms basis=288ms
+1797764160.469	2026-12-20 13:56:00.468 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764160.705	2026-12-20 13:56:00.704 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses y_catirti#0
+1797764160.769	2026-12-20 13:56:00.768 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764160.769	2026-12-20 13:56:00.768 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#1
+1797764160.835	2026-12-20 13:56:00.835 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses y_ciz#0
+1797764161.322	2026-12-20 13:56:01.322 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses y_gurultu#0
+1797764161.473	2026-12-20 13:56:01.472 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses y_ohu#0
+1797764161.586	2026-12-20 13:56:01.585 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764161.587	2026-12-20 13:56:01.586 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764161.591	2026-12-20 13:56:01.590 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764162.205	2026-12-20 13:56:02.204 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=7 indi=7 tamam skor=7
+1797764162.216	2026-12-20 13:56:02.215 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#8 from=7 hedef=8 ideal=176ms sapma=-6ms basis=169ms
+1797764162.219	2026-12-20 13:56:02.218 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764162.402	2026-12-20 13:56:02.401 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764162.403	2026-12-20 13:56:02.402 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#1
+1797764163.169	2026-12-20 13:56:03.168 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764163.174	2026-12-20 13:56:03.173 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_2#0
+1797764163.789	2026-12-20 13:56:03.788 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=8 indi=8 tamam skor=8
+1797764163.799	2026-12-20 13:56:03.798 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#9 from=8 hedef=9 ideal=209ms sapma=48ms basis=258ms
+1797764163.802	2026-12-20 13:56:03.802 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764164.070	2026-12-20 13:56:04.068 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764164.070	2026-12-20 13:56:04.069 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#0
+1797764164.919	2026-12-20 13:56:04.918 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764165.539	2026-12-20 13:56:05.538 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=9 indi=9 tamam skor=9
+1797764165.553	2026-12-20 13:56:05.552 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#10 from=9 hedef=10 ideal=164ms sapma=37ms basis=201ms
+1797764165.569	2026-12-20 13:56:05.568 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764165.786	2026-12-20 13:56:05.785 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764165.786	2026-12-20 13:56:05.785 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#0
+1797764166.502	2026-12-20 13:56:06.501 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764167.123	2026-12-20 13:56:07.121 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=10 indi=10 tamam skor=10
+1797764167.126	2026-12-20 13:56:07.125 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] bilerek-iska#11 from=10 hedef=11 ideal=99ms sapma=0ms basis=99ms
+1797764167.136	2026-12-20 13:56:07.135 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764167.236	2026-12-20 13:56:07.235 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764167.236	2026-12-20 13:56:07.235 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_s2#0
+1797764168.406	2026-12-20 13:56:08.405 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fall#0
+1797764168.418	2026-12-20 13:56:08.417 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=11 dustu skor=10
+1797764168.418	2026-12-20 13:56:08.417 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] oyun#1 sapma=20ms skor=10 zipla=11 ort_sapma=18ms sinira-ulasti
+1797764168.418	2026-12-20 13:56:08.417 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] karakter=amca
+1797764169.136	2026-12-20 13:56:09.135 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses terlik#0
+1797764169.956	2026-12-20 13:56:09.955 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#1 from=0 hedef=1 ideal=207ms sapma=-39ms basis=168ms
+1797764169.977	2026-12-20 13:56:09.976 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764170.152	2026-12-20 13:56:10.151 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764170.153	2026-12-20 13:56:10.152 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#1
+1797764170.870	2026-12-20 13:56:10.869 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764170.871	2026-12-20 13:56:10.869 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764171.506	2026-12-20 13:56:11.505 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=1 indi=1 tamam skor=1
+1797764171.516	2026-12-20 13:56:11.516 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#2 from=1 hedef=2 ideal=221ms sapma=19ms basis=240ms
+1797764171.519	2026-12-20 13:56:11.518 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764171.769	2026-12-20 13:56:11.768 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764171.770	2026-12-20 13:56:11.768 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#1
+1797764172.519	2026-12-20 13:56:12.518 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764173.138	2026-12-20 13:56:13.137 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=2 indi=2 tamam skor=2
+1797764173.150	2026-12-20 13:56:13.149 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#3 from=2 hedef=3 ideal=221ms sapma=4ms basis=224ms
+1797764173.152	2026-12-20 13:56:13.152 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764173.393	2026-12-20 13:56:13.392 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764173.393	2026-12-20 13:56:13.392 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#0
+1797764174.003	2026-12-20 13:56:14.002 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764174.005	2026-12-20 13:56:14.002 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764174.012	2026-12-20 13:56:14.011 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764174.623	2026-12-20 13:56:14.622 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=3 indi=3 tamam skor=3
+1797764174.633	2026-12-20 13:56:14.632 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#4 from=3 hedef=4 ideal=185ms sapma=30ms basis=214ms
+1797764174.636	2026-12-20 13:56:14.635 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764174.853	2026-12-20 13:56:14.852 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764174.853	2026-12-20 13:56:14.852 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#0
+1797764175.669	2026-12-20 13:56:15.668 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764176.288	2026-12-20 13:56:16.287 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=4 indi=4 tamam skor=4
+1797764176.302	2026-12-20 13:56:16.301 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#5 from=4 hedef=5 ideal=221ms sapma=52ms basis=272ms
+1797764176.302	2026-12-20 13:56:16.302 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764176.587	2026-12-20 13:56:16.585 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764176.587	2026-12-20 13:56:16.585 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#1
+1797764178.007	2026-12-20 13:56:18.006 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fall#1
+1797764178.021	2026-12-20 13:56:18.019 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=5 dustu skor=4
+1797764178.021	2026-12-20 13:56:18.020 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] oyun#2 sapma=20ms skor=4 zipla=5 ort_sapma=29ms
+1797764178.021	2026-12-20 13:56:18.020 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] karakter=amca
+1797764178.736	2026-12-20 13:56:18.735 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses terlik#1
+1797764179.576	2026-12-20 13:56:19.575 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#1 from=0 hedef=1 ideal=176ms sapma=12ms basis=187ms
+1797764179.588	2026-12-20 13:56:19.587 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764179.787	2026-12-20 13:56:19.786 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764179.787	2026-12-20 13:56:19.786 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#1
+1797764180.570	2026-12-20 13:56:20.568 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764180.574	2026-12-20 13:56:20.573 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764181.189	2026-12-20 13:56:21.188 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=1 indi=1 tamam skor=1
+1797764181.201	2026-12-20 13:56:21.200 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#2 from=1 hedef=2 ideal=243ms sapma=11ms basis=254ms
+1797764181.203	2026-12-20 13:56:21.202 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764181.469	2026-12-20 13:56:21.468 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764181.469	2026-12-20 13:56:21.468 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#0
+1797764182.236	2026-12-20 13:56:22.235 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764182.237	2026-12-20 13:56:22.236 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764182.241	2026-12-20 13:56:22.240 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_2#0
+1797764182.857	2026-12-20 13:56:22.856 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=2 indi=2 tamam skor=2
+1797764182.871	2026-12-20 13:56:22.870 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#3 from=2 hedef=3 ideal=169ms sapma=-22ms basis=146ms
+1797764182.886	2026-12-20 13:56:22.885 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764183.037	2026-12-20 13:56:23.035 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764183.037	2026-12-20 13:56:23.036 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_s1#0
+1797764183.620	2026-12-20 13:56:23.619 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764184.241	2026-12-20 13:56:24.240 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=3 indi=3 tamam skor=3
+1797764184.253	2026-12-20 13:56:24.252 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#4 from=3 hedef=4 ideal=254ms sapma=10ms basis=264ms
+1797764184.270	2026-12-20 13:56:24.268 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764184.536	2026-12-20 13:56:24.535 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764184.537	2026-12-20 13:56:24.536 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#0
+1797764185.270	2026-12-20 13:56:25.269 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764185.275	2026-12-20 13:56:25.275 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764185.888	2026-12-20 13:56:25.887 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=4 indi=4 tamam skor=4
+1797764185.901	2026-12-20 13:56:25.899 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#5 from=4 hedef=5 ideal=223ms sapma=-19ms basis=204ms
+1797764185.902	2026-12-20 13:56:25.902 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764186.119	2026-12-20 13:56:26.118 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764186.120	2026-12-20 13:56:26.119 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#1
+1797764186.736	2026-12-20 13:56:26.735 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764186.737	2026-12-20 13:56:26.736 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764187.356	2026-12-20 13:56:27.355 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=5 indi=5 tamam skor=5
+1797764187.369	2026-12-20 13:56:27.368 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#6 from=5 hedef=6 ideal=234ms sapma=0ms basis=234ms
+1797764187.386	2026-12-20 13:56:27.385 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764187.636	2026-12-20 13:56:27.635 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764187.637	2026-12-20 13:56:27.635 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#1
+1797764188.320	2026-12-20 13:56:28.319 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764188.322	2026-12-20 13:56:28.320 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m2
+1797764188.328	2026-12-20 13:56:28.327 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764188.956	2026-12-20 13:56:28.955 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=6 indi=6 tamam skor=6
+1797764188.966	2026-12-20 13:56:28.965 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#7 from=6 hedef=7 ideal=196ms sapma=-4ms basis=192ms
+1797764188.969	2026-12-20 13:56:28.968 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764189.170	2026-12-20 13:56:29.168 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764189.170	2026-12-20 13:56:29.169 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#0
+1797764189.190	2026-12-20 13:56:29.189 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses y_catirti#1
+1797764189.703	2026-12-20 13:56:29.702 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses y_gurultu#1
+1797764189.920	2026-12-20 13:56:29.919 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764189.921	2026-12-20 13:56:29.919 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764189.926	2026-12-20 13:56:29.923 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_2#0
+1797764190.557	2026-12-20 13:56:30.556 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=7 indi=7 tamam skor=7
+1797764190.567	2026-12-20 13:56:30.566 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#8 from=7 hedef=8 ideal=284ms sapma=-12ms basis=272ms
+1797764190.569	2026-12-20 13:56:30.568 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764190.853	2026-12-20 13:56:30.852 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764190.853	2026-12-20 13:56:30.852 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#0
+1797764191.586	2026-12-20 13:56:31.585 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764192.223	2026-12-20 13:56:32.222 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=8 indi=8 tamam skor=8
+1797764192.236	2026-12-20 13:56:32.234 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#9 from=8 hedef=9 ideal=205ms sapma=-24ms basis=181ms
+1797764192.236	2026-12-20 13:56:32.235 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764192.420	2026-12-20 13:56:32.419 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764192.420	2026-12-20 13:56:32.419 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#1
+1797764193.203	2026-12-20 13:56:33.202 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764193.203	2026-12-20 13:56:33.202 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764193.805	2026-12-20 13:56:33.804 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=9 indi=9 tamam skor=9
+1797764193.813	2026-12-20 13:56:33.812 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#10 from=9 hedef=10 ideal=241ms sapma=-9ms basis=231ms
+1797764193.819	2026-12-20 13:56:33.818 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764194.053	2026-12-20 13:56:34.052 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764194.053	2026-12-20 13:56:34.052 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#1
+1797764194.720	2026-12-20 13:56:34.718 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764194.721	2026-12-20 13:56:34.719 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m2
+1797764195.338	2026-12-20 13:56:35.337 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=10 indi=10 tamam skor=10
+1797764195.341	2026-12-20 13:56:35.340 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] bilerek-iska#11 from=10 hedef=11 ideal=158ms sapma=0ms basis=158ms
+1797764195.352	2026-12-20 13:56:35.352 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764195.519	2026-12-20 13:56:35.518 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764195.519	2026-12-20 13:56:35.518 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#0
+1797764196.822	2026-12-20 13:56:36.821 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fall#0
+1797764196.833	2026-12-20 13:56:36.832 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=11 dustu skor=10
+1797764196.833	2026-12-20 13:56:36.832 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] oyun#3 sapma=20ms skor=10 zipla=11 ort_sapma=11ms sinira-ulasti
+1797764196.833	2026-12-20 13:56:36.832 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] karakter=amca
+1797764197.553	2026-12-20 13:56:37.552 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses terlik#0
+1797764198.374	2026-12-20 13:56:38.373 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#1 from=0 hedef=1 ideal=169ms sapma=30ms basis=199ms
+1797764198.403	2026-12-20 13:56:38.402 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764198.620	2026-12-20 13:56:38.618 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764198.620	2026-12-20 13:56:38.619 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#0
+1797764199.469	2026-12-20 13:56:39.468 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764200.088	2026-12-20 13:56:40.087 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=1 indi=1 tamam skor=1
+1797764200.100	2026-12-20 13:56:40.099 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#2 from=1 hedef=2 ideal=218ms sapma=-55ms basis=163ms
+1797764200.102	2026-12-20 13:56:40.102 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764200.269	2026-12-20 13:56:40.268 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764200.269	2026-12-20 13:56:40.268 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#1
+1797764201.423	2026-12-20 13:56:41.421 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fall#1
+1797764201.433	2026-12-20 13:56:41.432 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=2 dustu skor=1
+1797764201.433	2026-12-20 13:56:41.432 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] oyun#4 sapma=20ms skor=1 zipla=2 ort_sapma=43ms
+1797764201.433	2026-12-20 13:56:41.432 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] karakter=amca
+1797764202.152	2026-12-20 13:56:42.152 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses terlik#1
+1797764202.978	2026-12-20 13:56:42.978 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#1 from=0 hedef=1 ideal=173ms sapma=7ms basis=180ms
+1797764202.986	2026-12-20 13:56:42.985 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764203.169	2026-12-20 13:56:43.168 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764203.170	2026-12-20 13:56:43.169 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#1
+1797764203.936	2026-12-20 13:56:43.935 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764203.940	2026-12-20 13:56:43.939 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764204.555	2026-12-20 13:56:44.555 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=1 indi=1 tamam skor=1
+1797764204.564	2026-12-20 13:56:44.564 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#2 from=1 hedef=2 ideal=200ms sapma=6ms basis=206ms
+1797764204.569	2026-12-20 13:56:44.568 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764204.786	2026-12-20 13:56:44.785 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764204.786	2026-12-20 13:56:44.785 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#0
+1797764205.603	2026-12-20 13:56:45.602 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764205.603	2026-12-20 13:56:45.602 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764205.606	2026-12-20 13:56:45.606 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_2#0
+1797764206.222	2026-12-20 13:56:46.221 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=2 indi=2 tamam skor=2
+1797764206.231	2026-12-20 13:56:46.230 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#3 from=2 hedef=3 ideal=221ms sapma=-27ms basis=194ms
+1797764206.236	2026-12-20 13:56:46.235 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764206.436	2026-12-20 13:56:46.435 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764206.436	2026-12-20 13:56:46.435 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#0
+1797764207.053	2026-12-20 13:56:47.052 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764207.054	2026-12-20 13:56:47.052 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m2
+1797764207.672	2026-12-20 13:56:47.671 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=3 indi=3 tamam skor=3
+1797764207.680	2026-12-20 13:56:47.679 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#4 from=3 hedef=4 ideal=257ms sapma=-25ms basis=232ms
+1797764207.686	2026-12-20 13:56:47.685 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764207.920	2026-12-20 13:56:47.919 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764207.920	2026-12-20 13:56:47.919 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#1
+1797764208.469	2026-12-20 13:56:48.468 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764208.470	2026-12-20 13:56:48.469 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764209.090	2026-12-20 13:56:49.089 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=4 indi=4 tamam skor=4
+1797764209.099	2026-12-20 13:56:49.098 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#5 from=4 hedef=5 ideal=232ms sapma=-6ms basis=225ms
+1797764209.103	2026-12-20 13:56:49.102 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764209.336	2026-12-20 13:56:49.335 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764209.337	2026-12-20 13:56:49.335 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#1
+1797764210.036	2026-12-20 13:56:50.035 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764210.042	2026-12-20 13:56:50.041 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764210.640	2026-12-20 13:56:50.639 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=5 indi=5 tamam skor=5
+1797764210.654	2026-12-20 13:56:50.653 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#6 from=5 hedef=6 ideal=212ms sapma=-7ms basis=205ms
+1797764210.670	2026-12-20 13:56:50.669 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764210.886	2026-12-20 13:56:50.885 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764210.886	2026-12-20 13:56:50.885 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#0
+1797764211.636	2026-12-20 13:56:51.635 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764211.637	2026-12-20 13:56:51.636 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764211.642	2026-12-20 13:56:51.641 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_2#0
+1797764212.257	2026-12-20 13:56:52.256 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=6 indi=6 tamam skor=6
+1797764212.269	2026-12-20 13:56:52.268 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#7 from=6 hedef=7 ideal=209ms sapma=-28ms basis=181ms
+1797764212.269	2026-12-20 13:56:52.269 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764212.453	2026-12-20 13:56:52.452 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764212.453	2026-12-20 13:56:52.452 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#0
+1797764212.507	2026-12-20 13:56:52.507 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses y_catirti#0
+1797764213.020	2026-12-20 13:56:53.018 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses y_gurultu#0
+1797764213.203	2026-12-20 13:56:53.202 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764213.840	2026-12-20 13:56:53.839 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=7 indi=7 tamam skor=7
+1797764213.852	2026-12-20 13:56:53.851 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#8 from=7 hedef=8 ideal=268ms sapma=-5ms basis=263ms
+1797764213.853	2026-12-20 13:56:53.852 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764214.120	2026-12-20 13:56:54.119 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764214.120	2026-12-20 13:56:54.119 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#1
+1797764214.853	2026-12-20 13:56:54.852 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764214.854	2026-12-20 13:56:54.853 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur fart_m1
+1797764214.859	2026-12-20 13:56:54.858 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764215.473	2026-12-20 13:56:55.472 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=8 indi=8 tamam skor=8
+1797764215.485	2026-12-20 13:56:55.484 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#9 from=8 hedef=9 ideal=223ms sapma=-9ms basis=213ms
+1797764215.486	2026-12-20 13:56:55.485 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764215.703	2026-12-20 13:56:55.702 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764215.703	2026-12-20 13:56:55.702 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m2#1
+1797764216.404	2026-12-20 13:56:56.403 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#1
+1797764217.023	2026-12-20 13:56:57.022 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=9 indi=9 tamam skor=9
+1797764217.038	2026-12-20 13:56:57.037 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] zipla#10 from=9 hedef=10 ideal=218ms sapma=4ms basis=222ms
+1797764217.053	2026-12-20 13:56:57.052 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764217.286	2026-12-20 13:56:57.285 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764217.287	2026-12-20 13:56:57.286 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_m1#0
+1797764218.153	2026-12-20 13:56:58.152 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses land#0
+1797764218.158	2026-12-20 13:56:58.157 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses tam_1#0
+1797764218.773	2026-12-20 13:56:58.772 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=10 indi=10 tamam skor=10
+1797764218.780	2026-12-20 13:56:58.779 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] bilerek-iska#11 from=10 hedef=11 ideal=142ms sapma=0ms basis=142ms
+1797764218.786	2026-12-20 13:56:58.785 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses charge#0
+1797764218.937	2026-12-20 13:56:58.935 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] dur charge
+1797764218.937	2026-12-20 13:56:58.936 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fart_s2#1
+1797764220.073	2026-12-20 13:57:00.072 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] ses fall#0
+1797764220.103	2026-12-20 13:57:00.101 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] sonuc hedef=11 dustu skor=10
+1797764220.103	2026-12-20 13:57:00.101 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] oyun#5 sapma=20ms skor=10 zipla=11 ort_sapma=11ms sinira-ulasti
+1797764220.103	2026-12-20 13:57:00.102 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] OZET sapma=20ms oyun=5 skor_ort=7.0 medyan=10 en_az=1 en_cok=10 zipla_ort=8.0 sinira_ulasan=3
+1797764220.103	2026-12-20 13:57:00.102 I  frontend[20726:86b20] [com.facebook.react.log:javascript] [BOT] BITTI

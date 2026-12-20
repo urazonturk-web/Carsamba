@@ -2047,7 +2047,7 @@ export default function Game() {
     if (!ISTANBUL_ON) return;
     if (batteryMood === "low" && !lowBatteryToldRef.current) {
       lowBatteryToldRef.current = true;
-      showToast("Amca: Şarjın bitiyor.");
+      showToast("Şarjın bitiyor.");
       return;
     }
     const today = trDayKey();
@@ -2842,7 +2842,7 @@ export default function Game() {
     // EDITOR-DUZELTME-2: küçük iniş yazısı yerine büyük kural bandı.
     // EDITOR-INCELEME TUR 5 (3/3): bant "7 zıplama boyunca" derken ilk inişte sayaç 6'ya düşüyor, üst şerit ve
     // baş üstü rozet de aynı sayıyı tekrar ediyordu. Bantta sayı yok; tek sayaç Amca'nın başındaki rozet.
-    showKural(k > 1 ? "Geniş kuleler!" : "Dar kuleler!", "Sayaç Amca'nın başında");
+    showKural(k > 1 ? "Geniş kuleler!" : "Dar kuleler!", "Sayaç kafanın üstünde");
     if (SFX_ON) playSfx("record");
     if (Platform.OS !== "web") Haptics.notificationAsync(k > 1 ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
   }, [showKural]);
