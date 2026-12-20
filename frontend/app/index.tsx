@@ -64,7 +64,7 @@ import { RIG_ON, rigUcus, rigInis } from "../src/game/rig";
 import { RigAmca } from "../src/game/RigAmca";
 import { ARA_KARE_ON, SAYFA_ON, GOVDE_ACI, TELAFI_MAX, TELAFI_SONUM, YUZ_DX, YUZ_DY, POZ_EN_AZ, INIS_TUT, INIS_SURE, DALIS_KAY } from "../src/game/hareket";
 import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_DALGA, SUZUL_NEFES, SUZUL_HZ } from "../src/game/hareket";
-import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX } from "../src/game/hareket";
+import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX, SENDELE_ON, SENDELE_K0, SENDELE_MS, sendeleKareleri } from "../src/game/hareket";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
 import { SisKatmanlari, SIS_YENI_ON } from "../src/game/SisKatmanlari";
 import { depo, useDepo, type Depo } from "../src/game/hudDepo";
@@ -115,7 +115,7 @@ function hideOpening() {
 setTimeout(hideOpening, 6000); // güvenlik: bir şey takılırsa açılış ekranında kalmasın
 const MENU_ON = true; // açılış menüsü
 import { REHBER_ON, KEDI_TUTTUM_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU_N, iskaSarj } from "../src/game/rehber";
-import { TEST_BOT_ON, TEST_BOT_SAPMALAR, TEST_BOT_OYUN, TEST_BOT_BEKLE_MS, TEST_BOT_SINIR, TEST_BOT_KARAKTERLER, TEST_BOT_ASIRI, normalSapma, botOzet, type BotOyun } from "../src/game/testBot";
+import { TEST_BOT_ON, TEST_BOT_SAPMALAR, TEST_BOT_OYUN, TEST_BOT_BEKLE_MS, TEST_BOT_SINIR, TEST_BOT_KARAKTERLER, TEST_BOT_ASIRI, TEST_BOT_KENAR, normalSapma, botOzet, type BotOyun } from "../src/game/testBot";
 import { MARTI_ON, MARTI_TETIK_ID, SIMIT_LIFT, SIMIT_SIZE, SIMIT_HIT_R, TASIMA_MS, TASIMA_YAY, PHASE_CARRIED, BOLUM_N, KONTEYNER_N, BOLUM_TEMA, bolumSigar, bolumUret, denizX, hareketliListe } from "../src/game/deniz";
 import { KURUKAFA_ON, SKULL_SOURCE, IKSIR_ON, IKSIR_KIRMIZI, IKSIR_MAVI, IKSIR_RENK_MS, iksirEtki, SKULL_SIZE, SKULL_HIT_R, skullTouches, skullAfter, skullLift, skullPoint, scaledPlatforms, rollSkullEffect } from "../src/game/kurukafa";
 import { referencePlatform, referenceTowerWidth } from "../src/game/reference-course";
@@ -1833,6 +1833,7 @@ export default function Game() {
   // kollar açık denge pozu + sürekli hafif sallanma. -1 arka kenar, +1 ön kenar, 0 yok. Yalnız çizim.
   const kenar = useSharedValue(0);
   const kenarSal = useSharedValue(0);
+  const sendeleSV = useSharedValue(0); // 1 = bu inişte Amca sendeleme kareleri oynuyor (döndürme yok)
   // AKICILIK (17:01 videosu: "tek kare olarak düşünmeyelim, akıcı olsun"): poz değişiminde kısa darbe + süzülürken canlılık.
   const kolOnceki = useSharedValue(0);
   const kolGecis = useSharedValue(0); // 1 → 0 sönen darbe
@@ -2765,12 +2766,27 @@ export default function Game() {
           kabar.value = withSequence(withTiming(1, { duration: 130, easing: Easing.out(Easing.quad) }), withDelay(220, withTiming(0, { duration: 260, easing: Easing.inOut(Easing.quad) })));
         }
       }
+      if (TEST_BOT_ON) console.log(`[BOT] inis oran=${ratio.toFixed(3)} tepki=${k}`);
       if (BEDEN_TEST) { bedenTest.current = (bedenTest.current % 3) + 1; k = bedenTest.current; }
       if (k > 0) {
         cancelAnimation(tepki);
         cancelAnimation(tepkiP);
         tepkiP.value = 0;
-        if (HAREKET_ON) {
+        // AMCA-SENDELEME: kıl payı kenarda kıyafetsiz Amca → çizilmiş sendeleme kareleri; döndürme sallanması kapanır.
+        // Kış (bere + atkı, kar birikimi dahil) kışlık karelerle; yağmurluk, pijama, çamur, şemsiye, özel gün şapkasında eski sallanma.
+        const kiyafet = Math.max(YAGMUR_ON ? rainWear.value : 0, PIJAMA_ON ? pajama.value : 0,
+          SPLAT_ON ? dirty.value : 0, SEMSIYE_ON ? umbVis.value : 0, eventRef.current?.hat ? 1 : 0);
+        const kis = KIS_ON && Math.max(winterWear.value, snowAmt.value) > 0.01;
+        if (HAREKET_ON && SENDELE_ON && k === 2 && ozelSV.value === 0 && kiyafet <= 0.01) {
+          const kk = sendeleKareleri(ratio >= 0.5, kis);
+          tepki.value = 0;
+          tepki.value = withSequence(withDelay(140, withTiming(kk[0], { duration: 0 })),
+            ...kk.slice(1).map((x, i) => withDelay(SENDELE_MS[(kk[i] - SENDELE_K0) % 6], withTiming(x, { duration: 0 }))),
+            withDelay(SENDELE_MS[5], withTiming(0, { duration: 0 })));
+          tepkiP.value = withDelay(140, withTiming(1, { duration: 180, easing: Easing.out(Easing.quad) }));
+          sendeleSV.value = 1;
+          if (TEST_BOT_ON) console.log(`[BOT] sendele ${kk.length === 6 ? "on" : "arka"}${kis ? " kis" : ""}`);
+        } else if (HAREKET_ON) {
           // GECIS: tepki pozu iniş çömelmesinden sonra başlar (~140 ms); süresi aynı.
           tepki.value = 0;
           tepki.value = withSequence(withDelay(140, withTiming(k, { duration: 0 })), withDelay(k === 3 ? 1100 : 900, withTiming(0, { duration: 0 })));
@@ -3106,7 +3122,7 @@ export default function Game() {
     if (HAREKET_ON) {
       cancelAnimation(sallan); sallan.value = 0; cancelAnimation(kabar); kabar.value = 0;
       cancelAnimation(ucusEsne); ucusEsne.value = 0; ucusAci.value = 0;
-      kenar.value = 0; kenarSal.value = 0;
+      kenar.value = 0; kenarSal.value = 0; sendeleSV.value = 0;
       kusursuzSeriRef.current = 0; ohbeSayRef.current = 0; rekorKutlandiRef.current = false;
       rekorFlashRef.current = false; setRekorFlash(false);
       if (ARKADAS_BAYRAK_ON) rakipDevrik.value = rakipSecRef.current.map(() => false);
@@ -4212,7 +4228,9 @@ export default function Game() {
     if (k.son) console.log(`[BOT] sonuc hedef=${k.son.hedef} indi=${from} ${from === k.son.hedef ? "tamam" : from === k.son.from ? "ayni-kule" : "baska-kule"} skor=${scoreRef.current}`);
     const sinir = k.zipla >= TEST_BOT_SINIR;
     if (sinir) k.sinir = true;
-    const c = sinir ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : ortaSarj(list, from, px.value, from + 1, W, CHARACTER_WIDTH * 0.8);
+    const kenarSira = TEST_BOT_KENAR > 0 && (k.zipla + 1) % TEST_BOT_KENAR === 0 ? Math.floor((k.zipla + 1) / TEST_BOT_KENAR) : 0;
+    const secim = kenarSira ? (kenarSira % 2 ? 1 : 0) : 0.5;
+    const c = sinir ? iskaSarj(list, from, px.value, W, CHARACTER_WIDTH * 0.8) : ortaSarj(list, from, px.value, from + 1, W, CHARACTER_WIDTH * 0.8, secim);
     if (c < 0) {
       console.log(`[BOT] plan-yok from=${from}`);
       k.son = null;
@@ -4221,7 +4239,7 @@ export default function Game() {
     }
     const ideal = c * CONFIG.maxChargeDuration * 1000;
     const sd = TEST_BOT_SAPMALAR[Math.floor(botOyunlar.current.length / TEST_BOT_OYUN)] ?? 0;
-    const sapma = sinir ? 0 : normalSapma(sd);
+    const sapma = sinir || kenarSira ? 0 : normalSapma(sd);
     const asiri = TEST_BOT_ASIRI > 0 && !sinir && (k.zipla + 1) % TEST_BOT_ASIRI === 0;
     const basis = asiri ? 3000 : Math.max(16, ideal + sapma); // 3 sn: aşırı basış kendiliğinden fırlatır
     k.zipla += 1;
@@ -4434,7 +4452,7 @@ export default function Game() {
       const zaman = frame.timestamp / 1000;
       const hedefK = sabit ? kenar.value * (4.5 + 3 * Math.sin(zaman * 4.2)) : 0;
       kenarSal.value += (hedefK - kenarSal.value) * Math.min(1, dt * 10);
-      if (phase.value === PHASE.AIRBORNE) kenar.value = 0;
+      if (phase.value === PHASE.AIRBORNE) { kenar.value = 0; sendeleSV.value = 0; }
       const havada = phase.value === PHASE.AIRBORNE;
       let kd = kolDurumu(havada, phase.value === PHASE.IDLE && inisCok.value < 0.01, dusus.value !== 0, vy.value, ucusV0.value, releasedCharge.value, kenar.value);
       // GECIS-ARA: orta/uzun atıştan inişin ilk ~130 ms'i çizilmiş çökme karesi; sonra şarj kareleriyle doğrulma.
@@ -5503,7 +5521,7 @@ export default function Game() {
     const gc = kolGecis.value;
     const dalga = suzZarf.value * Math.sin(suzulFaz.value * Math.PI * 2 * SUZUL_HZ);
     const araKare = araKareSV.value;
-    const aci = (dusus.value > 0 ? 0 : ucusAci.value * araKare) + sallan.value + kenarSal.value
+    const aci = (dusus.value > 0 ? 0 : ucusAci.value * araKare) + (sendeleSV.value ? 0 : sallan.value + kenarSal.value)
       + GECIS_DONME * gc * kolYon.value + SUZUL_DALGA * dalga;
     return {
       opacity: charOp.value,

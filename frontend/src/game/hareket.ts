@@ -17,6 +17,17 @@ export const ESNE_BOY = 0.12;
 export const ESNE_EN = 0.08;
 /** Kıl payı kenar sallanması: tepe açısı (derece). */
 export const SALLAN_DERECE = 7;
+/** AMCA-SENDELEME (2026-12-20): kıl payı kenarda Amca döndürülmez, çizilmiş sendeleme kareleri (REACTION_POSES k 18–23) oynar.
+ *  Kapatmak için EXPO_PUBLIC_SENDELE=0. Ön kenar 6 kare; arka kenar (geriye düşecek) 1, 4, 5, 6. */
+export const SENDELE_ON = process.env.EXPO_PUBLIC_SENDELE !== "0";
+export const SENDELE_K0 = 18;
+/** Kare süreleri (ms), k 18–23 sırasıyla. */
+export const SENDELE_MS = [130, 150, 230, 190, 210, 420] as const;
+/** kis: kışlık kareler (k 24–29, aynı sıra). */
+export function sendeleKareleri(onKenar: boolean, kis = false) {
+  const d = kis ? 6 : 0;
+  return (onKenar ? [18, 19, 20, 21, 22, 23] : [18, 21, 22, 23]).map((k) => k + d);
+}
 /** Kusursuz seri 3+: göğüs kabartma (yatay genişleme oranı). */
 export const KABAR_ORAN = 0.06;
 /** 3+ kule "oh be" pozu koşu başına en fazla bu kadar. */

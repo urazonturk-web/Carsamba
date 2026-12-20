@@ -113,6 +113,21 @@ export const REACTION_POSES = [
   { source: require("@/assets/characters/beden/amca-sayfa-4-dusus.png"), w: 1004, h: 1233, pivotX: 544, pivotY: 1204 },
   { source: require("@/assets/characters/beden/amca-sayfa-5-uzanma.png"), w: 892, h: 1269, pivotX: 535, pivotY: 1241 },
   { source: require("@/assets/characters/beden/amca-sayfa-6-comelme.png"), w: 809, h: 1174, pivotX: 356, pivotY: 1147 },
+  // AMCA-SENDELEME (2026-12-20, kullanıcı "Evet, bağla"): Kıvılcım kenarda sendeleme sayfası, k 18–23 (scripts/amca-sendeleme-kes.py).
+  // Ölçek: 1 hücre px = 2,5 (UCUS-SAYFA gibi); pivot ayak ortası +86 (charge-000 gibi), pivotY ayak tabanı.
+  { source: require("@/assets/characters/beden/amca-sendele-1.png"), w: 648, h: 1208, pivotX: 398, pivotY: 1198 },
+  { source: require("@/assets/characters/beden/amca-sendele-2.png"), w: 782, h: 1202, pivotX: 321, pivotY: 1192 },
+  { source: require("@/assets/characters/beden/amca-sendele-3.png"), w: 858, h: 1222, pivotX: 464, pivotY: 1210 },
+  { source: require("@/assets/characters/beden/amca-sendele-4.png"), w: 735, h: 1208, pivotX: 554, pivotY: 1198 },
+  { source: require("@/assets/characters/beden/amca-sendele-5.png"), w: 830, h: 1218, pivotX: 487, pivotY: 1205 },
+  { source: require("@/assets/characters/beden/amca-sendele-6.png"), w: 518, h: 1222, pivotX: 372, pivotY: 1210 },
+  // SENDELEME-HEPSI (2026-12-20, kullanıcı "kışlık kıyafetli sendeleme karelerini de üret"): Amca kışlık (bere + atkı), k 24–29.
+  { source: require("@/assets/characters/kis/amca-sendele-kis-1.png"), w: 725, h: 1210, pivotX: 485, pivotY: 1198 },
+  { source: require("@/assets/characters/kis/amca-sendele-kis-2.png"), w: 878, h: 1202, pivotX: 462, pivotY: 1192 },
+  { source: require("@/assets/characters/kis/amca-sendele-kis-3.png"), w: 885, h: 1215, pivotX: 491, pivotY: 1202 },
+  { source: require("@/assets/characters/kis/amca-sendele-kis-4.png"), w: 792, h: 1208, pivotX: 618, pivotY: 1198 },
+  { source: require("@/assets/characters/kis/amca-sendele-kis-5.png"), w: 865, h: 1215, pivotX: 534, pivotY: 1202 },
+  { source: require("@/assets/characters/kis/amca-sendele-kis-6.png"), w: 665, h: 1220, pivotX: 495, pivotY: 1208 },
 ] as const;
 
 /** Tepki pozu şu an görünür mü? Yalnız yerde (PHASE.IDLE) ve hiçbir kıyafet/efekt katmanı görünmüyorken.
@@ -175,5 +190,6 @@ export function dususKesin(vy: number, feetY: number, list: readonly { topY: num
 }
 export function reactionVisible(t: number, phase: number, outfit: number) {
   "worklet";
-  return t > 0 && phase === 0 && outfit <= 0.01;
+  // Kışlık sendeleme kareleri (k 24–29) kıyafetin kendisi: yalnız kış kıyafetinde seçilir (app/index.tsx), kıyafet onları gizlemez.
+  return t > 0 && phase === 0 && (outfit <= 0.01 || (t >= 24 && t <= 29));
 }

@@ -66,7 +66,7 @@ export function rehberHedef(list: readonly P[], landedId: number, startX: number
 
 /** YALNIZ KANIT VİDEOSU: otomatik pilot (telefona giden sürümde false). Hedef kuleye inen şarj aralığının ortasıyla zıplar. */
 export const REHBER_OTO = false as boolean;
-export function ortaSarj(list: readonly P[], fromId: number, startX: number, targetId: number, screenW: number, footW: number) {
+export function ortaSarj(list: readonly P[], fromId: number, startX: number, targetId: number, screenW: number, footW: number, secim = 0.5) {
   const a = bul(list, fromId);
   if (!a || !bul(list, targetId)) return -1;
   const aday: P[] = [];
@@ -84,7 +84,8 @@ export function ortaSarj(list: readonly P[], fromId: number, startX: number, tar
       if (y > 3000) break;
     }
   }
-  return isabet.length ? isabet[Math.floor(isabet.length / 2)] : -1;
+  // secim: 0,5 orta (varsayılan), 0 en kısa isabet (arka kenar), 1 en uzun (ön kenar); yalnız test botu değiştirir.
+  return isabet.length ? isabet[Math.min(isabet.length - 1, Math.floor(isabet.length * secim))] : -1;
 }
 
 // TUTTUM! (2026-11-28, kullanıcı: "peşinden gelebilir, düşmek üzereyken ... kurtarabilmek"; 6 editör, şerit + poz onaylı).
