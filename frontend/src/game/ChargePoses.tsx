@@ -23,6 +23,7 @@ import { MAFYA_TEPKI_CANTASIZ } from "./mafya-canta";
 import { CADI_TEPKI_DIZ } from "./cadi-cali";
 import { CaliKatman, type CaliDurum } from "./CadiCali";
 import { DISKO_SARJ, DISKO_TEPKI } from "./disko-pozlar";
+import { MAFYA_SENDELE, CADI_SENDELE, KORSAN_SENDELE, DISKO_SENDELE } from "./sendele-pozlar"; // k 18–23 (SENDELEME-HEPSI)
 import { DISKO_TEPKI_KEL, DISKO_DUSUS_KEL } from "./disko-peruk";
 import { AfroKatman } from "./DiskoPeruk";
 import type { Karakter } from "./karakter";
@@ -31,10 +32,10 @@ import type { Karakter } from "./karakter";
 // Eşlikçisi/eşyası gidince kullanılan uçuş kareleri (Korsan papağansız, Mafya çantasız); null = normal kare.
 const YALNIZ: Partial<Record<Karakter, readonly (MafyaPoz | null)[]>> = { korsan: KORSAN_TEPKI_YALNIZ, mafya: MAFYA_TEPKI_CANTASIZ, cadi: CADI_TEPKI_DIZ, disko: DISKO_TEPKI_KEL };
 const KARE: Partial<Record<Karakter, { sarj: readonly MafyaPoz[]; tepki: readonly MafyaPoz[]; dusus: readonly MafyaPoz[] }>> = {
-  mafya: { sarj: MAFYA_SARJ, tepki: MAFYA_TEPKI, dusus: MAFYA_DUSUS },
-  cadi: { sarj: CADI_SARJ, tepki: CADI_TEPKI, dusus: CADI_DUSUS },
-  korsan: { sarj: KORSAN_SARJ, tepki: KORSAN_TEPKI, dusus: KORSAN_DUSUS },
-  disko: { sarj: DISKO_SARJ, tepki: DISKO_TEPKI, dusus: DISKO_DUSUS_KEL }, // DISKO-PERUK: düşüşte peruk cama gider, kel düşer
+  mafya: { sarj: MAFYA_SARJ, tepki: [...MAFYA_TEPKI, ...MAFYA_SENDELE], dusus: MAFYA_DUSUS },
+  cadi: { sarj: CADI_SARJ, tepki: [...CADI_TEPKI, ...CADI_SENDELE], dusus: CADI_DUSUS },
+  korsan: { sarj: KORSAN_SARJ, tepki: [...KORSAN_TEPKI, ...KORSAN_SENDELE], dusus: KORSAN_DUSUS },
+  disko: { sarj: DISKO_SARJ, tepki: [...DISKO_TEPKI, ...DISKO_SENDELE], dusus: DISKO_DUSUS_KEL }, // DISKO-PERUK: düşüşte peruk cama gider, kel düşer
 };
 import { WINTER_HAT_BOX, WINTER_HAT_SOURCE, WINTER_SCARF_BOX, WINTER_SCARF_SOURCE, SNOW_A, SNOW_B, SNOW_C, SNOW_D, NOSE_RED, BREATH, type SnowBlob } from "./kis";
 

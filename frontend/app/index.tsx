@@ -2772,12 +2772,14 @@ export default function Game() {
         cancelAnimation(tepki);
         cancelAnimation(tepkiP);
         tepkiP.value = 0;
-        // AMCA-SENDELEME: kıl payı kenarda kıyafetsiz Amca → çizilmiş sendeleme kareleri; döndürme sallanması kapanır.
+        // AMCA-SENDELEME / SENDELEME-HEPSI: kıl payı kenarda çizilmiş sendeleme kareleri (her karakter); döndürme sallanması kapanır.
         // Kış (bere + atkı, kar birikimi dahil) kışlık karelerle; yağmurluk, pijama, çamur, şemsiye, özel gün şapkasında eski sallanma.
         const kiyafet = Math.max(YAGMUR_ON ? rainWear.value : 0, PIJAMA_ON ? pajama.value : 0,
           SPLAT_ON ? dirty.value : 0, SEMSIYE_ON ? umbVis.value : 0, eventRef.current?.hat ? 1 : 0);
-        const kis = KIS_ON && Math.max(winterWear.value, snowAmt.value) > 0.01;
-        if (HAREKET_ON && SENDELE_ON && k === 2 && ozelSV.value === 0 && kiyafet <= 0.01) {
+        // Öteki karakterlerin kıyafet katmanı yok (ChargePoses'a verilmez): hep normal kareleri (k 18–23, sendele-pozlar.ts).
+        const ozelK = ozelSV.value === 1;
+        const kis = !ozelK && KIS_ON && Math.max(winterWear.value, snowAmt.value) > 0.01;
+        if (HAREKET_ON && SENDELE_ON && k === 2 && (ozelK || kiyafet <= 0.01)) {
           const kk = sendeleKareleri(ratio >= 0.5, kis);
           tepki.value = 0;
           tepki.value = withSequence(withDelay(140, withTiming(kk[0], { duration: 0 })),
