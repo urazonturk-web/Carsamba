@@ -5107,3 +5107,9 @@ TEŞHİS: Kayıtta (64. sn) çizilmiş kışlık sendeleme kareleri oynuyor (tel
 CHANGED: src/game/hareket.ts SENDELE_MS [130,150,230,190,210,420] → [200,230,350,290,320,630] (~2 s). src/game/testBot.ts TEST_BOT_BEKLE_MS artık EXPO_PUBLIC_TEST_BOT_BEKLE ile ayarlanabilir (varsayılan 600, yalnız bot). Basış sendelemeyi yine keser: girdiyi geciktirmemek için bilinçli.
 EVIDENCE: tsc 0 yeni hata. Simülatör botu (KENAR=1, BEKLE=2600, amca/mafya): 9 sendeleme; sim3-kareler.jpg kışlık Amca'da 6 karenin tamamı ~2 s'de sırayla.
 OPEN_ISSUES: Telefonda doğrulanmadı (TestFlight 43 gerekir).
+
+## TESTFLIGHT-43 — 2026-12-21
+TASK: Uzatılmış sendelemeyi (3ae7c06) telefona götürmek; kullanıcı "Evet, TestFlight 43".
+CHANGED: ios/ (izlenmiyor) build numarası 42→43. Kod değişmedi.
+EVIDENCE: archive arc=0, arşiv CFBundleVersion 43, export "EXPORT SUCCEEDED" (bot env'leri, BEKLE dahil, kapalı). App Store Connect: 1.0.0 (43) Ready to Submit, Ekip'te; test notu kaydedildi; Arkadaşlar (8) eklendi, beta incelemesine gönderildi, Groups (2). Build 42 Arkadaşlar'da "Testing" (incelemeden geçti).
+OPEN_ISSUES: Telefonda doğrulanmadı.
