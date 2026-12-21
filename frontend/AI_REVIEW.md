@@ -5120,3 +5120,9 @@ TEŞHİS: App Store Connect > In-App Purchases'ta yalnız byzantion.cay/demlik/s
 CHANGED: Kod değişmedi. Build 44, mevcut EXPO_PUBLIC_MAFYA_ACIK=1 bayrağıyla (tüm karakterler satın almadan seçilir) arşivlendi; ios/ build numarası 43→44.
 EVIDENCE: archive arc=0, CFBundleVersion 44, EXPORT SUCCEEDED. App Store Connect: 1.0.0 (44) Ready to Submit, yalnız Ekip (Arkadaşlar'a eklenmedi); test notu "Yalnız Ekip: tüm karakterler kilitsiz…".
 OPEN_ISSUES: Sonraki Arkadaşlar build'i bu bayraksız üretilmeli. Asıl çözüm (karakter ürünlerini ASC'de açmak, 79,99 TL kararı) bekliyor; Ücretli Uygulamalar sözleşmesi durumu kontrol edilmedi.
+
+## GELIR-SUREKLI — 2026-12-21
+TASK: Kullanıcı: "3-5 karakterden sonra insanların para harcayacak bir şey kalmıyor… diğer editörlerin fikirlerini alarak bir araştırma yap ve bana bir rapor sun".
+CHANGED: Kod yok. Yeni: ai_review_evidence/GELIR-SUREKLI-2026-12-21/{BRIF,RAPOR,arastirma,ekonomi,codex-soru,codex-cevap}.md.
+EVIDENCE: Kıvılcım (metin, 12 fikir), bağımsız ekonomi editörü (15→5), kaynaklı pazar araştırması. Ortak sonuç: her karaktere uyan ucuz ürünler (düşüş sahnesi, paylaşım kartı, eşya) + aylık takvim; karakter 6-8 haftada bir.
+OPEN_ISSUES: Gelir sayıları varsayım. Apple TR zammı (3 Aralık) haber kaynaklı; taban ülke Türkiye olduğu için 79,99 sabit kalır. 4 kullanıcı kararı bekliyor.

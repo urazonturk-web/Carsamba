@@ -2562,3 +2562,4 @@ TESLIM_HAZIR: TESTFLIGHT-42 — kenar sendeleme düzeltmesi TestFlight 42'de, Ek
 TESLIM_HAZIR: SENDELEME-UZUN — sendeleme ~2 s'ye uzatıldı (hareket.ts), simülatörde tam görüldü; telefon için TestFlight 43 onayı bekliyor.
 TESLIM_HAZIR: TESTFLIGHT-43 — ~2 s sendeleme TestFlight 43'te, Ekip + Arkadaşlar (inceleme); telefonda kullanıcı kontrolü bekliyor.
 TESLIM_HAZIR: TESTFLIGHT-44-KILITSIZ — karakterler kilitsiz build 44 yalnız Ekip'te; karakter ürünleri ASC'de yok (asıl çözüm kullanıcı kararı bekliyor).
+TESLIM_HAZIR: GELIR-SUREKLI-2026-12-21 — karakter sonrası gelir raporu ai_review_evidence/GELIR-SUREKLI-2026-12-21/RAPOR.md; bekleyen: ilk ucuz ürün seçimi ve 3 karar.
