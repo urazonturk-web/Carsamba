@@ -5094,3 +5094,9 @@ TEŞHİS: Eski sallanma `kenar.value` ile ayak payı %15/%85'te başlıyor; send
 CHANGED: app/index.tsx onLanding — HAREKET+SENDELE açıkken oran ≤0.15 / ≥0.85 ise (kıyafet kuralı aynı) k = 2'ye zorlanır; sendelemede `kenar.value = 0` (sonra eski denge kolu/dönme gelmez). Kıyafet hesabı tek yere alındı (kiyafetVar). Fizik, skor, iniş tespiti değişmedi.
 EVIDENCE: tsc 0 yeni hata. Simülatör Release botu (KENAR=1, SAPMA=25, amca/mafya/amca/cadi): 30 kenar inişinin 30'unda "sendele" (on/arka, kış dahil), log SENDELEME-TELEFON-2026-12-21/sim/olay.log; kare şeridi sim-sonra.jpg; telefon kaydı kareleri sallanma.jpg.
 OPEN_ISSUES: Telefonda doğrulanmadı (yeni build gerekir). Korsan/Dansçı bu koşuda denenmedi (aynı kod yolu).
+
+## TESTFLIGHT-42 — 2026-12-21
+TASK: Kenar sendeleme düzeltmesini (97c50ea) telefona götürmek; kullanıcı "Evet, TestFlight 42".
+CHANGED: ios/ (izlenmiyor) CURRENT_PROJECT_VERSION ×2 ve CFBundleVersion 41→42. Kod değişmedi.
+EVIDENCE: archive arc=0, arşiv Info.plist CFBundleVersion 42, export "Uploaded frontend / EXPORT SUCCEEDED" (test botu env'leri kapalı). App Store Connect: 1.0.0 (42) Ready to Submit → Ekip'te; "What to Test" notu kaydedildi; Arkadaşlar (8 kişi) eklendi ve beta incelemesine gönderildi, Groups (2).
+OPEN_ISSUES: Arkadaşlar'a dağıtım Apple beta incelemesine bağlı. Telefonda sendeleme henüz doğrulanmadı.
