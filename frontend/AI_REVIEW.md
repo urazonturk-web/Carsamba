@@ -5087,3 +5087,10 @@ TESTFLIGHT-41 devam (2026-12-21, kullanıcı "Evet, ekle"): Apple işlemesi bitt
 ## SENDELEME-TELEFON — 2026-12-21
 TASK: Kullanıcı telefon kaydı (ScreenRecording_12-21-2026 11-02-28_1.MP4): "kolonun ucundaki sallanışını değiştirmiştik ama hala eski sürüm". Kod değişmedi (teşhis).
 EVIDENCE: Kayıtta "Geniş kuleler! / Sayaç Amca'nın başında" bandı var (SENDELEME-TELEFON/eski-yazi.jpg); bu yazı abcaffc'de "Sayaç kafanın üstünde" oldu, build 41 kodunda yok (grep). Yani telefondaki uygulama build 41 değil, daha eski bir build (kayıtlara göre telefonda build 33 kuruluydu). Build 41 simülatörde (MEVSIM-KIYAFET/sim-mevsim.jpg, SENDELEME-HEPSI/sim-karakterler.jpg) 5 karakterde çizilmiş sendelemeyi gösteriyor. Gerekli: TestFlight'tan 1.0.0 (41) kurulması.
+
+## SENDELEME-TELEFON-2 — 2026-12-21
+TASK: Kullanıcının ikinci kaydı (ScreenRecording_12-21-2026 11-18-17_1.MP4, build 41, kışlık Amca): kolon ucunda hâlâ eski dönme sallanması.
+TEŞHİS: Eski sallanma `kenar.value` ile ayak payı %15/%85'te başlıyor; sendeleme ise yalnız tepki k === 2'de (%12/%88) ve komşu konuşması, rekor, 3+ kule k'yı eziyordu. Kayıttaki iniş bu boşluğa düşüp eski sallanmayı (denge kolu + dönme) gösterdi.
+CHANGED: app/index.tsx onLanding — HAREKET+SENDELE açıkken oran ≤0.15 / ≥0.85 ise (kıyafet kuralı aynı) k = 2'ye zorlanır; sendelemede `kenar.value = 0` (sonra eski denge kolu/dönme gelmez). Kıyafet hesabı tek yere alındı (kiyafetVar). Fizik, skor, iniş tespiti değişmedi.
+EVIDENCE: tsc 0 yeni hata. Simülatör Release botu (KENAR=1, SAPMA=25, amca/mafya/amca/cadi): 30 kenar inişinin 30'unda "sendele" (on/arka, kış dahil), log SENDELEME-TELEFON-2026-12-21/sim/olay.log; kare şeridi sim-sonra.jpg; telefon kaydı kareleri sallanma.jpg.
+OPEN_ISSUES: Telefonda doğrulanmadı (yeni build gerekir). Korsan/Dansçı bu koşuda denenmedi (aynı kod yolu).

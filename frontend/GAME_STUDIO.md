@@ -2557,3 +2557,4 @@ TESLIM_HAZIR: MEVSIM-KIYAFET — Mafya, Cadı, Korsan, Dansçı kış/yağmur/pi
 KARAR (2026-12-21): MEVSIM-KIYAFET takımları kullanıcı tarafından kabul edildi ("Hepsi tamam").
 TESLIM_HAZIR: TESTFLIGHT-41 — build 41 App Store Connect'e yüklendi (mevsim takımları, sendeleme); Apple işlemesi ve Arkadaşlar grubuna ekleme bekliyor.
 TESLIM_HAZIR: TESTFLIGHT-41-GRUP — build 41 Arkadaşlar grubuna notla eklendi, beta incelemesinde.
+TESLIM_HAZIR: SENDELEME-TELEFON-2 — kenar %12–15/%85–88 boşluğu ve k ezilmesi giderildi, her kenar inişinde sendeleme (app/index.tsx, AI_REVIEW.md); telefonda görmek için TestFlight 42 onayı bekliyor.

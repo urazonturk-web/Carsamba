@@ -2774,6 +2774,11 @@ export default function Game() {
           kabar.value = withSequence(withTiming(1, { duration: 130, easing: Easing.out(Easing.quad) }), withDelay(220, withTiming(0, { duration: 260, easing: Easing.inOut(Easing.quad) })));
         }
       }
+      // SENDELEME-TELEFON (2026-12-21, telefon kaydı): eski sallanma kenar.value ile %15/%85'te başlıyor, sendeleme ise yalnız
+      // k === 2'de (%12/%88, komşu konuşunca / rekor / 3+ kule k'yı eziyordu). Aynı eşik ve öncelik: kenardaysa her zaman sendele.
+      const kiyafetVar = Math.max(YAGMUR_ON ? rainWear.value : 0, PIJAMA_ON ? pajama.value : 0,
+        SPLAT_ON ? dirty.value : 0, SEMSIYE_ON ? umbVis.value : 0, eventRef.current?.hat ? 1 : 0) > 0.01;
+      if (HAREKET_ON && SENDELE_ON && (ratio <= 0.15 || ratio >= 0.85) && (ozelSV.value === 1 || !kiyafetVar)) k = 2;
       if (TEST_BOT_ON) console.log(`[BOT] inis oran=${ratio.toFixed(3)} tepki=${k}`);
       if (BEDEN_TEST) { bedenTest.current = (bedenTest.current % 3) + 1; k = bedenTest.current; }
       if (k > 0) {
@@ -2782,13 +2787,12 @@ export default function Game() {
         tepkiP.value = 0;
         // AMCA-SENDELEME / SENDELEME-HEPSI: kıl payı kenarda çizilmiş sendeleme kareleri (her karakter); döndürme sallanması kapanır.
         // Kış (bere + atkı, kar birikimi dahil) kışlık karelerle; yağmurluk, pijama, çamur, şemsiye, özel gün şapkasında eski sallanma.
-        const kiyafet = Math.max(YAGMUR_ON ? rainWear.value : 0, PIJAMA_ON ? pajama.value : 0,
-          SPLAT_ON ? dirty.value : 0, SEMSIYE_ON ? umbVis.value : 0, eventRef.current?.hat ? 1 : 0);
         // Öteki karakterlerin kıyafet katmanı yok (ChargePoses'a verilmez): hep normal kareleri (k 18–23, sendele-pozlar.ts).
         const ozelK = ozelSV.value === 1;
         const kis = !ozelK && KIS_ON && Math.max(winterWear.value, snowAmt.value) > 0.01;
-        if (HAREKET_ON && SENDELE_ON && k === 2 && (ozelK || kiyafet <= 0.01)) {
+        if (HAREKET_ON && SENDELE_ON && k === 2 && (ozelK || !kiyafetVar)) {
           const kk = sendeleKareleri(ratio >= 0.5, kis);
+          kenar.value = 0; // sendeleme bitince dik durur: eski denge kolu ve dönme sallanması gelmez
           tepki.value = 0;
           tepki.value = withSequence(withDelay(140, withTiming(kk[0], { duration: 0 })),
             ...kk.slice(1).map((x, i) => withDelay(SENDELE_MS[(kk[i] - SENDELE_K0) % 6], withTiming(x, { duration: 0 }))),
