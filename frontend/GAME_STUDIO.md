@@ -2559,3 +2559,4 @@ TESLIM_HAZIR: TESTFLIGHT-41 — build 41 App Store Connect'e yüklendi (mevsim t
 TESLIM_HAZIR: TESTFLIGHT-41-GRUP — build 41 Arkadaşlar grubuna notla eklendi, beta incelemesinde.
 TESLIM_HAZIR: SENDELEME-TELEFON-2 — kenar %12–15/%85–88 boşluğu ve k ezilmesi giderildi, her kenar inişinde sendeleme (app/index.tsx, AI_REVIEW.md); telefonda görmek için TestFlight 42 onayı bekliyor.
 TESLIM_HAZIR: TESTFLIGHT-42 — kenar sendeleme düzeltmesi TestFlight 42'de, Ekip + Arkadaşlar (inceleme bekliyor); telefonda kullanıcı kontrolü bekliyor.
+TESLIM_HAZIR: SENDELEME-UZUN — sendeleme ~2 s'ye uzatıldı (hareket.ts), simülatörde tam görüldü; telefon için TestFlight 43 onayı bekliyor.

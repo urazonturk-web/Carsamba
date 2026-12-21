@@ -18,7 +18,7 @@ export const TEST_BOT_KARAKTERLER = (process.env.EXPO_PUBLIC_TEST_BOT_KARAKTER ?
 export const TEST_BOT_MEVSIMLER = (process.env.EXPO_PUBLIC_TEST_BOT_MEVSIM ?? "").split(",").map((x) => x.trim()).filter(Boolean);
 export const TEST_BOT_KENAR = Number(process.env.EXPO_PUBLIC_TEST_BOT_KENAR ?? 0) || 0;
 /** İnişten sonra yeniden basmadan önce bekleme (ms). */
-export const TEST_BOT_BEKLE_MS = 600;
+export const TEST_BOT_BEKLE_MS = Number(process.env.EXPO_PUBLIC_TEST_BOT_BEKLE ?? 600) || 600; // inişten sonra basmadan önce bekleme (ms)
 
 export function sapmaListesi(v: string | undefined) {
   const l = (v ?? "0").split(",").map((x) => Number(x.trim())).filter((x) => Number.isFinite(x) && x >= 0);

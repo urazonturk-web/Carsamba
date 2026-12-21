@@ -5100,3 +5100,10 @@ TASK: Kenar sendeleme düzeltmesini (97c50ea) telefona götürmek; kullanıcı "
 CHANGED: ios/ (izlenmiyor) CURRENT_PROJECT_VERSION ×2 ve CFBundleVersion 41→42. Kod değişmedi.
 EVIDENCE: archive arc=0, arşiv Info.plist CFBundleVersion 42, export "Uploaded frontend / EXPORT SUCCEEDED" (test botu env'leri kapalı). App Store Connect: 1.0.0 (42) Ready to Submit → Ekip'te; "What to Test" notu kaydedildi; Arkadaşlar (8 kişi) eklendi ve beta incelemesine gönderildi, Groups (2).
 OPEN_ISSUES: Arkadaşlar'a dağıtım Apple beta incelemesine bağlı. Telefonda sendeleme henüz doğrulanmadı.
+
+## SENDELEME-UZUN — 2026-12-21
+TASK: Üçüncü telefon kaydı (13-34-54, kış Amca): "hala aynı, fotodaki gibi olmayacak mıydı". Kullanıcı "Evet, uzat".
+TEŞHİS: Kayıtta (64. sn) çizilmiş kışlık sendeleme kareleri oynuyor (telefon3-kareler.jpg), ama ~1,3 s sürüyor ve oyuncu hemen bastığında şarj pozu (phase ≠ 0) tepkiyi gizliyor; fark edilmiyor. Fotodaki eşofmanlı kareler kış/yağmur dışında çıkıyor.
+CHANGED: src/game/hareket.ts SENDELE_MS [130,150,230,190,210,420] → [200,230,350,290,320,630] (~2 s). src/game/testBot.ts TEST_BOT_BEKLE_MS artık EXPO_PUBLIC_TEST_BOT_BEKLE ile ayarlanabilir (varsayılan 600, yalnız bot). Basış sendelemeyi yine keser: girdiyi geciktirmemek için bilinçli.
+EVIDENCE: tsc 0 yeni hata. Simülatör botu (KENAR=1, BEKLE=2600, amca/mafya): 9 sendeleme; sim3-kareler.jpg kışlık Amca'da 6 karenin tamamı ~2 s'de sırayla.
+OPEN_ISSUES: Telefonda doğrulanmadı (TestFlight 43 gerekir).

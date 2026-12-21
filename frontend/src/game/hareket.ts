@@ -22,7 +22,8 @@ export const SALLAN_DERECE = 7;
 export const SENDELE_ON = process.env.EXPO_PUBLIC_SENDELE !== "0";
 export const SENDELE_K0 = 18;
 /** Kare süreleri (ms), k 18–23 sırasıyla. */
-export const SENDELE_MS = [130, 150, 230, 190, 210, 420] as const;
+// SENDELEME-UZUN (2026-12-21, telefon kaydı): ~1,3 s fark edilmiyordu; ~2 s (her kare ~1,5 kat).
+export const SENDELE_MS = [200, 230, 350, 290, 320, 630] as const;
 /** kis: kışlık kareler (k 24–29, aynı sıra). */
 export function sendeleKareleri(onKenar: boolean, kis = false) {
   const d = kis ? 6 : 0;
