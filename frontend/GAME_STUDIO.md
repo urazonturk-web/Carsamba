@@ -2565,3 +2565,4 @@ TESLIM_HAZIR: TESTFLIGHT-44-KILITSIZ — karakterler kilitsiz build 44 yalnız E
 TESLIM_HAZIR: GELIR-SUREKLI-2026-12-21 — karakter sonrası gelir raporu ai_review_evidence/GELIR-SUREKLI-2026-12-21/RAPOR.md; bekleyen: ilk ucuz ürün seçimi ve 3 karar.
 TESLIM_HAZIR: KARAKTER-URUN-ASC — 4 karakter ürünü ASC'de ₺79,99 hazır (incelemeye gönderilmedi); bekleyen: bayraksız TestFlight build'iyle satın alma denemesi, eski çay taslaklarının silinmesi kararı.
 KARAR: KARAKTER-FIYAT-199 (2026-12-21) — Kullanıcı: "karakterleri 199 tl yapalım". Mafya, Cadı, Korsan, Dansçı App Store Connect fiyatı ₺79,99 → ₺199,99 (Global Price Change, hemen geçerli; taban Türkiye; Apple sonrası net ≈ ₺134,58). Önceki *-FIYAT-2026-12-12 kararlarının yerine geçer. Kodda fiyat yok.
+TESLIM_HAZIR: TESTFLIGHT-45-KILITLI — kilitli karakterli build 45 TestFlight Ekip grubunda; bekleyen: telefonda satın alma denemesi ve Arkadaşlar onayı.

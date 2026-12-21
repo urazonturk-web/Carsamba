@@ -5138,3 +5138,9 @@ TASK: Kullanıcı: "karakterleri 199 tl yapalım".
 CHANGED: App Store Connect'te 4 karakter ürününe "Global Price Change", hemen geçerli: Türkiye ₺79,99 → ₺199,99; öteki ülkeler Apple eşdeğeri (ör. ABD tablosunda $2,99). Kod değişmedi (fiyat StoreKit'ten gelir).
 EVIDENCE: Her ürünün onay ekranında Türkiye satırı ₺79,99 → ₺199,99 görüldü. Dansçı ürününün "Current Price" tablosu: ₺199,99, net gelir ₺134,58.
 OPEN_ISSUES: Yeni fiyatın telefonda görünmesi birkaç saat sürebilir; satın alma, kilitsiz olmayan bir TestFlight build'inde denenmedi. GELIR-SUREKLI raporundaki "Tapu" paketi (249,99) bu fiyatla yeniden hesaplanmalı.
+
+## TESTFLIGHT-45-KILITLI — 2026-12-21
+TASK: Kullanıcı: "TestFlight'a kilitsiz olmayan yeni sürüm hazırla".
+CHANGED: ios/ (izlenmiyor) build 44 → 45. Arşiv `env -u` ile tüm EXPO_PUBLIC_TEST_BOT* ve EXPO_PUBLIC_MAFYA_ACIK kaldırılarak, EXPO_PUBLIC_KOLAY_BASLANGIC=1 ile alındı (byzantion-45.xcarchive). Uygulama kodu değişmedi (HEAD 7023a71).
+EVIDENCE: Export "Uploaded frontend / EXPORT SUCCEEDED" (yalnız hermesvm dSYM uyarısı, önceki build'lerde de var). ASC'de 1.0.0 (45) "Ready to Submit", grup Ekip; What to Test notu kaydedildi (199,99 TL, sandbox ücretsiz, satın al + Geri yükle).
+OPEN_ISSUES: Arkadaşlar grubuna eklenmedi (her build için ayrı onay). Satın alma telefonda henüz denenmedi; ürünler "Prepare for Submission" durumunda, sandbox'ta görünmesi saatler sürebilir.
