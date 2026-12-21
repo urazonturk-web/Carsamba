@@ -27,6 +27,7 @@ import { MAFYA_SENDELE, CADI_SENDELE, KORSAN_SENDELE, DISKO_SENDELE } from "./se
 import { DISKO_TEPKI_KEL, DISKO_DUSUS_KEL } from "./disko-peruk";
 import { AfroKatman } from "./DiskoPeruk";
 import type { Karakter } from "./karakter";
+import { MEVSIM_KARE, type Mevsim } from "./mevsim-pozlar";
 
 /** SATILIK KARAKTER kareleri (Amca dışındakiler); yoksa Amca tabloları. */
 // Eşlikçisi/eşyası gidince kullanılan uçuş kareleri (Korsan papağansız, Mafya çantasız); null = normal kare.
@@ -37,6 +38,10 @@ const KARE: Partial<Record<Karakter, { sarj: readonly MafyaPoz[]; tepki: readonl
   korsan: { sarj: KORSAN_SARJ, tepki: [...KORSAN_TEPKI, ...KORSAN_SENDELE], dusus: KORSAN_DUSUS },
   disko: { sarj: DISKO_SARJ, tepki: [...DISKO_TEPKI, ...DISKO_SENDELE], dusus: DISKO_DUSUS_KEL }, // DISKO-PERUK: düşüşte peruk cama gider, kel düşer
 };
+// MEVSIM-KIYAFET (2026-12-21): Amca dışı karakter mevsim takımı (kış / yağmur / pijama); yoksa normal kareler.
+const MK = MEVSIM_KARE as Partial<Record<Karakter, Record<Mevsim, (typeof MEVSIM_KARE)["mafya"]["kis"]>>>;
+const kare = (k?: Karakter, m?: Mevsim | null) => (k && m && MK[k]?.[m]) || (k && KARE[k]) || undefined;
+const yalnizK = (k?: Karakter, m?: Mevsim | null) => (k && m && MK[k]?.[m]?.yalniz) || (k && YALNIZ[k]) || undefined;
 import { WINTER_HAT_BOX, WINTER_HAT_SOURCE, WINTER_SCARF_BOX, WINTER_SCARF_SOURCE, SNOW_A, SNOW_B, SNOW_C, SNOW_D, NOSE_RED, BREATH, type SnowBlob } from "./kis";
 
 type Props = {
@@ -102,6 +107,8 @@ type Props = {
   cali?: CaliDurum;
   /** SATILIK KARAKTER: Amca dışı karakterin kareleri (kıyafet/kömür katmanları çağıran tarafta verilmez). */
   karakter?: Karakter;
+  /** MEVSIM-KIYAFET: Amca dışı karakterin o koşudaki mevsim takımı (null = normal). */
+  mevsim?: Mevsim | null;
   onLoad?: () => void;
   onLoadStart?: () => void;
   onError?: () => void;
@@ -129,11 +136,11 @@ const DIRT_SPOTS = [
 ];
 const DIRT_COLORS = ["rgba(150,104,48,0.92)", "rgba(126,86,40,0.92)", "rgba(171,124,62,0.9)"];
 
-function PoseLayer({ i, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, strain, dirty, pajama, winter, snow, nose, breath, rain, rainLayers, eventHat, umbrella, umbOpen, umbFlip, offsetX, offsetY, tepki, phase, dusus, ucusKol, komur, karakter, cali, ...cb }: Props & { i: number }) {
+function PoseLayer({ i, mevsim, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, strain, dirty, pajama, winter, snow, nose, breath, rain, rainLayers, eventHat, umbrella, umbOpen, umbFlip, offsetX, offsetY, tepki, phase, dusus, ucusKol, komur, karakter, cali, ...cb }: Props & { i: number }) {
   const yagmurKatman = !!(rain && rainLayers); // UCUS-SAYFA-YAGMUR: ReactionLayer yağmurluklu sayfa karesini yalnız bu durumda çizer
   const kisKatman = !!(winter && KIS_SAYFA_ON && !(eventHat && !eventHat.keepCaps)); // HAVA-KARE: kışlık sayfa kareleri (özel gün şapkası bereyi örter -> eşofmanlı kare)
   const pijamaKatman = !!(pajama && PIJAMA_SAYFA_ON); // HAVA-KARE: gece sayfa kareleri
-  const pose = (karakter && KARE[karakter]?.sarj[i]) || CHARGE_POSES[i];
+  const pose = kare(karakter, mevsim)?.sarj[i] || CHARGE_POSES[i];
   const style = useAnimatedStyle(() => {
     // Squash toward the FOOT line (feetHalf), not the sprite's own center,
     // so the compression reads as "sinking into the landing surface"
@@ -392,9 +399,9 @@ function SnowLump({ b, scale }: { b: SnowBlob; scale: number }) {
 
 // BEDEN DİLİ: tepki pozu katmanı (k = 1..3). PoseLayer ile aynı dönüşüm ve hale; kıyafet katmanı yok
 // (kıyafet görünürken reactionVisible false olur, tepki hiç çizilmez).
-function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay, komur, karakter, yalniz, yalnizKat = 0, cali }: Props & { k: number; yalnizKat?: 0 | 1 | 2 }) {
+function ReactionLayer({ k, mevsim, px, py, poseCharge, scale, feetCenterOffset, feetHalf, landPulse, halo, dirty, pajama, winter, snow, rain, rainLayers, eventHat, umbrella, offsetX, offsetY, tepki, tepkiP, phase, dusus, ucusKol, dalisKay, komur, karakter, yalniz, yalnizKat = 0, cali }: Props & { k: number; yalnizKat?: 0 | 1 | 2 }) {
   // yalnizKat: 0 yok, 1 papağanlı kare (1 − yalniz), 2 papağansız kare (yalniz).
-  const pose = (yalnizKat === 2 && karakter && YALNIZ[karakter]?.[k - 1]) || (karakter && KARE[karakter]?.tepki[k - 1]) || REACTION_POSES[k - 1];
+  const pose = (yalnizKat === 2 && yalnizK(karakter, mevsim)?.[k - 1]) || kare(karakter, mevsim)?.tepki[k - 1] || REACTION_POSES[k - 1];
   // UCUS-SAYFA-YAGMUR: yağmurluklu sayfa karesi (k 12–17); eşofmanlı kare 1−yağmur, yağmurluklu kare yağmur opaklığında.
   const rs: SayfaKare | undefined = rain && rainLayers ? RAIN_SAYFA[k] : undefined;
   const rsVar = !!rs;
@@ -519,8 +526,8 @@ function ReactionLayer({ k, px, py, poseCharge, scale, feetCenterOffset, feetHal
 }
 
 // DÜŞÜŞ katmanı: düşüş kesinleşince iki kare sırayla (ölçek yok; pivot baş hizası).
-function FallLayer({ k, px, py, scale, feetCenterOffset, feetHalf, halo, pajama, winter, rain, eventHat, umbrella, offsetX, offsetY, dusus, karakter }: Props & { k: number }) {
-  const pose = (karakter && KARE[karakter]?.dusus[k - 1]) || FALL_POSES[k - 1];
+function FallLayer({ k, mevsim, px, py, scale, feetCenterOffset, feetHalf, halo, pajama, winter, rain, eventHat, umbrella, offsetX, offsetY, dusus, karakter }: Props & { k: number }) {
+  const pose = kare(karakter, mevsim)?.dusus[k - 1] || FALL_POSES[k - 1];
   const style = useAnimatedStyle(() => {
     const d = dusus ? dusus.value : 0;
     const giysi = 0; // hiçbir kıyafet düşüşü engellemez
@@ -585,11 +592,11 @@ export function ChargePoses(props: Props) {
       {CHARGE_POSES.map((_, i) => (
         <PoseLayer key={i} i={i} {...props} />
       ))}
-      {props.tepki ? REACTION_POSES.map((_, j) => <ReactionLayer key={`t${j}`} k={j + 1} {...props} yalnizKat={props.yalniz && props.karakter && YALNIZ[props.karakter]?.[j] ? 1 : 0} />) : null}
-      {props.tepki && props.yalniz && props.karakter && YALNIZ[props.karakter]
-        ? YALNIZ[props.karakter]!.map((q, j) => (q ? <ReactionLayer key={`y${j}`} k={j + 1} {...props} yalnizKat={2} /> : null))
+      {props.tepki ? REACTION_POSES.map((_, j) => <ReactionLayer key={`t${j}`} k={j + 1} {...props} yalnizKat={props.yalniz && yalnizK(props.karakter, props.mevsim)?.[j] ? 1 : 0} />) : null}
+      {props.tepki && props.yalniz && yalnizK(props.karakter, props.mevsim)
+        ? yalnizK(props.karakter, props.mevsim)!.map((q, j) => (q ? <ReactionLayer key={`y${j}`} k={j + 1} {...props} yalnizKat={2} /> : null))
         : null}
-      {props.dusus ? ((props.karakter && KARE[props.karakter]?.dusus) || FALL_POSES).map((_, j) => <FallLayer key={`d${j}`} k={j + 1} {...props} />) : null}
+      {props.dusus ? (kare(props.karakter, props.mevsim)?.dusus || FALL_POSES).map((_, j) => <FallLayer key={`d${j}`} k={j + 1} {...props} />) : null}
     </>
   );
 }

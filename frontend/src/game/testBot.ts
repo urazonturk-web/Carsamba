@@ -14,6 +14,8 @@ export const TEST_BOT_ASIRI = Number(process.env.EXPO_PUBLIC_TEST_BOT_ASIRI ?? 0
 /** Her oyundan sonra sırayla seçilecek karakterler ("mafya,disko,amca"); boş = değişmez. Görsel hata avı için. */
 export const TEST_BOT_KARAKTERLER = (process.env.EXPO_PUBLIC_TEST_BOT_KARAKTER ?? "").split(",").map((x) => x.trim()).filter(Boolean);
 /** >0 ise her N. zıplamada bot kenara iner (sırayla ön/arka kenar). Kıl payı tepkilerini (AMCA-SENDELEME) denemek için. */
+// MEVSIM-KIYAFET: oyun sırasıyla Amca dışı karakterin takımı (kis,yagmur,pijama,normal); boşsa gerçek hava/mevsim.
+export const TEST_BOT_MEVSIMLER = (process.env.EXPO_PUBLIC_TEST_BOT_MEVSIM ?? "").split(",").map((x) => x.trim()).filter(Boolean);
 export const TEST_BOT_KENAR = Number(process.env.EXPO_PUBLIC_TEST_BOT_KENAR ?? 0) || 0;
 /** İnişten sonra yeniden basmadan önce bekleme (ms). */
 export const TEST_BOT_BEKLE_MS = 600;

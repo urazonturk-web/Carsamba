@@ -2553,3 +2553,4 @@ TESLIM_HAZIR: VIDEO-DENEME-4 — doğal inişli tanıtım videosu, ai_review_evi
 TESLIM_HAZIR: AMCA-YAZI/VIDEO-DENEME-5 — 9 "amca" yazısı karakterden bağımsız oldu; Amca reklam videosu cikti/amca-terlik-dogal.mp4 (diskte); AMCA-SENDELEME önizlemesi kullanıcı kabulü bekliyor.
 TESLIM_HAZIR: SENDELEME-HEPSI — Amca sendeleme (normal+kış) oyunda (9d465c3); 4 karakterin normal+kışlık sendeleme sayfaları ai_review_evidence/SENDELEME-HEPSI-2026-12-20/ (bağlanmadı); kullanıcı kabulü bekleniyor.
 TESLIM_HAZIR: SENDELEME-HEPSI — 5 karakterin normal sendelemesi ve Amca kışlık sendelemesi oyunda; 4 karakterin kışlık sayfaları kendi kış takımları için bekliyor.
+TESLIM_HAZIR: MEVSIM-KIYAFET — Mafya, Cadı, Korsan, Dansçı kış/yağmur/pijama takımları oyunda (ai_review_evidence/MEVSIM-KIYAFET-2026-12-21/onizleme-*.jpg, sim-mevsim.jpg); telefonda deneme bekliyor.

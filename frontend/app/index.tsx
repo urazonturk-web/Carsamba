@@ -65,6 +65,7 @@ import { RigAmca } from "../src/game/RigAmca";
 import { ARA_KARE_ON, SAYFA_ON, GOVDE_ACI, TELAFI_MAX, TELAFI_SONUM, YUZ_DX, YUZ_DY, POZ_EN_AZ, INIS_TUT, INIS_SURE, DALIS_KAY } from "../src/game/hareket";
 import { kolDurumu, ARA_KARE_EGIM, GECIS_SONUM, GECIS_DONME, GECIS_ESNE, SUZUL_DALGA, SUZUL_NEFES, SUZUL_HZ } from "../src/game/hareket";
 import { HAREKET_ON, ucusEgim, ucusPoz, EGIM_HIZ, ESNE_BOY, ESNE_EN, SALLAN_DERECE, KABAR_ORAN, OHBE_MAX, SENDELE_ON, SENDELE_K0, SENDELE_MS, sendeleKareleri } from "../src/game/hareket";
+import type { Mevsim } from "../src/game/mevsim-pozlar";
 import BagajIstifi, { BAGAJ_ON, BAGAJ_TEST, BAGAJ_DURAK } from "../src/game/BagajIstifi";
 import { SisKatmanlari, SIS_YENI_ON } from "../src/game/SisKatmanlari";
 import { depo, useDepo, type Depo } from "../src/game/hudDepo";
@@ -115,7 +116,7 @@ function hideOpening() {
 setTimeout(hideOpening, 6000); // güvenlik: bir şey takılırsa açılış ekranında kalmasın
 const MENU_ON = true; // açılış menüsü
 import { REHBER_ON, KEDI_TUTTUM_ON, rehberHedef, REHBER_OTO, ortaSarj, KEDI_UYKU_N, iskaSarj } from "../src/game/rehber";
-import { TEST_BOT_ON, TEST_BOT_SAPMALAR, TEST_BOT_OYUN, TEST_BOT_BEKLE_MS, TEST_BOT_SINIR, TEST_BOT_KARAKTERLER, TEST_BOT_ASIRI, TEST_BOT_KENAR, normalSapma, botOzet, type BotOyun } from "../src/game/testBot";
+import { TEST_BOT_ON, TEST_BOT_SAPMALAR, TEST_BOT_OYUN, TEST_BOT_BEKLE_MS, TEST_BOT_SINIR, TEST_BOT_KARAKTERLER, TEST_BOT_ASIRI, TEST_BOT_KENAR, TEST_BOT_MEVSIMLER, normalSapma, botOzet, type BotOyun } from "../src/game/testBot";
 import { MARTI_ON, MARTI_TETIK_ID, SIMIT_LIFT, SIMIT_SIZE, SIMIT_HIT_R, TASIMA_MS, TASIMA_YAY, PHASE_CARRIED, BOLUM_N, KONTEYNER_N, BOLUM_TEMA, bolumSigar, bolumUret, denizX, hareketliListe } from "../src/game/deniz";
 import { KURUKAFA_ON, SKULL_SOURCE, IKSIR_ON, IKSIR_KIRMIZI, IKSIR_MAVI, IKSIR_RENK_MS, iksirEtki, SKULL_SIZE, SKULL_HIT_R, skullTouches, skullAfter, skullLift, skullPoint, scaledPlatforms, rollSkullEffect } from "../src/game/kurukafa";
 import { referencePlatform, referenceTowerWidth } from "../src/game/reference-course";
@@ -2091,7 +2092,7 @@ export default function Game() {
   // Kıyafet koşu ortasında değişmez: yalnız koşu başlamadan (skor 0) ya da yeniden başlarken uygulanır.
   useEffect(() => {
     if (!KIS_ON) return;
-    if (scoreRef.current === 0) winterWear.value = season === "kis" ? 1 : 0;
+    if (scoreRef.current === 0) { winterWear.value = season === "kis" ? 1 : 0; setOzelMevsim(mevsimSec()); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [season]);
   // YAĞMUR KIYAFETİ (2026-11-17): yağmurda kasket + mont; koşu başında belirlenir (kış kıyafeti gibi).
@@ -2100,10 +2101,17 @@ export default function Game() {
   const rainingRef = useRef(rainingNow);
   rainingRef.current = rainingNow;
   const [rainMounted, setRainMounted] = useState(rainingNow);
+  // MEVSIM-KIYAFET (2026-12-21): Amca dışı karakterin takımı (Amca gibi koşu başında; pijama kapı anında). Yağmur kışı örter.
+  const botMevsimN = useRef(0);
+  const mevsimSec = (): Mevsim | null => TEST_BOT_ON && TEST_BOT_MEVSIMLER.length
+    ? ((m) => (m === "normal" ? null : (m as Mevsim)))(TEST_BOT_MEVSIMLER[botMevsimN.current % TEST_BOT_MEVSIMLER.length]) : (YAGMUR_ON && rainingRef.current ? "yagmur" : KIS_ON && seasonRef.current === "kis" ? "kis" : null);
+  const [ozelMevsim, setOzelMevsim] = useState<Mevsim | null>(mevsimSec);
+  useEffect(() => { if (TEST_BOT_ON) console.log(`[BOT] ozelMevsim=${ozelMevsim}`); }, [ozelMevsim]);
+  const ozelPijama = useCallback((ms: number) => { setTimeout(() => setOzelMevsim("pijama"), ms); }, []);
   useEffect(() => {
     if (!YAGMUR_ON) return;
     if (rainingNow) setRainMounted(true);
-    if (scoreRef.current === 0) rainWear.value = rainingNow ? 1 : 0;
+    if (scoreRef.current === 0) { rainWear.value = rainingNow ? 1 : 0; setOzelMevsim(mevsimSec()); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rainingNow]);
   // İÇ SES: oyun başında 9 sn hiç zıplanmazsa amca söylenir (koşu başına bir kez).
@@ -3159,6 +3167,7 @@ export default function Game() {
       cancelAnimation(doorOp); cancelAnimation(doorOpen); cancelAnimation(charOp); cancelAnimation(pajama); cancelAnimation(doorLock); cancelAnimation(walkX); cancelAnimation(walkY);
       if (KIS_ON) winterWear.value = seasonRef.current === "kis" ? 1 : 0;
       if (YAGMUR_ON) rainWear.value = rainingRef.current ? 1 : 0;
+      setOzelMevsim(mevsimSec());
       pajama.value = 0; doorOp.value = 0; doorOpen.value = 0; charOp.value = 1; doorLock.value = 0; walkX.value = 0; walkY.value = 0;
     }
     scoreRef.current = 0;
@@ -4273,7 +4282,8 @@ export default function Game() {
     if (n >= TEST_BOT_OYUN * TEST_BOT_SAPMALAR.length) { console.log("[BOT] BITTI"); return; }
     if (TEST_BOT_KARAKTERLER.length) {
       const yeni = TEST_BOT_KARAKTERLER[n % TEST_BOT_KARAKTERLER.length] as Karakter;
-      console.log(`[BOT] karakter=${yeni}`);
+      botMevsimN.current = n;
+      console.log(`[BOT] karakter=${yeni}${TEST_BOT_MEVSIMLER.length ? ` mevsim=${TEST_BOT_MEVSIMLER[n % TEST_BOT_MEVSIMLER.length]}` : ""}`);
       setKarakterState(yeni);
     }
     const t = setTimeout(() => restartRef.current(), 1500);
@@ -4907,6 +4917,7 @@ export default function Game() {
                 withDelay(M.charIn[0] - M.charOut[1], withTiming(1, { duration: M.charIn[1] - M.charIn[0] })),
               );
               pajama.value = withDelay(M.swap, withTiming(1, { duration: 0 }));
+              runOnJS(ozelPijama)(M.swap);
               if (SPLAT_ON) dirty.value = withDelay(M.swap, withTiming(0, { duration: 0 })); // temiz pijama
               doorLock.value = withDelay(M.unlock, withTiming(0, { duration: 0 }));
             }
@@ -5720,11 +5731,11 @@ export default function Game() {
   // UI iş parçacığında yürür. Bu bloğa yeni bir React durumu/değişkeni eklenirse bağımlılık listesine de ekle.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   // PERF-KAYIT: dünya ağacını hangi bağımlılığın yeniden çizdirdiği (yalnız EXPO_PUBLIC_PERF=1).
-  const dunyaDeps = [W, H, batteryMood, bgVariant, cepheHal, colors, curEvent, dukkanSoz, kediUsur, menuOpen, mode, nightHud, raceOn, rainMounted, rakipEtiket, roofWx, styles, failArt, raceRef.current, karakter];
+  const dunyaDeps = [W, H, batteryMood, bgVariant, cepheHal, colors, curEvent, dukkanSoz, kediUsur, menuOpen, mode, nightHud, raceOn, rainMounted, rakipEtiket, roofWx, styles, failArt, raceRef.current, karakter, ozelMevsim];
   const dunyaOnceki = useRef<unknown[] | null>(null);
   if (PERF_KAYIT_ON) {
     const o = dunyaOnceki.current;
-    if (o) { const ad = ['W', 'H', 'batteryMood', 'bgVariant', 'cepheHal', 'colors', 'curEvent', 'dukkanSoz', 'kediUsur', 'menuOpen', 'mode', 'nightHud', 'raceOn', 'rainMounted', 'rakipEtiket', 'roofWx', 'styles', 'failArt', 'raceRef.current', 'karakter']; const d = dunyaDeps.map((v, i) => (Object.is(v, o[i]) ? "" : ad[i])).filter(Boolean); if (d.length) perfIz("dunya<" + d.join(",") + ">", 1); }
+    if (o) { const ad = ['W', 'H', 'batteryMood', 'bgVariant', 'cepheHal', 'colors', 'curEvent', 'dukkanSoz', 'kediUsur', 'menuOpen', 'mode', 'nightHud', 'raceOn', 'rainMounted', 'rakipEtiket', 'roofWx', 'styles', 'failArt', 'raceRef.current', 'karakter', 'ozelMevsim']; const d = dunyaDeps.map((v, i) => (Object.is(v, o[i]) ? "" : ad[i])).filter(Boolean); if (d.length) perfIz("dunya<" + d.join(",") + ">", 1); }
     dunyaOnceki.current = dunyaDeps;
   }
   const dunyaAgaci = useMemo(() => (
@@ -6186,6 +6197,7 @@ export default function Game() {
         <ChargePoses
           // SATILIK KARAKTER: Mafya Babası'nda Amca'ya özgü kıyafet, çamur, özel gün şapkası ve kömür katmanları çizilmez.
           karakter={ozel ? karakter : undefined}
+          mevsim={ozel ? ozelMevsim : null}
           pajama={PIJAMA_ON && !ozel ? pajama : undefined}
           snow={KIS_ON && !ozel ? snowAmt : undefined}
           nose={KIS_ON && !ozel ? noseRed : undefined}

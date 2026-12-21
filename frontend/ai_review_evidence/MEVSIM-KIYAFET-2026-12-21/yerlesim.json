@@ -1,0 +1,922 @@
+{
+ "mafya-sarj": {
+  "olcek": 0.8458781362007168,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/mafya/mafya-sarj-0.png",
+    "x": 52,
+    "y": 16,
+    "w": 237,
+    "h": 472,
+    "ow": 280,
+    "oh": 558,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-sarj-1.png",
+    "x": 397,
+    "y": 38,
+    "w": 228,
+    "h": 450,
+    "ow": 270,
+    "oh": 532,
+    "hucre": 1
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-sarj-2.png",
+    "x": 736,
+    "y": 57,
+    "w": 233,
+    "h": 431,
+    "ow": 276,
+    "oh": 510,
+    "hucre": 2
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-sarj-3.png",
+    "x": 52,
+    "y": 586,
+    "w": 237,
+    "h": 414,
+    "ow": 280,
+    "oh": 490,
+    "hucre": 3
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-sarj-4.png",
+    "x": 389,
+    "y": 601,
+    "w": 244,
+    "h": 399,
+    "ow": 289,
+    "oh": 472,
+    "hucre": 4
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-sarj-5.png",
+    "x": 731,
+    "y": 601,
+    "w": 242,
+    "h": 399,
+    "ow": 286,
+    "oh": 472,
+    "hucre": 5
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-sarj-6.png",
+    "x": 48,
+    "y": 1132,
+    "w": 244,
+    "h": 380,
+    "ow": 288,
+    "oh": 449,
+    "hucre": 6
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-sarj-7.png",
+    "x": 387,
+    "y": 1154,
+    "w": 249,
+    "h": 358,
+    "ow": 294,
+    "oh": 423,
+    "hucre": 7
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-sarj-8.png",
+    "x": 722,
+    "y": 1182,
+    "w": 261,
+    "h": 330,
+    "ow": 308,
+    "oh": 390,
+    "hucre": 8
+   }
+  ]
+ },
+ "mafya-ucus": {
+  "olcek": 0.7155756207674944,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/mafya/mafya-ucus-1.png",
+    "x": 52,
+    "y": 137,
+    "w": 237,
+    "h": 351,
+    "ow": 331,
+    "oh": 491,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-ucus-2.png",
+    "x": 387,
+    "y": 129,
+    "w": 249,
+    "h": 359,
+    "ow": 348,
+    "oh": 502,
+    "hucre": 1
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-ucus-3.png",
+    "x": 713,
+    "y": 146,
+    "w": 279,
+    "h": 342,
+    "ow": 390,
+    "oh": 478,
+    "hucre": 2
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-ucus-4.png",
+    "x": 46,
+    "y": 636,
+    "w": 249,
+    "h": 364,
+    "ow": 348,
+    "oh": 508,
+    "hucre": 3
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-ucus-5.png",
+    "x": 387,
+    "y": 628,
+    "w": 248,
+    "h": 372,
+    "ow": 347,
+    "oh": 520,
+    "hucre": 4
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-ucus-6.png",
+    "x": 722,
+    "y": 653,
+    "w": 260,
+    "h": 347,
+    "ow": 364,
+    "oh": 485,
+    "hucre": 5
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-dusus-1.png",
+    "x": 20,
+    "y": 1191,
+    "w": 301,
+    "h": 321,
+    "ow": 421,
+    "oh": 449,
+    "hucre": 6
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-dusus-2.png",
+    "x": 353,
+    "y": 1191,
+    "w": 317,
+    "h": 321,
+    "ow": 443,
+    "oh": 449,
+    "hucre": 7
+   }
+  ]
+ },
+ "cadi-sarj": {
+  "olcek": 0.8458781362007168,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/cadi/cadi-sarj-0.png",
+    "x": 61,
+    "y": 16,
+    "w": 218,
+    "h": 472,
+    "ow": 258,
+    "oh": 558,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-sarj-1.png",
+    "x": 400,
+    "y": 33,
+    "w": 223,
+    "h": 455,
+    "ow": 264,
+    "oh": 538,
+    "hucre": 1
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-sarj-2.png",
+    "x": 736,
+    "y": 52,
+    "w": 232,
+    "h": 436,
+    "ow": 274,
+    "oh": 516,
+    "hucre": 2
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-sarj-3.png",
+    "x": 53,
+    "y": 577,
+    "w": 235,
+    "h": 423,
+    "ow": 278,
+    "oh": 500,
+    "hucre": 3
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-sarj-4.png",
+    "x": 391,
+    "y": 604,
+    "w": 240,
+    "h": 396,
+    "ow": 284,
+    "oh": 468,
+    "hucre": 4
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-sarj-5.png",
+    "x": 730,
+    "y": 606,
+    "w": 245,
+    "h": 394,
+    "ow": 290,
+    "oh": 466,
+    "hucre": 5
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-sarj-6.png",
+    "x": 48,
+    "y": 1140,
+    "w": 245,
+    "h": 372,
+    "ow": 290,
+    "oh": 440,
+    "hucre": 6
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-sarj-7.png",
+    "x": 385,
+    "y": 1158,
+    "w": 252,
+    "h": 354,
+    "ow": 298,
+    "oh": 418,
+    "hucre": 7
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-sarj-8.png",
+    "x": 716,
+    "y": 1185,
+    "w": 272,
+    "h": 327,
+    "ow": 322,
+    "oh": 386,
+    "hucre": 8
+   }
+  ]
+ },
+ "cadi-ucus": {
+  "olcek": 0.7620192307692307,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/cadi/cadi-ucus-1.png",
+    "x": 51,
+    "y": 106,
+    "w": 238,
+    "h": 382,
+    "ow": 312,
+    "oh": 501,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-ucus-2.png",
+    "x": 373,
+    "y": 177,
+    "w": 276,
+    "h": 311,
+    "ow": 362,
+    "oh": 408,
+    "hucre": 1
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-ucus-3.png",
+    "x": 694,
+    "y": 188,
+    "w": 317,
+    "h": 300,
+    "ow": 416,
+    "oh": 394,
+    "hucre": 2
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-ucus-4.png",
+    "x": 22,
+    "y": 664,
+    "w": 297,
+    "h": 336,
+    "ow": 390,
+    "oh": 441,
+    "hucre": 3
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-ucus-5.png",
+    "x": 362,
+    "y": 633,
+    "w": 299,
+    "h": 367,
+    "ow": 392,
+    "oh": 482,
+    "hucre": 4
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-ucus-6.png",
+    "x": 720,
+    "y": 643,
+    "w": 264,
+    "h": 357,
+    "ow": 346,
+    "oh": 469,
+    "hucre": 5
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-dusus-1.png",
+    "x": 48,
+    "y": 1114,
+    "w": 245,
+    "h": 398,
+    "ow": 322,
+    "oh": 522,
+    "hucre": 6
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-dusus-2.png",
+    "x": 414,
+    "y": 1099,
+    "w": 194,
+    "h": 413,
+    "ow": 254,
+    "oh": 542,
+    "hucre": 7
+   },
+   {
+    "kaynak": "assets/characters/cadi/cadi-dusus-3.png",
+    "x": 751,
+    "y": 1094,
+    "w": 203,
+    "h": 418,
+    "ow": 266,
+    "oh": 548,
+    "hucre": 8
+   }
+  ]
+ },
+ "korsan-sarj": {
+  "olcek": 0.8458781362007168,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/korsan/korsan-sarj-0.png",
+    "x": 61,
+    "y": 16,
+    "w": 218,
+    "h": 472,
+    "ow": 258,
+    "oh": 558,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-sarj-1.png",
+    "x": 405,
+    "y": 41,
+    "w": 213,
+    "h": 447,
+    "ow": 252,
+    "oh": 529,
+    "hucre": 1
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-sarj-2.png",
+    "x": 742,
+    "y": 58,
+    "w": 220,
+    "h": 430,
+    "ow": 260,
+    "oh": 508,
+    "hucre": 2
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-sarj-3.png",
+    "x": 48,
+    "y": 589,
+    "w": 244,
+    "h": 411,
+    "ow": 288,
+    "oh": 486,
+    "hucre": 3
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-sarj-4.png",
+    "x": 379,
+    "y": 602,
+    "w": 264,
+    "h": 398,
+    "ow": 312,
+    "oh": 470,
+    "hucre": 4
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-sarj-5.png",
+    "x": 712,
+    "y": 600,
+    "w": 281,
+    "h": 400,
+    "ow": 332,
+    "oh": 473,
+    "hucre": 5
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-sarj-6.png",
+    "x": 32,
+    "y": 1135,
+    "w": 276,
+    "h": 377,
+    "ow": 326,
+    "oh": 446,
+    "hucre": 6
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-sarj-7.png",
+    "x": 370,
+    "y": 1163,
+    "w": 283,
+    "h": 349,
+    "ow": 335,
+    "oh": 412,
+    "hucre": 7
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-sarj-8.png",
+    "x": 705,
+    "y": 1196,
+    "w": 295,
+    "h": 316,
+    "ow": 349,
+    "oh": 374,
+    "hucre": 8
+   }
+  ]
+ },
+ "korsan-ucus": {
+  "olcek": 0.6107899807321773,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/korsan/korsan-ucus-1.png",
+    "x": 66,
+    "y": 178,
+    "w": 209,
+    "h": 310,
+    "ow": 342,
+    "oh": 508,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-ucus-2.png",
+    "x": 408,
+    "y": 177,
+    "w": 206,
+    "h": 311,
+    "ow": 338,
+    "oh": 509,
+    "hucre": 1
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-ucus-3.png",
+    "x": 724,
+    "y": 196,
+    "w": 257,
+    "h": 292,
+    "ow": 420,
+    "oh": 478,
+    "hucre": 2
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-ucus-4.png",
+    "x": 42,
+    "y": 687,
+    "w": 257,
+    "h": 313,
+    "ow": 420,
+    "oh": 512,
+    "hucre": 3
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-ucus-5.png",
+    "x": 389,
+    "y": 687,
+    "w": 245,
+    "h": 313,
+    "ow": 401,
+    "oh": 512,
+    "hucre": 4
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-ucus-6.png",
+    "x": 735,
+    "y": 702,
+    "w": 235,
+    "h": 298,
+    "ow": 384,
+    "oh": 488,
+    "hucre": 5
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-dusus-1.png",
+    "x": 28,
+    "y": 1221,
+    "w": 285,
+    "h": 291,
+    "ow": 466,
+    "oh": 477,
+    "hucre": 6
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-dusus-2.png",
+    "x": 353,
+    "y": 1226,
+    "w": 317,
+    "h": 286,
+    "ow": 519,
+    "oh": 468,
+    "hucre": 7
+   }
+  ]
+ },
+ "disko-sarj": {
+  "olcek": 0.8458781362007168,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/disko/disko-sarj-0.png",
+    "x": 54,
+    "y": 16,
+    "w": 233,
+    "h": 472,
+    "ow": 276,
+    "oh": 558,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-sarj-1.png",
+    "x": 395,
+    "y": 33,
+    "w": 233,
+    "h": 455,
+    "ow": 276,
+    "oh": 538,
+    "hucre": 1
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-sarj-2.png",
+    "x": 736,
+    "y": 46,
+    "w": 233,
+    "h": 442,
+    "ow": 276,
+    "oh": 522,
+    "hucre": 2
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-sarj-3.png",
+    "x": 59,
+    "y": 569,
+    "w": 222,
+    "h": 431,
+    "ow": 262,
+    "oh": 510,
+    "hucre": 3
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-sarj-4.png",
+    "x": 396,
+    "y": 581,
+    "w": 230,
+    "h": 419,
+    "ow": 272,
+    "oh": 495,
+    "hucre": 4
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-sarj-5.png",
+    "x": 743,
+    "y": 596,
+    "w": 218,
+    "h": 404,
+    "ow": 258,
+    "oh": 478,
+    "hucre": 5
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-sarj-6.png",
+    "x": 56,
+    "y": 1121,
+    "w": 228,
+    "h": 391,
+    "ow": 270,
+    "oh": 462,
+    "hucre": 6
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-sarj-7.png",
+    "x": 397,
+    "y": 1136,
+    "w": 228,
+    "h": 376,
+    "ow": 270,
+    "oh": 444,
+    "hucre": 7
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-sarj-8.png",
+    "x": 731,
+    "y": 1161,
+    "w": 242,
+    "h": 351,
+    "ow": 286,
+    "oh": 415,
+    "hucre": 8
+   }
+  ]
+ },
+ "disko-ucus": {
+  "olcek": 0.6314741035856574,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/disko/disko-ucus-1.png",
+    "x": 70,
+    "y": 163,
+    "w": 201,
+    "h": 325,
+    "ow": 318,
+    "oh": 514,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-ucus-2.png",
+    "x": 399,
+    "y": 160,
+    "w": 225,
+    "h": 328,
+    "ow": 356,
+    "oh": 520,
+    "hucre": 1
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-ucus-3.png",
+    "x": 724,
+    "y": 165,
+    "w": 256,
+    "h": 323,
+    "ow": 406,
+    "oh": 512,
+    "hucre": 2
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-ucus-4.png",
+    "x": 43,
+    "y": 665,
+    "w": 255,
+    "h": 335,
+    "ow": 404,
+    "oh": 530,
+    "hucre": 3
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-ucus-5.png",
+    "x": 391,
+    "y": 661,
+    "w": 241,
+    "h": 339,
+    "ow": 381,
+    "oh": 537,
+    "hucre": 4
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-ucus-6.png",
+    "x": 740,
+    "y": 682,
+    "w": 224,
+    "h": 318,
+    "ow": 354,
+    "oh": 504,
+    "hucre": 5
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-dusus-1.png",
+    "x": 19,
+    "y": 1150,
+    "w": 303,
+    "h": 362,
+    "ow": 480,
+    "oh": 573,
+    "hucre": 6
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-dusus-2.png",
+    "x": 353,
+    "y": 1147,
+    "w": 317,
+    "h": 365,
+    "ow": 502,
+    "oh": 578,
+    "hucre": 7
+   }
+  ]
+ },
+ "mafya-yalniz": {
+  "olcek": 0.4953125,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/mafya/mafya-para-kapan-1.png",
+    "x": 19,
+    "y": 220,
+    "w": 303,
+    "h": 268,
+    "ow": 612,
+    "oh": 542,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/mafya/mafya-para-kapan-2.png",
+    "x": 353,
+    "y": 216,
+    "w": 317,
+    "h": 272,
+    "ow": 640,
+    "oh": 550,
+    "hucre": 1
+   }
+  ]
+ },
+ "cadi-yalniz": {
+  "olcek": 0.7372093023255814,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/cadi/cadi-diz.png",
+    "x": 12,
+    "y": 163,
+    "w": 317,
+    "h": 325,
+    "ow": 430,
+    "oh": 441,
+    "hucre": 0
+   }
+  ]
+ },
+ "korsan-yalniz": {
+  "olcek": 0.7372093023255814,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/korsan/korsan-yalniz-ucus-1.png",
+    "x": 42,
+    "y": 111,
+    "w": 257,
+    "h": 377,
+    "ow": 348,
+    "oh": 512,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-yalniz-ucus-2.png",
+    "x": 383,
+    "y": 111,
+    "w": 257,
+    "h": 377,
+    "ow": 348,
+    "oh": 512,
+    "hucre": 1
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-yalniz-ucus-3.png",
+    "x": 695,
+    "y": 134,
+    "w": 314,
+    "h": 354,
+    "ow": 426,
+    "oh": 480,
+    "hucre": 2
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-yalniz-ucus-4.png",
+    "x": 12,
+    "y": 621,
+    "w": 317,
+    "h": 379,
+    "ow": 430,
+    "oh": 514,
+    "hucre": 3
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-yalniz-ucus-5.png",
+    "x": 360,
+    "y": 619,
+    "w": 302,
+    "h": 381,
+    "ow": 409,
+    "oh": 517,
+    "hucre": 4
+   },
+   {
+    "kaynak": "assets/characters/korsan/korsan-yalniz-ucus-6.png",
+    "x": 705,
+    "y": 637,
+    "w": 295,
+    "h": 363,
+    "ow": 400,
+    "oh": 492,
+    "hucre": 5
+   }
+  ]
+ },
+ "disko-yalniz": {
+  "olcek": 0.6215686274509804,
+  "kareler": [
+   {
+    "kaynak": "assets/characters/disko/disko-kel-ucus-1.png",
+    "x": 66,
+    "y": 217,
+    "w": 209,
+    "h": 271,
+    "ow": 336,
+    "oh": 436,
+    "hucre": 0
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-kel-ucus-2.png",
+    "x": 398,
+    "y": 221,
+    "w": 227,
+    "h": 267,
+    "ow": 366,
+    "oh": 430,
+    "hucre": 1
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-kel-ucus-3.png",
+    "x": 720,
+    "y": 226,
+    "w": 265,
+    "h": 262,
+    "ow": 427,
+    "oh": 421,
+    "hucre": 2
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-kel-ucus-4.png",
+    "x": 38,
+    "y": 730,
+    "w": 264,
+    "h": 270,
+    "ow": 424,
+    "oh": 434,
+    "hucre": 3
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-kel-ucus-5.png",
+    "x": 391,
+    "y": 736,
+    "w": 240,
+    "h": 264,
+    "ow": 386,
+    "oh": 424,
+    "hucre": 4
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-kel-ucus-6.png",
+    "x": 741,
+    "y": 738,
+    "w": 223,
+    "h": 262,
+    "ow": 358,
+    "oh": 422,
+    "hucre": 5
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-kel-dusus-1.png",
+    "x": 17,
+    "y": 1211,
+    "w": 306,
+    "h": 301,
+    "ow": 493,
+    "oh": 484,
+    "hucre": 6
+   },
+   {
+    "kaynak": "assets/characters/disko/disko-kel-dusus-2.png",
+    "x": 353,
+    "y": 1207,
+    "w": 317,
+    "h": 305,
+    "ow": 510,
+    "oh": 491,
+    "hucre": 7
+   }
+  ]
+ }
+}
