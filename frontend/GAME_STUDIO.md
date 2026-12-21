@@ -2555,3 +2555,4 @@ TESLIM_HAZIR: SENDELEME-HEPSI — Amca sendeleme (normal+kış) oyunda (9d465c3)
 TESLIM_HAZIR: SENDELEME-HEPSI — 5 karakterin normal sendelemesi ve Amca kışlık sendelemesi oyunda; 4 karakterin kışlık sayfaları kendi kış takımları için bekliyor.
 TESLIM_HAZIR: MEVSIM-KIYAFET — Mafya, Cadı, Korsan, Dansçı kış/yağmur/pijama takımları oyunda (ai_review_evidence/MEVSIM-KIYAFET-2026-12-21/onizleme-*.jpg, sim-mevsim.jpg); telefonda deneme bekliyor.
 KARAR (2026-12-21): MEVSIM-KIYAFET takımları kullanıcı tarafından kabul edildi ("Hepsi tamam").
+TESLIM_HAZIR: TESTFLIGHT-41 — build 41 App Store Connect'e yüklendi (mevsim takımları, sendeleme); Apple işlemesi ve Arkadaşlar grubuna ekleme bekliyor.
