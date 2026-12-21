@@ -2563,3 +2563,4 @@ TESLIM_HAZIR: SENDELEME-UZUN — sendeleme ~2 s'ye uzatıldı (hareket.ts), sim�
 TESLIM_HAZIR: TESTFLIGHT-43 — ~2 s sendeleme TestFlight 43'te, Ekip + Arkadaşlar (inceleme); telefonda kullanıcı kontrolü bekliyor.
 TESLIM_HAZIR: TESTFLIGHT-44-KILITSIZ — karakterler kilitsiz build 44 yalnız Ekip'te; karakter ürünleri ASC'de yok (asıl çözüm kullanıcı kararı bekliyor).
 TESLIM_HAZIR: GELIR-SUREKLI-2026-12-21 — karakter sonrası gelir raporu ai_review_evidence/GELIR-SUREKLI-2026-12-21/RAPOR.md; bekleyen: ilk ucuz ürün seçimi ve 3 karar.
+TESLIM_HAZIR: KARAKTER-URUN-ASC — 4 karakter ürünü ASC'de ₺79,99 hazır (incelemeye gönderilmedi); bekleyen: bayraksız TestFlight build'iyle satın alma denemesi, eski çay taslaklarının silinmesi kararı.

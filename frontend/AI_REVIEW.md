@@ -5126,3 +5126,9 @@ TASK: Kullanıcı: "3-5 karakterden sonra insanların para harcayacak bir şey k
 CHANGED: Kod yok. Yeni: ai_review_evidence/GELIR-SUREKLI-2026-12-21/{BRIF,RAPOR,arastirma,ekonomi,codex-soru,codex-cevap}.md.
 EVIDENCE: Kıvılcım (metin, 12 fikir), bağımsız ekonomi editörü (15→5), kaynaklı pazar araştırması. Ortak sonuç: her karaktere uyan ucuz ürünler (düşüş sahnesi, paylaşım kartı, eşya) + aylık takvim; karakter 6-8 haftada bir.
 OPEN_ISSUES: Gelir sayıları varsayım. Apple TR zammı (3 Aralık) haber kaynaklı; taban ülke Türkiye olduğu için 79,99 sabit kalır. 4 kullanıcı kararı bekliyor.
+
+## KARAKTER-URUN-ASC — 2026-12-21
+TASK: Kullanıcı: "karakter ürünlerini App Store Connect'te aç". Fiyat kararı 79,99 TL (GAME_STUDIO KARAR).
+CHANGED: Kod yok. App Store Connect'te 4 Non-Consumable ürün: byzantion.karakter.mafya (6850197646), .cadi (6850199073), .korsan (6850200832), .disko (6850201652). Hepsi 175 ülke, taban Türkiye ₺79,99, Türkçe ad/açıklama (oyundaki adlar), inceleme görseli = kullanıcının 14-21-10 kaydından karakter listesi karesi (1320×2868), Saved.
+EVIDENCE: IAP listesi: 4 karakter "Prepare for Submission"; her sayfada fiyat 175 ülke, Turkish yerelleştirme, görsel yüklü. Ücretli Uygulamalar sözleşmesi, banka, vergi Active.
+OPEN_ISSUES: "Add for Review" basılmadı (yayın bekliyor). Apple: ilk kalıcı ürün yeni uygulama sürümüyle incelemeye gider. Satın alma testi bayraksız (EXPO_PUBLIC_MAFYA_ACIK olmadan) bir TestFlight build'inde yapılmalı; build 44 kilitsiz. Fiyatların TestFlight'ta gelmesi birkaç saat sürebilir. Eski byzantion.cay/demlik/semaver taslakları duruyor (çay kaldırıldı; silme kararı kullanıcıda).
