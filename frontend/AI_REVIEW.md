@@ -5144,3 +5144,9 @@ TASK: Kullanıcı: "TestFlight'a kilitsiz olmayan yeni sürüm hazırla".
 CHANGED: ios/ (izlenmiyor) build 44 → 45. Arşiv `env -u` ile tüm EXPO_PUBLIC_TEST_BOT* ve EXPO_PUBLIC_MAFYA_ACIK kaldırılarak, EXPO_PUBLIC_KOLAY_BASLANGIC=1 ile alındı (byzantion-45.xcarchive). Uygulama kodu değişmedi (HEAD 7023a71).
 EVIDENCE: Export "Uploaded frontend / EXPORT SUCCEEDED" (yalnız hermesvm dSYM uyarısı, önceki build'lerde de var). ASC'de 1.0.0 (45) "Ready to Submit", grup Ekip; What to Test notu kaydedildi (199,99 TL, sandbox ücretsiz, satın al + Geri yükle).
 OPEN_ISSUES: Arkadaşlar grubuna eklenmedi (her build için ayrı onay). Satın alma telefonda henüz denenmedi; ürünler "Prepare for Submission" durumunda, sandbox'ta görünmesi saatler sürebilir.
+
+## TESTFLIGHT-45-ARKADASLAR — 2026-12-21
+TASK: Kullanıcı "Evet, ekle" dedi; build 45 Arkadaşlar (external) grubuna eklendi.
+CHANGED: Yalnız App Store Connect (grup ataması, "Automatically notify testers" açık). Kod değişmedi.
+EVIDENCE: ASC TestFlight listesi: 1.0.0 (45) Testing, gruplar EK+AR, davet 9 (önceden 1).
+OPEN_ISSUES: Satın alma telefonda henüz denenmedi.
