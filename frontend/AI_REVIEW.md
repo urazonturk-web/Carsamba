@@ -5132,3 +5132,9 @@ TASK: Kullanıcı: "karakter ürünlerini App Store Connect'te aç". Fiyat karar
 CHANGED: Kod yok. App Store Connect'te 4 Non-Consumable ürün: byzantion.karakter.mafya (6850197646), .cadi (6850199073), .korsan (6850200832), .disko (6850201652). Hepsi 175 ülke, taban Türkiye ₺79,99, Türkçe ad/açıklama (oyundaki adlar), inceleme görseli = kullanıcının 14-21-10 kaydından karakter listesi karesi (1320×2868), Saved.
 EVIDENCE: IAP listesi: 4 karakter "Prepare for Submission"; her sayfada fiyat 175 ülke, Turkish yerelleştirme, görsel yüklü. Ücretli Uygulamalar sözleşmesi, banka, vergi Active.
 OPEN_ISSUES: "Add for Review" basılmadı (yayın bekliyor). Apple: ilk kalıcı ürün yeni uygulama sürümüyle incelemeye gider. Satın alma testi bayraksız (EXPO_PUBLIC_MAFYA_ACIK olmadan) bir TestFlight build'inde yapılmalı; build 44 kilitsiz. Fiyatların TestFlight'ta gelmesi birkaç saat sürebilir. Eski byzantion.cay/demlik/semaver taslakları duruyor (çay kaldırıldı; silme kararı kullanıcıda).
+
+## KARAKTER-FIYAT-199 — 2026-12-21
+TASK: Kullanıcı: "karakterleri 199 tl yapalım".
+CHANGED: App Store Connect'te 4 karakter ürününe "Global Price Change", hemen geçerli: Türkiye ₺79,99 → ₺199,99; öteki ülkeler Apple eşdeğeri (ör. ABD tablosunda $2,99). Kod değişmedi (fiyat StoreKit'ten gelir).
+EVIDENCE: Her ürünün onay ekranında Türkiye satırı ₺79,99 → ₺199,99 görüldü. Dansçı ürününün "Current Price" tablosu: ₺199,99, net gelir ₺134,58.
+OPEN_ISSUES: Yeni fiyatın telefonda görünmesi birkaç saat sürebilir; satın alma, kilitsiz olmayan bir TestFlight build'inde denenmedi. GELIR-SUREKLI raporundaki "Tapu" paketi (249,99) bu fiyatla yeniden hesaplanmalı.
