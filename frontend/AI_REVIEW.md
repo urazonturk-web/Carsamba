@@ -5113,3 +5113,10 @@ TASK: Uzatılmış sendelemeyi (3ae7c06) telefona götürmek; kullanıcı "Evet,
 CHANGED: ios/ (izlenmiyor) build numarası 42→43. Kod değişmedi.
 EVIDENCE: archive arc=0, arşiv CFBundleVersion 43, export "EXPORT SUCCEEDED" (bot env'leri, BEKLE dahil, kapalı). App Store Connect: 1.0.0 (43) Ready to Submit, Ekip'te; test notu kaydedildi; Arkadaşlar (8) eklendi, beta incelemesine gönderildi, Groups (2). Build 42 Arkadaşlar'da "Testing" (incelemeden geçti).
 OPEN_ISSUES: Telefonda doğrulanmadı.
+
+## TESTFLIGHT-44-KILITSIZ — 2026-12-21
+TASK: Telefon kaydı (14-21-10): diğer karakterler seçilemiyor. Kullanıcı "Test build'i, kilitsiz".
+TEŞHİS: App Store Connect > In-App Purchases'ta yalnız byzantion.cay/demlik/semaver taslakları var; byzantion.karakter.{mafya,cadi,korsan,disko} hiç açılmamış → StoreKit fiyat döndürmüyor ("Fiyatlar gelmedi", boş düğmeler).
+CHANGED: Kod değişmedi. Build 44, mevcut EXPO_PUBLIC_MAFYA_ACIK=1 bayrağıyla (tüm karakterler satın almadan seçilir) arşivlendi; ios/ build numarası 43→44.
+EVIDENCE: archive arc=0, CFBundleVersion 44, EXPORT SUCCEEDED. App Store Connect: 1.0.0 (44) Ready to Submit, yalnız Ekip (Arkadaşlar'a eklenmedi); test notu "Yalnız Ekip: tüm karakterler kilitsiz…".
+OPEN_ISSUES: Sonraki Arkadaşlar build'i bu bayraksız üretilmeli. Asıl çözüm (karakter ürünlerini ASC'de açmak, 79,99 TL kararı) bekliyor; Ücretli Uygulamalar sözleşmesi durumu kontrol edilmedi.

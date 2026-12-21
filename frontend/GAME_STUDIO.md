@@ -2561,3 +2561,4 @@ TESLIM_HAZIR: SENDELEME-TELEFON-2 — kenar %12–15/%85–88 boşluğu ve k ezi
 TESLIM_HAZIR: TESTFLIGHT-42 — kenar sendeleme düzeltmesi TestFlight 42'de, Ekip + Arkadaşlar (inceleme bekliyor); telefonda kullanıcı kontrolü bekliyor.
 TESLIM_HAZIR: SENDELEME-UZUN — sendeleme ~2 s'ye uzatıldı (hareket.ts), simülatörde tam görüldü; telefon için TestFlight 43 onayı bekliyor.
 TESLIM_HAZIR: TESTFLIGHT-43 — ~2 s sendeleme TestFlight 43'te, Ekip + Arkadaşlar (inceleme); telefonda kullanıcı kontrolü bekliyor.
+TESLIM_HAZIR: TESTFLIGHT-44-KILITSIZ — karakterler kilitsiz build 44 yalnız Ekip'te; karakter ürünleri ASC'de yok (asıl çözüm kullanıcı kararı bekliyor).
