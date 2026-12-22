@@ -2573,3 +2573,4 @@ TESLIM_HAZIR: GOLGE-IS-BIRAKTI — gölge düşüş sahnesi + kart satırı + ka
 TESLIM_HAZIR: GOLGE-CIZIM — Kıvılcım'ın gölge çizimi oyuna bağlandı (assets/characters/golge/, AI_REVIEW.md GOLGE-CIZIM); bekleyen karar: App Store Connect'te byzantion.dusus.golge ürününü 39,99 TL açmak.
 TESLIM_HAZIR: GOLGE-URUN-ASC — byzantion.dusus.golge App Store Connect'te açıldı (₺39,99, 175 ülke, Apple ID 6850610609); bekleyen karar: gölgeyi telefonda denemek için yeni TestFlight build'i.
 TESLIM_HAZIR: DEVAM-HAKKI-GORUS — 39 TL devam hakkı için iki editör görüşü (ai_review_evidence/DEVAM-HAKKI-2026-12-22/RAPOR.md); bekleyen karar: yapılsın mı, hangi biçimde.
+KARAR (2026-12-22): Devam hakkı (39 TL / paket) şimdilik yapılmıyor. Kullanıcı: "Şimdilik yapma". Gerekçe ve seçenekler: ai_review_evidence/DEVAM-HAKKI-2026-12-22/RAPOR.md.
