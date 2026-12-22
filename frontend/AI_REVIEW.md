@@ -5285,3 +5285,10 @@ TASK: Kullanıcı "Evet, ekle" dedi; build 48 Arkadaşlar (external) grubuna ekl
 CHANGED: Yalnız App Store Connect (grup ataması, otomatik bildirim açık, aynı test notu). Kod değişmedi.
 EVIDENCE: ASC TestFlight listesi: 1.0.0 (48) Testing, gruplar EK+AR, davet 9.
 OPEN_ISSUES: Telefonda TestFlight'ın deneme sayıldığı henüz görülmedi.
+
+## DENEME-AYRIMI-DUZELTME — 2026-12-22
+TASK: Yayın kararı turunda App Review editörü (ai_review_evidence/YAYIN-KARARI-2026-12-22/teknik.md) buldu: App Review de sandbox makbuzuyla kurar; "sandboxReceipt = TestFlight" ayrımı inceleyiciye TestFlight bağlantısını ve deneme havası dokunuşunu gösterirdi (2.2 / 2.3.1 ret riski).
+CHANGED: ByzantionGameCenterModule.swift: denemeKurulumu yalnız simülatörde true (receipt kontrolü kaldırıldı). ShareCard.tsx: SHARE_LINK her zaman https://apps.apple.com/app/id6833998342. Açıklamalar (index.ts, canli-ag.ts).
+Sonuç: telefonda (TestFlight dahil) canlı yarış playerGroup 0, Open-Meteo yedeği ve deneme havası kapalı; simülatörde açık.
+EVIDENCE: tsc temiz. Yerel derleme bu turda alınmadı (bir sonraki build ile).
+OPEN_ISSUES: TestFlight test edenleri paylaştığında App Store bağlantısı yayına kadar açılmaz. Telefonda deneme havası dokunuşu artık çalışmaz (bilerek). Build 49 gerekir.

@@ -101,13 +101,13 @@ public class ByzantionGameCenterModule: Module {
   private var findToken = 0
   private var findTimeout: DispatchWorkItem?
   private weak var realVC: UIViewController?
-  // Deneme kurulumu (TestFlight ya da simülatör): mağaza oyuncularıyla eşleşmesin, deneme yolları açık kalsın.
-  // shortcut: appStoreReceiptURL iOS 18'de eskidi ama çalışıyor; kaldırılırsa AppTransaction.environment'a geç.
+  // Deneme kurulumu yalnız simülatör. TestFlight ayrılmaz: App Review de sandbox makbuzuyla kurar,
+  // inceleyici deneme yollarını (TestFlight bağlantısı, deneme havası) görmemeli.
   static let denemeKurulumu: Bool = {
     #if targetEnvironment(simulator)
     return true
     #else
-    return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+    return false
     #endif
   }()
   private var realPlayerGroup: Int { Self.denemeKurulumu ? 9001 : 0 }

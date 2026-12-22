@@ -9,7 +9,7 @@ import { BEN, RAKIP, KIMSE, canliInis, canliDusus, canliDogus, type CanliDurum, 
 import { EV_LAUNCH, EV_LAND, EV_FALL, EV_RESPAWN } from "./yaris";
 
 export const AG_SURUM = 1;
-/** Game Center playerGroup (TestFlight/simülatör). Mağaza kurulumu 0 kullanır; seçim yerel modülde (denemeKurulumu). */
+/** Game Center playerGroup (yalnız simülatör). Telefonda 0; seçim yerel modülde (denemeKurulumu). */
 export const AG_OYUNCU_GRUBU = 9001;
 /** Rastgele rakip arama süresi. */
 export const AG_ARAMA_MS = 30_000;

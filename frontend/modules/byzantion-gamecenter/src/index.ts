@@ -47,7 +47,7 @@ const NOT_SIGNED_IN: GameCenterPlayer = { authenticated: false, displayName: "",
 
 export const gameCenterAvailable = native != null;
 
-/** TestFlight ya da simülatör kurulumu mu (mağaza kurulumunda false). Yerel işlev yoksa deneme sayılır. */
+/** Simülatör kurulumu mu (telefonda, TestFlight dahil, false). Yerel işlev yoksa deneme sayılır. */
 export const denemeKurulumu: boolean = (() => { try { return native?.isTestBuild?.() ?? true; } catch { return true; } })();
 
 export async function authenticate(): Promise<GameCenterPlayer> {
