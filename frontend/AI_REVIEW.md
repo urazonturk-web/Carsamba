@@ -5150,3 +5150,9 @@ TASK: Kullanıcı "Evet, ekle" dedi; build 45 Arkadaşlar (external) grubuna ekl
 CHANGED: Yalnız App Store Connect (grup ataması, "Automatically notify testers" açık). Kod değişmedi.
 EVIDENCE: ASC TestFlight listesi: 1.0.0 (45) Testing, gruplar EK+AR, davet 9 (önceden 1).
 OPEN_ISSUES: Satın alma telefonda henüz denenmedi.
+
+## KARAKTER-FIYAT-EKSIK — 2026-12-22
+TASK: "100.000 dolar kazanç" oturumunun aktardığı madde 2: 4 fiyattan biri gelmezse eksik karakterin düğmesi "…" kalıyor, "Tekrar dene" çıkmıyordu.
+CHANGED: src/game/KarakterKart.tsx — fiyatYok artık "kilitli (açık değil) herhangi bir ürünün fiyatı yok" ise true (önce yalnız hiç fiyat gelmezse).
+EVIDENCE: tsc temiz; koşul için node assert: 3/4 → tekrar dene, 4/4 → yok, eksik ürün zaten sahipse → yok, test kilidi açık → yok, hiç fiyat yok → tekrar dene.
+OPEN_ISSUES: Kısmi fiyat durumu simülatörde/cihazda üretilemedi; yalnız mantık testi.

@@ -31,8 +31,8 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
       const m: Record<string, string> = {};
       ps.forEach((p) => { m[p.id] = p.price; });
       setFiyat(m);
-      // Fiyat gelmezse düğmede "…" kalıp susmasın (editör puanlaması 2026-12-16).
-      setFiyatYok(ps.length === 0 && urunler.some((u) => !sahip.includes(u)));
+      // Kilitli ürünlerden biri bile fiyatsız kalırsa düğmesi "…" kalıp susmasın; tekrar dene çıksın (2026-12-22).
+      setFiyatYok(urunler.some((u) => !acik(u) && !m[u]));
     });
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
