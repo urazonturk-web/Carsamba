@@ -2568,3 +2568,4 @@ KARAR: KARAKTER-FIYAT-199 (2026-12-21) — Kullanıcı: "karakterleri 199 tl yap
 TESLIM_HAZIR: TESTFLIGHT-45-KILITLI — kilitli karakterli build 45 TestFlight Ekip grubunda; bekleyen: telefonda satın alma denemesi ve Arkadaşlar onayı.
 TESLIM_HAZIR: TESTFLIGHT-45-ARKADASLAR — build 45 (kilitli, 199,99 TL) Arkadaşlar grubuna eklendi; ASC: Testing, EK+AR, 9 davet (2026-12-21); bekleyen karar yok.
 TESLIM_HAZIR: KARAKTER-FIYAT-EKSIK — KarakterKart'ta tek ürün fiyatsız kalınca da 'Tekrar dene' çıkıyor (AI_REVIEW.md); bekleyen karar yok.
+TESLIM_HAZIR: SATIS-ANI — 3. düşüşten sonra oturumda bir kez '▶ Cadı nasıl düşer?' → karakter kartı önizleme açık (AI_REVIEW.md); cihazda denenmedi.

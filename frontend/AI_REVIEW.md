@@ -5156,3 +5156,16 @@ TASK: "100.000 dolar kazanç" oturumunun aktardığı madde 2: 4 fiyattan biri g
 CHANGED: src/game/KarakterKart.tsx — fiyatYok artık "kilitli (açık değil) herhangi bir ürünün fiyatı yok" ise true (önce yalnız hiç fiyat gelmezse).
 EVIDENCE: tsc temiz; koşul için node assert: 3/4 → tekrar dene, 4/4 → yok, eksik ürün zaten sahipse → yok, test kilidi açık → yok, hiç fiyat yok → tekrar dene.
 OPEN_ISSUES: Kısmi fiyat durumu simülatörde/cihazda üretilemedi; yalnız mantık testi.
+
+## SATIS-ANI — 2026-12-22
+TASK: "100.000 dolar kazanç" oturumunun aktardığı madde 3, kullanıcı burada "Satış anı düğmesi" dedi. Oturumdaki 3. düşüşten sonra, oturumda en fazla bir kez, bitiş kartında isteğe bağlı "▶ Cadı nasıl düşer?" bağlantısı.
+CHANGED:
+- app/index.tsx: satisAni durumu + dususSayRef/satisGosterildiRef. Düşüş sayacı yalnız serbest oyunda artar (yarış/meydan okuma hariç, MAFYA_ACIK test paketinde kapalı). Aday sırası Cadı → Mafya → Korsan → Dansçı; alınmış ya da seçili karakter atlanır, hepsi alınmışsa düğme çıkmaz. restart() düğmeyi kaldırır; bir kez gösterildikten sonra o oturumda bir daha çıkmaz.
+- Bağlantı "Bir daha"nın altında, onu engellemez. Basınca karakter kartı açılır, o karakterin önizlemesi açık gelir (KarakterKart'a ilkOnizle).
+- İlk deneme önizlemeyi bitiş kartının içinde açıyordu. Kart taşıp Paylaş ve Ana menü görünmez oldu, kaydırma da çalışmadı; bu yüzden karakter kartına taşındı (fiyat ve satın al da orada).
+EVIDENCE (Release sim paketi, MAFYA_ACIK yok, Byz 18 Pro Max):
+- 1. ve 2. düşüş: düğme yok. 3. düşüş: "▶ Cadı nasıl düşer?" var.
+- Basınca karakter kartı açıldı, Cadı önizlemesi açık, fiyatlar geldi (simülatörde $2.99).
+- Kapat → bitiş kartı. Bir daha → 4. düşüş: düğme yok.
+- tsc temiz.
+OPEN_ISSUES: Cihazda denenmedi. Simülatörde puanlama istemi (Sonra) bir kez dokunuşu yuttu; oyun davranışı değil.

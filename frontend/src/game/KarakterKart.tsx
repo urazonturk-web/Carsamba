@@ -7,8 +7,8 @@ import * as GameCenter from "../../modules/byzantion-gamecenter/src";
 import { KARAKTERLER, MAFYA_TEST_ACIK, type Karakter } from "./karakter";
 import { KarakterOnizle } from "./KarakterOnizle";
 
-export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }: {
-  styles: any; secili: Karakter; sahip: string[]; onSec: (k: Karakter) => void; onSahip: (ids: string[]) => void; onClose: () => void;
+export function KarakterKart({ styles, ilkOnizle = null, secili, sahip, onSec, onSahip, onClose }: {
+  styles: any; ilkOnizle?: Karakter | null; secili: Karakter; sahip: string[]; onSec: (k: Karakter) => void; onSahip: (ids: string[]) => void; onClose: () => void;
 }) {
   const [fiyat, setFiyat] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
@@ -17,7 +17,7 @@ export function KarakterKart({ styles, secili, sahip, onSec, onSahip, onClose }:
 
   const [fiyatYok, setFiyatYok] = useState(false);
   const [deneme, setDeneme] = useState(0);
-  const [onizle, setOnizle] = useState<Karakter | null>(null);
+  const [onizle, setOnizle] = useState<Karakter | null>(ilkOnizle);
   useEffect(() => {
     let live = true;
     // Satın alma kapalıysa (Ekran Süresi) fiyat getirme; CayKart ile aynı kural (IAP-88).

@@ -144,6 +144,8 @@ import { DISKO_ETIKET } from "../src/game/disko-pozlar";
 import { KarakterKart } from "../src/game/KarakterKart";
 import { MafyaAdamlar, MAFYA_ON_YUKLE } from "../src/game/MafyaAdamlar";
 import { MAFYA_ETIKET } from "../src/game/mafya-pozlar";
+const SATIS_SIRA = ["cadi", "mafya", "korsan", "disko"] as const;
+const SATIS_AD: Record<(typeof SATIS_SIRA)[number], string> = { cadi: "Cadı", mafya: "Mafya Babası", korsan: "Korsan", disko: "Dansçı" };
 
 // Game Center: Apple hesabıyla otomatik giriş + serbest oyun rekoru için
 // arkadaş sıralaması. Kimlik App Store Connect'teki skor tablosuyla aynı olmalı.
@@ -1593,6 +1595,10 @@ export default function Game() {
   const [karakter, setKarakterState] = useState<Karakter>("amca");
   const [karakterSahip, setKarakterSahipState] = useState<string[]>([]);
   const [karakterOpen, setKarakterOpen] = useState(false);
+  // SATIS-ANI (2026-12-22): oturumdaki 3. düşüşten sonra, oturumda bir kez, alınmamış bir karakterin önizlemesi (isteğe bağlı).
+  const [satisAni, setSatisAni] = useState<Exclude<Karakter, "amca"> | null>(null);
+  const dususSayRef = useRef(0);
+  const satisGosterildiRef = useRef(false);
   const setKarakter = useCallback((k: Karakter) => { setKarakterState(k); storage.setItem(KARAKTER_KEY, k); }, []);
   const karakterSahipRef = useRef<string[]>([]);
   const setKarakterSahip = useCallback((ids: string[]) => {
@@ -3015,6 +3021,16 @@ export default function Game() {
         }
       }
     }
+    if (KARAKTER_ON && FAZ1_UI && !MAFYA_TEST_ACIK && !raceRef.current && !challengeRef.current && !satisGosterildiRef.current) {
+      dususSayRef.current += 1;
+      if (dususSayRef.current >= 3) {
+        const aday = SATIS_SIRA.find((id) => {
+          const u = KARAKTERLER.find((k) => k.id === id)?.urun;
+          return !!u && id !== karakterRef.current && !karakterSahipRef.current.includes(u);
+        });
+        if (aday) { satisGosterildiRef.current = true; setSatisAni(aday); }
+      }
+    }
     // EDITOR-DUZELTME: düşüş geri bildirimi. Mevcut sonuçtan okunur (ipucu ile aynı ölçüt); fizik/iniş değişmez.
     // Amcanın yakınında ~0,9 sn "Az bastın!" / "Fazla bastın!", bitiş kartı 0,6 sn sonra gelir.
     if (FAZ1_UI) {
@@ -3100,6 +3116,7 @@ export default function Game() {
     }
     lastTowerRef.current = TEST_START_TOWER;
     runStatsRef.current = newRunStats();
+    setSatisAni(null);
     bagajRef.current = false;
     setBagaj(false);
     if (BAGAJ_ON && BAGAJ_TEST) {
@@ -6810,6 +6827,11 @@ export default function Game() {
                   <View pointerEvents="none" style={[styles.pcNotch, { left: -9 }]} /><View pointerEvents="none" style={[styles.pcNotch, { right: -9 }]} />
                   <Text style={styles.playBtnText}>{MEYDAN_ON && challenge ? "Aynı haritada tekrar" : "Bir daha"}</Text>
                 </Pressable>
+                {satisAni && (
+                  <Pressable testID="satis-ani" onPress={() => setKarakterOpen(true)} hitSlop={8} style={{ alignSelf: "center", marginTop: 6 }}>
+                    <Text style={[styles.goLink, { marginTop: 0 }]}>{`▶ ${SATIS_AD[satisAni]} nasıl düşer?`}</Text>
+                  </Pressable>
+                )}
                 {MEYDAN_ON && challenge && (
                   <Pressable onPress={leaveChallenge} hitSlop={8}>
                     <Text style={styles.goLink}>Serbest oyuna dön</Text>
@@ -7278,7 +7300,7 @@ export default function Game() {
           </View>
         </View>
       )}
-      {KARAKTER_ON && karakterOpen && <KarakterKart styles={styles} secili={karakter} sahip={karakterSahip} onSec={setKarakter} onSahip={setKarakterSahip} onClose={() => setKarakterOpen(false)} />}
+      {KARAKTER_ON && karakterOpen && <KarakterKart styles={styles} ilkOnizle={gameOver ? satisAni : null} secili={karakter} sahip={karakterSahip} onSec={setKarakter} onSahip={setKarakterSahip} onClose={() => setKarakterOpen(false)} />}
       {MAHALLE_ON && catBook && (
         <View style={styles.albumOverlay} testID="cat-book">
           <View style={styles.albumCard}>
