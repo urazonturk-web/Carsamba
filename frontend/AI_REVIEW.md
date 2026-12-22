@@ -5221,3 +5221,9 @@ TASK: Kullanıcı: "her game over'dan sonra 39 TL'ye 1 hak mı versek … 10 san
 CHANGED: Kod yok. ai_review_evidence/DEVAM-HAKKI-2026-12-22/{BRIF,codex-soru,codex-cevap,ekonomi,RAPOR}.md.
 EVIDENCE: Kıvılcım (metin) ve web kaynaklı bağımsız ekonomi editörü. İkisi de her düşüşte teklifi önermiyor; devamlı skor sıralamaya girmesin; teklif yalnız hedefe yakınken. Kıvılcım 1.0'da hiç önermiyor; ekonomi editörü paket (3 devam 39,99) ile TestFlight denemesi öneriyor.
 OPEN_ISSUES: Alım oranları tahmin. Eski "parayla dirilme yok" kararı kullanıcıda; karar bekleniyor.
+
+## TESTFLIGHT-46 — 2026-12-22
+TASK: Kullanıcı: "Push et, TestFlight 46".
+CHANGED: GitHub Desktop ile push (origin/main = fbfaed9). ios/ (izlenmiyor) build 45 → 46. Arşiv, EXPO_PUBLIC_MAFYA_ACIK ve test botu bayrakları kaldırılarak, EXPO_PUBLIC_KOLAY_BASLANGIC=1 ile alındı (byzantion-46.xcarchive, HEAD fbfaed9). İçinde gölge (assets/characters/golge, byzantion.dusus.golge).
+EVIDENCE: Export "Uploaded frontend / EXPORT SUCCEEDED". ASC: 1.0.0 (46) "Ready to Submit", grup Ekip; What to Test notu kaydedildi (gölge nasıl alınır, Açık/Kapalı, sandbox ücretsiz).
+OPEN_ISSUES: Arkadaşlar grubuna eklenmedi (her build ayrı onay). Gölge ürününün sandbox'ta görünmesi saatler sürebilir. Telefonda denenmedi.
