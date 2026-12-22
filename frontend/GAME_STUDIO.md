@@ -2575,3 +2575,4 @@ TESLIM_HAZIR: GOLGE-URUN-ASC — byzantion.dusus.golge App Store Connect'te aç�
 TESLIM_HAZIR: DEVAM-HAKKI-GORUS — 39 TL devam hakkı için iki editör görüşü (ai_review_evidence/DEVAM-HAKKI-2026-12-22/RAPOR.md); bekleyen karar: yapılsın mı, hangi biçimde.
 KARAR (2026-12-22): Devam hakkı (39 TL / paket) şimdilik yapılmıyor. Kullanıcı: "Şimdilik yapma". Gerekçe ve seçenekler: ai_review_evidence/DEVAM-HAKKI-2026-12-22/RAPOR.md.
 TESLIM_HAZIR: TESTFLIGHT-46 — build 46 (gölge) yüklendi, Ekip'te; bekleyen karar: Arkadaşlar grubuna eklensin mi.
+TESLIM_HAZIR: TESTFLIGHT-47 — build 47 (Gölge satırı düzeltmesi) yüklendi, Ekip'te; bekleyen karar: Arkadaşlar grubuna eklensin mi.
