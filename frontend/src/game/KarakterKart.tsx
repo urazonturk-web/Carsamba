@@ -1,7 +1,7 @@
 // SATILIK KARAKTER kartı (2026-12-11): menüden açılır. Amca her zaman seçilebilir; Mafya Babası kalıcı satın almayla açılır.
 // Ödeme Apple'ın kendi sayfasında (CayKart ile aynı yol). Yalnız görünüş; oyunu kolaylaştırmaz.
-import { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { ActivityIndicator, Pressable, ScrollView, Text, View, type ScrollViewInstance } from "react-native";
 import { NoClipImage as Image } from "./NoClipImage";
 import * as GameCenter from "../../modules/byzantion-gamecenter/src";
 import { GOLGE_URUN, KARAKTERLER, MAFYA_TEST_ACIK, type Karakter } from "./karakter";
@@ -52,6 +52,10 @@ export function KarakterKart({ styles, ilkOnizle = null, golgeAcik = true, onGol
     else if (r.status === "error") setNot("Şu an olmadı. Biraz sonra yine dene.");
   };
 
+  // Alttaki yazı çıkınca liste kısalır ve son satır (Gölge) yarıda kalıyordu (build 46 telefon kaydı); sona kaydır.
+  const liste = useRef<ScrollViewInstance>(null);
+  useEffect(() => { if (not) requestAnimationFrame(() => liste.current?.scrollToEnd({ animated: true })); }, [not]);
+
   const geriYukle = async () => {
     if (busy) return;
     setBusy("restore"); setNot("");
@@ -70,7 +74,7 @@ export function KarakterKart({ styles, ilkOnizle = null, golgeAcik = true, onGol
         <Text style={styles.albumTitle}>Karakter</Text>
         <Text style={[styles.albumSub, { textAlign: "center" }]}>Yalnız görünüş değişir; zıplama ve puan aynı.</Text>
         {/* DISKO-KOD (2026-12-12): beş karakter kartın %82 sınırını aşabilir; liste kayar, başlık ve Kapat sabit kalır. */}
-        <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
+        <ScrollView ref={liste} style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
         {KARAKTERLER.map((k) => {
           const a = acik(k.urun);
           const sec = secili === k.id;

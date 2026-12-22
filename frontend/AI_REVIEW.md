@@ -5243,3 +5243,9 @@ EVIDENCE (videodan gözlem):
 - "Satın alımları geri yükle": Apple Hesabı parola sorusu açıldı (sandbox geri yüklemede beklenen), sonra "Satın aldıkların geri geldi." çıktı; Gölge ve Cadı açık kaldı.
 - Cadı ile 18 kule oynandı, düşüşte "Büyü hatası" sahnesi ve bitiş kartı normal.
 OPEN_ISSUES: Gölge sahnesi telefonda görülmedi (oyun Cadı ile oynandı; gölge yalnız Amca'da). Geri yükleme mesajı çıkınca liste kutusu küçülüyor, Gölge satırı yarıya kadar kesik görünüyor (kaydırınca tam görünür). Kayıt baştan sona koyu; telefon/kayıt parlaklığı, oyunla ilgisi yok (TestFlight ekranı da koyu).
+
+## GOLGE-SATIR-KESIK — 2026-12-22
+TASK: Kullanıcı: "Gölge satırının kesilmesini düzelt" (build 46 telefon kaydında geri yükleme yazısı çıkınca son satır yarıda kalıyordu).
+CHANGED: src/game/KarakterKart.tsx — liste ScrollView'a ref; alttaki yazı (not) değişince listeyi sona kaydırır (scrollToEnd). Neden: yazı ScrollView dışında, çıkınca liste kısalıyor, son satır kesiliyordu.
+EVIDENCE: Release sim (MAFYA_ACIK): "Satın alımları geri yükle" → Apple girişi "Vazgeç" → "Şu an olmadı…" yazısı çıktı, liste kaydı, Gölge satırı tam görünüyor (ai_review_evidence/GOLGE-SATIR-KESIK-2026-12-22/sonra.png). tsc temiz.
+OPEN_ISSUES: Telefonda denenmedi (sonraki TestFlight build'ine girer). Liste sona kayınca Amca satırı yukarıda kalıyor (kaydırınca görünür).
