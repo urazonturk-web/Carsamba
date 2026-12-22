@@ -5273,3 +5273,9 @@ CHANGED:
 Neden: aynı build hem TestFlight'a hem mağazaya gider; ayrım çalışma anında yapılmalı.
 EVIDENCE: tsc: değişen dosyalarda hata yok (src/theme.ts'te önceden kalan, bu işle ilgisiz tür hataları var). Release sim derlemesi başarılı; simülatörde hava satırı dokununca "(deneme)" havaya geçiyor (deneme yolu açık).
 OPEN_ISSUES: Mağaza yolu (playerGroup 0, App Store bağlantısı, Open-Meteo kapalı) ancak App Store kurulumunda görülebilir; simülatör ve TestFlight hep deneme sayılır. App Store bağlantısı uygulama yayınlanana kadar açılmaz (mağaza kurulumu da o zamana kadar yok). appStoreReceiptURL iOS 18'de eskidi ama çalışıyor.
+
+## TESTFLIGHT-48 — 2026-12-22
+TASK: Kullanıcı: "Push et, TestFlight 48".
+CHANGED: GitHub Desktop ile push (origin/main = a6aeed7). ios/ (izlenmiyor) build 47 → 48; arşiv MAFYA_ACIK ve test botu bayrakları kaldırılarak, KOLAY_BASLANGIC=1 ile (byzantion-48.xcarchive, HEAD a6aeed7). Yeni: TestFlight/mağaza ayrımı (YAYIN-ONCESI-DENEME-AYRIMI).
+EVIDENCE: Export "EXPORT SUCCEEDED". ASC: 1.0.0 (48) "Ready to Submit", grup Ekip; What to Test notu kaydedildi.
+OPEN_ISSUES: Arkadaşlar grubuna eklenmedi (her build ayrı onay). Telefonda TestFlight'ın "deneme" sayıldığı (receipt kontrolü) henüz görülmedi: hava satırına dokununca "(deneme)" çıkarsa doğru çalışıyor.

@@ -2577,3 +2577,4 @@ KARAR (2026-12-22): Devam hakkı (39 TL / paket) şimdilik yapılmıyor. Kullan�
 TESLIM_HAZIR: TESTFLIGHT-46 — build 46 (gölge) yüklendi, Ekip'te; bekleyen karar: Arkadaşlar grubuna eklensin mi.
 TESLIM_HAZIR: TESTFLIGHT-47 — build 47 (Gölge satırı düzeltmesi) yüklendi, Ekip'te; bekleyen karar: Arkadaşlar grubuna eklensin mi.
 TESLIM_HAZIR: YAYIN-ONCESI-DENEME-AYRIMI — paylaşım bağlantısı, canlı yarış oyuncu grubu ve Open-Meteo yedeği artık TestFlight/mağaza kurulumuna göre kendiliğinden ayrılıyor (AI_REVIEW.md); bekleyen karar yok.
+TESLIM_HAZIR: TESTFLIGHT-48 — build 48 (TestFlight/mağaza ayrımı) yüklendi, Ekip'te; bekleyen karar: Arkadaşlar grubuna eklensin mi.
