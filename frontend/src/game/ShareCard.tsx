@@ -8,7 +8,8 @@ import { Image as CachedImage } from "expo-image";
 import * as GameCenter from "../../modules/byzantion-gamecenter/src";
 
 export const SHARE_CARD_ON = true as boolean;
-export const SHARE_LINK = "https://testflight.apple.com/join/rTMbjKcS"; // App Store'a çıkınca mağaza bağlantısı
+// Mağaza kurulumunda App Store sayfası; TestFlight'ta deneme davet bağlantısı.
+export const SHARE_LINK = GameCenter.denemeKurulumu ? "https://testflight.apple.com/join/rTMbjKcS" : "https://apps.apple.com/app/id6833998342";
 
 const HAND = Platform.OS === "ios" ? "Noteworthy-Bold" : undefined;
 const TYPE = Platform.OS === "ios" ? "AmericanTypewriter-Bold" : undefined;

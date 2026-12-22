@@ -101,8 +101,16 @@ public class ByzantionGameCenterModule: Module {
   private var findToken = 0
   private var findTimeout: DispatchWorkItem?
   private weak var realVC: UIViewController?
-  // TestFlight denemesi mağaza oyuncularıyla eşleşmesin (yayından önce değiştirilecek).
-  private let realPlayerGroup = 9001
+  // Deneme kurulumu (TestFlight ya da simülatör): mağaza oyuncularıyla eşleşmesin, deneme yolları açık kalsın.
+  // shortcut: appStoreReceiptURL iOS 18'de eskidi ama çalışıyor; kaldırılırsa AppTransaction.environment'a geç.
+  static let denemeKurulumu: Bool = {
+    #if targetEnvironment(simulator)
+    return true
+    #else
+    return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+    #endif
+  }()
+  private var realPlayerGroup: Int { Self.denemeKurulumu ? 9001 : 0 }
 
   private func isLocal(_ p: GKTurnBasedParticipant?) -> Bool {
     guard let id = p?.player?.gamePlayerID else { return false }
@@ -296,6 +304,10 @@ public class ByzantionGameCenterModule: Module {
 
     // ---- CANLI YARIŞ (GKMatch) ----
     // Ekran Süresi / ebeveyn denetimi çok oyunculuyu kapattıysa true.
+    Function("isTestBuild") { () -> Bool in
+      Self.denemeKurulumu
+    }
+
     Function("multiplayerRestricted") { () -> Bool in
       GKLocalPlayer.local.isMultiplayerGamingRestricted
     }

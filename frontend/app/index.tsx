@@ -1994,7 +1994,7 @@ export default function Game() {
       if (alive && cached && Date.now() - cached.at < WEATHER_STALE_MS) setIstWeather((w) => w ?? cached);
       if (cached && Date.now() - cached.at < WEATHER_REFRESH_MS) return;
       // Önce Apple WeatherKit; yanıt yoksa (yetki/ağ) deneme süresince Open-Meteo yedeği.
-      const fresh = fromApple(await GameCenter.istanbulWeather()) ?? (OPEN_METEO_FALLBACK ? await fetchWeather() : null);
+      const fresh = fromApple(await GameCenter.istanbulWeather()) ?? (OPEN_METEO_FALLBACK && GameCenter.denemeKurulumu ? await fetchWeather() : null);
       if (!alive) return;
       if (fresh) {
         setIstWeather(fresh);
@@ -6980,7 +6980,7 @@ export default function Game() {
                   {ISTANBUL_ON && (
                     <Pressable
                       testID="menu-weather"
-                      disabled={!WEATHER_TEST_TAP}
+                      disabled={!WEATHER_TEST_TAP || !GameCenter.denemeKurulumu}
                       hitSlop={6}
                       onPress={() => setWeatherTest((i) => (i + 1 >= WEATHER_TEST_CYCLE.length ? -1 : i + 1))}
                       onLongPress={() => setSceneTest((k) => (k + 1) % 3)}

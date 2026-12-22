@@ -5261,3 +5261,15 @@ TASK: Kullanıcı "Evet, ekle" dedi; build 47 Arkadaşlar (external) grubuna ekl
 CHANGED: Yalnız App Store Connect (grup ataması, otomatik bildirim açık, aynı test notu). Kod değişmedi.
 EVIDENCE: ASC TestFlight listesi: 1.0.0 (47) Testing, gruplar EK+AR, davet 9.
 OPEN_ISSUES: Düzeltme telefonda henüz görülmedi.
+
+## YAYIN-ONCESI-DENEME-AYRIMI — 2026-12-22
+TASK: Kullanıcı: "Yayın öncesi düzeltmeleri yap" (paylaşım bağlantısı, Game Center playerGroup, Open-Meteo şartı).
+CHANGED:
+- modules/byzantion-gamecenter/ios/ByzantionGameCenterModule.swift: `denemeKurulumu` (simülatör ya da appStoreReceiptURL "sandboxReceipt" = TestFlight). Canlı yarış playerGroup: deneme 9001, mağaza 0. Yeni `isTestBuild()`.
+- modules/byzantion-gamecenter/src/index.ts: `denemeKurulumu` (yerel işlev yoksa true).
+- src/game/ShareCard.tsx: SHARE_LINK mağazada https://apps.apple.com/app/id6833998342, TestFlight'ta eski davet bağlantısı.
+- app/index.tsx: Open-Meteo yedeği ve menüdeki hava deneme dokunuşu yalnız deneme kurulumunda. Mağazada hava yalnız Apple WeatherKit (Open-Meteo ücretsiz katmanı ticari kullanım için değil; artık mağazada hiç çağrılmıyor).
+- src/game/canli-ag.ts: yalnız açıklama.
+Neden: aynı build hem TestFlight'a hem mağazaya gider; ayrım çalışma anında yapılmalı.
+EVIDENCE: tsc: değişen dosyalarda hata yok (src/theme.ts'te önceden kalan, bu işle ilgisiz tür hataları var). Release sim derlemesi başarılı; simülatörde hava satırı dokununca "(deneme)" havaya geçiyor (deneme yolu açık).
+OPEN_ISSUES: Mağaza yolu (playerGroup 0, App Store bağlantısı, Open-Meteo kapalı) ancak App Store kurulumunda görülebilir; simülatör ve TestFlight hep deneme sayılır. App Store bağlantısı uygulama yayınlanana kadar açılmaz (mağaza kurulumu da o zamana kadar yok). appStoreReceiptURL iOS 18'de eskidi ama çalışıyor.

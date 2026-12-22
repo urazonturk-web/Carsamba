@@ -27,6 +27,7 @@ type Native = {
   storeOwned?(): Promise<string[]>;
   storeRestore?(): Promise<string[]>;
   multiplayerRestricted?(): boolean;
+  isTestBuild?(): boolean;
   findMatch?(mode: string, timeoutMs: number): Promise<RealMatchResult>;
   cancelFind?(): Promise<boolean>;
   sendData?(base64: string, reliable: boolean): Promise<boolean>;
@@ -45,6 +46,9 @@ const native = Platform.OS === "ios" ? requireOptionalNativeModule<Native>("Byza
 const NOT_SIGNED_IN: GameCenterPlayer = { authenticated: false, displayName: "", underage: false };
 
 export const gameCenterAvailable = native != null;
+
+/** TestFlight ya da simülatör kurulumu mu (mağaza kurulumunda false). Yerel işlev yoksa deneme sayılır. */
+export const denemeKurulumu: boolean = (() => { try { return native?.isTestBuild?.() ?? true; } catch { return true; } })();
 
 export async function authenticate(): Promise<GameCenterPlayer> {
   if (!native) return NOT_SIGNED_IN;
