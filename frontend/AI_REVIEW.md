@@ -5279,3 +5279,9 @@ TASK: Kullanıcı: "Push et, TestFlight 48".
 CHANGED: GitHub Desktop ile push (origin/main = a6aeed7). ios/ (izlenmiyor) build 47 → 48; arşiv MAFYA_ACIK ve test botu bayrakları kaldırılarak, KOLAY_BASLANGIC=1 ile (byzantion-48.xcarchive, HEAD a6aeed7). Yeni: TestFlight/mağaza ayrımı (YAYIN-ONCESI-DENEME-AYRIMI).
 EVIDENCE: Export "EXPORT SUCCEEDED". ASC: 1.0.0 (48) "Ready to Submit", grup Ekip; What to Test notu kaydedildi.
 OPEN_ISSUES: Arkadaşlar grubuna eklenmedi (her build ayrı onay). Telefonda TestFlight'ın "deneme" sayıldığı (receipt kontrolü) henüz görülmedi: hava satırına dokununca "(deneme)" çıkarsa doğru çalışıyor.
+
+## TESTFLIGHT-48-ARKADASLAR — 2026-12-22
+TASK: Kullanıcı "Evet, ekle" dedi; build 48 Arkadaşlar (external) grubuna eklendi.
+CHANGED: Yalnız App Store Connect (grup ataması, otomatik bildirim açık, aynı test notu). Kod değişmedi.
+EVIDENCE: ASC TestFlight listesi: 1.0.0 (48) Testing, gruplar EK+AR, davet 9.
+OPEN_ISSUES: Telefonda TestFlight'ın deneme sayıldığı henüz görülmedi.
