@@ -5169,3 +5169,28 @@ EVIDENCE (Release sim paketi, MAFYA_ACIK yok, Byz 18 Pro Max):
 - Kapat → bitiş kartı. Bir daha → 4. düşüş: düğme yok.
 - tsc temiz.
 OPEN_ISSUES: Cihazda denenmedi. Simülatörde puanlama istemi (Sonra) bir kez dokunuşu yuttu; oyun davranışı değil.
+
+## GOLGE-IS-BIRAKTI — 2026-12-22
+TASK: Kullanıcı "Gölge ürünü" dedi. "100.000 dolar kazanç" planındaki madde 4: 1.0'ın tek yeni kozmetiği, kalıcı ürün, 39,99 TL. Amca düşer, gölgesi karşı çatıya iner, valizini alıp gider; kartta "Ben N, gölgem N+1." Resmî skor değişmez.
+CHANGED:
+- src/game/GolgeIsBirakti.tsx (yeni): 2,6 sn sahne.
+  - Gölge, Amca'nın duruş karesinin (charge-000-r12) siyaha boyanmışı, %62 opak. Valiz düz siyah şekil. Yeni görsel yok.
+  - Akış: düşülen kuleden sıradaki kulenin çatısına parabolle iner, ezilir, eğilip valizi alır, yürür ve solar.
+  - Konumlar dünya biriminde; ekran noktası her karede camXR/camYR ile hesaplanır (ilk denemede düşüş anında sabitlendi, kamera kayınca gölge havada kaldı).
+- src/game/karakter.ts: GOLGE_URUN = "byzantion.dusus.golge" (KARAKTER_URUNLER'e eklendi; sahiplik, geri yükleme ve iade aynı yoldan), GOLGE_ACIK_KEY.
+- src/game/KarakterKart.tsx: listenin sonunda "Gölge İşi Bıraktı" satırı. Sahip değilse fiyat ve satın al düğmesi; sahipse Açık/Kapalı düğmesi (varsayılan açık). Geri yükleme yazısı "Satın aldıkların geri geldi."
+- app/index.tsx:
+  - Düşüşte karakter Amca + ürün sahibi + açık + iki kule biliniyorsa terlik yerine gölge oynar (setTerlik(null)). Bitiş kartı GOLGE_KART_MS (2600) bekler.
+  - Kartta "Ben {skor}, gölgem {skor+1}." satırı. restart() gölgeyi temizler.
+- Fizik, kamera, skor ve Game Center gönderimi değişmedi.
+EVIDENCE (Release sim paketi, EXPO_PUBLIC_MAFYA_ACIK=1, Byz 18 Pro Max):
+- ai_review_evidence/GOLGE-2026-12-22/golge-sahne.mp4 ve sahne-kareler.jpg: gölge çatıya iniyor, valiz beliriyor, alıp yürüyor, soluyor, sonra kart geliyor.
+- Kart satırı "Ben 0, gölgem 1." görüldü.
+- Karakter kartında Gölge satırı "Açık ✓"; dokununca "Kapalı", tekrar "Açık".
+- tsc temiz.
+OPEN_ISSUES:
+- App Store Connect'te byzantion.dusus.golge ürünü YOK (açmak kullanıcı onayı ister). Açılana kadar satırda "…" ve "Tekrar dene" görünür.
+- Gerçek satın alma denenmedi; telefonda görülmedi.
+- Gölge yalnız Amca'da oynar; diğer karakterler kendi şakalarını korur.
+- Gölge, kapalıyken terliğin döndüğü yalnız koddan okundu, simde oynatılmadı.
+- Sahnede ses yok.

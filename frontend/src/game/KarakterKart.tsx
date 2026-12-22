@@ -4,16 +4,16 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 import { NoClipImage as Image } from "./NoClipImage";
 import * as GameCenter from "../../modules/byzantion-gamecenter/src";
-import { KARAKTERLER, MAFYA_TEST_ACIK, type Karakter } from "./karakter";
+import { GOLGE_URUN, KARAKTERLER, MAFYA_TEST_ACIK, type Karakter } from "./karakter";
 import { KarakterOnizle } from "./KarakterOnizle";
 
-export function KarakterKart({ styles, ilkOnizle = null, secili, sahip, onSec, onSahip, onClose }: {
-  styles: any; ilkOnizle?: Karakter | null; secili: Karakter; sahip: string[]; onSec: (k: Karakter) => void; onSahip: (ids: string[]) => void; onClose: () => void;
+export function KarakterKart({ styles, ilkOnizle = null, golgeAcik = true, onGolgeAcik, secili, sahip, onSec, onSahip, onClose }: {
+  styles: any; ilkOnizle?: Karakter | null; golgeAcik?: boolean; onGolgeAcik?: (a: boolean) => void; secili: Karakter; sahip: string[]; onSec: (k: Karakter) => void; onSahip: (ids: string[]) => void; onClose: () => void;
 }) {
   const [fiyat, setFiyat] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [not, setNot] = useState("");
-  const urunler = KARAKTERLER.flatMap((k) => (k.urun ? [k.urun] : []));
+  const urunler = [...KARAKTERLER.flatMap((k) => (k.urun ? [k.urun] : [])), GOLGE_URUN];
 
   const [fiyatYok, setFiyatYok] = useState(false);
   const [deneme, setDeneme] = useState(0);
@@ -40,12 +40,12 @@ export function KarakterKart({ styles, ilkOnizle = null, secili, sahip, onSec, o
 
   const acik = (urun?: string) => !urun || MAFYA_TEST_ACIK || sahip.includes(urun);
 
-  const al = async (k: Karakter, urun: string) => {
+  const al = async (k: Karakter | null, urun: string) => {
     if (busy) return;
     setBusy(urun); setNot("");
     const r = await GameCenter.storePurchase(urun);
     setBusy(null);
-    if (r.status === "purchased") { onSahip(Array.from(new Set([...sahip, urun]))); onSec(k); }
+    if (r.status === "purchased") { onSahip(Array.from(new Set([...sahip, urun]))); if (k) onSec(k); else onGolgeAcik?.(true); }
     else if (r.status === "pending") setNot("Onay bekleniyor. Onaylanınca karakter açılır.");
     else if (r.status === "error") setNot("Şu an olmadı. Biraz sonra yine dene.");
   };
@@ -59,7 +59,7 @@ export function KarakterKart({ styles, ilkOnizle = null, secili, sahip, onSec, o
     const ids = r.filter((i) => urunler.includes(i));
     // Yalnız ekler; iade onStoreUpdate (revoked) ile düşer.
     onSahip(Array.from(new Set([...sahip, ...ids])));
-    setNot(ids.length ? "Karakterlerin geri geldi." : "Bu hesapta satın alınmış karakter bulunamadı.");
+    setNot(ids.length ? "Satın aldıkların geri geldi." : "Bu hesapta satın alınmış karakter bulunamadı.");
   };
 
   return (
@@ -103,6 +103,25 @@ export function KarakterKart({ styles, ilkOnizle = null, secili, sahip, onSec, o
             </View>
           );
         })}
+        {/* GÖLGE İŞİ BIRAKTI (2026-12-22): düşüş kozmetiği; karakter değil, Amca ile terliğin yerine oynar. */}
+        <View style={{ flexDirection: "row", alignItems: "center", paddingVertical: 8, gap: 10, borderTopWidth: 1, borderColor: "rgba(110,70,50,0.18)", marginTop: 4 }}>
+          <Image source={KARAKTERLER[0].gorsel} tintColor="#000" style={{ width: 44, height: 88, opacity: 0.6 }} resizeMode="contain" fadeDuration={0} />
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={[styles.albumName, { textAlign: "left", fontSize: 16, marginTop: 0 }]}>Gölge İşi Bıraktı</Text>
+            <Text style={[styles.albumSub, { textAlign: "left", marginBottom: 0 }]}>Sen düşersin, gölgen karşı çatıya iner, valizini alıp gider. Amca ile.</Text>
+          </View>
+          {acik(GOLGE_URUN) ? (
+            <Pressable testID="golge-ac-kapa" onPress={() => onGolgeAcik?.(!golgeAcik)}
+              style={({ pressed }) => [styles.modeBtn, { width: undefined, marginTop: 0, paddingVertical: 8, paddingHorizontal: 14, minWidth: 92 }, pressed && styles.playBtnPressed]}>
+              <Text style={[styles.modeBtnText, { color: golgeAcik ? "#2f7d4f" : "#8a8a8a" }]}>{golgeAcik ? "Açık ✓" : "Kapalı"}</Text>
+            </Pressable>
+          ) : (
+            <Pressable testID="golge-al" disabled={!fiyat[GOLGE_URUN] || !!busy} onPress={() => al(null, GOLGE_URUN)}
+              style={({ pressed }) => [styles.modeBtn, { width: undefined, marginTop: 0, paddingVertical: 8, paddingHorizontal: 14, minWidth: 92, opacity: fiyat[GOLGE_URUN] ? 1 : 0.5 }, pressed && styles.playBtnPressed]}>
+              {busy === GOLGE_URUN ? <ActivityIndicator color="#c0472b" /> : <Text style={[styles.modeBtnText, { color: "#c0472b" }]}>{fiyat[GOLGE_URUN] ?? "…"}</Text>}
+            </Pressable>
+          )}
+        </View>
         </ScrollView>
         {!!not && <Text style={[styles.albumSub, { textAlign: "center", marginTop: 6 }]}>{not}</Text>}
         {fiyatYok && (

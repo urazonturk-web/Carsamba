@@ -128,7 +128,8 @@ import { makeStyles, useTheme } from "@/src/theme";
 import { storage } from "@/src/utils/storage";
 import * as GameCenter from "../modules/byzantion-gamecenter/src";
 import { oyunBittiPuan } from "@/src/game/puanIste";
-import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, KARAKTERLER, KARAKTER_URUNLER, MAFYA_TEST_ACIK, type Karakter } from "../src/game/karakter";
+import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, KARAKTERLER, KARAKTER_URUNLER, MAFYA_TEST_ACIK, GOLGE_URUN, GOLGE_ACIK_KEY, type Karakter } from "../src/game/karakter";
+import { GolgeIsBirakti, GOLGE_KART_MS } from "../src/game/GolgeIsBirakti";
 import { CadiSapka } from "../src/game/CadiSapka";
 import { CADI_SAPKA, CADI_ETIKET, CADI_SUPURGE, CADI_SUPURGE_ORAN } from "../src/game/cadi-pozlar";
 import { PapaganKacis } from "../src/game/KorsanPapagan";
@@ -1598,6 +1599,12 @@ export default function Game() {
   // SATIS-ANI (2026-12-22): oturumdaki 3. düşüşten sonra, oturumda bir kez, alınmamış bir karakterin önizlemesi (isteğe bağlı).
   const [satisAni, setSatisAni] = useState<Exclude<Karakter, "amca"> | null>(null);
   const dususSayRef = useRef(0);
+  // GÖLGE İŞİ BIRAKTI: sahne konumları (ekran noktası) ve bu koşuda oynadı mı (kart satırı için).
+  const [golge, setGolge] = useState<{ fx: number; fy: number; tx: number; ty: number; k: number } | null>(null);
+  const [golgeAcik, setGolgeAcikState] = useState(true);
+  const golgeAcikRef = useRef(true);
+  const setGolgeAcik = useCallback((a: boolean) => { golgeAcikRef.current = a; setGolgeAcikState(a); storage.setItem(GOLGE_ACIK_KEY, a ? "1" : "0"); }, []);
+  useEffect(() => { storage.getItem<string>(GOLGE_ACIK_KEY, "1").then((v) => { golgeAcikRef.current = v !== "0"; setGolgeAcikState(v !== "0"); }); }, []);
   const satisGosterildiRef = useRef(false);
   const setKarakter = useCallback((k: Karakter) => { setKarakterState(k); storage.setItem(KARAKTER_KEY, k); }, []);
   const karakterSahipRef = useRef<string[]>([]);
@@ -3043,14 +3050,21 @@ export default function Game() {
       if (tur) {
         const sx = (px.value + SOLE_CENTER_OFFSET - camXR.value) * CONFIG.cameraZoom;
         if (DUSUS_YAZI_ON) setFallMsg({ text: tur === "kisa" ? "Az bastın!" : "Fazla bastın!", x: sx, k: Date.now() });
-        if (TERLIK_FIRLAT_ON) {
+        // GÖLGE İŞİ BIRAKTI: sahibiyse ve açıksa Amca'da terliğin yerine gölge karşı çatıya iner.
+        const lp = platforms.value.find((q: any) => q.id === lt);
+        const golgeOyna = KARAKTER_ON && karakterRef.current === "amca" && golgeAcikRef.current && !!lp && !!nx
+          && (MAFYA_TEST_ACIK || karakterSahipRef.current.includes(GOLGE_URUN));
+        if (golgeOyna) {
+          setTerlik(null);
+          setGolge({ fx: lp.x + lp.width / 2, fy: lp.topY, tx: nx.x + nx.width / 2, ty: nx.topY, k: Date.now() });
+        } else if (TERLIK_FIRLAT_ON) {
           setTerlik({ x: Math.max(30, Math.min(W - 30, sx)), k: Date.now() });
           // Cadı: süpürge bırakılınca fırlar; düşüş ekran dışında kesinleştiyse (bırakma görünmedi) burada aşağıdan fırlar.
           if (KARAKTER_ON && karakterRef.current === "cadi" && !cadiAtildi.current) cadiBirak(sx);
           if (!(KARAKTER_ON && karakterRef.current === "cadi")) setTimeout(() => { if (SFX_ON) playSfx("terlik"); if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}); }, TERLIK_UCUS_MS); // Cadı: ses süpürge bırakılınca
         }
         setGoBekle(true);
-        goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, TERLIK_FIRLAT_ON ? TERLIK_KART_MS : 600);
+        goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, golgeOyna ? GOLGE_KART_MS : TERLIK_FIRLAT_ON ? TERLIK_KART_MS : 600);
         // EDITOR-INCELEME TUR 6 (3/3): 0,9 sn'de kayboluyordu, kare tam sönerken yakalanıyordu. ~1,6 sn kalır.
         setTimeout(() => setFallMsg(null), 1600);
       } else setGoBekle(false);
@@ -3197,6 +3211,7 @@ export default function Game() {
     oyunNoRef.current += 1;
     setGameOver(false);
     setCadiSupurge(null); cadiAtildi.current = false;
+    setGolge(null);
     if (goBekleTimer.current) clearTimeout(goBekleTimer.current);
     setGoBekle(false);
     if (BULUT_ON) {
@@ -6718,6 +6733,10 @@ export default function Game() {
       {/* MAFYA: adamlar camı siler -> kart arkasında çatlak izi kalmaz */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && mafya && <MafyaAdamlar key={`mafya-${terlik.k}`} W={W} H={H} />}
       {TERLIK_FIRLAT_ON && terlik && gameOver && !mafya && !cadi && <TerlikCatlakIz key={`terlik-iz-${terlik.k}`} W={W} H={H} />}
+      {golge && gameOver && (
+        <GolgeIsBirakti key={`golge-${golge.k}`} img={CHARGE_POSES[0].source} oran={CHARGE_POSES[0].w / CHARGE_POSES[0].h}
+          fromX={golge.fx} fromY={golge.fy} toX={golge.tx} toY={golge.ty} boy={FART_CHAR_H * CONFIG.cameraZoom} W={W} z={CONFIG.cameraZoom} camX={camXR} camY={camYR} />
+      )}
       {fallMsg && gameOver && (
         <Animated.View key={`dusus-${fallMsg.k}`} entering={FadeIn.duration(140)} exiting={FadeOut.duration(220)} pointerEvents="none"
           style={[styles.fallMsgWrap, { left: Math.max(12, Math.min(W - 192, fallMsg.x - 90)), top: H * 0.62 }]}>
@@ -6748,6 +6767,9 @@ export default function Game() {
                     ? `Önceki rekor ${goInfo.prevBest}`
                     : best - score > 0 ? `Rekora ${best - score} kule kaldı · Rekor ${best}` : `Rekor ${best}${best === score && score > 0 ? " · rekora eşitledin" : ""}`}
                 </Text>
+                {golge && (
+                  <Text style={{ color: "#6e4632", fontSize: 13, fontWeight: "700", textAlign: "center", marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit testID="golge-satiri">Ben {score}, gölgem {score + 1}.</Text>
+                )}
                 {BULUT_ON && (yildirimSay > 0 || vurSay > 0) && (
                   <Text style={{ color: "#8a8a8a", fontSize: 11, textAlign: "center", marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit testID="yildirim-satiri">{yildirimSay === 0 ? `Yıldırım ${vurSay} kez çarptı.` : vurSay > 0 ? `Yıldırım ${yildirimSay} kez ıskaladı, ${vurSay} kez çarptı.` : `Yıldırım ${yildirimSay} kez ıskaladı.`}</Text>
                 )}
@@ -7300,7 +7322,7 @@ export default function Game() {
           </View>
         </View>
       )}
-      {KARAKTER_ON && karakterOpen && <KarakterKart styles={styles} ilkOnizle={gameOver ? satisAni : null} secili={karakter} sahip={karakterSahip} onSec={setKarakter} onSahip={setKarakterSahip} onClose={() => setKarakterOpen(false)} />}
+      {KARAKTER_ON && karakterOpen && <KarakterKart styles={styles} ilkOnizle={gameOver ? satisAni : null} golgeAcik={golgeAcik} onGolgeAcik={setGolgeAcik} secili={karakter} sahip={karakterSahip} onSec={setKarakter} onSahip={setKarakterSahip} onClose={() => setKarakterOpen(false)} />}
       {MAHALLE_ON && catBook && (
         <View style={styles.albumOverlay} testID="cat-book">
           <View style={styles.albumCard}>

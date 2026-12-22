@@ -2569,3 +2569,4 @@ TESLIM_HAZIR: TESTFLIGHT-45-KILITLI — kilitli karakterli build 45 TestFlight E
 TESLIM_HAZIR: TESTFLIGHT-45-ARKADASLAR — build 45 (kilitli, 199,99 TL) Arkadaşlar grubuna eklendi; ASC: Testing, EK+AR, 9 davet (2026-12-21); bekleyen karar yok.
 TESLIM_HAZIR: KARAKTER-FIYAT-EKSIK — KarakterKart'ta tek ürün fiyatsız kalınca da 'Tekrar dene' çıkıyor (AI_REVIEW.md); bekleyen karar yok.
 TESLIM_HAZIR: SATIS-ANI — 3. düşüşten sonra oturumda bir kez '▶ Cadı nasıl düşer?' → karakter kartı önizleme açık (AI_REVIEW.md); cihazda denenmedi.
+TESLIM_HAZIR: GOLGE-IS-BIRAKTI — gölge düşüş sahnesi + kart satırı + karakter kartında ürün satırı (AI_REVIEW.md, ai_review_evidence/GOLGE-2026-12-22/); bekleyen karar: App Store Connect'te byzantion.dusus.golge ürününü 39,99 TL açmak.

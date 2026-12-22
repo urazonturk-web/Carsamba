@@ -11,6 +11,7 @@ export const CADI_URUN = "byzantion.karakter.cadi";
 export const KORSAN_URUN = "byzantion.karakter.korsan";
 // DISKO-KOD-2026-12-12 (kullanıcı: "Diskodan Çıkamayan Dansçı olsun", "işin tamamını yap"): dördüncü satılık karakter, aynı yol.
 export const DISKO_URUN = "byzantion.karakter.disko";
+export const GOLGE_URUN = "byzantion.dusus.golge";
 /** Seçili karakter (yerel); sahiplik Apple kayıtlarından gelir, ama önbelleği de burada tutulur. */
 export const KARAKTER_KEY = "carsamba.karakter.v1";
 export const KARAKTER_SAHIP_KEY = "carsamba.karakter.sahip.v1";
@@ -25,7 +26,12 @@ export const KARAKTERLER: readonly { id: Karakter; ad: string; aciklama: string;
   { id: "disko", ad: "Diskodan Çıkamayan Dansçı", aciklama: "Afrosu takma. Fazla basarsan peruk havada kalır.", gorsel: require("@/assets/characters/disko/disko-sarj-0.png"), urun: DISKO_URUN },
 ];
 /** Satılık karakter ürünleri (sahiplik süzgeci). */
-export const KARAKTER_URUNLER: readonly string[] = KARAKTERLER.flatMap((k) => (k.urun ? [k.urun] : []));
+export const KARAKTER_URUNLER: readonly string[] = [...KARAKTERLER.flatMap((k) => (k.urun ? [k.urun] : [])), GOLGE_URUN];
+
+// GÖLGE İŞİ BIRAKTI (2026-12-22): düşüş kozmetiği, kalıcı ürün, 39,99 TL. Amca ile oynar (terliğin yerine).
+// Sahiplik karakterlerle aynı listede tutulur (aynı geri yükleme / iade yolu).
+/** Sahip olan oyuncu kartta kapatabilir; varsayılan açık. */
+export const GOLGE_ACIK_KEY = "carsamba.golge.acik.v1";
 
 /** Düşüşte gelen polisin repliği (MAFYA-POLIS 2026-12-16; önceden iki adam: "Biz bir şey görmedik."). */
 export const MAFYA_REPLIK = "Tutuklusun!";
