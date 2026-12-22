@@ -70,7 +70,7 @@ export function KarakterKart({ styles, ilkOnizle = null, golgeAcik = true, onGol
 
   return (
     <View style={styles.albumOverlay} testID="karakter-kart">
-      <View style={styles.albumCard}>
+      <View style={[styles.albumCard, { maxHeight: "90%" }]}>{/* Gölge satırı büyük telefonda kaydırmadan görünsün */}
         <Text style={styles.albumTitle}>Karakter</Text>
         <Text style={[styles.albumSub, { textAlign: "center" }]}>Yalnız görünüş değişir; zıplama ve puan aynı.</Text>
         {/* DISKO-KOD (2026-12-12): beş karakter kartın %82 sınırını aşabilir; liste kayar, başlık ve Kapat sabit kalır. */}

@@ -5298,3 +5298,13 @@ TASK: Kullanıcı: "eski çay taslaklarını sil" ve 17:40 telefon kaydı.
 CHANGED: App Store Connect: Cay 1 (byzantion.cay, 6839289316), Cay 2 demlik (byzantion.demlik, 6839290683), Cay 3 semaver (byzantion.semaver, 6839291573) "Delete This In-App Purchase" ile silindi. Kod bu kimlikleri kullanmıyordu (grep boş). Kod değişmedi.
 EVIDENCE: IAP listesi Drafts (8) → Drafts (5). Telefon kaydı (ScreenRecording_12-22-2026 17-40-47): Amca ile düşüşte gölge karşı çatıya iniyor, valizi alıp gidiyor; Cadı büyü hatası sahnesi ve karakter listesi normal.
 OPEN_ISSUES: Silinen ürün kimlikleri Apple'da bir daha kullanılamaz.
+
+## MAGAZA-SAYFASI-TASLAK — 2026-12-22
+TASK: App Store sayfası için metin ve ekran görüntüsü taslağı (ASC'ye girilmedi).
+CHANGED:
+- src/game/KarakterKart.tsx: kart en fazla ekranın %90'ı kadar uzuyor (önceden %82). Bu sayede büyük telefonda Gölge satırı kaydırmadan görünüyor.
+- ai_review_evidence/MAGAZA-SAYFASI-2026-12-22/: METIN.md, aciklama-tr.txt, aciklama-en.txt, inceleme-notu-en.txt.
+- TANITIM-GORSEL-2026-12-15: iPhone 04 yenilendi, iPhone 06-golge eklendi, iPad 04 yenilendi. Ham kareler ham/iphone ve ham/ipad altında.
+EVIDENCE: Release sim build7 BUILD SUCCEEDED, tsc temiz. Byz 18 Pro Max'te kart 6 satırın hepsini gösterdi. Gölge sahnesi kısa basışla boşluğa düşünce oynadı (golgess5 kareleri). iPad'de kart sığdı.
+OPEN_ISSUES: telif satırındaki ad kullanıcıda. Destek sayfası eski (ayrı depo, onay gerekli). iPad 06 yok. Fiyatlı görünüm sim'de çekilmedi. Gerçek telefonda %90 kart boyu henüz görülmedi.
+NEXT: kullanıcı onayı → ASC'ye metin ve görüntü girişi.

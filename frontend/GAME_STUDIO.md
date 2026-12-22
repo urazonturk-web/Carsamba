@@ -2582,3 +2582,4 @@ TESLIM_HAZIR: YAYIN-KARARI-2026-12-22 — 5 editör puanladı, 5/5 'kısa süre 
 TESLIM_HAZIR: DUSUS-SAHNESI-FIKIR-2026-12-22 — 4 karakter için 2'şer düşüş sahnesi fikri (editör + Kıvılcım); ai_review_evidence/DUSUS-SAHNESI-2026-12-22/RAPOR.md; bekleyen karar: hangi fikirler, çizim çağrısı onayı.
 TESLIM_HAZIR: CAY-TASLAK-SIL-2026-12-22 — kullanıcı isteğiyle byzantion.cay/demlik/semaver ASC taslakları kalıcı silindi (ürün kimlikleri bir daha kullanılamaz); kalan 5 ürün: 4 karakter + Gölge.
 KARAR (2026-12-22): Kullanıcı 'Evet, 28-30 Aralık' — App Store'a ilk gönderim hedefi 28-30 Aralık, elle yayın. Önce: mağaza sayfası, 5 ürün sürüme, yaş/gizlilik formu, build 49, kısa dış test. 'Yayın beklesin' kuralı bu tarihe kadar geçerli.
+TESLIM_HAZIR: MAGAZA-SAYFASI-TASLAK — mağaza metinleri ve yeni 04/06 görüntüleri ai_review_evidence/MAGAZA-SAYFASI-2026-12-22/METIN.md; ASC'ye giriş ve telif adı için kullanıcı onayı bekliyor.
