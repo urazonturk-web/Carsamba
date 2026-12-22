@@ -1,0 +1,1203 @@
+Reading additional input from stdin. Close stdin to start the turn.
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.179.0
+--------
+workdir: /Users/bekirurazonturk/Projeler/Carsamba/frontend
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a29e3a-1150-7591-9877-52abc42f8384
+--------
+user
+Sen Kıvılcım'sın, Byzantion oyununun editörüsün. Şu brifi oku ve istenen biçimde yanıt ver: ai_review_evidence/DUSUS-SAHNESI-2026-12-22/BRIF.md . Reddedilen fikirler için ai_review_evidence/GELIR-ABSURT-2026-12-09 ve ai_review_evidence/GELIR-YARATICI-2026-12-09 klasörlerine bakabilirsin. Dosya yazma; yanıtı yalnız çıktı olarak ver. Görsel üretme.
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bekirurazonturk/.codex/config.toml.
+codex
+Brifi ve önceki değerlendirmeleri okuyup Kıvılcım’ın editör görüşünü istenen biçimde hazırlayacağım. Yanıtı burada paylaşacağım.
+exec
+/bin/zsh -lc 'cat ai_review_evidence/DUSUS-SAHNESI-2026-12-22/BRIF.md' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+# Düşüş sahnesi ürünleri — fikir brifi (2026-12-22)
+
+Kullanıcı onayladı: Gölge İşi Bıraktı gibi 39,99 TL'lik ek düşüş sahneleri Mafya Babası, Süpürgeli Cadı, Korsan ve Diskodan Çıkamayan Dansçı için de yapılacak. Önce fikir; çizim sonra, ayrı onayla.
+
+## Örnek: satılan ilk ürün (Amca için)
+"Gölge İşi Bıraktı" — Amca boşluğa düşer; siyah gölgesi ayrılır, karşı çatıya zıplar, orada duran valizi eğilip alır ve yürüyüp gider. Oyun sonu kartında: "Ben 18, gölgem 19." 39,99 TL. Ciddi yüzle uygulanan saçma bir önerme: gölgen bile seni bırakıyor.
+Üretim: Kıvılcım'ın çizdiği 4 kare + 1 eşya (valiz), kodla parabol ve yürüyüş. ~2,6 saniye. Oyun sonu kartına bir satır.
+
+## Karakterlerin bugünkü (ücretsiz, karakterle gelen) düşüşleri — bunları tekrar etme
+- Mafya Babası: çantası bileğine kelepçeli; düşünce paralar ekranın camına yapışır, polis gelir.
+- Süpürgeli Cadı: basılı tutunca çalısı döner; fazla basarsa "Büyü hatası" ekranı (mor hata ekranı, süpürge).
+- Korsan: düşünce hazine haritası cama yapışır, X tam düştüğü yerde.
+- Dansçı: afro; fazla basarsa peruk havada kalır.
+
+## Kurallar (kesin)
+- Absürt, yetişkin mizahı. Çocuksu, "tatlı mahalle", iyilik/kartpostal tonu DEĞİL. Müstehcen değil, küfür yok.
+- Yasak: Arapça/dini ünlemler, film/dizi/çizgi film karakteri adları veya benzerleri (telif), markalar, gerçek kişiler, siyaset. Teyze, kapıcı, muhtar, martı, vapur yok. Gaz/osuruk şakası yalnız Amca'da.
+- Ders (reddedilenler): eşya karakterden kopuk durmasın (cadı kazanı reddedildi); ayak altı gibi küçük yerdeki şaka 70 px'te okunmuyor, şaka siluette büyük parçadan çıkmalı (disko pisti reddedildi). Tanınan tip + tek görsel gag kalıbı defalarca reddedildi; "aynı karakter + farklı efekt" da.
+- Ölçüt: "Bunu kim satın alır, neden?" Tek cümlelik şakası olmalı. Gölge gibi "ciddi yüzle sonuna kadar uygulanan saçma önerme".
+- Fizik, skor, kule, kamera değişmez. Sahne düşüşten sonra ~2-3 sn oynar, sonra oyun sonu kartı (kartta bir satır olabilir).
+- Üretilebilir olmalı: en fazla 4-5 çizim karesi + 1-2 eşya, kodla hareket. Ekran camına yapışan şeyler zaten 2 karakterde var, tekrarlama.
+
+## Senden istenen
+1. Her karakter için en az 6 fikir üret (kendi içinde), sonra ele.
+2. Her karakter için en güçlü 2 fikri ver: ad (kısa, Türkçe, esprili), 2 cümle sahne, oyun sonu kartı satırı (kısa sokak ağzı), "kim alır, neden" tek cümle, kaç kare + eşya.
+3. Dört karakterin dışında, herhangi bir karaktere uyan 1 genel fikir (isteğe bağlı).
+Türkçe yaz. Toplam 1 sayfayı geçme.
+
+exec
+/bin/zsh -lc "rg -n -i 'Byzantion|DUSUS.SAHNESI|GELIR.ABSURT|GELIR.YARATICI|Kıvılcım' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+713:- Dansçı kaybolma, AI_REVIEW.md, ai_review_evidence/DANSCI-KAYBOLMA-2026-12-16, beş editör, çay ısmarlama, byzantion-destek
+891:## Task 1: Amca poses and Byzantion asset delivery
+1138:## Task 2: Byzantion Xcode archive retention
+1147:- byzantion-14, byzantion-31, byzantion-32, byzantion-35, Xcode archives, dSYM, TestFlight, disk cleanup
+1152:- User selected deleting Byzantion archives 14–31 while retaining 32–35, approximately 6 GB estimated; deletion completion was not observed. Older local crash symbolication may depend on those archives. Verify exact paths, dSYM availability and current scope before acting. [Task 2] [skysight memory]
+1511:- Byzantion gelir planı, yaratıcı fikirler, absürt, sunucu gerektirmeyen, VAR tekrar kamerası, sadece kendi telefonumda, Metro
+1689:# Task Group: Byzantion build 31–32, editor review and moving fog
+
+exec
+/bin/zsh -lc "rg --files -g AGENTS.md -g BRIF.md -g '*KIVILCIM*' -g '*kivilcim*' -g '"'!node_modules'"' ai_review_evidence" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+ai_review_evidence/GELIR-YARATICI-2026-12-09/BRIF.md
+ai_review_evidence/SIS-KIVILCIM-2026-12-09/kivilcim-sis-maket.mp4
+ai_review_evidence/YAGMURLU-KULE-SENARYO-2026-12-09/BRIF.md
+ai_review_evidence/OYNANIS-2026-11-26/kivilcim-gorusu.md
+ai_review_evidence/OYUNICI-OLAY-2026-11-26/kivilcim-brief.md
+ai_review_evidence/OYUNICI-OLAY-2026-11-26/kivilcim-gorusu.md
+ai_review_evidence/EDITOR-PUAN-2026-12-18/altyazi-kivilcim.md
+ai_review_evidence/EDITOR-PUAN-2026-12-18/kivilcim.log
+ai_review_evidence/EDITOR-PUAN-2026-12-18/kivilcim-soru.md
+ai_review_evidence/EDITOR-PUAN-2026-12-18/BRIF.md
+ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-kivilcim.md
+ai_review_evidence/HAREKET-2026-11-26/kivilcim-brief.md
+ai_review_evidence/HAREKET-2026-11-26/kivilcim-gorusu.md
+ai_review_evidence/DURAK-OYUN-2026-11-26/kivilcim-brief.md
+ai_review_evidence/DURAK-OYUN-2026-11-26/kivilcim-gorusu.md
+ai_review_evidence/DEVAM-HAKKI-2026-12-22/BRIF.md
+ai_review_evidence/MERAK2-2026-11-27/tur2/kivilcim.md
+ai_review_evidence/MERAK2-2026-11-27/tur1/kivilcim.md
+ai_review_evidence/GECIS-VIDEO-2026-11-26/kivilcim-gorusu.md
+ai_review_evidence/FARK-2026-11-12/editor-kivilcim.md
+ai_review_evidence/GOLGE-2026-12-22/kivilcim/kivilcim.log
+ai_review_evidence/EDITOR-PUAN-2026-12-16/kivilcim.log
+ai_review_evidence/EDITOR-PUAN-2026-12-16/kivilcim-soru.md
+ai_review_evidence/EDITOR-PUAN-2026-12-16/BRIF.md
+ai_review_evidence/EDITOR-PUAN-2026-12-16/editor-kivilcim.md
+ai_review_evidence/HIKAYE4-2026-11-12/editor-kivilcim.md
+ai_review_evidence/YARATICI-OLAY-2026-11-26/kivilcim-brief.md
+ai_review_evidence/YARATICI-OLAY-2026-11-26/kivilcim-gorusu.md
+ai_review_evidence/CAY-2026-11-25/kivilcim-cizimler-onizleme.jpg
+ai_review_evidence/DISKO-TUR3-2026-12-15/kivilcim.log
+ai_review_evidence/DISKO-TUR3-2026-12-15/kivilcim-soru.md
+ai_review_evidence/YAGMURLU-KULE-SIS-2026-12-08/SIS-KIVILCIM-ISTEM.md
+ai_review_evidence/YAGMURLU-KULE-SIS-2026-12-08/BRIF.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/BRIF.md
+ai_review_evidence/ALTYAZI-AJANI-2026-12-19/kivilcim.log
+ai_review_evidence/DUSUS-SAHNESI-2026-12-22/kivilcim.log
+ai_review_evidence/DUSUS-SAHNESI-2026-12-22/kivilcim.md
+ai_review_evidence/DUSUS-SAHNESI-2026-12-22/BRIF.md
+ai_review_evidence/IPUCU-METIN-2026-11-26/kivilcim-gorusu.md
+ai_review_evidence/KAR-CEPHE-2026-11-24/kivilcim-cizim-ornegi.jpg
+ai_review_evidence/MERAK-2026-11-27/kivilcim.log
+ai_review_evidence/MERAK-2026-11-27/kivilcim-brief.md
+ai_review_evidence/MERAK-2026-11-27/kivilcim-gorusu.md
+ai_review_evidence/HIKAYE2-2026-11-12/editor-kivilcim.md
+ai_review_evidence/SATIS-2026-11-25/kivilcim-gorusu.md
+ai_review_evidence/YAPI-2026-11-12/editor-kivilcim.md
+ai_review_evidence/GELIR-SUREKLI-2026-12-21/BRIF.md
+ai_review_evidence/GELIR-VAR-2026-12-09/BRIF.md
+ai_review_evidence/HIKAYE-2026-11-12/editor-kivilcim.md
+ai_review_evidence/HIKAYE3-2026-11-12/editor-kivilcim.md
+ai_review_evidence/AMAC-2026-11-26/kivilcim-brief.md
+ai_review_evidence/AMAC-2026-11-26/kivilcim-gorusu.md
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/kivilcim-tur2-soru.md
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/kivilcim-cadi-soru.md
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/kivilcim-cadi.log
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/kivilcim-tur2.log
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/kivilcim-mafya.log
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/kivilcim-mafya-soru.md
+ai_review_evidence/SATIS-ZAMAN-2026-11-25/kivilcim-gorusu.md
+ai_review_evidence/YOL-2026-11-12/editor-kivilcim.md
+ai_review_evidence/YAYIN-KARARI-2026-12-22/kivilcim.log
+ai_review_evidence/YAYIN-KARARI-2026-12-22/kivilcim.md
+ai_review_evidence/YAYIN-KARARI-2026-12-22/BRIF.md
+ai_review_evidence/BULUTLU-KULE-2026-12-09/BRIF.md
+
+exec
+/bin/zsh -lc "sed -n '1487,1527p;1689,1718p' /Users/bekirurazonturk/.codex/memories/MEMORY.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+applies_to: cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend; reuse_rule=December 9 observed and reported status; inspect current checkout, device and distribution before acting.
+
+## Task 1: Seasonal fog and build 33
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-09T06-00-00-IELI-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T06-00-00-IELI-6h-memory-summary.md, updated_at=2026-12-09T12:00:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-09T07-20-00-MekD-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T07-20-00-MekD-10min-memory-summary.md, updated_at=2026-12-09T07:20:00+00:00) [skysight memory]
+
+### keywords
+
+- build 33, mevsimlik sis, Amca nefesi, dünya koordinatları, Arkadaşlar, 92bf839, 320, TestFlight
+
+## Task 2: Revenue ideas and VAR replay camera
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-09T15-10-00-IzAL-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T15-10-00-IzAL-10min-memory-summary.md, updated_at=2026-12-09T15:10:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-09T16-00-00-dBKr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T16-00-00-dBKr-10min-memory-summary.md, updated_at=2026-12-09T16:00:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-09T09-50-00-XKEQ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T09-50-00-XKEQ-10min-memory-summary.md, updated_at=2026-12-09T09:50:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-09T06-00-00-IELI-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T06-00-00-IELI-6h-memory-summary.md, updated_at=2026-12-09T12:00:00+00:00) [skysight memory]
+
+### keywords
+
+- Byzantion gelir planı, yaratıcı fikirler, absürt, sunucu gerektirmeyen, VAR tekrar kamerası, sadece kendi telefonumda, Metro
+
+## Task 3: Bulutlu kule lightning trial
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-09T16-50-00-RAVE-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T16-50-00-RAVE-10min-memory-summary.md, updated_at=2026-12-09T16:50:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-09T16-20-00-DAjQ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T16-20-00-DAjQ-10min-memory-summary.md, updated_at=2026-12-09T16:20:00+00:00) [skysight memory]
+
+### keywords
+
+- bulutlu kule, yıldırım, iki bulut mesafesi, TestFlight, ses, simülatör
+
+## User preferences
+
+- The user selected dense scattered fog, clearing in front of Amca with his breath, and asked to see the prompt before image generation. [Task 1] [skysight memory]
+- After rejecting two revenue presentations for insufficient creativity, the user requested ideas fitting the game's absurd identity without a server; they selected a one-day VAR replay trial only on their own phone, not for everyone. [Task 2] [skysight memory]
+# Task Group: Byzantion build 31–32, editor review and moving fog
+
+scope: Fall stutter, TestFlight, editor review and fog direction.
+applies_to: cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend; reuse_rule=reported December 8 status; verify current code, TestFlight and phone testing.
+
+## Task 1: Fall stutter and builds 31–32
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-08T13-00-00-gZIT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-08T13-00-00-gZIT-10min-memory-summary.md, updated_at=2026-12-08T13:00:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-08T12-40-00-lADn-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-08T12-40-00-lADn-10min-memory-summary.md, updated_at=2026-12-08T12:40:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-08T12-00-00-jpsl-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-08T12-00-00-jpsl-10min-memory-summary.md, updated_at=2026-12-08T12:00:00+00:00) [skysight memory]
+
+### keywords
+
+- build 31, build 32, düşüş takılması, TestFlight, Arkadaşlar, 0744cb5, 2244745, EDITOR-INCELEME-2026-12-08, 7,6
+
+## Task 2: Paket B, moving fog and rainy tower assessment
+
+### rollout_summary_files
+
+- extensions/skysight/resources/2026-12-08T13-10-00-HTqt-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-08T13-10-00-HTqt-10min-memory-summary.md, updated_at=2026-12-08T13:10:00+00:00) [skysight memory]
+- extensions/skysight/resources/2026-12-08T13-00-00-gZIT-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-08T13-00-00-gZIT-10min-memory-summary.md, updated_at=2026-12-08T13:00:00+00:00) [skysight memory]
+
+### keywords
+
+- paket b den gidelim, sis, yavaş hareket eden bulutlar, yağmurlu kule, zorluk eğrisi, sarı çatı çizgisi, terlik
+
+## User preferences
+
+
+exec
+/bin/zsh -lc "rg --files ai_review_evidence/GELIR-ABSURT-2026-12-09 ai_review_evidence/GELIR-YARATICI-2026-12-09 -g '*.md'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur1-dunya.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur2-ekonomi.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/OYLAR.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur1-codex.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/TUR2-GOREV.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/codex-soru-2.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur2-arastirma.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur2-ses.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur1-sosyal.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur2-dunya.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/BRIF.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur1-ses.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur1-ekonomi.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur2-sosyal.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/codex-soru-1.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur2-codex.md
+ai_review_evidence/GELIR-YARATICI-2026-12-09/tur1-arastirma.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur1-yazar.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/BRIF.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur1-ses.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur1-ekonomi.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur2-codex.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/codex-soru-1.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur1-arastirma.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur1-oynanis.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur2-ekonomi.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/OYLAR.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur1-codex.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/TUR2-GOREV.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/codex-soru-2.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur2-arastirma.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur2-ses.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur2-yazar.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md
+ai_review_evidence/GELIR-ABSURT-2026-12-09/tur2-oynanis.md
+
+exec
+/bin/zsh -lc "rg -n 'Kıvılcım|editör' AI_REVIEW.md AGENTS.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ exited 2 in 51ms:
+Command denied by sandbox
+codex
+Fikirleri elemek için projenin `brainstorm` becerisini kullanıyorum. Önceki turlarda hangi şakaların elendiğini de kontrol ediyorum.
+exec
+/bin/zsh -lc 'cat .claude/skills/brainstorm/SKILL.md' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+---
+name: brainstorm
+description: "Guides the user through finding and choosing a game concept. Use when the user wants game ideas, a new concept, a game jam idea, or to explore other directions, including dropping the current idea and starting over."
+argument-hint: "[genre or theme hint, or 'open'] [--review full|lean|solo]"
+user-invocable: true
+allowed-tools: Read, Glob, Grep, Write, WebSearch, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/brainstorm/../../hooks/yaml-helper.sh" resolve_config *)
+model: sonnet
+---
+
+!`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,docs.density,workflow`
+
+Resolved above; use as-is. No block → the defaults in `.claude/docs/config-resolution.md`
+(`workflow: minimal`, `review_mode: solo`, `automation: collaborative`, `docs.density: terse`), and
+say that the settings were not read.
+
+# Brainstorm
+
+Turns no idea, or a rough one, into a written design the next step builds from. How much it writes
+depends on `workflow`:
+
+- **`minimal`:** the Lean Brief flow below: a one-page `design/game-brief.md`, then stop. No
+  discovery questions, pillars, director gates or `game-concept.md`, and do not load
+  `references/full-concept.md`.
+- **`standard` or `full`:** read `references/full-concept.md` and follow it. It writes
+  `design/gdd/game-concept.md` from `.claude/docs/templates/game-concept.md`. Its gates follow
+  `.claude/docs/director-gates.md`; each director agent is given its own gate file,
+  `.claude/docs/director-gates/<gate-id in lower case>.md` (`cd-pillars.md`,
+  `ad-concept-visual.md`, `td-feasibility.md`, `pr-scope.md`), and you do not read those files
+  yourself.
+
+`--review` in the text typed after the skill name overrides `review_mode` for this run.
+`docs.density` sets each section's depth: `terse` = bullets; `balanced` = with brief rationale;
+`thorough` = rationale and alternatives. Questions follow `.claude/docs/automation-modes.md`
+(collaborative asks, guided asks only for major decisions, autonomous logs and proceeds; the
+always-ask categories always ask).
+
+Ask with the question tool. Without one, list the options numbered and end your turn to wait. The
+question is the last thing in the reply: no advice or lean after it. A skipped or dismissed
+question is not an answer: ask again in plain text.
+
+## Lean Brief flow (`workflow: minimal`)
+
+A few exchanges, not fifteen: capture the thinking that carries the game on one page, then get to
+a playable game. Write from the template `.claude/docs/templates/game-brief.md` (six required
+fields, the rest one line each). If `design/game-brief.md` exists, read it and refine it instead
+of starting over; its In your words section is never rewritten, only added to.
+
+1. **Concept.** From the hint typed after the skill name (or one quick open question if there is
+   none), propose **2 or 3 one-line concepts** (verb-first or a mashup of genre and theme), not
+   full concept cards. Ask the user to pick or combine them. This is the one creative question
+   every run asks.
+
+   **No engine set, at this tier:** the pick is the only question. (`engine.name` in
+   `project.yaml` absent, empty or `web`.) On the pick, write nothing and say, with the picked
+   concept and their hint in the brackets:
+   "Type `/prototype <the picked concept, in their words>` to build it: it asks one round of
+   questions, writes the one-page brief from the genre's sheet and builds a playable browser
+   game." End with `Verdict: COMPLETE — concept picked; /prototype writes
+   the brief.` Go on to step 2 only when they ask to write the brief here first ("write it
+   down", "formalize it", or `/start`'s `Formalize it first`).
+2. **Fill the brief** in conversation, several fields per exchange:
+   - **In your words:** everything the user writes about the game, word for word: the hint, their
+     descriptions, their changes. Never your concept lines; when they only picked one, it holds
+     their hint and which concept they picked.
+   - **Working title:** the brief's title line. Offer one from the chosen concept and let the user
+     change it; `/create-stories` names the epic folder after it.
+   - **Pitch:** the excited one-liner.
+   - **Genre**, **Controls** (how you play) and **Look** (how it looks and sounds, in their
+     words, under Look and references): one line each.
+   - **Question** (what a first playable build must answer) and **Hooks** (what makes it this
+     game and not its genre): propose them from the concept; the user changes them.
+   - **Core loop:** the 2 to 4 steps the player repeats.
+   - **Goal & fail state**: what the player tries to do, and how they lose. `/create-stories` turns
+     it into acceptance criteria.
+   - **Features:** the short list that makes it the game, each `[ ]` (not built yet); each becomes
+     a story. **More than 7 items: push back.** Say it is too long for an MVP, propose which items
+     to cut (the ones the core loop works without), and keep the brief to 7 or fewer.
+   - **Out of scope:** what they are deliberately not building (the cut items go here).
+   - **Avoid:** every removal in their words ("no combat", "no waiting"), and anything they reject.
+   - **Build order:** the riskiest or least proven part first.
+   - **Intent:** only from their words or a game they name ("no game over", "a toy, no goal");
+     usually empty.
+   - **Kill condition** (when to drop it), **Who it's for / what they feel**, **Games you love /
+     don't** (any number, a word on why each): one line each; offer, don't force.
+
+   Mark each field the user did not give *(guessed)*, or *(provisional)* when they said "you
+   pick". **Keep** stays empty: it fills after they play.
+3. **Show the filled brief in full.** Then ask, as its own question: "Brief is ready. May I write it
+   to `design/game-brief.md`?" `Yes — write it` / `Revise a field first`. Write only on an explicit
+   yes to this question; agreeing to a cut or saying "go on" is not a yes to the write. On a
+   revision, change the named field, show it before and after, and ask again. Then write
+   `design/game-brief.md`, creating folders as needed. Never write `design/gdd/game-concept.md`
+   at this tier.
+4. **Next steps.** Read `engine.name` in `project.yaml`:
+   - **Absent, empty or `web`:** one step, `/prototype`: it builds the brief as a playable
+     browser game, after a card of what it will build. Say "Type `/prototype` to build
+     it." and do not start it yourself: a typed `/brainstorm` runs its turn on this skill's model,
+     and the build must run on the session's.
+   - **An engine set:**
+     1. `/create-stories`: turn the Features list into stories. At `minimal` there is no separate
+        `/create-epics` or `/sprint-plan`; the build order is the plan.
+     2. `/dev-story`: the first line of game code.
+
+     Then one line: "`/prototype --path html` makes a browser sketch first; not recommended, since
+     the game is rebuilt in [engine]."
+
+   Then one summary line: the pitch, the number of Features, and `design/game-brief.md`. End with
+   the line `Verdict: COMPLETE — game brief written; next stop is code.`
+
+If the user stops before the write, say the brief was not written, so it lives only in this
+conversation.
+
+exec
+/bin/zsh -lc 'cat ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md' in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+# Byzantion · Absürt gelir · SENTEZ · son 5 fikir (2026-12-09)
+
+Kaynak: BRIF.md, OYLAR.md, tur1-* ve tur2-* (6 uzman, 2 tur).
+İşaretler: **[K]** kaynaklı (bağlantılar tur1-arastirma.md içinde) · **[T]** tahmin. Bütün fiyatlar Türkiye için tahmindir [T].
+Ortak kural: her ürün kalıcı uygulama içi satın almadır, "Satın Alımları Geri Yükle" ile gelir, kaybolmaz, şans kutusu yoktur, zıplamayı kolaylaştırmaz. Gerçek kurum, marka, arma, "T.C." yoktur; belgelerde oyunun logosu vardır. Yeni sahne arka planları kar, kış, sonbahar ve yağmur sürümleriyle gelir.
+
+---
+
+## A · Boşluğa Taşınma
+
+**Kanca:** Amca sırtında gereksiz bir ev eşyasıyla zıplar; düştüğü an emlakçı o boşluğu "eşyalı daire" diye kiraya verir.
+
+**AN:**
+- 0 sn: Koşu başında Amca'nın sırtında iple bağlı tüplü bir televizyon. Her zıplamada ip gıcırdar, televizyon inişe bir kare geç oturur, tok bir "güm".
+- Iskalama: Önce terlik değil televizyon ekrana çarpar. Çatlak televizyon ekranı şeklindedir, içinde bir saniye karıncalanma ve "SİNYAL VAR. ÇATI YOK." yazısı. Terlik yarım saniye gecikmeyle köşeden girip son darbeyi vurur.
+- +1 sn: Sonuç ekranı yandan kesite döner. İki çatının arasına "KİRALIK" levhası asılır. Levhada o koşunun gerçek aralığı: "2,4 Amca genişliğinde."
+- +2 sn: Takım elbiseli emlakçı ölçü şeridini aşağı salar. Makara sonuna kadar boşalır. "Tavan yüksekliği iyi."
+- +3 sn: Emlakçı boşluğa bir sandalye sürer, sandalye cümlenin ortasında kaybolur. Dört saniye hiçbir şey duyulmaz. Emlakçı saatine bakar.
+- +7 sn: Çok uzaktan kısık bir "güm", bir araba alarmı. Emlakçı eliyle havayı yoklar: "Hava alıyor."
+- +8 sn: İlan ekrana yapışır: **"Kiralık boşluk. 2,4 Amca cephe, 11 kat derinlik. Eşyalı: tüplü televizyon (çekmiyor). Manzara: aşağı. Aidat dahil. Zemin hariç. Kira: 14.500 / ay."** Paylaş düğmesi.
+
+Koşuya göre değişen satırlar: Buzdolabı: "Beyaz eşya dahil. Kapısı açık teslim edilir, kendisi açıldı." · Kalorifer peteği: "Merkezî ısıtma. Merkezi aşağıda." · Vitrin: "Takımlar hiç kullanılmamış. Kullanılmayacak da." · Dar boşluk: "Stüdyo daire. Yatarak oturulur." · Kar: "Kar içeri girmiyor, çünkü içeri yok." · Gece: "Gece gösterimi. Ev sahibi uyuyor, siz de uyuyordunuz." · Zar daraltmışsa: "Mal sahibi zar attı, daire küçüldü." · İlk çatıda düşüş: "Giriş katı. Giriş yok."
+
+**Ne satılır, fiyat:**
+- "Emlakçı" (her ıskalamadan sonra gösterim + ilan): **49,99 TL**.
+- Eşyalar tek tek **29,99 TL**: tüplü televizyon, çift kapılı buzdolabı, misafir vitrini, kalorifer peteği. "Komple Ev" (emlakçı + 4 eşya) **119,99 TL**.
+- Satın alma anı: mağaza bir emlak ofisi masası. Ürün kartında tek cümle: **"Eşya taşınmaz. Yalnız düşer. Daire gerçek değildir, zemin hiç yoktur."** Satın al'a basınca emlakçı bir anahtar uzatır; anahtar elinden kayıp aşağı düşer.
+
+**Kazanma / kaybetme:** Bedava tek eşya "Boş karton koli" ("İçinde ne olduğu bilinmiyor. Amca da bilmiyor."). Eşya düşüşte yalnız o koşu için kırılır, bir sonraki koşuda yine sırttadır. Bir eşyayla ilk durağa (15 kule) varılırsa ilana "TESLİM EDİLDİ. Kimse inanmadı." damgası basılır (oynayarak). Boşluğun dibinde, oyuncunun gerçek düşüş sayısıyla büyüyen bir eşya yığını görünür ("Eşyalı. Eşyalar aşağıda.").
+
+**Neden güler / paylaşır / tekrar öder:** Oyuncu oyundaki en değersiz şeye, az önce düştüğü boşluğa, bir de oraya eşya taşımak için para veriyor; emlakçı bu utancı ciddi yüzle pazarlıyor. Sandalye ve dört saniyelik sessizlik altyazısız da işler. "Düştüğüm yeri kiraya verdim, buzdolabını da attım" cümlesi satın almayı anlatır; ilan her düşüşte o koşunun ölçüsüyle yeniden yazıldığı için ekran görüntüsü her seferinde yenidir. Tekrar ödeme yeni eşyalardan: her eşya yeni çatlak, yeni düşüş sesi, yeni ilan satırı.
+
+**Gerçek benzer örnek:**
+- Cards Against Humanity "Holiday Hole" (2016): anlamsız bir çukur kazmak için ~100.573 $, 50+ saat kazı; insanlar "çukura katkım var" diye övündü [K].
+- Highland Titles: 1 ayak karelik "arsa" + süslü belge, ~30 £'dan satılıyor; alıcılar gerçek olmadığını bilerek alıyor [K].
+- Cow Clicker: inekler yok olunca bazı oyuncular ineğin eskiden olduğu boşluğa tıklamaya devam etti [K]. Ders: boşluk satılabilir, ama alınan şey yok olmamalı (Apple 3.1.1).
+
+**Apple notu:**
+- 2.3.1 / 3.1.1: ürün ekranı "oyun içi parodi sahnesi ve görsel eşya" der; gerçek kiralama ya da abonelik izlenimi yok; kira rakamının yanında para simgesi yok.
+- İlan dilinde gerçek ilan sitesi adı geçmez ("Sahibi veriyor" gibi genel ifade).
+- Şans yok, avantaj yok.
+- **Onay gerektiren değişiklik: yok.** Fizik, puan, kamera aynı; eşya yalnız görsel. "Gerçekten ağır eşya, şarj yavaşlar" sürümü önerilmiyor (yapılırsa fizik onayı ister).
+
+**Sunucusuz teyidi ve maliyet:** Sunucu yok: ölçü son ıskalamadan, ilan metni pakette, yığın sayacı cihazda, satın alma StoreKit, paylaşım oyuncunun kendi kaydı.
+Görsel: emlakçı (3 poz), kesit sahnesi (4 mevsim sürümü), levha, ilan şablonu, eşya başına sırt görseli + çarpma görseli + çatlak (ilk 3 eşya ~9 görsel). Ses: ip gıcırtısı, eşya başına "güm", makara, uzak alarm, emlakçı ~15 kısa replik. Kod: sırtta katman (pijama katmanı yöntemi), `TerlikFirlat` görselinin eşyaya göre seçilmesi, ıskalama aralığından ilan şablonu, görsel kaydetme. **5–6 gün** (emlakçı + 3 eşya).
+
+**İlk küçük deneme:** Yalnız emlakçı sahnesi, eşyasız ("Boş teslim."), sandalye + dört saniye sessizlik + ilan. 2 gün. Test: 5 kişiye 3 düşüş izlet, kaç kişi kendiliğinden ekran görüntüsü alıyor.
+
+**Hangi uzmanlardan:** Codex (Kiralık Boşluk, "SİNYAL VAR. ÇATI YOK."), Oynanış (Taşınma Günü, Boşluğa Taşınma melezi), Ekonomi (kira hesabı, karton koli, fiyat merdiveni), Ses (Eşyalı Boşluk, dört saniyelik sessizlik), Yazar (ilan dili, gerçek ölçü), Araştırma (Eşyalı Kiralık Boşluk, dip yığını).
+
+---
+
+## B · Susturucu
+
+**Kanca:** Amca'nın gazı duyulmasın diye sanayide susturucu taktırırsın; gaz susar, basınç birikir, susturucu en kötü anda fırlayıp ekrana çarpar.
+
+**AN:**
+- 0 sn: Koşu başı, 1,5 saniyelik ara sahne. Amca bir krikonun üstünde, kemerinin arkasına paslı bir egzoz susturucusu kelepçelenir. Matkap sesi, yere düşüp yuvarlanan bir cıvata. Usta: "Abi bu kasaya bu susturucu olmaz ama takarız." Ekranda: **"Takıldı. Garanti yok."**
+- 2 sn: İlk zıplama. Gaz yerine tenekeden geçen boğuk bir "pof", susturucudan ince bir buhar. Sol üstte eski bir manometre: **BASINÇ**.
+- 5 sn: Her zıplamada iğne bir diş ilerler, susturucu tıkırdar, Amca'nın yanakları şişer, bıyığı kalkar. Manometrenin altında: "Basınç: yönetmelik sınırında. Yönetmelik de şaşkın."
+- 8 sn: İğne kırmızıda. Ses tamamen kesilir; yalnız Amca'nın burnundan nefes ve uzakta bir martı. Ekranın sağ kenarında iki kişilik sansür ekibi belirir: birinin elinde siyah bant, öbürünün önünde bir bip düğmesi. Bekliyorlar, konuşmuyorlar.
+- 10 sn: Sıradaki zıplamada metalik bir "PANG". Susturucu kelepçeden fırlar, büyüyerek kameraya gelir ve **terlik yerine** ekrana çarpar; çatlağın ortasında yuvarlak egzoz deliği izi.
+- 10–13 sn: Birikmiş bütün gaz üç saniye boyunca katman katman çıkar; altında üç araba alarmı, kapanan bir pencere, telden kaçışan kargalar. Amca'nın zıplaması olduğu gibi sürer.
+- 13 sn: Sansür ekibi bandı yarım saniye geç ve yanlış yere yapıştırır: Amca'nın bıyığına. Bip, ses tamamen bittikten sonra sessizlikte tek başına çalar.
+- 14 sn: Alt şerit: **"Susturucu yerinden çıkmıştır. Amca bunu kabul etmemektedir."** Usta uzaktan: "Getir abi, bir daha takalım." İbre sıfırlanır, yeni susturucu yerinde.
+
+Diğer satırlar: Düşerken patlarsa: "Basınç düşüşle birlikte tahliye edilmiştir. Komşular haberdar." · Sonuç kartı: "Susturucu 9 zıplama dayandı. Sanayi ortalaması: 9." · "Bugün 3 susturucu harcadın. Usta memnun."
+
+**Ne satılır, fiyat:**
+- "Susturucu": **39,99 TL**, ayarlardan aç/kapa.
+- "Sanayi Tipi Susturucu": **59,99 TL**. 20 zıplama dayanır, patlama daha uzun, ekip üç kişi olur, üçüncüsü bandı panikle kendi ağzına yapıştırır.
+- Satın alma anı: ödeme öncesi zorunlu bir onay kutusu: **"☐ Amca'nın bundan sonra ses çıkarmayacağını taahhüt ederim."** Altında ürün açıklaması: **"Sesi azaltmaz. Erteler. Bastırılan gaz kaybolmaz."** Kutu işaretlenince, mağaza ekranındaki Amca'dan boğuk bir "pof" gelir.
+
+**Kazanma / kaybetme:** Patlama oynanışa dokunmaz; yalnız ses ve görsel. Düşüş basıncı erken boşaltır (puan cezası yok). İbre kırmızıyken başarılı inişe denk gelen patlama "Kontrollü Tahliye" sayılır; 10 kontrollü tahliye susturucunun krom görünümünü açar (oynayarak). 25. patlamada sonuç kartı: "Muayeneden men edildi."
+
+**Neden güler / paylaşır / tekrar öder:** Susturmak için para veriyorsun, karşılığında oyunun en büyük gazını alıyorsun; satın almanın kendisi şaka ve onay kutusu bunu resmî dille mühürlüyor. Manometre gerilim kurar, oyuncu kayda 8. zıplamada basar; sessizlik, fırlayan boru, bıyığa yapışan bant ve geç bip sessiz kayıtta bile okunur. Tekrar ödeme Sanayi Tipi'nden ve mevsim sürümlerinden (kışta boru donar, patlamada buz parçaları; yağmurda borudan su fışkırır; ücretsiz güncelleme).
+
+**Gerçek benzer örnek:**
+- iFart Mobile (2008): 0,99 $'lık osuruk sesi App Store'da 1 numara; Apple payı sonrası bir günde ~9.198 $, Noel günü ~27.249 $, 21 gün zirvede [K].
+- Cards Against Humanity, Kara Cuma 2015: zorunlu onay kutusu "5 $ ödediğimi ve karşılığında hiçbir şey almadığımı anlıyorum" ile 71.145 $ [K]. Onay metninin resmî dili esprinin yarısı.
+- Untitled Goose Game (2019): işe yaramayan "korna" düğmesi en çok basılan düğme oldu; 3 ayda 1 M+ satış [K].
+
+**Apple notu:**
+- 4.3(b): osuruk uygulamaları düşük değerli sayılıyor. Oyunun içinde ürün olarak sorun yok, ama mağaza görselleri ve açıklaması gazı ana ürün gibi öne çıkarmamalı, zıplama döngüsünü göstermeli.
+- 2.3: açıklama dürüst ("Sesi azaltmaz. Erteler.").
+- Kaba mizah zaten sık → 13+ beklenir; bu ürün kategoriyi değiştirmez.
+- Gerçek araç ya da parça markası yok.
+- **Onay gerektiren değişiklik: yok.** Fizik, puan, kamera aynı. Patlamaya 150 ms görsel donma (hit-stop) eklemek isteğe bağlıdır ve "game feel değişikliği" olarak ayrıca onaya sunulur; varsayılan teklifte yok. Ekran sarsıntısı da varsayılan teklifte yok.
+
+**Sunucusuz teyidi ve maliyet:** Sunucu yok: sesler pakette, sayaç cihazda, satın alma StoreKit.
+Görsel: susturucu (2 hâl + krom), manometre, egzoz deliği çatlağı, 2 sansür figürü, bant, usta ara sahnesi (~8 görsel). Ses: 3 boğuk "pof", tıkırtı, buhar ıslığı, metalik "PANG", birikmiş patlama (mevcut 6 gaz kaydının katmanlanması + perde aşağı + alarmlar + pencere), bip, usta için 4 kısa replik. Kod: `playFart` öncesine sayaç dalı, patlama olayı, `TerlikFirlat` görselinin susturucuya dönmesi. **3–4 gün.**
+
+**İlk küçük deneme:** Yalnız ses: sayaç + boğuk "pof" + 10. zıplamada katmanlı patlama, görsel olarak yalnız manometre. 1 gün. Test: oyuncu iğne kırmızıya varınca kendiliğinden kayda basıyor mu, patlamada gülüyor mu.
+
+**Hangi uzmanlardan:** Ses (Görgü Kursu, Egzoz Muayenesi, Susturucu melezi, usta repliği), Yazar (Susturucu Taktırma, sansür ekibi ve geç bip), Oynanış (Susturucu Takıldı, ekrana çarpan susturucu), Araştırma (Sessizlik Taahhüdü onay kutusu), Codex (Gazı Sansürlet, Ses Yalıtımı), Ekonomi (kademe merdiveni).
+
+---
+
+## C · Düşüş Dosyası
+
+**Kanca:** Her düşüşün ağır çekim tekrarını bilirkişi tebeşirle inceler, kusuru yüzdeyle paylaştırır ve sigorta, ödediğin primle birlikte başvurunu reddeder.
+
+Bu, belge kalıbının tek temsilcisidir. Gaz faturası, sigorta reddi, apartman cezası ve sicil numarası ayrı ürün değil, bu dosyanın satırlarıdır.
+
+**AN:**
+- 0 sn: Amca ıskalar, terlik ekrana çarpar, cam çatlar (mevcut akış). Sonuç kartında küçük düğme: **"Hasar ihbarı"**.
+- 0,8 sn: Çatlağın üstüne zımbalı sarı bir dosya kayar, daktilo üç tuş ve bir satır başı zili: **"ÇATILAR ARASI DÜŞÜŞ SİGORTASI VE BİLİRKİŞİLİĞİ — Dosya No: 2026/000127"**.
+- 1,2 sn: Son zıplama %25 hızla geri oynar. Tebeşir çizgileri: Amca'nın bıraktığı nokta, olması gereken nokta. Kırmızı ok: **"0,14 sn erken."** Gaz bulutu havada donar, üstüne cetvel: "Gaz hacmi: yönetmelik sınırında."
+- 2,6 sn: Bilirkişi büyüteçle çatlağa eğilir, sonra burnunu tutup bir adım geri çekilir. Kısık, bıkkın ses: "Ayak çatıyı görmüş. Beyin görmemiş."
+- 3,4 sn: Tespitler basılır (o koşunun verisinden): "Sigortalı, 7. çatıdan 8. çatıya geçerken havada fikir değiştirmiştir." · "Kalkıştan önce 43 puf gaz tüketildiği sayaçla sabittir." · "Olay yerindeki iki martı ifade vermeyi reddetmiştir."
+- 4,2 sn: Kusur çubuğu dolar: **Amca %61 · Yerçekimi %27 · Karşı çatının tasarımı %12.** Amca bir saniye arkasına yaslanıp rahat bir nefes verir.
+- 5,0 sn: Altta poliçe maddesi yanıp söner: "Madde 4: Yerçekimi poliçe kapsamında değildir. Karşı çatı sigortalı değildir. Kalan %61 sigortalının kendisidir." Kırmızı **REDDEDİLDİ** damgası tok bir "küt" ile iner.
+- 5,6 sn: Yarım saniye sessizlik, sonra Amca'dan kısa bir gaz (itiraz). En altta: **"Prim tahsil edilmiştir. İtiraz süreniz dün dolmuştur."** "Tekrarı kaydet" 6 saniyelik dikey video yazar.
+
+Koşuya bağlı satırlar: Kar: "Bıyıktaki kar birikimi aerodinamiği bozmuştur. Sigortalı bunu kabul etmemiştir." · Gece: "Sigortalı pijamalıdır. Pijama poliçede tanımlı bir giysi değildir." · Zar daraltmışsa: "Kuleler sigortalının kendi attığı zarla daralmıştır. Kendi kendine tazminat ödenmez." · Rekor: "Sigortalı rekor kırdığını bildirmiş, düştüğünü bildirmemiştir." · 0 puan: "Ortada bir zıplama olup olmadığı tartışmalıdır. Dosya emsal olmaması için açılmıştır." · Ek tüketim satırı: "Gaz tüketimi: 43 puf. Kaçak kullanım şüphesi ayrıca incelenecektir." · Ek apartman satırı: "Apartman yönetimi bilgilendirilmiştir."
+
+**Ne satılır, fiyat:**
+- Bedava vitrin: bilirkişi gelmez, kapıcı gelir ve formu el yazısıyla tek satırda reddeder: **"Bilmiyorum abi."** İlk düşüşte bir kez tam dosya gösterilir, sonra: "İkinci rapor ücretlidir. Bilirkişi de insan."
+- "Kasko Plus": **49,99 TL**. Her düşüşte ağır çekim + tam dosya + video kaydı, ~60 tespit cümlesi.
+- "Altın Kapsam — Martı ve Kendi Gazı Dahil": **129,99 TL**. Tebeşirle çizilmiş Amca silüetli keşif fotoğrafı ("Amca'nın olması gereken yer."), ikinci bilirkişi görüşü (kusuru %2 artırır), üç sayfalık ret.
+- Ek maddeler **24,99 TL** her biri: Kış, Gece, Yağmur, Sonbahar (mevsim kuralı).
+- Satın alma anı: mağaza bir poliçedir. Tek cümle: **"Şirketimiz hiçbir hasarı ödememeyi taahhüt eder. Bu poliçe daha iyi reddedilmek için alınır."** Satın al'a basınca poliçeye ilk ret damgası basılır: "Başvurunuz alınmıştır. Reddedilmiştir."
+
+**Kazanma / kaybetme:** Para birimi yok, sayaç "Toplam ret". 10 ret = "Kara Liste Sigortalısı" çerçevesi; 50 ret = bilirkişi büyüteç yerine dürbünle uzaktan bakar; 100 ret = "Değerli müşterimiz, 100. reddiniz vesilesiyle size yeni bir dosya numarası tahsis edilmiştir." Hepsi düşerek kazanılır. Kusur tam %50 çıkarsa (nadir, yerel rastgele): "Kusur eşittir. Eşitlik hâli poliçede düzenlenmemiştir. Reddedildi."
+
+**Neden güler / paylaşır / tekrar öder:** Utanç anı ağır çekimde ciddiyetle incelenince gösteriye döner; oyuncu kötü düşüşünü saklamaz, gösterir. Para verip garanti reddedilmek, para arttıkça ret görkemleniyor. "Yerçekimi %27 suçlu" ve "0,14 sn erken" karesi tek başına paylaşılır; her dosya o koşudan üretildiği için tekildir. Tekrar ödeme kademe ve mevsim maddelerinden; kayıp korkusu yok.
+
+**Gerçek benzer örnek:**
+- Goat Simulator (2014): hatalar ve düşüşler içerik oldu, oyuncular video paylaştı; 2015 başında 2,5 M+ kopya (1 M iOS) [K].
+- Getting Over It (2017): her düşüşe kuru bir anlatıcı sesi; yayıncı videolarıyla büyük yayılım [T: satış rakamı doğrulanmadı].
+- Highland Titles: süslü sahte belgeye insanlar para veriyor; gerçek hukuki iddia gibi sunulunca aldatma tartışması doğdu [K]. Ders: belge açıkça kurgu olmalı.
+- Cards Against Humanity "Bullshit" kutusu (2014): işe yaramaz ürün ciddi yüzle satıldı, ~30.000 kutu iki saatten kısa sürede tükendi [K].
+
+**Apple notu:**
+- 1.1.6: sahte belge gerçek belge gibi görünmemeli; uydurma kurum adı, oyun logolu damga, ekranda "Bu bir oyundur, hiçbir şey sigortalanmaz." satırı.
+- 2.3.1: "sigorta", "poliçe" sözcükleri yalnız "oyun içi parodi sahnesi" açıklamasıyla; rakamların yanında para simgesi yok.
+- 4.2: ürün gerçek içerik açar (ağır çekim sahnesi + cümle havuzu + video), "yalnız damga" değildir.
+- "VAR" sözcüğü kullanılmaz.
+- **Onay gerektiren değişiklik: yok.** Tekrar, sonuç ekranında ayrı bir yeniden çizimdir; fizik, puan, oyun kamerası aynı. Damga anında ekran sarsıntısı yok (yalnız ses).
+
+**Sunucusuz teyidi ve maliyet:** Sunucu yok: tekrar son 2 saniyenin Amca konumlarından (cihazda halka arabellek), cümle havuzu pakette, dosya numarası ve ret sayacı cihazda, video telefona yazılır, paylaşımı oyuncu başlatır.
+Görsel: dosya şablonu, 2 damga, kusur çubuğu, bilirkişi (2 poz), kapıcı el yazısı kartı, tebeşir çizgileri ve silüet (~8 görsel). Ses: daktilo, zil, damga, kâğıt, bilirkişi ~15 kısa replik (sentetik ses ile 1 gün). Kod: koşu verisi → koşul → cümle seçici (~60 satır), halka arabellek ve ağır çekim çizimi, görsel/video kaydı ve paylaşım. **4–5 gün.** Yazı en pahalı kalem.
+
+**İlk küçük deneme:** Ağır çekimsiz, durağan dosya: koşu verisinden 20 cümle + kusur çubuğu + REDDEDİLDİ damgası + görsel olarak paylaş. 2 gün. Test: oyuncular hangi satırın ekran görüntüsünü alıyor; ağır çekim ikinci adımda eklenir.
+
+**Hangi uzmanlardan:** Yazar (Düşüş Bilirkişi Raporu, Hasar Dosyası melezi), Ekonomi (Reddedilen Hasar Dosyası, Kusur Payı Poliçesi, ret sayacı), Oynanış (tekrar inceleme odası, ağır çekim, "0,14 sn erken"), Araştırma (Ağır Çekim Bilirkişi melezi), Codex (Garantili Ret: Amca'nın bir saniyelik rahatlaması), Ses (daktilo, damga sonrası sessizlik ve gaz itirazı).
+
+---
+
+## D · Kuru Fasulye Modu
+
+**Kanca:** Bir tabak kuru fasulye satın alırsın; Amca'nın gazı artık süs değil, havada asılı kalan yeşil bir sistir ve senin aleyhine çalışır.
+
+**AN:**
+- 0 sn: Koşu başında Amca çatıda bir tabak fasulyeyi tek kaşıkta bitirir, tabağı yere tok bir sesle bırakır. Ekranın üstünde şerit: **"Fasulyeli koşu. Rekor ayrı tutulur."**
+- 2 sn: Normal zıplamalar. Gaz sesi her zıplamada bir ton kalınlaşır, yeşil iz her seferinde biraz daha kalınlaşır ve havada daha uzun kalır.
+- 5 sn: Rüzgâr izi öne taşır; yeşil bulut bir sonraki kulenin çatısının üstünden yavaşça geçer. Oyuncu inişi bulutun içinden tahmin etmek zorunda kalır.
+- 7 sn: Büyük patlama: uzun, yankılı bir ses; bulut ekranın yarısını 0,6 saniye örter. Teldeki kargalar havalanır, bir martı ters yöne döner.
+- 7,6 sn: Amca buluttan çıkıp çatıya iner ya da inmez.
+- 8 sn: Düşerse terlik yerine boş fasulye tabağı ekrana çarpar, çatlağın ortasında bir fasulye tanesi kalır.
+- Sonuç kartı: **"Fasulyeli rekor: 23. Sorumluluk tabağa aittir."** Rekor kırılırsa: "Fasulyeyle 31. Mide ifade vermedi."
+
+**Ne satılır, fiyat:**
+- "Kuru Fasulye Modu": **49,99 TL**, seçilebilir mod; kapalıyken oyun aynen sürer.
+- "Yanında Turşu": **29,99 TL**. Bulut daha sık, daha büyük, rekor tablosunda ayrı yıldız. Yani oyuncu daha da zor olsun diye bir daha para verir.
+- Satın alma anı: ürün kartı esnaf lokantası menüsü gibi; fiyatın altında tek cümle: **"Bu ürün oyunu zorlaştırır. Bilerek alıyorsunuz."** Satın al'a basınca ikinci bir onay çıkar: "Emin misiniz? Amca emin." Onaylanınca tabak masaya konur.
+- Susturucu ile birlikte açıksa usta haklı çıkar: susturucu 10 yerine 4 zıplamada fırlar ve ekrana susturucu yerine boş tabak çarpar.
+
+**Kazanma / kaybetme:** Fasulye rekoru normal rekordan ayrı tutulur, normal tabloyu bozmaz. 30 kule fasulyeyle geçilirse "Mide Demirden" unvanı açılır (oynayarak). Satın alınan kaybolmaz.
+
+**Neden güler / paylaşır / tekrar öder:** Oyunu zorlaştırmak için para vermek, "avantaj satmıyoruz" kuralının en komik tersi; listedeki tek "kendine ceza satın alma". Oyunun omurgası olan gaz ilk kez oynanışa girer; bulutun içinden körlemesine iniş kendiliğinden bir klip. "Fasulyeyle 31 yaptım" arkadaşa meydan okuma cümlesidir. Tekrar ödeme turşudan.
+
+**Gerçek benzer örnek:**
+- Parayla zorluk satan, kaynaklı bir mobil satın alma örneği bulunamadı [T]. Bu hem boşluk hem risk: alıcı kitlesi kanıtsız.
+- En yakını: Goat Simulator ek paketleri; para avantaja değil "daha fazla saçmalığa" ödendi; oyun 2,5 M+ kopya [K].
+- Beeminder: başarısız olunca ceza ödenir (0 → 5 → 10 → 30 → 90 $); gelirin büyük kısmı 5–10 $'lık cezalardan [K]. Ders: ceza ödemesi gerçek bir model, ama gönüllü olmalı; burada mod tamamen isteğe bağlı.
+
+**Apple notu:**
+- 3.1.1: avantaj satılmıyor, zorluk satılıyor; şans kutusu yok.
+- Kaba mizah sıklığını artırır ama 13+ kategorisini değiştirmez.
+- 4.3(b): mağaza görsellerinde mod, gaz uygulaması gibi değil, zıplama oyunu içinde gösterilir.
+- **Onay gerektiren değişiklikler:**
+  - Bulutun inilecek çatıyı örtmesi fiziğe dokunmaz ama oynanışı zorlaştırır → kullanıcıya gösterilir.
+  - Ayrı fasulye rekor kaydı → puan/rekor kaydı değişikliği, **onay ister**.
+  - Tur 1'deki "patlamada havada küçük yatay itme" sürümü → **fizik, onay ister**; bu sentezde varsayılan teklif değildir, yalnız görsel bulut önerilir.
+
+**Sunucusuz teyidi ve maliyet:** Sunucu yok: mod ve rekor cihazda, satın alma StoreKit.
+Görsel: tabak (2 hâl), büyük gaz bulutu (mevcut gaz izinin büyütülmüş katmanı), çatlaktaki fasulye (~4 görsel). Ses: 3–4 uzun gaz varyantı, tabak sesi. Kod: mod anahtarı, bulut çizimi ve sürüklenmesi, ayrı rekor anahtarı, `TerlikFirlat` görselinin tabağa dönmesi. **2–3 gün.**
+
+**İlk küçük deneme:** Gizli bir geliştirici anahtarıyla yalnız görsel bulutu açıp 5 kişiye oynatmak: fasulyeli koşunun rekoru normalin ne kadar altında kalıyor, oyuncu "bir daha" diyor mu. 1 gün. Fiyat ve rekor kaydı ancak onaydan sonra.
+
+**Hangi uzmanlardan:** Oynanış (asıl fikir), Yazar (fizik itmesini kesip yalnız bulut, "Bilerek alıyorsunuz"), Ses ("Yanında Fasulye" ve susturucuyla birleşme), Ekonomi (fasulye rekoru, merdiven), Araştırma (gerçek örnek ve risk notu).
+
+---
+
+## E · Kahvehane Hakem Heyeti ve Hileli Zar
+
+**Kanca:** Zar kulelerini daralttığında itiraz hakkı satın alırsın; teldeki üç karga heyet olarak toplanır ve her seferinde başka bir gerekçeyle reddeder. Hileli zar alırsan zar hep senin aleyhine gelir, heyet de "zarı kendiniz satın aldınız" der.
+
+**AN:**
+- 0 sn: Amca havada zara değer, zar 1-1 gelir, sonraki 5 kule daralır (mevcut zar etkisi). Ekranın kenarında küçük kâğıt simgesi: **"İtiraz et"**.
+- 0,5 sn: Oyuncu dokunur. Oyun durmaz; simge bir dosyaya dönüşüp köşeye yapışır: "İtiraz kaydedildi. Karar sonuç ekranında."
+- Sonuç ekranı, 0 sn: Elektrik telinde üç karga yan yana konar, ortadakinin gözünde okuma gözlüğü.
+- +1 sn: Amca'nın el yazısıyla dilekçe: *"Zar eğri atılmıştır. Ben atmadım, zar kendisi düştü. Gereğinin yapılmasını arz ederim."*
+- +2 sn: Kargalar sırayla, farklı perdede birer kez gaklar. Alt yazı: **"Heyet müzakere ediyor."**
+- +3 sn: Gerekçeli karar (havuzdan): *"Zarın düz atılıp atılmadığı tartışmasında zarın beyanı esas alınmıştır. Zar beyanda bulunmamıştır."* ya da *"Heyet, ortadaki üyenin o sırada bir şişe kapağıyla ilgilendiğini kabul etmekle birlikte, kararın değişmeyeceğine oy birliğiyle karar vermiştir."*
+- +4 sn: Damga: **"İTİRAZ REDDEDİLDİ."** Alt satır: *"Yargılama giderleri davacı üzerinde bırakılmıştır."*
+- +5 sn: Kargalar havalanır; biri giderken Amca'nın kasketine bir şey düşürür (yalnız ses ve kaskette küçük bir leke).
+
+Hileli zarla: zar kırmızımsı, kenarında kurşun izi; her temas aynı yüze düşer, arkadan kahvehane uğultusu "yaa!". Üstte şerit: "Bu koşu hileli zarla oynanmaktadır." Heyetin kararı: *"Davacının itiraz ettiği zarın faturası davacı adına kesilmiştir. Heyet, kişinin kendi hilesine itiraz edemeyeceğine karar vermiştir."* Düşüşte terlik yerine zar ekrana çarpar; sonuç kartı: **"Zar hileliydi. Sen yine de gittin. Bu durumda hileli olan kim?"** Zar 6-6 genişlettiğinde itiraz edilirse: *"Davacı lehine çıkan sonuca itiraz etmiştir. Heyet bu davranışı şüpheli bulmuştur."*
+
+**Ne satılır, fiyat:**
+- "Dilekçe Hakkı": **34,99 TL**. Her zar sonucuna sınırsız itiraz, karga heyeti sahnesi, ~30 gerekçe.
+- "Hileli Zar": **34,99 TL**. Seçilebilir; açıkken zar hep daraltır, ayrı rekor tutulur.
+- Satın alma anı: Dilekçe Hakkı'nın ürün kartında tek cümle: **"İtiraz hakkı satın alırsınız. Sonuç değişmez."** Hileli Zar'ın kartında: **"Hile bizim. Zarar sizin."** Satın al'a basınca kartın köşesine küçük bir damga basılır: "Alıcı bilgilendirilmiştir. Alıcı yine de almıştır."
+
+**Kazanma / kaybetme:** İtiraz zarın etkisini hiçbir zaman değiştirmez; avantaj yok. Gizli istisna: 50. itirazda heyet bir kez kabul eder, karar yalnız şudur: *"İtiraz kabul edilmiştir. Kararın uygulanmasına yer olmadığına karar verilmiştir."* Kuleler yine dar kalır; bu karar arşivde kalıcı bir belge olarak durur. Hileli zarla belirli kuleye ulaşınca "Kahvehaneden atıldın" unvanı açılır (oynayarak).
+
+**Neden güler / paylaşır / tekrar öder:** Garanti bir reddi para vererek satın almak, satın almanın kendisinin şaka olduğu en saf hâl; ürün açıklaması bunu açıkça söylüyor ve komik olan tam da bu dürüstlük. Hileli zar, hilenin yalnız alıcının aleyhine çalıştığı ters bir şaka; "hileli zarla 40" rozetli rekor gösterilir. "50. itiraz kabul ediliyormuş" söylentisi oyuncudan oyuncuya ekran kaydıyla dolaşır. İkinci ödeme: itiraz hakkını alan, kendi hilesine itiraz etmek için hileli zarı da alır.
+
+**Gerçek benzer örnek:**
+- Cards Against Humanity, Kara Cuma 2015: "karşılığında hiçbir şey almadığımı anlıyorum" onayıyla 71.145 $ [K]. Sonucu değişmeyen bir şeye açıkça para vermek satılıyor.
+- Cow Clicker: hiciv olduğu bilinen "ters bakan inek" gibi işe yaramaz eşyaya gerçek para harcandı [K].
+- DLC Quest (2011): para modeli hicvi, Steam'de ~5.000 incelemede "Çok Olumlu", 2,99 $ [K].
+- Uyarı: kumar görselli bir oyunun Avrupa'da 18 derecesi alıp sonra düşürüldüğü haberleri [T: bağlantı doğrulanmadı]. Zar + kahvehane + hile birleşimi dikkat ister.
+
+**Apple notu:**
+- 4.2 / 2.3: "işe yaramayan ürün" riski, ürün açıkça bir içerik paketi olarak tanımlanarak (karar sahnesi + gerekçe havuzu + karga sahnesi) çözülür; açıklama dürüst.
+- 3.1.1: parayla şans kutusu yok; zar zaten parasız bir oyun olayı, satılan şey sabit kural ya da sahne.
+- Simüle kumar: Apple'ın 2025 yaş sisteminde ayrı beyan. Hileli Zar bu beyanı "sık"a itip yaşı 13+'ın üstüne çıkarabilir [T: tablo bu turda yeniden doğrulanmadı]. Yayın öncesi doğrulanmalı.
+- **Onay gerektiren değişiklikler:**
+  - Dilekçe Hakkı: **yok.** İtiraz koşuyu dondurmaz, karar sonuç ekranında oynar. (Tur 1'deki "koşuyu dondurup heyeti hemen toplama" sürümü akış değişikliğidir, onay ister; burada önerilmiyor.)
+  - Hileli Zar: zar yönünün sabitlenmesi kule genişliğini değiştirir ve ayrı rekor kaydı açar → **kule ve rekor kaydı değişikliği, onay ister.**
+
+**Sunucusuz teyidi ve maliyet:** Sunucu yok: gerekçe havuzu pakette, itiraz sayacı ve arşiv cihazda, satın alma StoreKit.
+Görsel: mevcut karga görselinin oturma pozu, okuma gözlüğü, dilekçe ve karar kâğıdı, hileli zar, kasket lekesi (~5 görsel). Ses: üç karga gakı, damga, zar sesi, kahvehane uğultusu. Kod: zar olayında "İtiraz et" düğmesi, sonuç ekranı sahnesi, gerekçe seçici, itiraz sayacı; Hileli Zar için `kurukafa.ts` içindeki 50/50 yönün sabitlenmesi ve ayrı rekor anahtarı. **3 gün** (Dilekçe) + **1 gün** (Hileli Zar).
+
+**İlk küçük deneme:** Yalnız Dilekçe Hakkı: sonuç ekranında karga heyeti + 15 gerekçe + damga. 2 gün. Test: oyuncu ikinci, üçüncü zarda da itiraz ediyor mu (tekrar merakı var mı). Hileli Zar ancak onaydan ve yaş beyanı kontrolünden sonra.
+
+**Hangi uzmanlardan:** Yazar (Kahvehane Hakem Heyeti), Oynanış (Hileli Zar Takımı), Codex ("Hile bizim. Zarar sizin.", tek zarla başlama), Ekonomi (itiraz kabul cümlesinin arşive kalıcı belge olması), Araştırma (kumar beyanı uyarısı), Ses (karga gakları, kahvehane uğultusu).
+
+---
+
+## Beşi aynı oyunda nasıl durur
+
+Beşinin ortak tonu aynı: ciddi yüzlü bir yetişkin dünyası (emlakçı, sanayi ustası, bilirkişi, esnaf lokantası, kahvehane heyeti) Amca'nın bedensel rezilliğini resmî bir işlem gibi ele alır, oyuncu da bu işleme bilerek para öder. Hiçbiri birbirinin işini yapmaz, çünkü oyunun farklı anlarına oturur: susturucu ve fasulye zıplamanın içinde (ses ve görüş), heyet zar anında, emlakçı ve bilirkişi düşüşten sonra. Düşüş sonrası çakışmasın diye sonuç ekranı tek sırayla çalışır: önce eşya ekrana çarpar, sonra oyuncu "Hasar ihbarı" ya da "Gösterime çıkar" düğmelerinden birini seçer; ikisi aynı anda kendiliğinden oynamaz. Birbirlerine göndermeleri tonu güçlendirir: bilirkişinin "İtiraz süreniz dün dolmuştur" satırı heyete, ustanın "Bu kasaya bu susturucu olmaz" lafı fasulyeye, emlakçının "Mal sahibi zar attı" satırı zara bağlanır. Böylece beşi ayrı ürünler değil, aynı mahallenin aynı bürokrasisi gibi görünür.
+
+## Önerilen başlangıç sırası
+
+1. **B · Susturucu**: onay gerektirmez, en ucuz (3–4 gün), mevcut gaz kayıtları üstüne kurulur; ilk deneme 1 gün.
+2. **C · Düşüş Dosyası**: onay gerektirmez; önce durağan dosya (2 gün), sonra ağır çekim.
+3. **A · Boşluğa Taşınma**: onay gerektirmez; önce eşyasız emlakçı (2 gün), sonra eşyalar. Kesit sahnesi için dört mevsim arka planı gerekir.
+4. **E · Dilekçe Hakkı**: onay gerektirmez (itiraz koşuyu dondurmaz).
+5. **Onay bekleyenler**: **D · Kuru Fasulye Modu** (ayrı rekor kaydı, bulutun oynanışa etkisi) ve **E · Hileli Zar** (kule genişliği, rekor kaydı, simüle kumar beyanı). Onay gelirse önce fasulye, sonra hileli zar.
+# Byzantion · Yaratıcı gelir · SENTEZ (2026-12-09)
+
+Hazırlayan: sentez editörü (Opus 5.5). Kod değiştirilmedi.
+Okunanlar: BRIF.md, OYLAR.md, TUR2-GOREV.md, tur1-arastirma/dunya/ekonomi/ses/sosyal/codex.md, tur2-arastirma/dunya/ekonomi/ses/sosyal/codex.md.
+
+İşaretler: **[K]** kaynaklı (araştırma dosyalarından, rakamlar aynen). **[T]** tahmin. Fiyatların hepsi [T].
+Gerçek örnek bölümlerinde geçen oyun ve şirket adları yalnız kıyas içindir; oyuna hiçbiri girmez.
+
+Tekrar etmeme kuralı (her fikrin kendi mekanizması):
+- **Askıda Çay** = tanımadığın birine bırakılan şey (tek yabancı hediyesi).
+- **Gramofoncunun Plakları** = becerinle çalınan ezgi ve koşunun plağı; arkadaşın hayaletinde duyulur.
+- **Bulutun Emaneti** = bulutta kaybetme ve kazanma; tamamen tek kişilik, sunucusuz.
+- **Vapur Seferi** = tarihli, herkesin birlikte ittiği sefer; bilet ve karşı kıyıdaki arkadaş.
+- **Bir Pencere Sana Seslensin** = kendi sesin ya da yakınının sesi, yalnız senin telefonunda.
+
+Bu yüzden bazı güçlü parçalar bilerek başka fikre taşındı ya da dışarıda kaldı: bulutun eşyayı yabancıya uçurması (Bulutun Postası, Bulutun Askısı) ve plağın askıya asılması (Askıda Plak, Askıda Kaset) Askıda Çay'ı tekrar edeceği için alınmadı. Plağın "B yüzü" mikrofon kaydı Pencere'ye bırakıldı. Vapurda tam isabet sesi değişmez, çünkü o plağın alanı.
+
+---
+
+## 1 · Askıda Çay
+
+**Kanca:** Amcaya ısmarladığın çayın ikincisini askıya asarsın, bir gün tanımadığın biri İstanbul çatısında onu içer ve boş bardak sana geri döner.
+
+### An
+1. Koşu biter; mevcut "Amcaya çay ısmarla" köşesinde çaycı çırak tepside iki bardakla durur ve "Biri Amcaya, biri askıya mı?" diye sorar.
+2. Oyuncu askıyı seçer ve hangi semte asılacağını (Harem, Üsküdar, Ortaköy...) ve hazır notlardan birini ("Üşüme Amca", "Bir soluklan") seçer; serbest yazı yoktur.
+3. Apple onayı biter bitmez çırak bardağı kahvenin camındaki askı panosuna asar, pano sallanır, cam bir kez tıngırdar.
+4. Günler sonra Ankara'da bir oyuncu Harem durağına varır; çatının kenarında küçük bir taburede buğusu tüten ince belli bir bardak durur.
+5. Amca o çatıya iner ve çayı iniş hareketinin içinde hüpletir; oyun durmaz, inişten en az 250 ms sonra yalnız bıyık buğulanır.
+6. Pusula açılır: "Kadıköy'den biri bıraktı · Üşüme Amca." İsim yoktur, yalnız şehir ve not vardır.
+7. Koşu sonunda tek düğme çıkar: "Bardağı geri yolla" (ücretsiz).
+8. Bırakan oyuncuya bildirim gider: "Çayın Harem'de içildi · karlı bir akşam · Ankara'dan biri."
+9. Bildirimi açınca 3 saniyelik bir ses kartpostalı çalar: yabancının Amca'sının hüpletmesi, bardağın tabağa "tık"ı ve içildiği andaki gerçek İstanbul havasının sesi.
+10. Boş bardak çırağın tepsisine döner; kahve camında şehir ve hava etiketli boş bardaklar dizilir ("Lizbon · yağmur", "İzmir · lodos").
+
+### Para
+- Tüketilebilir ürün "Askıya çay": 1 çay ≈ 0,99 $, 3 çay ≈ 1,99 $, "bütün ocağa" 5 çay ≈ 2,99 $ [T]. Mevcut çay kademeleriyle hizalı.
+- Mevcut "Amcaya çay ısmarla" (geliştiriciye bahşiş) aynen kalır; askı onun yanında ikinci seçenek olur.
+- Satın alma anı bir ödeme ekranı değil, çırağın bardağı panoya asmasıdır.
+- Kuyruk boş kalmasın diye oyun her gün az sayıda çayı açıkça **"Ocaktan"** etiketiyle kendisi asar; oyuncuların bıraktığı çaylar sırada önce gelir. Sahte "içildi" bildirimi asla üretilmez.
+
+### Kazanma ve kaybetme
+- Alan taraf kazanır: yolda bir yabancının çayı ve pusulası.
+- Bırakan taraf kazanır: sesli "içildi" kartı ve camda biriken şehir bardakları.
+- Kayıp yoktur; askıdaki çay içilene kadar bekler, kaybolmaz. Zıplama, puan ve kamera değişmez.
+
+### Neden geri gelir, neden paylaşır
+- Bırakan, "çayım içildi mi, nerede, hangi havada?" diye döner.
+- Alan, bir dahaki durakta yine çay var mı diye bakar ve sonra kendisi bırakır.
+- Paylaşım hazırdır: "Oyunda biri bana Harem'de çay bırakmış" ekran görüntüsü ve "Çaylarım altı şehirde içildi" camı. Türk oyuncu askıda ekmekten bildiği duyguyu, yabancı oyuncu "İstanbul'un askıda çayı" merakını taşır.
+
+### Gerçek benzer örnek ve sonucu
+- Twitch "topluluk hediyesi": izleyici tanımadığı rastgele kişilere abonelik ısmarlıyor; hediye alanın sonradan kendisinin hediye etme olasılığı yaklaşık **2,73 kat** artıyor, hediye alan 5 dakika içinde sohbete **%69** daha fazla yazıyor [K, arXiv 2501.09235]. Çok sık hediye edenden gelen hediyede etki zayıflıyor [K]; bu yüzden her bardak tek kişiye gider.
+- Sky: Children of the Light'ta ücretli ürünler arkadaşa hediye edilebiliyor ve oyuncular bunu sevgiyle anıyor [K].
+- Oyun içinde "askıda" benzeri bir örnek bulunamadı [K yok]. Bu hem fırsat hem kanıt eksikliği.
+
+### Apple ve sunucu
+- **3.1.1 hediye:** alıcıya kalıcı ürün ya da para birimi geçmez, yalnız bir an gider; iade satın alana yapılır.
+- **3.2.1(vi) / 3.2.2(iv) bağış:** "yardım" ve "bağış" kelimeleri kullanılmaz; metin "askıya çay bırak" olur.
+- **1.2 kullanıcı içeriği:** serbest metin yok, yalnız hazır not; şehir gösterimi kapatılabilir.
+- **4.5.4 bildirim:** izinle, kapatılabilir.
+- **Sunucu gerekir ama küçük:** tek küresel askı havuzu (semt, not kimliği, şehir), "içildi" olayı, push bildirimi. CloudKit herkese açık veritabanı yeter.
+
+### İlk küçük deneme (1–2 hafta)
+- **Sunucusuz ve satın almasız.** Yalnız "Ocaktan" çaylar: Harem durağında oyunun kendi bıraktığı, açıkça "Ocaktan" yazan bardaklar ve "Bardağı geri yolla" düğmesi.
+- Ölçüt: oyuncular bardağı geri yolluyor mu, durakta çay görünce ekran görüntüsü alıyor mu, "ben de bırakmak isterim" dokunuşu (henüz satın alma açmayan bir düğme) ne sıklıkta.
+- İkinci adımda kuyruk yalnız TestFlight Arkadaşlar grubunda açılır ve gerçek "içildi" süresi görülür.
+
+### Hangi uzmanlardan geldi
+Sosyal editör (fikrin sahibi). Araştırma (Çay Ocağı Defteri, semt seçimi, Twitch verisi). Ekonomi ("Ocaktan" dolgu, hava seçiminin kesilmesi). Ses (sesli "içildi" kartı, 250 ms kuralı). Dünya (duruşun kaldırılıp çayın inişe gömülmesi, 10'luk tabelanın kesilmesi). Codex (boş bardağın tepsiye dönmesi).
+
+---
+
+## 2 · Gramofoncunun Plakları
+
+**Kanca:** Tam isabetlerin bir halk ezgisini nota nota çalar; koşun el yazısı etiketli bir plağa basılır ve arkadaşın seni geçmeye çalışırken senin plağını duyar.
+
+### An
+1. Harem durağında (15. kule) çatının altında gramofoncunun vitrini görünür; ücretsiz tanıtım plağı takılır ve iniş sesinin altına iğne cızırtısı gelir.
+2. 16. kule tam isabet: ezginin ilk notası, sanki aşağıdaki dükkândan çalar. 17 ve 18 de tam isabettir: ikinci ve üçüncü nota.
+3. 19. kulede normal iniş olur: iğne takılır, aynı nota iki kez çalar, Amca kaşını kaldırır. Bu ceza değil, şakadır.
+4. 21. kulede altıncı tam isabet gelir; karşı pencere açılır ve Teyze aynı ezgiye iki notayla cevap verir.
+5. O gün İstanbul'da gerçekten kar yağıyor; ezgi karın boğukluğuyla çalar, 30. kulede Üsküdar'ın vapur düdüğü araya girer.
+6. 34. kulede Amca ıskalar: iğne plaktan "zırrrt" diye kayar, terlik camı çatlatır; çatlama sesi kaydın son notası olur.
+7. Skor ekranında plak etiketi görünür: "Ezginin %62'si çalındı · 3 takılma." 6 saniyelik özet ücretsiz çalar.
+8. Gramofoncu kapıya çıkar, elinde sıcak bir plak: "Bunu basayım mı?" Amca etikete el yazısıyla yazar: "9 Aralık · karlı · Üsküdar'a kadar · 3 takılma." Plak Amca'nın dükkân rafına dizilir.
+9. Ertesi gün arkadaşı Mert hayalet yarışı açar; senin hayaletin 22. kulede tam isabet yapınca **Mert'in telefonunda senin plağının notası** çalar.
+10. Mert senin rekorunu geçtiği an plak susar, iğne kalkar: "Selin'in plağını susturdun." Senin plağının etiketine küçük bir damga basılır: "Mert · 41 · susturdu."
+
+### Para
+- **Ezgi plağı** (kalıcı, geri yüklenebilir): tek plak 0,99 $; "gramofoncunun sandığı" 4 plak 2,99 $ [T]. İlk plak ücretsiz.
+- Plaklar dört uzunlukta gelir: 8, 16, 24, 32 nota. İlk ücretsiz plak 8 notadır; uzun plak zor hedeftir.
+- **Plak bas** (tüketilebilir): koşuyu kalıcı plak yapar, 0,99 $ ya da 5'li 2,99 $ [T]. İlk baskı ücretsizdir; oyuncu ne aldığını görmeden ödeme yapmaz.
+- Satın alma anı gramofoncunun kapıda plağı uzatması ve Amca'nın etiketi yazmasıdır. Şans yoktur; sonuç oyuncunun koşusudur.
+
+### Kazanma ve kaybetme
+- Tam isabet nota kazandırır; normal iniş iğneyi takar; düşüş ezgiyi keser ama ezgi silinmez, etikette yüzdesiyle bekler.
+- Her plak bir semte bağlıdır: Harem plağının son notası ancak Harem'i geçtiğin koşuda çalınabilir.
+- Arkadaşın rekorunu geçince onun plağını susturursun; o da seninkini susturmak için döner.
+- Bitirilen her plakla Amca'nın tamir dükkânının kepengi bir parmak kalkar.
+
+### Neden geri gelir, neden paylaşır
+- Yarım kalan ezgi ("%62") oyuncuyu tekrar çağırır; karlı ve lodoslu gün "bugünün plağı" günüdür.
+- Yılbaşında gramofoncu rafın en uzun beş plağından ücretsiz bir "Yılın Plağı" yapar.
+- Paylaşım: aynı ezgi her oyuncuda başka tempoda, başka takılmalarla çalar; arkadaş senin koşunu **duyar**. Hayalet yarışta kulağa giden ses "karşı tarafta duyulan ses" kalıbıdır.
+- İkinci adımda 12 saniyelik dikey klip (dönen plak, etiket, takılmalar, terlik) eklenir.
+
+### Gerçek benzer örnek ve sonucu
+- Clash Royale emote'ları rakibin ekranında da duyuluyor; bölgeye göre yaklaşık 1,5 $ ile 5,99 € arası, hesap başına bir kez satılıyor [K].
+- Dota 2 anlatıcı paketleri: Bastion paketi bir yılda 500 bin $'ı geçti [K].
+- Fortnite Jam Tracks: tek şarkı yaklaşık 500 V-Bucks; lobi müziğine dönüşmesi sevildi, mağazadaki şarkı sayısının 200'den 40'a düşmesi tepki aldı [K].
+- Magic Tiles 3: notalara basarak şarkı çaldıran oyun; şarkılar haftalık/aylık/yıllık VIP abonelikle (ABD'de 3,49 $ / 9,99 $ / 39,99 $) ve ayrı albüm satışıyla açılıyor; yayıncı 1 milyardan fazla indirme bildiriyor (kendi beyanı) [K].
+- Mobil oyunlarda yalnız sahibine çalınan iniş sesinin gelir verisi bulunamadı [K yok]. "Kendi koşundan basılmış plak" satan bir örnek de bulunamadı [T].
+
+### Apple ve sunucu
+- **3.1.1:** düz uygulama içi satın alma, rastgelelik yok, olasılık tablosu gerekmez.
+- Telif: yalnız kamu malı, bestecisi bilinmeyen, dinî olmayan halk ezgileri; düzenleme ve tını bizim. Her ezginin kamu malı olduğu tek tek doğrulanır.
+- Mikrofon yok, kullanıcı içeriği yok (**1.2** yükü yok).
+- **Onay ister:** tam isabet merdiveninin 5. notada durmaması. Plaksız oyunda bugünkü 5 nota aynen kalır.
+- **Sunucu gerekmez.** Ses kaydedilmez; olay listesi (nota, zaman, hava, düşüş) birkaç KB olarak saklanır ve dinlemede yeniden çalınır. Hayalet yarışa notalar mevcut altyapı üstünden iliştirilir.
+
+### İlk küçük deneme (1 hafta, sunucusuz)
+- Tek ücretsiz plak, 8 notalık kısa ezgi, iğne takılması, skor ekranında "%62" etiketi. Satın alma, klip ve hayalet çalması yok.
+- Ölçüt: plak takılı koşularla takılı olmayanlar arasında koşu sayısı ve "bir daha" dokunuşu farkı; 8 notayı tek koşuda bitirme oranı %20–40 arasında değilse uzunluk yeniden ayarlanır [T].
+
+### Hangi uzmanlardan geldi
+Ses (Gramofoncunun Plakları, Askıda Plak'tan etikete basılan damga). Dünya (Koşunun Plağı: baskı, etiket, kepengin kalkması). Araştırma (Mahalle Plağı: hayalette çalma, susturma, Yılın Plağı). Ekonomi (Sefer Plağı'ndan 8/16/24/32 kademeleri, "en uzak nota"). Sosyal (semt bağı, plaksız oyunda 5 notanın korunması). Codex (Teyze'nin iki notalık cevabı).
+
+---
+
+## 3 · Bulutun Emaneti
+
+**Kanca:** Yağmurlu bulut, düşersen Amca'nın cebinden bir şey kapıp şehre düşürür; temiz geçersen sana mahalleden bir sır düşürür.
+
+### An
+1. Gerçek İstanbul'da yağmur yağıyor; menüde de yağıyor. Oyuncu 23. kulede kara bulutun altındaki çatıya yaklaşır.
+2. Bulutun altına tam isabetle iner; bulut gürler ve çatının kenarına kırık bir tahta mandal düşürür. Amca onu iniş hareketinin içinde cebine atar.
+3. Karşı pencereden Teyze uzanır: "İpimi sen mi kopardın?" Bir sonraki çatıda Teyze'nin açık avucu görünür.
+4. Amca oraya düzgün inerse mandalı avuca bırakır; Teyze kopmuş yayı ışığa tutar. Koşu sonunda iki çatı arasına manşet asılır: "MANDAL KIRIK ÇIKTI."
+5. Başka bir gün aynı bulutun altında Amca ıskalar; terlik camı çatlatır ve cepteki mandal kayıp gider, bir karga kapar. Manşet bu kez: "ŞÜPHELİ MANDALI KARGAYA VERDİ."
+6. Aynı düşüşte rüzgâr, Amca'nın ücretsiz kazanılmış pijama altını da kapar; çatlak camın arkasından pijamanın o günün gerçek rüzgârıyla uçtuğu görünür (lodosta Avrupa yakasına, poyrazda Anadolu yakasına).
+7. Defterde kırmızı kalemle satır açılır: "Pijama altı · lodos Salacak'a taşıdı." Para, puan, can gitmez.
+8. Sonraki koşuda Salacak'a üç kule kala, görmeden önce, sağ taraftan uzak bir "flap" sesi duyulur: pijama yakında bir yerde.
+9. Salacak durağında pencereden Teyze pijamayı uzatır: "Kaloriferde kuruttum, üç gündür bende." Pijamada küçük bir ütü izi kalır.
+10. Teslim ödülü Teyze'nin kendi sesiyle tek bir cümledir ve Amca'nın mahalle sesleri dağarcığına girer; defterdeki satır yeşil kalemle kapanır.
+
+### Para
+- **Amca'nın tamir dükkânından "yaşayan eşya"** (kalıcı, geri yüklenebilir): kasket, atkı, şemsiye, cep saati; tanesi 0,99–1,99 $ [T]. Amca kepengin altından tezgâha bir kutu koyar, içinde sert, yeni bir kasket vardır; etiketinde "Hiç yağmur görmedi" yazar. Amca takar, aynaya bakar, homurdanır. Satın alma anı budur.
+- Parayla alınan eşya **bulutta asla kaybolmaz**. Yalnız iz alır: yağmurda damlar, künyesine çentik düşer ("3 lodos, 12 yağmur, 1 kar gördü"). Gerçek karlı bir günde atılan ilk 15 kule kaskete kalıcı bir kar tanesi işler; o gün kaçarsa o iz hiç olmaz.
+- **Mahalle vakaları** (kalıcı, geri yüklenebilir): ilk vaka (Mandal) ücretsiz. Matbaada başlıkları önceden görünen iki yeni vaka, örneğin "Ortaköy'de Şemsiye Kimin?" ve "Salacak'ta Uçurtmayı Kim Bıraktı?", birlikte 2,99 $ [T]. Satın alınca Amca matbaanın kolunu indirir ve Teyze ilk sayfayı ipe mandallar.
+- "Para ver, eşyan hızlı dönsün" ürünü **yoktur**. Kayıp parayla fidyeye çevrilmez.
+
+### Kazanma ve kaybetme
+- **Kazanma:** bulutun altında temiz geçiş bir kanıt ya da sır düşürür; sonraki iniş vakayı tamamlar, manşet kartpostalı verir.
+- **Kaybetme:** bulutun altında düşüş ücretsiz eşyayı şehre dağıtır; eşya silinmez, gerçek rüzgârın götürdüğü semtte bekler.
+- Defter en çok 6 açık satır taşır. Kayıp en geç bir sonraki durak teslimine kadar sürer; ilk kayıp mutlaka bir sonraki koşuda geri gelir ki güven kurulsun.
+
+### Neden geri gelir, neden paylaşır
+- Defterde açık satır ("pijama Salacak'ta") bir sonraki koşunun somut sebebidir: "Bu sefer Salacak'a kadar dayan."
+- Vakanın öbür manşetini görmek için aynı çatıya dönülür.
+- Gerçek yağmurlu gün artık hem korku hem fırsattır.
+- Paylaşım: çatlak camdan sallanan manşete geçen 4 saniyelik kartpostal ve eşyanın künye kartı ("Bu kasket 3 lodos gördü, Salacak'ta bir kaloriferde kurudu").
+
+### Gerçek benzer örnek ve sonucu
+- Neko Atsume: misafir kediler giderken balık ve "memento" denen sevimli eşyalar bırakıyor; oyuncular "hiçbir şey ölmüyor, zamanlı angarya yok" diye sevdi. Altın balık "geri kazanması zor" bulundu [K]. Ders: para nesneyi değil, misafirin geri gelmesini alıyor [T].
+- Death Stranding: oyuncunun bıraktığı nesne başka oyuncunun dünyasında beliriyor, karşılığı yalnız "beğeni"; inceleme yazarları "en sevdiğimiz yüz anın arkasında" bu sistem var diyor. Para kazanma mekaniği değil [K].
+- Kaybolan eşyanın geri bulunmasının para getirdiğine dair veri bulunamadı [T]. Bu fikrin gelir kanıtı en zayıf olanıdır; gücü geri dönüş ve güvendedir.
+
+### Apple ve sunucu
+- **3.1.1:** parayla alınan kredi ya da para biriminin süresi dolamaz [K]. Bu yüzden bulut yalnız ücretsiz kazanılmış eşyayı alır; parayla alınan şeye yalnız iz düşer.
+- **3.1.1:** vakalar ve eşyalar sabit içerikli, geri yüklenebilir; şans yok.
+- **Onay ister:** bulut kulesine yeni davranış (eşyanın uçma animasyonu, mandal düşmesi). Zıplama, puan, kamera değişmez; eşya yalnız iniş noktasında alınır.
+- Mevsim kuralı: ip, mandal ve eşyalar kar, kış, sonbahar ve yağmur sürümleriyle gelir.
+- **Sunucu gerekmez.** Tamamı cihazda çalışır.
+
+### İlk küçük deneme (1–2 hafta, sunucusuz, parasız)
+- Tek eşya (pijama altı), tek pencere sakini, tek vaka (Mandal) ve iki manşet.
+- İlk kayıpta karga eşyayı bir sonraki koşunun ilk penceresine getirir; kayıp hemen kapanır.
+- Ölçüt: bulut kulesinde kayıp yaşayan oyuncuların ertesi gün dönüş oranı, yaşamayanlara göre; oyuncu kayıpta kızıyor mu gülüyor mu (TestFlight yorumları); manşeti biriyle paylaşıyor mu.
+
+### Hangi uzmanlardan geldi
+Ekonomi (Kayıp Eşya Defteri, Bulutun Postası'ndan "parayla alınan asla kaybolmaz" kuralı). Dünya (Bulut'un Aldıkları, Bulutun Bohçası'ndan "temiz geçen kazanır, düşen kaybeder" ikiliği). Codex (Lodos Davası: mandal, iki manşet, satılan vakalar; karganın hemen getirmesi). Araştırma (Yağmur Görmüş Kasket, künye, kar tanesi izi; Bulutun Askısı). Sosyal (gerçek rüzgâr yönü, Rekor İpindeki Kasket'ten ütü izi). Ses (eşyanın 3 kule önce duyulması, sakinin cümlesinin dağarcığa girmesi).
+
+---
+
+## 4 · Vapur Seferi
+
+**Kanca:** Dünyanın her yerindeki oyuncuların kuleleri bir vapuru Boğaz'da birlikte iter; bilet alan güvertededir ve karşı kıyıdan bir arkadaşı ona düdükle cevap verir.
+
+### An
+1. Pazartesi menüde Harem iskelesinde bir vapur bekler; gişede tabela: "Bu seferin yolu: Harem → Ortaköy."
+2. Oyuncu bilet almadan da oynar; her aştığı kule vapuru biraz iter, menüde vapur dalgaların üstünde ilerler.
+3. Vapurun yeri duyulur: iskelede düdük uzak ve kurudur, sefer ilerledikçe yaklaşır ve yankısı açılır.
+4. Oyuncu gişeye dokunur; memur zımbayı "çıt" diye vurur, bilet ikiye ayrılır, yarısı Amca'nın ceket cebine girer. Amca güvertedeki banka oturur, kedi ayaklarının dibine kıvrılır.
+5. Biletin yanında gişeci ikinci bir kartı uzatır: "Karşı kıyıya kimi çağırırsın?" Oyuncu bir arkadaşını seçer ve "Harem seslendi, Üsküdar cevap versin" kartı gider.
+6. Arkadaş kartı açar, Üsküdar iskelesinin ucunda oyuncunun düdüğünü dinler ve kendi koşusuna başlar; onun kuleleri de aynı vapuru iter.
+7. Arkadaş erken düşerse terliğin cama çarpışı cevap olur; gişeci "Üsküdar'dan terlikle cevap geldi" der. İyi giderse karşı kıyının düdüğü öter.
+8. Gerçek İstanbul'da o gün sis varsa vapur yavaşlar, menüde kalın bir sis düdüğü çalar; karda güverte beyazlar.
+9. Varış anında oyunu açık olan herkesin ekranında aynı saniyede üç düdük öter; iskeleye yolcular iner.
+10. Biletli oyuncu numaralı sefer kartpostalını alır: sefer numarası, tarih, haftanın gerçek havası, güvertede kendi Amca'sı işaretli ve karşı kıyıdan gelen cevap. Bu kartpostal bir daha çıkmaz.
+
+### Para
+- **Sefer bileti** (tüketilebilir): 0,99 $ [T]. Ne verdiği satın almadan önce açıkça yazılır: güverte yeri, numaralı kartpostal, karşı kıyı daveti.
+- **Sezon kartı** (4 sefer, abonelik değil): 2,99 $ [T]. Kullanılmayan bilet sonraki sefere devreder, süresi dolmaz.
+- Karşı kıyıdaki arkadaş ücretsiz katılır; bir kişinin bileti ikisinin ortak kartpostalına yeter.
+- "Son bilet" baskısı yok; bilet seferin son dakikasına kadar aynı fiyattır. Biletsiz oyuncu iskelede el sallar ve seferin düdüğünü dört hafta sonra ücretsiz arşivden dinler.
+
+### Kazanma ve kaybetme
+- Her kule ortak hedefe sayılır; kazanma topluluğundur, ödeme duvarı yoktur.
+- Karşı kıyı cevabında iyi koşu düdük, erken düşüş terlikli cevap üretir; ikisi de kartpostala girer, tekrar denenebilir.
+- Seferi kaçıran o numaralı kartpostalı bir daha bulamaz; kıtlık sahte değil, tarihe bağlıdır.
+
+### Neden geri gelir, neden paylaşır
+- Vapurun nerede olduğunu görmek ve varış anında düdüğü canlı duymak için menüye dönülür.
+- Karşı kıyı cevabını duymak için davet eden döner; arkadaş ertesi sefer rolleri değiştirir.
+- "Vapur yanaşıyor, aç oyunu" mesajı gerçek bir canlı olay çağrısıdır.
+- Numaralı kartpostal övünç nesnesidir: "5. sefer, karlı hafta, ben oradaydım."
+
+### Gerçek benzer örnek ve sonucu
+- Pokémon GO Fest: belirli tarihli biletli etkinlik; 2020'de 14,99 $ biletli iki günde oyuncular 17,5 milyon $, 2021'de 4,99 $ biletle iki günde ~21 milyon $ harcadı (bilet dışı harcamalar dahil, Sensor Tower) [K]. Ölçek Byzantion'la kıyaslanmaz, kalıp uyar.
+- Pokémon GO'da etkinlik biletleri arkadaşa hediye edilebiliyor [K].
+- Monument Valley "Ida's (RED) Dream": 2014'te iki hafta süren kampanyada 0,99 $'lık tek bölüm satıldı, 2015'te herkese ücretsiz açıldı [K]. "İlk oradaydım" hissi satıldı [T].
+- Herkesin kulesinin bir gemiyi ittiği ortak sayaçlı ücretli bilet örneği bulunamadı [T].
+
+### Apple ve sunucu
+- **3.1.1:** tüketilebilir ürün; rastgelelik yok; sezon kartındaki bilet süresi dolmaz.
+- **3.1.1 hediye:** karşı kıyıdaki arkadaşa kalıcı ürün geçmez, ortak kartpostal gider.
+- **5.3:** çekiliş ya da yarışma değil; ödül yok, yalnız yolculuk.
+- **5.1.2(v):** davet kişi kişi gönderilir, "tümünü seç" yok.
+- Varıştaki üç düdük bildirimle değil, yalnız oyun açıkken çalar; gece varsayılan sessiz.
+- **Sunucu gerekir:** küresel kule sayacı (istemci koşu sonunda tek seferde yollar, koşu başına fiziksel üst sınır), sefer durumu, yolcu listesi, davet eşlemesi. CloudKit herkese açık veritabanı ya da tek sunucusuz işlev yeter; menüde düzenli yoklama, sürekli bağlantı yok.
+- Hedef sabit olmaz: son 7 günün etkin oyuncu sayısına göre ayarlanır ki bir sefer 3–4 günde bitsin. Varış olmayan hafta güveni kırar.
+- Mevsim kuralı: vapur, iskele ve güverte kar, kış, sonbahar ve yağmur sürümleriyle gelir.
+
+### İlk küçük deneme (1–2 hafta, sunucusuz)
+- Bilet satışı yok. Tek telefonda iki kişinin sırayla oynadığı karşı kıyı denemesi: biri Harem'den çağırır, telefonu yanındakine uzatır, o Üsküdar'dan cevap verir.
+- Menüdeki vapur yalnız oyuncunun kendi kuleleriyle ilerler; varışta düdük ve deneme kartpostalı.
+- Ölçüt: telefonu alan kişi cevap vermek için hemen koşuyor mu, vapuru görmek için menüye dönüş artıyor mu.
+
+### Hangi uzmanlardan geldi
+Sosyal (Vapur Seferi). Codex (Vapurun Öbür Düdüğü: iki yaka, terlikli cevap, tek telefonlu deneme). Ses (duyulan vapur, aynı saniyede varış düdüğü, oyuncu sayısına göre hedef). Ekonomi (0,99 $ bilet, sezon kartı, devreden bilet, sahte aciliyet yasağı, arşiv). Araştırma (GO Fest ve Monument Valley kanıtı). Dünya (ilk 5 oyu).
+
+---
+
+## 5 · Bir Pencere Sana Seslensin
+
+**Kanca:** Rekorunu geçtiğin an İstanbul'da bir pencere açılır ve annenin, babanın ya da kendi sesin sana seslenir.
+
+### An
+1. Harem durağında kapalı bir pencerenin önünde pirinç bir zil vardır; oyuncu zile basar.
+2. İçeriden hazır bir replik gelir: "Çay koydum! Çatıdan geleceksen terliklerini çıkar!" Amca bir ayağını öbürünün arkasına saklar. Bu prova ücretsizdir.
+3. Oyuncu pencereyi alır; Amca pencereye küçük bir zil takar ve perdeyi düzeltir.
+4. Oyuncu hazır repliklerden birini seçer ya da telefonu yanındaki kişiye uzatır: "Bir de sen söyle." Babası kaydeder: "Bekir, aşağı in. Ben atlayamıyorum!"
+5. Kayıt yalnız düğmeye basınca yapılır, ekranda kırmızı kayıt göstergesi yanar, ses 3 saniyeyle sınırlıdır.
+6. Pencere oyuncunun rekorunun bir kule ötesine yerleşir; rekor 41 ise pencere 42. kulededir.
+7. Sonraki koşuda oyuncu 41'i geçip 42'ye iner; inişten sonra perde açılır ve o ses gelir. Müzik bir an kısılır, ses net duyulur.
+8. Amca başını kaldırır, kedi de aynı anda pencereye döner.
+9. Oyuncu 42'ye varamazsa pencere kapalı kalır; perdenin arkasında bir gölge kıpırdar. Sesi duymak için rekoru geçmek gerekir.
+10. Skor ekranında 6 saniyelik klip hazırdır; oyuncu isterse aile grubuna gönderir ve biri "Bu dedemin sesi mi?" diye tekrar oynatır.
+
+### Para
+- **Pencere** (kalıcı, geri yüklenebilir): 1,99 $ [T]. Hazır replikler ve kendi ses yuvası dahildir.
+- **Kılıklar** (kalıcı): teyze, vapur kaptanı, gece bekçisi tınısı; aynı ses tanınır kalır ama komik bir pencere ve tınıyla gelir. Tanesi 0,99 $ [T].
+- Satın alma anı Amca'nın pencereye zil takmasıdır. Oyuncu pencereye istediği zaman yeni bir ses bırakabilir.
+
+### Kazanma ve kaybetme
+- Kazanma: rekoru geçmek pencereyi açar ve sesi getirir. Ses bir ödül değil, rekoru geçmek için bir sebeptir.
+- Kaybetme: rekorun altında kalırsan pencere kapalı kalır. Rekor yükseldikçe pencere de bir kule ileri taşınır.
+- Avantaj yok; zıplama, puan ve kamera değişmez.
+
+### Neden geri gelir, neden paylaşır
+- Tanıdık sesi yeniden duymanın tek yolu rekoru bir kez daha geçmektir.
+- Paylaşma isteği kayıt düğmesinden önce doğar: telefonu yanındakine uzatma anı oyunun parçasıdır.
+- Klibi en çok, sesin kime ait olduğunu bilen kişi tekrar açar. Sahne Türkçe, İngilizce ya da evde hangi dil konuşuluyorsa o dilde çalışır.
+
+### Gerçek benzer örnek ve sonucu
+- Waze, 2017'de kullanıcının kendi sesini ya da bir yakınının sesini navigasyon komutları olarak kaydetmesine izin verdi (Android Mayıs, iOS Temmuz 2017); özellik ücretsizdi ve geniş basın ilgisi gördü; ses yalnız kaydedenin cihazında çalıyor [K].
+- Waze bunu satmadı; "yakının sesini oyunda duymaya para verilir" varsayımı kanıtsızdır [T].
+- Dota 2 anlatıcı paketleri sesin satılabildiğini gösteriyor (Bastion paketi bir yılda 500 bin $'ı geçti), ama bunlar tanınmış seslerdi [K].
+
+### Apple ve sunucu
+- **3.1.1:** tek seferlik, geri yüklenebilir uygulama içi satın alma; kendi sesini eklemek isteğe bağlı.
+- **2.5.14 ve 5.1.1:** mikrofon izni, görünür kayıt göstergesi, kayıt yalnız düğmeyle; ses cihazda saklanır ve silinebilir.
+- **1.2:** ses hiçbir başka oyuncuya gitmez, sunucuya yüklenmez; bu yüzden kullanıcı içeriği moderasyonu gerekmez. Klip yalnız oyuncunun kendi seçimiyle paylaşılır.
+- Ses kuralı: ses iniş karesine çakışmaz, perde inişten sonra açılır (kullanıcının "oyun takılıyormuş gibi" uyarısı).
+- **Sunucu gerekmez.**
+
+### İlk küçük deneme (1 hafta, sunucusuz, satın almasız)
+- Tek pencere, iki hazır replik ve 3 saniyelik kayıt; pencere rekorun bir kule ötesinde.
+- Ölçüt (TestFlight Arkadaşlar grubu): kaç kişi kendi sesini ya da yakınının sesini kaydediyor, kayıttan sonra rekoru geçmek için koşu sayısı artıyor mu, kaç kişi klibi paylaşıyor.
+
+### Hangi uzmanlardan geldi
+Codex (fikrin sahibi, 1. tur favorisi). Ekonomi (pencerenin rekor ötesine konması, kılıkların ikinci ürün olması). Ses (Balkondan Seslenen'den kılık tınıları, müziğin kısılması, inişe çakışmama). Araştırma (Waze örneği, sesin cihazda kalmasının Apple 1.2 farkı). Dünya (Koşunun Plağı'ndaki "B yüzü" yakın sesi fikri buraya taşındı).
+
+---
+
+## Mahalle döngüsü
+
+Beş fikir aynı mahallede yaşar ve birbirini besler, ama her biri kendi işini yapar. Oyuncu yağmurlu bir günde bulutun altında pijamasını kaybeder ve ertesi gün Salacak'a kadar dayanmak için koşar (**Bulutun Emaneti**). Yolda Harem'deki gramofonun ezgisini tam isabetlerle çalar, koşusu bir plağa basılır ve arkadaşı onu geçmeye çalışırken bu plağı duyar (**Gramofoncunun Plakları**). Durakta bir yabancının bıraktığı çayı içer, bir gün kendisi de bir çay asar ve "içildi" sesini bekler (**Askıda Çay**). Haftanın vapuru herkesin kuleleriyle Boğaz'da ilerler, oyuncu bilet alıp karşı kıyıdaki arkadaşını çağırır (**Vapur Seferi**). Rekorunun bir kule ötesinde ise annesinin sesiyle bir pencere bekler (**Bir Pencere Sana Seslensin**). Bağlar şunlar: bulutun geri verdiği eşyanın teslim cümlesi ve pencerenin kılıkları aynı mahalle sakinlerinin sesidir; plakların bitmesi Amca'nın dükkânının kepengini kaldırır ve yaşayan eşyalar o dükkândan çıkar; çay ve plak semt duraklarına bağlıdır, vapur da o durakları birbirine bağlar; gerçek İstanbul havası beşinde de günü değiştirir (karlı plak, yağmurlu bulut, sisli vapur, karda içilen çay). Ödeme her seferinde mahallede olan bir şeydir: çırak bardağı asar, gramofoncu plağı uzatır, Amca kasketi tezgâha koyar, memur bileti zımbalar, Amca pencereye zil takar.
+
+## Önerilen başlangıç sırası
+
+1. **Bulutun Emaneti** (sunucusuz, parasız deneme): kullanıcının "bulutta kazan/kaybet" isteğine doğrudan cevap ve diğerlerinin kullandığı defter, pencere sakini ve dükkân parçalarını kurar.
+2. **Askıda Çay** ("Ocaktan" çaylarla sunucusuz deneme): en çok oyu aldı (22), mevcut çay düğmesinin üstüne kurulur. Deneme Bulut ile aynı haftalarda yapılabilir. Gerçek kuyruk ancak deneme tutarsa açılır.
+3. **Gramofoncunun Plakları** (sunucusuz deneme): plak ailesi toplamda en yüksek puanı aldı (32); ezgi motoru ve olay listesi kaydı sonra vapur kartpostalının sesine de yarar.
+4. **Bir Pencere Sana Seslensin** (sunucusuz): ayrı ve küçük bir iş; mikrofon izni ve klip çıktısı plak klibiyle ortak altyapıdır.
+5. **Vapur Seferi** (sunucu ister): oyuncu sayısı arttıktan sonra. Ondan önce yalnız tek telefonlu karşı kıyı denemesi yapılabilir.
+
+Onay isteyen değişiklikler: tam isabet merdiveninin 5 notada durmaması (plak), bulut kulesine yeni davranış (bulut). Fizik, puan ve kamera hiçbir fikirde değişmez.
+
+exec
+/bin/zsh -lc "rg -n 'redd|beğenme|pist|kazan|GELIR-ABSURT|GELIR-YARATICI|DUSUS-SAHNESI' AI_REVIEW.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+exec
+/bin/zsh -lc "rg -n -i 'Byzantion|redd|gelir|absürt' /Users/bekirurazonturk/.codex/memories/extensions/skysight/resources/2026-12-09T15-10-00-IzAL-10min-memory-summary.md /Users/bekirurazonturk/.codex/memories/extensions/skysight/resources/2026-12-09T16-00-00-dBKr-10min-memory-summary.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+856:## Claude: GORSEL-011 iPhone test reddi düzeltmesi — 2026-09-22b
+904:**Ek düzeltme (bu turda fark edildi, talimatta adı geçmiyordu ama aynı sorunun bir başka biçimiydi):** önceki turdan kalan `COLUMN_FALLBACK_COLOR` düz-renk "güvenlik altlığı" (tower'ın kendi arka plan rengi) hâlâ koddaydı ve yakından bakıldığında (2× CSS zoom ile) çatı adasının ALTINDA uzun, düz turuncu-kahve bir dikdörtgen olarak görünüyordu — yani tam olarak reddedilen "zeminden bağımsız uzun engel" görünümünün bir başka versiyonu. Kaldırıldı: normal platformlarda `tower` konteynerinin arka plan rengi artık `"transparent"` (chimney platformlarında `colors.platform` korunuyor, değişmedi). Bu tasarım gereği doğru: kullanıcının kendi çerçevelemesiyle ("küçük bir ÇATI ADASI") platformların gerçekten askıda duran izole parçalar olması gerekiyor; altlarında hiçbir şey render edilmemesi (arka plandaki gökyüzü/şehir manzarasının görünmesi) kusur değil, tasarımın kendisi.
+940:2. GORSEL-004A (chimney-top.png) VE GORSEL-011/011B (column/roof-island) katmanlarının TAMAMI kaldırıldı. Gerekçe: kullanıcının reddettiği liste ("ekrandaki bacalar ayrı nesne değil ev çatılarının parçası okunmalı") yalnız GORSEL-011C'ye değil, bu ilkeyi ihlal eden HER per-platform baca sprite'ına (chimney-top.png dahil, o da platforma bağlı ayrı bir nesnedir) uygulanıyor gibi okundu. Bu YORUM GEREKTİREN bir karardır — kullanıcı yalnız GORSEL-011C'nin kaldırılmasını istemiş olabilir ve chimney-top.png'nin (ayrı, önceden onaylanmış bir karar) kalmasını tercih edebilir. Açıkça işaretliyorum: kullanıcı isterse chimney-top.png geri getirilebilir (kod yedekte, `backups/2026-09-22-pre-gorsel012/index.tsx`).
+959:## Claude: GORSEL-012 cihaz reddi — üç kök neden birden düzeltildi — 2026-09-22e
+1003:`towerCap`/`capShadow`/`capHighlight` üçü de `opacity: 0` yapıldı (önceki turda yalnız kısa bir çizgi olarak KALAN kapak, kullanıcı tarafından "yalnız çizgi var" diye reddedildi). `towerCenter` (mükemmel-iniş ipucu, 27x2px, oyun mekaniği fonksiyonu — "kapak" değil) BİLEREK dokunulmadı, görünür kalıyor. Artık hiçbir platformda görünür bir dekoratif "kapak" yok; oyuncu, arka plandaki GERÇEK boyalı bacaların/çatıların üzerinde duruyormuş gibi görünüyor — fiziksel iniş yüzeyi (p.topY) sahnedeki hiçbir belirli bacaya piksel-eşlenmiyor (prosedürel platformlar için bu imkansız, talimatta da zorlanmaması istendi), ama artık rakip/görünür bir "çizgi" de yok.
+1041:Kök neden: `CONFIG.gapLate.max`/`heightVarLate`, üretim formülünden KOPUKTU (gerçek tavan kodda sabit 300/150 idi). Artık bağlandı ve yükseltildi: gap tavanı 300→**340** (önceden reddedilen 380'in altında), yükseklik-farkı tavanı 150→**220** (önceden reddedilen 300'ün altında). Erişilebilirlik kelepçesi (`reachableGap`, gerçek fizik ile hesaplanır) DEĞİŞMEDİ — yeni tavanlar yalnız "teklif edilebilir", "garanti" değil. Node'da gerçek kod çalıştırılarak doğrulandı: 60 platformluk simülasyonda geç-oyun (id>40) gap aralığı 114.3-339.9 (tavana fiilen ulaşılıyor), yükseklik farkı -216.8..+139.5.
+1066:GORSEL-014 iPhone'da reddedildi (bacalar yine boşlukta yüzüyor gibi göründü, kamera "kare kare atlama"). Değişen dosyalar: `app/index.tsx`, `src/game/config.ts`, `src/game/procedural-course.ts` (kapsam SHA-256 karşılaştırması bu turun başı/sonu arasında yalnız bu üçünü gösterdi). **Dokunulmayanlar:** `jump.ts`, `landing.ts`, `reference-course.ts`, `character-pose.ts`, `ChargePoses.tsx`, R12 asseti/ölçeği, collision/footSoles formülleri, charge okuma/launch power formülü.
+1143:## Claude: GORSEL-015 iPhone reddi — GÖRÜNÜR ROTA + GERÇEK ÇATI TABANI düzeltmesi — 2026-09-22j
+1224:`PANEL_WORLD_SCALE` (piksel→dünya birimi çarpanı) için ÜÇ deneme yapıldı, ikisi reddedildi, kanıtla:
+1474:## Claude: RED — GORSEL-016 KONTROLLU GORSEL SABITLEME reddedildi, geri alindi — 2026-09-23
+1717:## REVIZYON-041 (2026-09-28) — R040 cihaz reddi ve ikinci testli duzeltme
+1726:## REVIZYON-042 (2026-09-28) — R041 cihaz reddi
+1729:- Deneme kaydi: 0.18s ramp fazla gecikmeli oldugu icin reddedildi; 0.08s nihai. Simulasyon 60/30 FPS: ters X 0, Y reversal 0, airborne unsafe 0, landing settle 1.17s, peak Y accel onceki 1800 limitten ~1298'e dustu.
+1734:## REVIZYON-043 (2026-09-29) — R042 cihaz reddi ve canli render QA
+1738:- Iterasyon: canli web render ilk ekran goruntusu baglantiyi dogruladi ama yuksek silueti reddetti; top cap/pedestal/window eklenerek ikinci renderda tekrar kontrol edildi. Dusuk/orta/yuksek pool elemanlari gorunur, asset pop yolu yok.
+1835:`dynamicSmoothTimeYFlight`: uçuş büyüklüğüne göre `smoothTimeYFlight`'ı 0.58'den 0.95'e kadar büyüten bir fonksiyon eklendi. Ölçüm: tam şarjda peak ivme ve ayarına göre 558'den DAHA KÖTÜYE gitti (620'ye, yani `maxAccelY` tavanına çarptı) -- çünkü uçuş takipçisi daha da geride kalıp inişe daha büyük bir kalan bırakıyordu. Bu deneme koddan ÇIKARILDI; `render-camera.ts`'teki yorum bu reddi ve nedenini kaydediyor.
+2109:## Claude: REVIZYON-048 — yeniden çalışma (2026-10-01, Codex reddi sonrası)
+2112:`once-sonra-ucgen.png` ve `prova2-grid.png`'nin SONRA tarafını yeniden inceledim: Codex haklıydı. `buildingFacade` (520 birim, opak, `#c7a883→#ad8a66` gradyan) district görselinin GERÇEK pencere/panjur/balkon/çamaşır ipi detaylarının üzerini geniş düz bir dikdörtgenle kapatıyordu; `buildingRoof`'un yuvarlak turuncu başlığı da şaftla/cepheyle organik bir birleşim değil, ayrı yapıştırılmış bir şekil gibi okunuyordu. Kolon-deniz boşluğu azalmıştı ama bu, district'in kendi sanatını yok ederek elde edilmişti -- net bir kayıp, ilan edilen "tek yapı" kazancı değil.
+2200:TESLIM_HAZIR: REVIZYON-049 — A/B görsel taslak karşılaştırması sonrası (B kazandı) modüler kiremit kümesi uygulandı; düz metal bilezik kaldırıldı; pencere/balkon/çamaşır detayları korunuyor; uygulama sırasında yakalanan 2 boyut/konum hatası teslimden önce düzeltildi; uçuş-ortası uzun şaftın facade'i kesmesi AÇIK/ÇÖZÜLMEMİŞ olarak raporlanıyor; tsc/worklet/FPS/Play Again x5/git diff --check/iOS export geçti; iPhone görsel kabul testi bekliyor; commit/push/deploy yok.
+2241:- Görevin kendi açık talimatı: "Etki doğrulanmazsa keyfi parametre değiştirme, dürüstçe raporla." X hipotezi ölçümle reddedildi; 39.55sn'deki gerçek Y hareketi yeni bir hata değil, VAR OLAN kasıtlı tasarımla eşleşiyor; 84.02sn'deki iddia edilen büyüklük doğrulanamadı. Bu üç sonuç birlikte, `src/game/render-camera.ts` veya `app/index.tsx` kamera bloklarında HERHANGİ bir parametre değişikliğini haklı çıkaracak bir kanıt sunmuyor -- bu yüzden hiçbiri değiştirilmedi.
+2928:- B0: `xcodebuild … -configuration Release -allowProvisioningUpdates DEVELOPMENT_TEAM=6L6XYSRG28` → BUILD SUCCEEDED; `frontend.app` 65 MB, `main.jsbundle` gömülü (`R068-DIAG` 1), TeamIdentifier 6L6XYSRG28; `devicectl device install` başarılı. İlk başlatma, kullanıcı profil güveni vermediği için reddedildi (beklenen).
+2955:- **Yeni hipotez H5 (ölçüm yapaylığı):** 120 Hz ekranda 60 Hz içerik + 60 fps ekran kaydedici → kaydedici zaman zaman aynı içerik karesini iki kez yakalayıp sonrakini atlıyor olabilir. Sınama: oyundan bağımsız, içeriği zamana bağlı ve kesin düzgün ilerleyen bir kontrol sayfasının (60 Hz ve ekran hızı modları) aynı kaydediciyle kaydı + aynı `win.py`/`holds.py`. Kontrolde de ~%8 çıkarsa video metriği takılma ölçüsü olarak geçersizdir ve kullanıcı hissi ayrı (ör. ikinci cihazla yavaş çekim) ölçülmelidir. Sayfa hazır (`scratchpad/kontrol/index.html`); LAN sunucusu otomatik izinle reddedildi, kullanıcı kararı bekleniyor.
+3019:- R073 (teşhis, geri alındı): dünya ve uzak manzara gizli; aynı ana görsel RN `Image` ile A = 1:1 piksel (ölçeksiz), B = 0,5×, C = 1,3× çizildi. Üçü de **sarı** → ölçekleme/mipmap hipotezi (H6'nın ölçek kısmı) reddedildi.
+3246:- Kullanıcı ilk metinleri beğenmedi ("bunları beğenmedim"), editörlere danışıldı (`ai_review_evidence/IPUCU-METIN-2026-11-26/`: Kıvılcım iç ses, diyalog editörü "evlat" seti), kullanıcı: "\"Evlat\" seti".
+3316:- "Bagaj tamam!" (kazanma) sonu simülatörde görülmedi (süre yetmedi); kod yolu aynı.
+3321:Kullanıcı: (1) bulmacadan sonra havada gaz kalıyor; (2) bulmaca aşağı/ortaya, renk skalamıza uygun, çözünce bir şey kazanılmalı; (3) amca hâlâ kazık gibi; (4) bulmacasız son hâl ayrıca kaydedilsin; (5) bütünlüğü bozuyor gibi.
+3498:TEŞHİS (kod): (1) yakalama koşulu bolumSigar(idCounter) — bölüm 15. (durak) kulesine denk geliyorsa simit dokunulsa bile reddediliyordu (1. kule tetiğiyle idCounter ~8 → 8..15). (2) slotPlatform id%14 yuvası: 7 deniz yüzeyi eski kulelerle aynı yuvaya düşüyor, ilk bulunan (eski kule) çiziliyordu. (3) gövde ve kutular karakterden önce çiziliyordu.
+3514:TASK: kullanıcı 22:04 videosu "bu fikri de beğenmedim" → "Evet, kapat".
+3667:EVIDENCE: Gemini 1. tur (28 ses) ve 2. tur (7 finalist, A3 kazanan) değerlendirmeleri; dinleme sayfası https://claude.ai/artifact/7rZnpTnaMrFhRYUemBJhfb
+3723:  - Simülatör eski sürümde de 60,0 fps verdi (6,55 sn, 394 kare). Mac ekran kartı farkı göstermiyor; **kazanç ancak telefonda ölçülebilir.**
+3884:TASK: kullanıcı gelir planı sunumu istedi (dükkân, kazanma/kaybetme, satılık ses ve diğer ürünler).
+3888:## GELIR-YARATICI — 2026-12-09
+3889:TASK: kullanıcı ilk gelir sunumunu "yaratıcı fikir göremedim" diye reddetti, işe yarayan ajanların kullanılmasını istedi.
+3892:- Çıktı: 30 fikir, oylama ve sentez. Dosyalar: ai_review_evidence/GELIR-YARATICI-2026-12-09/ (BRIF, TUR2-GOREV, tur1-*, tur2-*, OYLAR, SENTEZ, sunum-kaynak/).
+3900:## GELIR-ABSURT — 2026-12-09
+3901:TASK: kullanıcı 2. sunumu reddetti: "beğenmedim, bu absürt bir oyun, çocuk oyunu değil; sunucusuz işler olsun". Yeni fikirler istendi.
+3905:- Dosyalar ai_review_evidence/GELIR-ABSURT-2026-12-09/ içinde: BRIF, TUR2-GOREV, tur1-*, tur2-*, OYLAR, SENTEZ, sunum-kaynak/.
+3926:- Apple 1.1.6 riski: çatlak ekranı öne çıkaran şaka uygulaması reddedilmiş [K]. Çatlak çerçeve içinde kalmalı ve mağaza görsellerinde baş rol olmamalı.
+4198:- App Store: bu boyda kare kaçırma inceleme reddi sebebi değildir (ret: çökme, uzun donma, bozuk özellik).
+4218:Kullanıcı: "belirli bir puanın üzerine çıkanlara küçük hediyeler veririz ama o hediyeleri kazanabilmek için belirli bir alışveriş yapılmasını zorunlu kılarız". Apple 5.3 / 3.1.1, Türkiye mevzuatı (MPİ, kumar riski, 6502, KVKK), hile, oyuncu algısı ve güvenli seçenekler değerlendirildi. Kod değişmedi.
+4223:- İki editör uyuştu: alışveriş şartlı gerçek hediye bu sürümde yapılmamalı. Sebep: skor telefonda, doğrulanamaz (fiziksel ödülde sahte talep maliyeti); ödeme + zar (şans) + ödül kumar/piyango çağrışımı; Apple 5.3 incelemesi; Türkiye'de MPİ/TCK 228/6502 riski; "kazandım dediler sonra para istediler" algısı.
+4323:- 3. tur reddedildi; 12 yönlük kalibrasyonda kullanıcı Cadı, Yağlı Güreşçi, Uzaylı, Ninja, Mafya Babası, Korsan seçti. Altısının zıplama/düşüş/replik tablosu `SENTEZ.md` 4. tur bölümünde. Kod değişmedi.
+4521:- `src/game/copy.ts`: eski taslak havuz (reddedilmişti) yerine `IGNE` (22), `REKOR` (6), `ARKADAS` (4, ad eksiz) ve `oyunSonuSozu(score, prevBest, gecilenAd)`; son ⌊n/2⌋ seçim tekrar etmez. `QUIP_ON = EXPO_PUBLIC_IGNE === "1"`.
+4566:## CADI-KAZAN / DISKO-CEKET (2026-12-13) — denendi, reddedildi
+4567:- Kullanıcı: "cadı kazanında olmayan kazanın durduğu yer çok saçma olmuş. kazanı kaldırıp başka senaryo yazalım. dansıçıda olmamış".
+4574:- Çanta Mafya'nın kendi karelerine çizildi (kazan hatası tekrarlanmasın: nesne karaktere bağlı).
+4582:- Gömülü çalı 15 kareden betikle silindi, sap ucu kare başına; çalı ayrı parça, sapa bağlı (kazan hatası yok).
+4609:- Kullanıcı kareyi saçma buldu; Dansçı pist öncesi hâline döndü, sim kontrolü kaldirildi-sim.jpg. Yeni senaryo turu: DISKO-TUR3-2026-12-15.
+4635:- Kullanıcı (Hediye oturumu iletti): "sesleri çok beğenmedim. açıkçası bir kere daha yeni sesler üretelim". Yön sorusuna cevap: "Ağızdan karakter sesi".
+4665:- Seçilmeden kalan adaylar: Tam isabet (5 aday, hiç seçilmedi; oyunda eski A3 merdiveni), Papağan çığlığı zıplama (4 aday) ve Papağan sesi kısılır (4 aday; oyunda 1. aday). Kullanıcı daha önce Korsan nesne seslerinin (altın, gemi, kanca, dürbün, rom, çan, zincir) hiçbirini beğenmedi; onlar oyunda yok.
+4698:- Değişiklik: `src/game/sfx.ts` VOLUME tablosu. Düzey 1,0'ın üstüne çıkamadığı için 5 dosya yeniden seviyelendi (kazanç + −1 dBFS sınırlayıcı): terlik-carpma.wav, cadi-zipla-m/l, mafya-zipla-m/l. Yeni ses yok; tam isabet değişmedi.
+5155:TASK: "100.000 dolar kazanç" oturumunun aktardığı madde 2: 4 fiyattan biri gelmezse eksik karakterin düğmesi "…" kalıyor, "Tekrar dene" çıkmıyordu.
+5161:TASK: "100.000 dolar kazanç" oturumunun aktardığı madde 3, kullanıcı burada "Satış anı düğmesi" dedi. Oturumdaki 3. düşüşten sonra, oturumda en fazla bir kez, bitiş kartında isteğe bağlı "▶ Cadı nasıl düşer?" bağlantısı.
+5174:TASK: Kullanıcı "Gölge ürünü" dedi. "100.000 dolar kazanç" planındaki madde 4: 1.0'ın tek yeni kozmetiği, kalıcı ürün, 39,99 TL. Amca düşer, gölgesi karşı çatıya iner, valizini alıp gider; kartta "Ben N, gölgem N+1." Resmî skor değişmez.
+
+ exited 1 in 0ms:
+exec
+/bin/zsh -lc "sed -n '3884,3912p;4554,4619p' AI_REVIEW.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+TASK: kullanıcı gelir planı sunumu istedi (dükkân, kazanma/kaybetme, satılık ses ve diğer ürünler).
+CHANGED: kod yok. Yeni: ai_review_evidence/GELIR-PLANI-2026-12-09/RAPOR.md ve sunum-kaynak/ (13 slayt). Sunum claude.ai Artifact olarak yayınlandı ve özel tutuldu.
+OPEN: 5 kullanıcı kararı bekleniyor: para adı, yarım kayıp, yağmurlu kule senaryosu, ilk raf, reklam. Sayılar tahmin.
+
+## GELIR-YARATICI — 2026-12-09
+TASK: kullanıcı ilk gelir sunumunu "yaratıcı fikir göremedim" diye reddetti, işe yarayan ajanların kullanılmasını istedi.
+CHANGED: kod yok. Atölye 2 tur sürdü:
+- Ajanlar: araştırmacı (web), dünya, ekonomi (gd-economy-balance), ses (audio-design), sosyal, Codex gpt-6.2-sol (salt okunur, metin).
+- Çıktı: 30 fikir, oylama ve sentez. Dosyalar: ai_review_evidence/GELIR-YARATICI-2026-12-09/ (BRIF, TUR2-GOREV, tur1-*, tur2-*, OYLAR, SENTEZ, sunum-kaynak/).
+- Artifact sunumu "Byzantion gelir planı · yaratıcı fikirler" (16 slayt) eski 13 slaydın yerine geçti; eski sürüm geçmişte duruyor.
+- Son 5 fikir: Bulutun Emaneti, Askıda Çay, Gramofoncunun Plakları, Bir Pencere Sana Seslensin, Vapur Seferi.
+OPEN:
+- Fiyatlar tahmin. [K] işaretli örnekler araştırma dosyasında kaynaklı.
+- Onay isteyen iki değişiklik: bulut kulesine yeni davranış; tam isabet ezgisinin 5. notadan sonra sürmesi.
+- Kullanıcı kararı: hangi denemeyle başlanacak.
+
+## GELIR-ABSURT — 2026-12-09
+TASK: kullanıcı 2. sunumu reddetti: "beğenmedim, bu absürt bir oyun, çocuk oyunu değil; sunucusuz işler olsun". Yeni fikirler istendi.
+CHANGED: kod yok.
+- Brif oyunun gerçek kimliğinden yazıldı: her zıplamada gaz, düşüşte terlik, tavla zarı, kuru sonuç ekranı. Reddedilen tonlar yasaklandı, sunucu yasak.
+- 2 tur, 6 uzman: araştırmacı (web), mizah yazarı, ekonomi, ses, oynanış, Codex gpt-6.2-sol (salt okunur). 23 + 12 fikir çıktı; oylama ve sentez yapıldı.
+- Dosyalar ai_review_evidence/GELIR-ABSURT-2026-12-09/ içinde: BRIF, TUR2-GOREV, tur1-*, tur2-*, OYLAR, SENTEZ, sunum-kaynak/.
+- Artifact "Byzantion gelir planı · absürt" (16 slayt) önceki sürümün yerine geçti.
+- 5 fikir: Susturucu, Düşüş Dosyası, Boşluğa Taşınma, Kuru Fasulye Modu, Hakem Heyeti ve Hileli Zar.
+OPEN:
+- Fiyatlar tahmin.
+- Onay isteyenler: Kuru Fasulye (bulut görüşü kapatır, ayrı rekor) ve Hileli Zar (kule genişliği, ayrı rekor, simüle kumar beyanı).
+- Apple 4.3: mağaza tanıtımında gaz ana ürün gibi öne çıkmamalı; yaş sınırı 13+ beklenir.
+
+## KORSAN-PAPAGAN-EDITOR — 2026-12-13
+- 3 Claude editörü (görsel/oynanış/ses) 5/5/5. Codex komutu makinede yok, gönderilemedi. Rapor: ai_review_evidence/KORSAN-PAPAGAN-EDITOR-2026-12-13/RAPOR.md.
+- Doğrulanan hata: papagan-orta.wav iki bağırış + 1,28 sn sessizlik (silencedetect). Düzeltildi: 0,60/0,84/1,50/1,50 sn, -20/-18/-16/-18 LUFS; papagan_s/m/l inişte kesilir.
+- Codex (tam yol, güncel seslerle) 7/10; rapora eklendi.
+
+## KORSAN-YALNIZ — 2026-12-13
+- Kullanıcı onayı "Evet, üret" → 1 Kıvılcım üretimi: papağansız uçuş sayfası (ai_review_evidence/KORSAN-YALNIZ-2026-12-13/NOT.md).
+- Aşırı basışta papağan omuzdan kaçar, Korsan havada papağansız, papağan inişe doğru döner. Sim: yakin-1/2, an.jpg. tsc temiz (eski theme.ts hariç).
+- Açık: aşırı basıştan sonra iniş (omza konma) simde görülmedi; "Sesi kısıldı!" yazısı büyüyünce yüzü örtüyor (Codex) — dokunulmadı.
+- Değişiklik (kullanıcı: "aşağıya düşerken papağan omzundan ayrılıp uçmaya devam etsin"): papağan aşırı basışta değil, düşüş başlayınca ayrılır ve 2,2 sn uçup söner; papağansız uçuş kareleri kaldırıldı. Sim: ai_review_evidence/KORSAN-YALNIZ-2026-12-13/dusus-an.jpg.
+- Değişiklik 2 (kullanıcı: "büyük papağan geçişini kaldır / korsan zıplarken de papağan da uçsun kulenin üstüne varınca omzuna konsun"): her zıplayışta papağan uçar, inişte omza konar; düşüşte uçup gider; büyük geçiş kaldırıldı. Sim: ai_review_evidence/KORSAN-YALNIZ-2026-12-13/ucus-an.jpg, dusus-an-3.jpg.
+
+## CADI-KAZAN / DISKO-CEKET (2026-12-13) — denendi, reddedildi
+- Kullanıcı: "cadı kazanında olmayan kazanın durduğu yer çok saçma olmuş. kazanı kaldırıp başka senaryo yazalım. dansıçıda olmamış".
+- 2 Kıvılcım görseli ("Evet, 2 görsel üret"), simde denendi; kod kaldırıldı. Kanıt: ai_review_evidence/CADI-KAZAN-2026-12-13/, ai_review_evidence/DISKO-CEKET-2026-12-13/.
+- Kalan: Amca dışı karakterlerde gaz bulutu ve pislenme kapalı (simde Cadı ve Dansçı turunda görüldü).
+
+## MAFYA-CANTA (2026-12-13) — kelepçeli çanta
+
+Kanıt: ai_review_evidence/MAFYA-CANTA-2026-12-13/ (NOT.md, sim-kayit-1/2.mp4, asiri-1.jpg, patlama-yakin.jpg, dusus-yakin.jpg, pivot-kontrol.jpg).
+- Çanta Mafya'nın kendi karelerine çizildi (kazan hatası tekrarlanmasın: nesne karaktere bağlı).
+- Sim: şarj halkası görünür ve ≤3 Hz; aşırı basışta 32 banknot arkaya dökülüyor, "Mallar gitti!", inişte çanta geri. tsc temiz (eski theme.ts hataları hariç).
+- Açık: "adamlar parayı toplar" çizimi yok, silme karesi kullanılıyor.
+- MAFYA-TOPLA (2026-12-13): düşüş sahnesinde adamlar camı silmez, parayı toplar (Kıvılcım 1 görsel, kullanıcı "Evet, para toplama görselini üret"). Kanıt: ai_review_evidence/MAFYA-TOPLA-2026-12-13/ (sim-kayit-1.mp4, topla-yakin.jpg). Yukarıdaki "açık" madde kapandı.
+
+## CADI-CALI (2026-12-13) — Cadı "Dönen çalı"
+
+Kanıt: ai_review_evidence/CADI-CALI-2026-12-13/ (NOT.md, sarj-elle.jpg, alev-yakin.jpg, inis-yanik.png, sim-kayit-1/2.mp4).
+- Gömülü çalı 15 kareden betikle silindi, sap ucu kare başına; çalı ayrı parça, sapa bağlı (kazan hatası yok).
+- Sim: şarjda açılma kademeleri, aşırı basışta dik alev ve dizler karında, inişte yanık gri, düşüşte çalı cama çakılıyor. tsc temiz (eski theme.ts hataları hariç).
+- Açık: düşüşte elde çıplak sap yok (düşüş karelerinde eller açık; yeni çizim gerekir).
+
+## CADI-DUSUS (2026-12-15) — Cadı ters düşüş
+Kanıt: ai_review_evidence/CADI-DUSUS-2026-12-15/ (NOT.md, dusus-yakin.jpg, sim-kayit.mp4).
+- Sim: asılı kare 320 ms, sonra baş aşağı 2 kare döngü; cama süpürgenin tamamı fırlıyor. tsc temiz (theme.ts hariç).
+- Açık: 2-3'te yüz düz çizili; süpürge cama oyun bitince çarpıyor.
+
+## DISKO-PIST (2026-12-15) — Dansçı "Pist karesi"
+Kanıt: ai_review_evidence/DISKO-PIST-2026-12-15/ (NOT.md, sarj-yakin.jpg, asiri-yakin.jpg, dusus-yakin.jpg, sim-kayit-1/2.mp4).
+- Sim: kare duruş ve uçuşta arka ayakkabıda; şarjda topuk/diz; aşırı basışta iki ayak aynı karede + "Sök şunu ayağımdan."; düşüşte kare göğüste.
+- Açık: işlenen kare çizimdekinden ince; kısa basışta topuk karesi kısa.
+
+## DUZELTME (2026-12-15) — Cadı yüzü, süpürge zamanı, Dansçı karesi
+- Cadı 2-3 yeniden çizildi (yüz ters); süpürge bırakma anında elinden fırlıyor, ekran dışı düşüşte oyun bitişinde. Kanıt: CADI-DUSUS-2026-12-15/duzeltme-*.
+- Dansçı karesi kalın ve tabana oturuyor; kısa basışta topuk görünüyor. Kanıt: DISKO-PIST-2026-12-15/duzeltme-*.
+
+
+## TANITIM-2026-12-15 — reklamsız tanıtım paketi
+TASK: Kullanıcı: "paralı reklama geçmeden diğer önerilerini uygula".
+CHANGED: Kod değişmedi. Yeni: ai_review_evidence/TANITIM-2026-12-15/TANITIM-METINLERI.md (öne çıkarma başvurusu, ön sipariş, mizah sayfası, basın bülteni, içerik üreticisi brifi, 30 günlük video planı, App Store Connect yapılacaklar listesi); ai_review_evidence/TANITIM-GORSEL-2026-12-15/ (yazılı mağaza görselleri iPhone 6.9" 1320x2868 ve iPad 13" 2064x2752, yazi-ekle.py, klip-yap.py, NOTLAR.md, iphone-ozet.jpg).
+EVIDENCE: Görseller ayrı simülatörlerde (iPhone 17 Pro Max, iPad Pro 13 M5), ayrı derivedData (carsamba-tanitim) ile EXPO_PUBLIC_BULUT_OTO=1 + EXPO_PUBLIC_MAFYA_ACIK=1 paketlerinden çekildi; Türkçe harfler büyütülüp kontrol edildi. Ham görüntüler (ham/, 98 MB) ve klipler (klip/, 26 MB) diskte, boyut yüzünden commit dışı.
+OPEN_ISSUES: Kliplerde ses yok (simülatör kaydı). İksirin kuleyi değiştirdiği an yakalanamadı. Karakter listesinde Amca açıklamasında "gaz" geçiyor; Mafya açıklaması eskimiş ("adamları siler"), Hediye oturumuna iletildi. App Preview ölçüsü (886x1920) Apple sayfasından doğrulanmadı. Gizlilik linki ve App Privacy zaten yapılmıştı (2686516, dea1f0a).
+NEXT: Kullanıcı onayıyla App Store Connect girişleri (metin, yaş anketi, Small Business Program, öne çıkarma başvurusu, görseller); video paylaşımı kullanıcının hesabından.
+
+## DISKO-PIST KALDIRILDI (2026-12-15)
+- Kullanıcı kareyi saçma buldu; Dansçı pist öncesi hâline döndü, sim kontrolü kaldirildi-sim.jpg. Yeni senaryo turu: DISKO-TUR3-2026-12-15.
+
+## DISKO-PERUK (2026-12-15)
+- Kel kareler eski karelere örtüşme taramasıyla hizalandı (hizalama.jpg); şarjda afro kabarması, aşırı basışta uçan peruk, düşüşte camda peruk simde görüldü. Kanıt: DISKO-TUR3-2026-12-15/.
+
+## KARAKTER-SES-PAKET (2026-12-15) — Mafya, Cadı, Dansçı ses adayları; osuruk yalnız Amca'da
+TASK: Kullanıcı: "her karakter için ses paketi oluşturmaya başlayalım. osuruk sadece amcaya özgü bir ses bunu diğer karakterlerde kullanmayalım".
+- **Kod:** `src/game/sfx.ts` `setGazKarakter` (eski `setGazPapagan` yerine): osuruk yalnız Amca'da, Korsan papağan; Mafya/Cadı/Dansçı oyunda sessiz zıplar, yalnız ses deneme kancasına `<karakter>_s|m|l|a` adı gider. `app/index.tsx`: karakter değişince `setGazKarakter`; bulutlu çatıdaki yıldırım "pıt"ı Amca dışında karakterin kısa zıplama sesi. `sesDeneme.ts` / `SesDenemePanel.tsx`: 6 yeni yuva başta (her karakter için zıplama + aşırı basış, 4 aday).
+- **Üretim:** ElevenLabs Starter (Chrome, kullanıcının hesabı), 6 istem x 4 aday = 24 WAV, ~410 kredi (38.057 → ~37.650). İstemler `ai_review_evidence/KARAKTER-SES-2026-12-12/paket/ISTEMLER.md`; ham WAV'lar `paket/elevenlabs/` (git dışı). `paket/hazirla.sh` zıplama adayından kısa/orta/uzun (0,35/0,7/1,4 sn, -20/-18/-16 LUFS), aşırı basışı en çok 2,5 sn kesip `assets/sounds/deneme/` altına mp3 yazar (48 dosya, +0,8 MB). Dinleme sayfası `paket/DINLE/index.html`.
+- **Test:** `tsc` yalnız eski theme.ts hataları. Release sim (MAFYA_ACIK=1, SES_DENEME=1), iPhone 17: panelde "1. Mafya: kelepçe zinciri (zıplama)" ... görünüyor; Dansçı seçiliyken yuva 5 + otomatik oyunda 9 zıplayış, uygulama kaydında deneme mp3 AudioQueue açıldı (oyunun kendi sesleri WAV). `paket/sim-disko-oyun.png`.
+- **Görülmeyen:** Mafya ve Cadı yuvaları simde ayrıca denenmedi (aynı kanca yolu); ses kulakla doğrulanmadı.
+
+exec
+/bin/zsh -lc "rg -n -m 10 'düşüş|düşerken|siluet|afro|süpürge' ai_review_evidence/EDITOR-PUAN-2026-12-18/editor-kivilcim.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+18:- **Güzel olan.** Ekrana yapışan para ve ardından gelen polis, düşüşü küçük bir sahneye çeviriyor. Cadı’nın mavi ekranı da hemen anlaşılabiliyor. Lakaplar kısalmış ve karaktere göre değişiyor. Gaz tepkisi kodda Amca’ya ayrılmış. [Mafya klibi, 11–14. saniye](../VIDEO-DENEME-2026-12-18/cikti/mafya-polis-yazisiz.mp4) · [Cadı ekranı](../KARAKTER-SES-2026-12-12/paket/cadi-buyu-ekran.jpg) · [Lakaplar](../../src/game/amcaSesi.ts#L150) · [Gaz koşulu](../../app/index.tsx#L2813)
+38:- **Güzel olan.** Kırpmasız görsel düzeltmesi kodda. Çalıştırdığım kontrol 85 dosyada geçti. Release simülatör kaydında uçuş silueti 29/93’ten 0/105’e düşmüş. Sıkıştırılmış paket Build 39’da 231 MB’tan 150 MB’a inmiş. [Görsel kodu](../../src/game/NoClipImage.tsx#L12) · [Önce ve sonra](../../AI_REVIEW.md#L4904) · [Paket ölçümü](../../AI_REVIEW.md#L4954)
+39:- **Olmamış olan.** `tsc --noEmit` hâlâ `theme.ts` dosyasındaki dört hatayla duruyor. Tipleri düzelt ve kontrolü yeniden geçir. Sekiz testçi ve sıfır çökme kaydı Build 39’a ait. Build 40’ta uçuş, düşüş ve bitiş kartı akıcılığı **doğrulanmadı**. Bir iPhone’da Dansçı ve Mafya arasında geçerek uzun bir oturum kaydet. [Tip hataları](../../src/theme.ts#L116) · [Sürüm kayıtları](../../AI_REVIEW.md#L5001)
+50:2. Build 40’ta Dansçı ve Mafya’yla art arda koşu yap. Uçuş görünürlüğünü ve düşüş anındaki akıcılığı kaydet. [Simülatör karşılaştırması](../../AI_REVIEW.md#L4904)
+
+exec
+/bin/zsh -lc "nl -ba /Users/bekirurazonturk/.codex/memories/MEMORY.md | sed -n '1500,1512p;1524,1528p'" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+  1500	## Task 2: Revenue ideas and VAR replay camera
+  1501	
+  1502	### rollout_summary_files
+  1503	
+  1504	- extensions/skysight/resources/2026-12-09T15-10-00-IzAL-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T15-10-00-IzAL-10min-memory-summary.md, updated_at=2026-12-09T15:10:00+00:00) [skysight memory]
+  1505	- extensions/skysight/resources/2026-12-09T16-00-00-dBKr-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T16-00-00-dBKr-10min-memory-summary.md, updated_at=2026-12-09T16:00:00+00:00) [skysight memory]
+  1506	- extensions/skysight/resources/2026-12-09T09-50-00-XKEQ-10min-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T09-50-00-XKEQ-10min-memory-summary.md, updated_at=2026-12-09T09:50:00+00:00) [skysight memory]
+  1507	- extensions/skysight/resources/2026-12-09T06-00-00-IELI-6h-memory-summary.md (cwd=/Users/bekirurazonturk/Projeler/Carsamba/frontend, rollout_path=extensions/skysight/resources/2026-12-09T06-00-00-IELI-6h-memory-summary.md, updated_at=2026-12-09T12:00:00+00:00) [skysight memory]
+  1508	
+  1509	### keywords
+  1510	
+  1511	- Byzantion gelir planı, yaratıcı fikirler, absürt, sunucu gerektirmeyen, VAR tekrar kamerası, sadece kendi telefonumda, Metro
+  1512	
+  1524	## User preferences
+  1525	
+  1526	- The user selected dense scattered fog, clearing in front of Amca with his breath, and asked to see the prompt before image generation. [Task 1] [skysight memory]
+  1527	- After rejecting two revenue presentations for insufficient creativity, the user requested ideas fitting the game's absurd identity without a server; they selected a one-day VAR replay trial only on their own phone, not for everyone. [Task 2] [skysight memory]
+  1528	
+
+exec
+/bin/zsh -lc "rg -n '"'^## |'"\\*\\*Kanca:' ai_review_evidence/GELIR-{ABSURT,YARATICI}-2026-12-09/SENTEZ.md" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:20:## 1 · Askıda Çay
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:22:**Kanca:** Amcaya ısmarladığın çayın ikincisini askıya asarsın, bir gün tanımadığın biri İstanbul çatısında onu içer ve boş bardak sana geri döner.
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:74:## 2 · Gramofoncunun Plakları
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:76:**Kanca:** Tam isabetlerin bir halk ezgisini nota nota çalar; koşun el yazısı etiketli bir plağa basılır ve arkadaşın seni geçmeye çalışırken senin plağını duyar.
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:131:## 3 · Bulutun Emaneti
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:133:**Kanca:** Yağmurlu bulut, düşersen Amca'nın cebinden bir şey kapıp şehre düşürür; temiz geçersen sana mahalleden bir sır düşürür.
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:186:## 4 · Vapur Seferi
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:188:**Kanca:** Dünyanın her yerindeki oyuncuların kuleleri bir vapuru Boğaz'da birlikte iter; bilet alan güvertededir ve karşı kıyıdan bir arkadaşı ona düdükle cevap verir.
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:245:## 5 · Bir Pencere Sana Seslensin
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:247:**Kanca:** Rekorunu geçtiğin an İstanbul'da bir pencere açılır ve annenin, babanın ya da kendi sesin sana seslenir.
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:297:## Mahalle döngüsü
+ai_review_evidence/GELIR-YARATICI-2026-12-09/SENTEZ.md:301:## Önerilen başlangıç sırası
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:9:## A · Boşluğa Taşınma
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:11:**Kanca:** Amca sırtında gereksiz bir ev eşyasıyla zıplar; düştüğü an emlakçı o boşluğu "eşyalı daire" diye kiraya verir.
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:53:## B · Susturucu
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:55:**Kanca:** Amca'nın gazı duyulmasın diye sanayide susturucu taktırırsın; gaz susar, basınç birikir, susturucu en kötü anda fırlayıp ekrana çarpar.
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:99:## C · Düşüş Dosyası
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:101:**Kanca:** Her düşüşün ağır çekim tekrarını bilirkişi tebeşirle inceler, kusuru yüzdeyle paylaştırır ve sigorta, ödediğin primle birlikte başvurunu reddeder.
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:150:## D · Kuru Fasulye Modu
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:152:**Kanca:** Bir tabak kuru fasulye satın alırsın; Amca'nın gazı artık süs değil, havada asılı kalan yeşil bir sistir ve senin aleyhine çalışır.
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:196:## E · Kahvehane Hakem Heyeti ve Hileli Zar
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:198:**Kanca:** Zar kulelerini daralttığında itiraz hakkı satın alırsın; teldeki üç karga heyet olarak toplanır ve her seferinde başka bir gerekçeyle reddeder. Hileli zar alırsan zar hep senin aleyhine gelir, heyet de "zarı kendiniz satın aldınız" der.
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:244:## Beşi aynı oyunda nasıl durur
+ai_review_evidence/GELIR-ABSURT-2026-12-09/SENTEZ.md:248:## Önerilen başlangıç sırası
+
+exec
+/bin/zsh -lc "rg -n -i 'madalyon|pullu ceket|dansçı.{0,40}ceket|korsan.{0,35}palto|korsan.{0,35}ceket' ai_review_evidence/DISKO-*/*md ai_review_evidence/KARAKTER-SENARYO-2026-12-13 -g '*.md' | cut -c1-210" in /Users/bekirurazonturk/Projeler/Carsamba/frontend
+ succeeded in 0ms:
+ai_review_evidence/DISKO-CEKET-2026-12-13/NOT.md:1:# DISKO-CEKET-2026-12-13 — Dansçı "Ceket istifa etti" denemesi (REDDEDİLDİ)
+ai_review_evidence/DISKO-CEKET-2026-12-13/brief.md:1:Kıvılcım için — DISKO-CEKET-2026-12-13 / ceketsiz dansçı ve boş ceket (Byzantion)
+ai_review_evidence/DISKO-CIZIM-2026-12-12/NOT.md:4:- Kocaman afro, favoriler, ince bıyık, turuncu camlı gözlük, altın pullu takım, mor-turuncu desenli gömlek, madalyon, turuncu platform ayakkabı: brief'e uygun.
+ai_review_evidence/DISKO-TUR3-2026-12-15/kivilcim-soru.md:7:Dansçının mevcut görseli: dev afro, tarak afroda, turuncu aviator gözlük, favori + ince bıyık, altın madalyon, mor-turuncu desenli yaka, altın pullu c
+ai_review_evidence/DISKO-TUR3-2026-12-15/kivilcim-soru.md:9:İstenen: önce kendi başına en az 15 ham fikir üret, sonra ele ("bunu kim 79,99 TL'ye alır?", "70 px'te siluette okunur mu?", "daha önce görülene benzi
+ai_review_evidence/DISKO-TUR3-2026-12-15/claude-ham.md:9:5. Ağır madalyon — şarjla büyür, aşırıda boynunu çeker. Gösterge gibi, şaka zayıf. ELENDİ.
+ai_review_evidence/DISKO-TUR3-2026-12-15/SENTEZ.md:9:Elenen Kıvılcım: Paçalar eşleşti (paçalar tek kütle olur), Madalyon (zincir 70 px'te kaybolur).
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/codex-soru.md:13:Bugünkü düşüş sahneleri (değişmeyebilir): Mafya Babası — keman kutusu cama çakılır, adamları camı siler ("Kimse bir şey görmedi"). Süpürgeli Cadı 
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/claude-tur2.md:5:Durum notu: Cadının şarj karelerinde süpürge elinde dik duruyor, uçuşta altında. Ayrı `cadi-supurge.png` var. Dansçının şarj kareleri zaten dans p
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/EDITOR-SENTEZ.md:112:- **Dansçı: Ceket istifa etti.** Ölçüsü zayıf olduğu için Işıklar yandı'nın renkli benek ölçüsü eklensin. Beneklerin çizimi yok, kodla yapılır
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/kivilcim-cadi-soru.md:19:- **Dansçı "Ceket istifa etti" reddedildi.** Kullanıcının itirazları:
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/editor-mizah.md:83:- **Dansçı: Ceket istifa etti.** Fanilayla fırlayan adam karakterin adını tek karede anlatıyor. Ceza yazısı: **"Ceket gitti!"** Yedek: Kadife ip
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/SENTEZ.md:23:1. Ceket istifa etti (Kıvılcım) — adam çıkmak ister, pullu ceket vardiyayı bırakmaz. Ölçü: bir omuz → iki → bütün ceket oynar. Aşırı: ceket üstünden a
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/SENTEZ.md:32:- Dansçı 1 (Ceket istifa etti): karakterin derdini tek karede gösteriyor.
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/SENTEZ.md:33:Kıvılcım önerisi: Mafya 1+2, Cadı Çırak + Bulut ütüsü, Dansçı Platform + Ceket.
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/kivilcim-tur2-soru.md:19:- **Dansçı "Ceket istifa etti" reddedildi.** Kullanıcının itirazları:
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/editor-gorsel.md:85:### Dansçı: Ceket istifa etti (1)
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/editor-gorsel.md:92:2. Dansçı beyaz atletli (ceketsiz) uçuş pozu, mevcut uçuş-3 açısıyla.
+ai_review_evidence/KARAKTER-SENARYO-2026-12-13/TUR2-BRIF.md:19:- **Dansçı "Ceket istifa etti" reddedildi.** Kullanıcının itirazları:
+
+codex
+# Kıvılcım · Byzantion düşüş sahneleri
+
+Her sahne düşüşten sonra 2–3 saniye sürer ve oyun sonu kartıyla biter.
+
+### Mafya Babası
+
+- **Makamla Gittim.** Kelepçeli çantasından iri bir makam koltuğu açılır; Baba düşerken koltuğa kurulup bacak bacak üstüne atar. Koltuğu ağır ağır çevirip oyuncuya sırtını döner. **Kart** “Ofisi alt kata aldım.” Düşerken bile görüşme kabul etmeyen patronu seven oyuncu alır. **4 kare + 2 eşya** (çanta, koltuk).
+- **Adamımı Yolladım.** Baba ceketinden kendi boyunda bir karton dublör çıkarıp önüne tutar. İkisi birlikte düşerken kartonun omzundan başını uzatıp aşağıyı kolaçan eder. **Kart** “Benim yerime ben düştüm.” Kendi yerine kendi adamını gönderen patron numarasına gülen oyuncu alır. **4 kare + 1 eşya** (karton dublör).
+
+### Süpürgeli Cadı
+
+- **Binek Değişti.** Cadı havada takla atar, süpürge sırtına biner. Cadı dört nala düşerken süpürge sapıyla aşağıyı gösterir. **Kart** “Binek benmişim.” Yıllardır Cadı’yı taşıyan süpürgenin sonunda sırasını almasına gülen oyuncu alır. **4 kare + 1 eşya** (süpürge).
+- **Evde Yokum.** Cadı pelerinini şapkasına toplar, süpürgesini dimdik tutup ayaklı abajura dönüşür. Abajur düşerken şapkanın altından bir el çıkar, ipi çekip ışığı söndürür. **Kart** “Cadı evde yok abi.” Düştüğünü kabul etmemek için eşyaya dönüşen Cadı’yı görmek isteyen oyuncu alır. **5 kare + 2 eşya** (ipli şapka, süpürge).
+
+### Korsan
+
+- **Gemimle Batarım.** Korsan paltosunun geniş eteklerini iki yana açar, palto gövdesinin altında bir gemi teknesi biçimini alır. Kaptan kendi paltosunun içinde batarken dimdik durup selam verir. **Kart** “Paltoyu terk etmem.” Bir paltoya gemi muamelesi yapıp onunla batacak kadar ciddi kaptanı seven oyuncu alır. **4 kare + 1 eşya** (tekneye dönüşen palto).
+- **Son Fiyat.** Korsan düşerken paltosunu çıkarıp pazarcı gibi iki yana açar. Alıcı çıkmayınca paltoyu ortadan katlar ve yarısını aynı ciddiyetle yeniden gösterir. **Kart** “Batıyoruz abi, yarı fiyat.” Kaptanın kendi batışını stok eritme fırsatına çevirmesine gülen oyuncu alır. **4 kare + 1 eşya** (palto).
+
+### Diskodan Çıkamayan Dansçı
+
+- **B Yüzü.** Dansçı madalyonunu gövdesi kadar büyük bir plak gibi açar ve önünde iki eliyle ters çevirir. Kendisi de plakla birlikte baş aşağı döner, aynı dans figürünü oradan sürdürür. **Kart** “Daha B yüzü var abi.” Adamın baş aşağıyken bile programı uzatmasına gülen oyuncu alır. **4 kare + 1 eşya** (plağa açılan madalyon).
+- **Kendi Alkışım.** Dansçı ellerini ceplerine sokar, pullu ceketinden iki koca kol uzayıp önünde alkış tutar. O da düşmeye devam ederken kendi ceketine dönüp ağır ağır selam verir. **Kart** “Alkış işini de çözdüm.” Kendi alkışını bile yanında getiren dansçıya gülen oyuncu alır. **4 kare + 2 eşya** (iki ceket kolu).
+
+
+tokens used
+55.091

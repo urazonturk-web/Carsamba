@@ -2578,3 +2578,6 @@ TESLIM_HAZIR: TESTFLIGHT-46 — build 46 (gölge) yüklendi, Ekip'te; bekleyen k
 TESLIM_HAZIR: TESTFLIGHT-47 — build 47 (Gölge satırı düzeltmesi) yüklendi, Ekip'te; bekleyen karar: Arkadaşlar grubuna eklensin mi.
 TESLIM_HAZIR: YAYIN-ONCESI-DENEME-AYRIMI — paylaşım bağlantısı, canlı yarış oyuncu grubu ve Open-Meteo yedeği artık TestFlight/mağaza kurulumuna göre kendiliğinden ayrılıyor (AI_REVIEW.md); bekleyen karar yok.
 TESLIM_HAZIR: TESTFLIGHT-48 — build 48 (TestFlight/mağaza ayrımı) yüklendi, Ekip'te; bekleyen karar: Arkadaşlar grubuna eklensin mi.
+TESLIM_HAZIR: YAYIN-KARARI-2026-12-22 — 5 editör puanladı, 5/5 'kısa süre sonra gönder' (mağaza sayfası 1,4/10 tek engel); ai_review_evidence/YAYIN-KARARI-2026-12-22/RAPOR.md; bekleyen karar: gönderim tarihi ve 'yayın beklesin' kuralının kalkması.
+TESLIM_HAZIR: DUSUS-SAHNESI-FIKIR-2026-12-22 — 4 karakter için 2'şer düşüş sahnesi fikri (editör + Kıvılcım); ai_review_evidence/DUSUS-SAHNESI-2026-12-22/RAPOR.md; bekleyen karar: hangi fikirler, çizim çağrısı onayı.
+TESLIM_HAZIR: CAY-TASLAK-SIL-2026-12-22 — kullanıcı isteğiyle byzantion.cay/demlik/semaver ASC taslakları kalıcı silindi (ürün kimlikleri bir daha kullanılamaz); kalan 5 ürün: 4 karakter + Gölge.

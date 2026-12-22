@@ -5292,3 +5292,9 @@ CHANGED: ByzantionGameCenterModule.swift: denemeKurulumu yalnız simülatörde t
 Sonuç: telefonda (TestFlight dahil) canlı yarış playerGroup 0, Open-Meteo yedeği ve deneme havası kapalı; simülatörde açık.
 EVIDENCE: tsc temiz. Yerel derleme bu turda alınmadı (bir sonraki build ile).
 OPEN_ISSUES: TestFlight test edenleri paylaştığında App Store bağlantısı yayına kadar açılmaz. Telefonda deneme havası dokunuşu artık çalışmaz (bilerek). Build 49 gerekir.
+
+## CAY-TASLAK-SIL + GOLGE-TELEFON — 2026-12-22
+TASK: Kullanıcı: "eski çay taslaklarını sil" ve 17:40 telefon kaydı.
+CHANGED: App Store Connect: Cay 1 (byzantion.cay, 6839289316), Cay 2 demlik (byzantion.demlik, 6839290683), Cay 3 semaver (byzantion.semaver, 6839291573) "Delete This In-App Purchase" ile silindi. Kod bu kimlikleri kullanmıyordu (grep boş). Kod değişmedi.
+EVIDENCE: IAP listesi Drafts (8) → Drafts (5). Telefon kaydı (ScreenRecording_12-22-2026 17-40-47): Amca ile düşüşte gölge karşı çatıya iniyor, valizi alıp gidiyor; Cadı büyü hatası sahnesi ve karakter listesi normal.
+OPEN_ISSUES: Silinen ürün kimlikleri Apple'da bir daha kullanılamaz.
