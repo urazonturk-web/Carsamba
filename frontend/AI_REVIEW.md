@@ -5255,3 +5255,9 @@ TASK: Kullanıcı: "Push et, TestFlight 47".
 CHANGED: GitHub Desktop ile push (origin/main = 37e461c). ios/ (izlenmiyor) build 46 → 47; arşiv MAFYA_ACIK ve test botu bayrakları kaldırılarak, KOLAY_BASLANGIC=1 ile (byzantion-47.xcarchive, HEAD 37e461c). Yeni: Gölge satırı kesilme düzeltmesi.
 EVIDENCE: Export "Uploaded frontend / EXPORT SUCCEEDED". ASC: 1.0.0 (47) "Ready to Submit", grup Ekip; What to Test notu kaydedildi.
 OPEN_ISSUES: Arkadaşlar grubuna eklenmedi (her build ayrı onay). Telefonda denenmedi.
+
+## TESTFLIGHT-47-ARKADASLAR — 2026-12-22
+TASK: Kullanıcı "Evet, ekle" dedi; build 47 Arkadaşlar (external) grubuna eklendi.
+CHANGED: Yalnız App Store Connect (grup ataması, otomatik bildirim açık, aynı test notu). Kod değişmedi.
+EVIDENCE: ASC TestFlight listesi: 1.0.0 (47) Testing, gruplar EK+AR, davet 9.
+OPEN_ISSUES: Düzeltme telefonda henüz görülmedi.
