@@ -5233,3 +5233,13 @@ TASK: Kullanıcı "Evet, ekle" dedi; build 46 Arkadaşlar (external) grubuna ekl
 CHANGED: Yalnız App Store Connect (grup ataması, "Automatically notify testers" açık, aynı test notu). Kod değişmedi.
 EVIDENCE: ASC TestFlight listesi: 1.0.0 (46) Testing, gruplar EK+AR, davet 9.
 OPEN_ISSUES: Gölge satın alması telefonda henüz denenmedi.
+
+## TELEFON-SATIN-ALMA-46 — 2026-12-22
+TASK: Kullanıcı build 46 ekran kaydını gönderdi (ScreenRecording_12-22-2026 13-59-00_1.MP4, 186 sn, Downloads; repoya kopyalanmadı).
+EVIDENCE (videodan gözlem):
+- TestFlight'tan 46 kuruldu. Karakter kartında fiyatlar birkaç saniye "…" sonra geldi: karakterler ₺199,99, Gölge ₺39,99.
+- Gölge sandbox satın alması: Apple sayfası "Gölge İşi Bıraktı ₺39,99" → "Artık hazırsınız" → satır "Açık ✓".
+- Süpürgeli Cadı satın alması: ₺199,99 → başarılı, Cadı otomatik "Seçili".
+- "Satın alımları geri yükle": Apple Hesabı parola sorusu açıldı (sandbox geri yüklemede beklenen), sonra "Satın aldıkların geri geldi." çıktı; Gölge ve Cadı açık kaldı.
+- Cadı ile 18 kule oynandı, düşüşte "Büyü hatası" sahnesi ve bitiş kartı normal.
+OPEN_ISSUES: Gölge sahnesi telefonda görülmedi (oyun Cadı ile oynandı; gölge yalnız Amca'da). Geri yükleme mesajı çıkınca liste kutusu küçülüyor, Gölge satırı yarıya kadar kesik görünüyor (kaydırınca tam görünür). Kayıt baştan sona koyu; telefon/kayıt parlaklığı, oyunla ilgisi yok (TestFlight ekranı da koyu).
