@@ -2571,3 +2571,4 @@ TESLIM_HAZIR: KARAKTER-FIYAT-EKSIK — KarakterKart'ta tek ürün fiyatsız kal�
 TESLIM_HAZIR: SATIS-ANI — 3. düşüşten sonra oturumda bir kez '▶ Cadı nasıl düşer?' → karakter kartı önizleme açık (AI_REVIEW.md); cihazda denenmedi.
 TESLIM_HAZIR: GOLGE-IS-BIRAKTI — gölge düşüş sahnesi + kart satırı + karakter kartında ürün satırı (AI_REVIEW.md, ai_review_evidence/GOLGE-2026-12-22/); bekleyen karar: App Store Connect'te byzantion.dusus.golge ürününü 39,99 TL açmak.
 TESLIM_HAZIR: GOLGE-CIZIM — Kıvılcım'ın gölge çizimi oyuna bağlandı (assets/characters/golge/, AI_REVIEW.md GOLGE-CIZIM); bekleyen karar: App Store Connect'te byzantion.dusus.golge ürününü 39,99 TL açmak.
+TESLIM_HAZIR: GOLGE-URUN-ASC — byzantion.dusus.golge App Store Connect'te açıldı (₺39,99, 175 ülke, Apple ID 6850610609); bekleyen karar: gölgeyi telefonda denemek için yeni TestFlight build'i.

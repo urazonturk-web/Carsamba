@@ -5209,3 +5209,9 @@ Asset:
 3) Katman: oyun dünyasının üstünde, düşüş yazısından önce; valiz gölgenin arkasında. Kareler üst üste, opaklıkla geçiş.
 4) Risk: 5. kare 4. ile neredeyse aynı çıktı ve kullanılmadı; yürüyüş iki kareyle yapılıyor. Siluette ince iç çizgiler var. Valiz yerdeyken eldekinden biraz büyük görünebilir (aynı %80 oran). Telefonda denenmedi.
 EVIDENCE (Release sim, MAFYA_ACIK=1): GOLGE-2026-12-22/golge-cizim.mp4, cizim-kareler.jpg. Gölge çatıya iniyor, valiz beliriyor, eğilip alıyor, valizle duruyor, yürüyüp soluyor; sonra kart "Ben 0, gölgem 1." tsc temiz.
+
+## GOLGE-URUN-ASC — 2026-12-22
+TASK: Kullanıcı: "Evet, aç" (Gölge İşi Bıraktı ürünü, 39,99 TL).
+CHANGED: Kod yok. App Store Connect'te Non-Consumable ürün byzantion.dusus.golge (Apple ID 6850610609), referans adı "Dusus Golge Isi Birakti". 175 ülke, taban Türkiye ₺39,99 (öteki ülkeler Apple eşdeğeri, ör. ABD $0,99). Türkçe ad "Gölge İşi Bıraktı", açıklama "Düşersin, gölgen karşı çatıya iner, valizi alıp gider." İnceleme görseli: sim kaydından valizli gölge karesi (ai_review_evidence/GOLGE-2026-12-22/asc-inceleme.png, 1320×2868). Saved.
+EVIDENCE: Ürün sayfası "Saved", durum "Prepare for Submission", Current Price 175 ülke, Turkish yerelleştirme, inceleme görseli yüklü.
+OPEN_ISSUES: "Add for Review" basılmadı (yayın bekliyor). Aile Paylaşımı kapalı (karakterlerde de kapalı). Fiyatın TestFlight'ta görünmesi birkaç saat sürebilir; satın alma kilitsiz olmayan bir build'de denenmedi. Yeni bir TestFlight build'i gerekir (gölge kodu build 45'te yok).
