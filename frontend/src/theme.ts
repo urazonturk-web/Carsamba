@@ -113,7 +113,7 @@ export const themes: { light: ThemeColors; dark?: ThemeColors } = { light };
 // follow the device. Every useTheme() consumer re-renders. Persisting the
 // choice and re-applying it on launch is the toggle's job.
 export function setColorScheme(scheme: ColorScheme | null) {
-  Appearance.setColorScheme?.(scheme);
+  Appearance.setColorScheme?.(scheme ?? "unspecified");
 }
 
 // Keep native surfaces (alerts, pickers, navigation chrome) on the schemes this
@@ -129,10 +129,10 @@ export function useTheme(): { scheme: ColorScheme; colors: ThemeColors } {
 
 // Themed StyleSheet: returns a hook that builds the sheet from the active
 // scheme's colors and memoizes it until the scheme changes.
-export function makeStyles<T extends StyleSheet.NamedStyles<T> | StyleSheet.NamedStyles<any>>(
-  factory: (colors: ThemeColors) => T & StyleSheet.NamedStyles<any>,
-): () => T {
-  return function useStyles(): T {
+export function makeStyles<T extends Parameters<typeof StyleSheet.create>[0]>(
+  factory: (colors: ThemeColors) => T,
+): () => Readonly<T> {
+  return function useStyles(): Readonly<T> {
     const { colors } = useTheme();
     return useMemo(() => StyleSheet.create(factory(colors)), [colors]);
   };
