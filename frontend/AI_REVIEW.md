@@ -5215,3 +5215,9 @@ TASK: Kullanıcı: "Evet, aç" (Gölge İşi Bıraktı ürünü, 39,99 TL).
 CHANGED: Kod yok. App Store Connect'te Non-Consumable ürün byzantion.dusus.golge (Apple ID 6850610609), referans adı "Dusus Golge Isi Birakti". 175 ülke, taban Türkiye ₺39,99 (öteki ülkeler Apple eşdeğeri, ör. ABD $0,99). Türkçe ad "Gölge İşi Bıraktı", açıklama "Düşersin, gölgen karşı çatıya iner, valizi alıp gider." İnceleme görseli: sim kaydından valizli gölge karesi (ai_review_evidence/GOLGE-2026-12-22/asc-inceleme.png, 1320×2868). Saved.
 EVIDENCE: Ürün sayfası "Saved", durum "Prepare for Submission", Current Price 175 ülke, Turkish yerelleştirme, inceleme görseli yüklü.
 OPEN_ISSUES: "Add for Review" basılmadı (yayın bekliyor). Aile Paylaşımı kapalı (karakterlerde de kapalı). Fiyatın TestFlight'ta görünmesi birkaç saat sürebilir; satın alma kilitsiz olmayan bir build'de denenmedi. Yeni bir TestFlight build'i gerekir (gölge kodu build 45'te yok).
+
+## DEVAM-HAKKI-GORUS — 2026-12-22
+TASK: Kullanıcı: "her game over'dan sonra 39 TL'ye 1 hak mı versek … 10 saniye düştüğü yerde bir yazı … diğer editörlerin de fikrini al".
+CHANGED: Kod yok. ai_review_evidence/DEVAM-HAKKI-2026-12-22/{BRIF,codex-soru,codex-cevap,ekonomi,RAPOR}.md.
+EVIDENCE: Kıvılcım (metin) ve web kaynaklı bağımsız ekonomi editörü. İkisi de her düşüşte teklifi önermiyor; devamlı skor sıralamaya girmesin; teklif yalnız hedefe yakınken. Kıvılcım 1.0'da hiç önermiyor; ekonomi editörü paket (3 devam 39,99) ile TestFlight denemesi öneriyor.
+OPEN_ISSUES: Alım oranları tahmin. Eski "parayla dirilme yok" kararı kullanıcıda; karar bekleniyor.
