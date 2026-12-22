@@ -129,7 +129,7 @@ import { storage } from "@/src/utils/storage";
 import * as GameCenter from "../modules/byzantion-gamecenter/src";
 import { oyunBittiPuan } from "@/src/game/puanIste";
 import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, KARAKTERLER, KARAKTER_URUNLER, MAFYA_TEST_ACIK, GOLGE_URUN, GOLGE_ACIK_KEY, type Karakter } from "../src/game/karakter";
-import { GolgeIsBirakti, GOLGE_KART_MS } from "../src/game/GolgeIsBirakti";
+import { GolgeIsBirakti, GOLGE_KART_MS, GOLGE_ON_YUKLE } from "../src/game/GolgeIsBirakti";
 import { CadiSapka } from "../src/game/CadiSapka";
 import { CADI_SAPKA, CADI_ETIKET, CADI_SUPURGE, CADI_SUPURGE_ORAN } from "../src/game/cadi-pozlar";
 import { PapaganKacis } from "../src/game/KorsanPapagan";
@@ -619,6 +619,7 @@ const PRELOAD_MODULES: number[] = [
   ...(PIJAMA_ON ? [HAT_SOURCE, SLIPPER_SOURCE, DOOR_CLOSED_SOURCE, DOOR_OPEN_SOURCE] : []),
   ...(KIS_ON ? [WINTER_HAT_SOURCE, WINTER_SCARF_SOURCE] : []),
   ...(KURUKAFA_ON ? (IKSIR_ON ? [IKSIR_KIRMIZI, IKSIR_MAVI] : [SKULL_SOURCE]) : []),
+  ...GOLGE_ON_YUKLE,
   ...(TERLIK_FIRLAT_ON ? TERLIK_ON_YUKLE : []), // KASILMA-DUSUS: ilk düşüşte çözme olmasın
   ...(KARAKTER_ON ? [...MAFYA_ON_YUKLE, MAFYA_BANKNOT_1, CADI_SUPURGE, CADI_SAPKA, KORSAN_HARITA, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, DISKO_PERUK, DISKO_PERUK_CAM] : []), // MAFYA: düşüş sahnesi ilk seferde takılmasın (küçük görseller)
   ...(KC_ARKA_ON ? [CARSI_UZAK, CARSI_SERIT, ...Object.values(KC_VARIANTS).flatMap((v) => [v.uzak, v.serit])] : []),
@@ -6734,8 +6735,8 @@ export default function Game() {
       {TERLIK_FIRLAT_ON && terlik && gameOver && mafya && <MafyaAdamlar key={`mafya-${terlik.k}`} W={W} H={H} />}
       {TERLIK_FIRLAT_ON && terlik && gameOver && !mafya && !cadi && <TerlikCatlakIz key={`terlik-iz-${terlik.k}`} W={W} H={H} />}
       {golge && gameOver && (
-        <GolgeIsBirakti key={`golge-${golge.k}`} img={CHARGE_POSES[0].source} oran={CHARGE_POSES[0].w / CHARGE_POSES[0].h}
-          fromX={golge.fx} fromY={golge.fy} toX={golge.tx} toY={golge.ty} boy={FART_CHAR_H * CONFIG.cameraZoom} W={W} z={CONFIG.cameraZoom} camX={camXR} camY={camYR} />
+        <GolgeIsBirakti key={`golge-${golge.k}`}
+          fromX={golge.fx} fromY={golge.fy} toX={golge.tx} toY={golge.ty} boy={FART_CHAR_H * CONFIG.cameraZoom} z={CONFIG.cameraZoom} camX={camXR} camY={camYR} />
       )}
       {fallMsg && gameOver && (
         <Animated.View key={`dusus-${fallMsg.k}`} entering={FadeIn.duration(140)} exiting={FadeOut.duration(220)} pointerEvents="none"

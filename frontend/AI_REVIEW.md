@@ -5194,3 +5194,18 @@ OPEN_ISSUES:
 - Gölge yalnız Amca'da oynar; diğer karakterler kendi şakalarını korur.
 - Gölge, kapalıyken terliğin döndüğü yalnız koddan okundu, simde oynatılmadı.
 - Sahnede ses yok.
+
+## GOLGE-CIZIM — 2026-12-22
+TASK: Kullanıcı ilk gölgeyi (siyaha boyanmış duruş karesi + düz valiz) videoda gördü: "kıvılcıma yeniden çizdir" → Kıvılcım 1 görsel → "Evet, girsin".
+CHANGED:
+- Kıvılcım sayfası: ai_review_evidence/GOLGE-2026-12-22/kivilcim/golge-sayfa.png (istem.txt, kivilcim.log, onizleme.jpg). 6 kare: iniş, eğilme, valizle duruş, iki yürüyüş, yalnız valiz.
+- scripts/golge-kes.py: sayfayı keser → assets/characters/golge/golge-1..4.png, valiz.png.
+- src/game/GolgeIsBirakti.tsx: boyalı tek kare yerine 4 kare. Sırayla iniş, eğilip valize uzanma, valizle duruş, yürürken 3. ve 4. kare dönüşümlü. Valiz renkli çizim, %80 boyda. tintColor kaldırıldı, tam opak, sonda solar.
+- app/index.tsx: yeni props, GOLGE_ON_YUKLE ön yüklemeye eklendi.
+- KarakterKart.tsx: satır görseli golge-3.png (valizli gölge).
+Asset:
+1) Dosya: kivilcim/golge-sayfa.png (1536×1024, 3×2 hücre, şeffaf) → scripts/golge-kes.py → assets/characters/golge/golge-1..4.png (256×246, yarı boyut) + valiz.png (177×157). Toplam ~200 KB.
+2) Ölçü/pivot: her gölge karesi 512×492 kutuya, ayak noktası (256,480) olacak biçimde yerleştirildi (en alt opak satır + en alt 8 satırın ortası, alfa taraması). Ekran boyu = FART_CHAR_H × zoom (ayakta 476 kaynak px). Valizin pivotu taban ortası, eğilen elin ayaktan 120 kaynak px önünde.
+3) Katman: oyun dünyasının üstünde, düşüş yazısından önce; valiz gölgenin arkasında. Kareler üst üste, opaklıkla geçiş.
+4) Risk: 5. kare 4. ile neredeyse aynı çıktı ve kullanılmadı; yürüyüş iki kareyle yapılıyor. Siluette ince iç çizgiler var. Valiz yerdeyken eldekinden biraz büyük görünebilir (aynı %80 oran). Telefonda denenmedi.
+EVIDENCE (Release sim, MAFYA_ACIK=1): GOLGE-2026-12-22/golge-cizim.mp4, cizim-kareler.jpg. Gölge çatıya iniyor, valiz beliriyor, eğilip alıyor, valizle duruyor, yürüyüp soluyor; sonra kart "Ben 0, gölgem 1." tsc temiz.

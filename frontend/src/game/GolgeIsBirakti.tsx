@@ -1,8 +1,9 @@
 // GÖLGE İŞİ BIRAKTI (2026-12-22, kullanıcı: "Gölge ürünü"; 1.0'ın tek yeni kozmetiği, 39,99 TL kalıcı ürün).
 // Amca düşerken gölgesi ondan ayrılır, karşı çatıya tek başına iner, orada bekleyen valizini alıp yürür, solarak gider
-// (ekran dışına yürüseydi yandaki yüksek çatının içinden geçiyordu).
-// Yeni görsel yok: gölge Amca'nın kendi duruş karesinin siyaha boyanmışı, valiz düz şekil. Yalnız ekran katmanı;
-// fizik, kamera, puan değişmez. Sonuç kartındaki "gölgem N+1" satırı resmî skora yazılmaz.
+// (ekran dışına yürüseydi yandaki yüksek çatının içinden geçiyordu). Yalnız ekran katmanı; fizik, kamera, puan değişmez.
+// Kartta "gölgem N+1" satırı resmî skora yazılmaz.
+// Çizim: Kıvılcım 1 görsel (kullanıcı "kıvılcıma yeniden çizdir" → "Evet, girsin"), scripts/golge-kes.py ile kesildi.
+// Kare 1-4 aynı 512×492 kutuda, ayak noktası (256, 480); dosyalar yarı boyut. Ayakta boy 476 kaynak px.
 import React, { useEffect } from "react";
 import { View } from "react-native";
 import { Image } from "expo-image";
@@ -11,63 +12,80 @@ import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue, withTi
 /** Sahnenin süresi; bitiş kartı bu kadar bekler (terlikte 1700). */
 export const GOLGE_KART_MS = 2600;
 
-// Zaman çizelgesi (0..1): görün, zıpla, kon, valizi al, yürü git.
-const T_GOR = 0.1, T_ZIPLA = 0.4, T_KON = 0.48, T_AL = 0.58, T_GIT = 0.92;
+const KARELER = [
+  require("@/assets/characters/golge/golge-1.png"), // iniş
+  require("@/assets/characters/golge/golge-2.png"), // eğilip uzanma
+  require("@/assets/characters/golge/golge-3.png"), // valizle duruş
+  require("@/assets/characters/golge/golge-4.png"), // yürüyüş adımı (5. kare 4'le neredeyse aynı çıktı, kullanılmadı)
+];
+const VALIZ = require("@/assets/characters/golge/valiz.png");
+/** Ana ekranın ön yüklemesine eklenir (ilk düşüşte çözme olmasın). */
+export const GOLGE_ON_YUKLE = [...KARELER, VALIZ];
+const KW = 512, KH = 492, PX = 256, PY = 480, BOY_PX = 476;
+const VW = 177, VH = 157, VALIZ_ELDE = 0.8; // elde tutulan valiz tek başınakinin ~%80'i
+const EL_DX = 120; // eğilen elin ayaktan uzaklığı (kaynak px)
+
+// Zaman çizelgesi (0..1): görün, zıpla, kon, eğil, valizle doğrul, yürü git.
+const T_GOR = 0.1, T_ZIPLA = 0.4, T_KON = 0.48, T_AL = 0.58, T_DUR = 0.64, T_GIT = 0.92, ADIM = 0.05;
+
+function kareNo(v: number) {
+  "worklet";
+  if (v < T_KON) return 0;
+  if (v < T_AL) return 1;
+  if (v < T_DUR) return 2;
+  return Math.floor((v - T_DUR) / ADIM) % 2 === 0 ? 3 : 2;
+}
 
 /** Konumlar dünya biriminde; kamera düşüşten sonra da kaydığı için ekran noktası her karede camX/camY ile hesaplanır. */
-export function GolgeIsBirakti({ img, oran, fromX, fromY, toX, toY, boy, W, z, camX, camY }: {
-  img: number; oran: number; fromX: number; fromY: number; toX: number; toY: number; boy: number; W: number;
+export function GolgeIsBirakti({ fromX, fromY, toX, toY, boy, z, camX, camY }: {
+  fromX: number; fromY: number; toX: number; toY: number; boy: number;
   z: number; camX: SharedValue<number>; camY: SharedValue<number>;
 }) {
   const t = useSharedValue(0);
   useEffect(() => { t.value = withTiming(1, { duration: GOLGE_KART_MS, easing: Easing.linear }); }, [t]);
-  const gen = boy * oran;
-  const vW = gen * 0.55, vH = boy * 0.26;
+  const sc = boy / BOY_PX; // ekran noktası / kaynak px
 
-  const golge = useAnimatedStyle(() => {
+  const govde = useAnimatedStyle(() => {
     const v = t.value;
     const cx = camX.value, cy = camY.value;
     const fX = (fromX - cx) * z, fY = (fromY - cy) * z, tX = (toX - cx) * z, tY = (toY - cy) * z;
     const u = interpolate(v, [T_GOR, T_ZIPLA], [0, 1], Extrapolation.CLAMP);
-    const zipX = fX + (tX - fX) * u;
     const tepe = Math.min(fY, tY) - boy * 0.7;
     // Parabol: iki uç ve tepe noktasından geçer.
-    const zipY = (1 - u) * (1 - u) * fY + 2 * (1 - u) * u * tepe + u * u * tY;
-    const w = interpolate(v, [T_AL, T_GIT], [0, gen * 1.6], Extrapolation.CLAMP);
-    const sallan = v > T_AL ? -Math.abs(Math.sin((v - T_AL) * 40)) * boy * 0.04 : 0;
-    const ezil = v > T_ZIPLA && v < T_KON ? 1 - 0.12 * Math.sin(((v - T_ZIPLA) / (T_KON - T_ZIPLA)) * Math.PI) : 1;
-    const egil = v > T_KON && v < T_AL ? Math.sin(((v - T_KON) / (T_AL - T_KON)) * Math.PI) * 14 : 0;
+    const x = fX + (tX - fX) * u + interpolate(v, [T_DUR, T_GIT], [0, boy * 0.9], Extrapolation.CLAMP);
+    const y = (1 - u) * (1 - u) * fY + 2 * (1 - u) * u * tepe + u * u * tY;
+    const sallan = v > T_DUR ? -Math.abs(Math.sin(((v - T_DUR) / ADIM) * Math.PI)) * boy * 0.03 : 0;
     return {
-      opacity: interpolate(v, [0, T_GOR, 0.78, T_GIT], [0, 0.62, 0.62, 0], Extrapolation.CLAMP),
-      transform: [
-        { translateX: zipX + w - gen / 2 },
-        { translateY: zipY + sallan - boy * (1 + ezil) / 2 },
-        { rotate: `${egil}deg` }, { scaleY: ezil },
-      ],
+      opacity: interpolate(v, [0, T_GOR, 0.8, T_GIT], [0, 1, 1, 0], Extrapolation.CLAMP),
+      transform: [{ translateX: x - PX * sc }, { translateY: y + sallan - PY * sc }],
     };
   });
+  const k0 = useAnimatedStyle(() => ({ opacity: kareNo(t.value) === 0 ? 1 : 0 }));
+  const k1 = useAnimatedStyle(() => ({ opacity: kareNo(t.value) === 1 ? 1 : 0 }));
+  const k2 = useAnimatedStyle(() => ({ opacity: kareNo(t.value) === 2 ? 1 : 0 }));
+  const k3 = useAnimatedStyle(() => ({ opacity: kareNo(t.value) === 3 ? 1 : 0 }));
+  const kareStil = [k0, k1, k2, k3];
+  const vw = VW * sc * VALIZ_ELDE, vh = VH * sc * VALIZ_ELDE;
   const valiz = useAnimatedStyle(() => {
     const v = t.value;
     const tX = (toX - camX.value) * z, tY = (toY - camY.value) * z;
-    const elde = v >= T_AL;
-    const w = interpolate(v, [T_AL, T_GIT], [0, gen * 1.6], Extrapolation.CLAMP);
-    const sallan = elde ? -Math.abs(Math.sin((v - T_AL) * 40)) * boy * 0.04 : 0;
     return {
-      opacity: interpolate(v, [0.2, 0.34, 0.78, T_GIT], [0, 0.62, 0.62, 0], Extrapolation.CLAMP),
-      transform: [
-        { translateX: elde ? tX + gen * 0.18 + w : tX + gen * 0.32 },
-        { translateY: elde ? tY - boy * 0.42 + sallan : tY - vH },
-      ],
+      opacity: interpolate(v, [0.2, 0.32, T_AL - 0.01, T_AL], [0, 1, 1, 0], Extrapolation.CLAMP),
+      transform: [{ translateX: tX + EL_DX * sc - vw / 2 }, { translateY: tY - vh }],
     };
   });
+  const kutu = { position: "absolute" as const, left: 0, top: 0, width: KW * sc, height: KH * sc };
   return (
     <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }} testID="golge-sahne">
-      <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: vW, height: vH }, valiz]}>
-        <View style={{ position: "absolute", left: vW * 0.32, top: -vH * 0.22, width: vW * 0.36, height: vH * 0.3, borderWidth: 3, borderBottomWidth: 0, borderColor: "#000", borderTopLeftRadius: 6, borderTopRightRadius: 6 }} />
-        <View style={{ flex: 1, backgroundColor: "#000", borderRadius: 4 }} />
+      <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: vw, height: vh }, valiz]}>
+        <Image source={VALIZ} contentFit="fill" style={{ width: "100%", height: "100%" }} transition={0} />
       </Animated.View>
-      <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: gen, height: boy }, golge]}>
-        <Image source={img} tintColor="#000" contentFit="contain" style={{ width: gen, height: boy }} transition={0} />
+      <Animated.View style={[kutu, govde]}>
+        {KARELER.map((k, i) => (
+          <Animated.View key={i} style={[kutu, kareStil[i]]}>
+            <Image source={k} contentFit="fill" style={{ width: "100%", height: "100%" }} transition={0} />
+          </Animated.View>
+        ))}
       </Animated.View>
     </View>
   );

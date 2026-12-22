@@ -7,6 +7,8 @@ import * as GameCenter from "../../modules/byzantion-gamecenter/src";
 import { GOLGE_URUN, KARAKTERLER, MAFYA_TEST_ACIK, type Karakter } from "./karakter";
 import { KarakterOnizle } from "./KarakterOnizle";
 
+const GOLGE_KART_GORSEL = require("@/assets/characters/golge/golge-3.png");
+
 export function KarakterKart({ styles, ilkOnizle = null, golgeAcik = true, onGolgeAcik, secili, sahip, onSec, onSahip, onClose }: {
   styles: any; ilkOnizle?: Karakter | null; golgeAcik?: boolean; onGolgeAcik?: (a: boolean) => void; secili: Karakter; sahip: string[]; onSec: (k: Karakter) => void; onSahip: (ids: string[]) => void; onClose: () => void;
 }) {
@@ -105,7 +107,7 @@ export function KarakterKart({ styles, ilkOnizle = null, golgeAcik = true, onGol
         })}
         {/* GÖLGE İŞİ BIRAKTI (2026-12-22): düşüş kozmetiği; karakter değil, Amca ile terliğin yerine oynar. */}
         <View style={{ flexDirection: "row", alignItems: "center", paddingVertical: 8, gap: 10, borderTopWidth: 1, borderColor: "rgba(110,70,50,0.18)", marginTop: 4 }}>
-          <Image source={KARAKTERLER[0].gorsel} tintColor="#000" style={{ width: 44, height: 88, opacity: 0.6 }} resizeMode="contain" fadeDuration={0} />
+          <Image source={GOLGE_KART_GORSEL} style={{ width: 44, height: 88 }} resizeMode="contain" fadeDuration={0} />
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={[styles.albumName, { textAlign: "left", fontSize: 16, marginTop: 0 }]}>Gölge İşi Bıraktı</Text>
             <Text style={[styles.albumSub, { textAlign: "left", marginBottom: 0 }]}>Sen düşersin, gölgen karşı çatıya iner, valizini alıp gider. Amca ile.</Text>

@@ -1,0 +1,11 @@
+Sprite sheet, 1536×1024, 2 rows × 3 columns of 512×512 cells, TRANSPARENT background. Cartoon for a mobile game, same thick black ink outline and cel shading style as the attached stil-ref.png.
+The character is the SHADOW of the old man in the attached amca-ref.png: exactly his chubby body shape, big nose, bushy moustache, messy hair, tracksuit outline and slippers, but drawn as one FLAT, SOLID dark charcoal-blue silhouette (#2b2f3a) with no inner details, no clothes colours, only two small round white eyes with tiny black pupils so he has expression. Side view facing RIGHT. Same figure height in every frame, feet at the bottom center of each cell, soles about 28 px above the cell bottom.
+Cells, in order:
+1 landing on a rooftop from a jump: knees bent, arms out for balance, eyes wide.
+2 bending down, one hand reaching down to grab a suitcase handle (the suitcase itself is NOT in this cell).
+3 standing upright, holding an old suitcase in his right hand at his side, smug half-closed eyes, chin up.
+4 walking right, carrying the suitcase, left leg forward.
+5 walking right, carrying the suitcase, right leg forward.
+6 ONLY the suitcase, no shadow: a small old brown leather travel valise with a handle on top, two buckled straps, worn corners and two faded travel stickers WITHOUT any readable text, standing on its bottom, centered, about 30% of the cell height.
+In cells 3, 4 and 5 the suitcase is the same brown leather valise in full colour (not a silhouette), same size as in cell 6.
+Every figure fully inside its cell with margin, nothing cropped. No roof, no ground, no cast shadow, no text, no letters, no numbers, no grid lines, no motion lines.
