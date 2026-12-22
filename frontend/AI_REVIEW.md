@@ -5227,3 +5227,9 @@ TASK: Kullanıcı: "Push et, TestFlight 46".
 CHANGED: GitHub Desktop ile push (origin/main = fbfaed9). ios/ (izlenmiyor) build 45 → 46. Arşiv, EXPO_PUBLIC_MAFYA_ACIK ve test botu bayrakları kaldırılarak, EXPO_PUBLIC_KOLAY_BASLANGIC=1 ile alındı (byzantion-46.xcarchive, HEAD fbfaed9). İçinde gölge (assets/characters/golge, byzantion.dusus.golge).
 EVIDENCE: Export "Uploaded frontend / EXPORT SUCCEEDED". ASC: 1.0.0 (46) "Ready to Submit", grup Ekip; What to Test notu kaydedildi (gölge nasıl alınır, Açık/Kapalı, sandbox ücretsiz).
 OPEN_ISSUES: Arkadaşlar grubuna eklenmedi (her build ayrı onay). Gölge ürününün sandbox'ta görünmesi saatler sürebilir. Telefonda denenmedi.
+
+## TESTFLIGHT-46-ARKADASLAR — 2026-12-22
+TASK: Kullanıcı "Evet, ekle" dedi; build 46 Arkadaşlar (external) grubuna eklendi.
+CHANGED: Yalnız App Store Connect (grup ataması, "Automatically notify testers" açık, aynı test notu). Kod değişmedi.
+EVIDENCE: ASC TestFlight listesi: 1.0.0 (46) Testing, gruplar EK+AR, davet 9.
+OPEN_ISSUES: Gölge satın alması telefonda henüz denenmedi.
