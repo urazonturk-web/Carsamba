@@ -5412,3 +5412,6 @@ NEXT: ad ve ülke kararı.
 
 ## AD-ARAMA — 2026-12-23
 Yeni oyun adı için ön tarama: iTunes Search API (tr/us/gb/de), TMview (sınıf 9/28/41), Steam ve Google Play araması. Kod değişmedi. Sonuç ve sınırlar: ai_review_evidence/AD-ARAMA-2026-12-23/RAPOR.md. Açık: "çatıda" aramasındaki ikinci TR kaydı okunamadı; ses benzerliği taranmadı.
+
+## ULKE-AYARI — 2026-12-23
+App Store Connect ülke ayarı değişti, kod değişmedi. Kanıt: sayfa yeniden yüklendi, "Availability (146 Countries or Regions)"; 27 AB ülkesi + İngiltere "Not Available", Türkiye "Available on App Release". Gönderim yapılmadı.

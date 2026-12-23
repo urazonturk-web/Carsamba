@@ -2603,3 +2603,5 @@ TESLIM_HAZIR: AD-ARAMA-2026-12-23 — yeni ad ön taraması, ai_review_evidence/
 - 2026-12-23 AD-ARAMA 5. tur (kullanıcı: "daha farklı 10 seçenek sun"): Tekfur (öneri), Anemas, Drungarios, Heptapyrgion, Tzykanisterion, Boukoleon, Kontoskalion, Vlanga, Müneccimbaşı, Mukadderat. Marka araması yalnız Tekfur'da tamam; seçim kullanıcıda.
 - 2026-12-23 AD-ARAMA 6. tur (kullanıcı: "bizansla alakalı olacak diye birşey yok"): Husumet (öneri), Muhittin, Feridun, Tantalos, Musibet, İllet, Nobran, Kasvet, Çetrefil; seçim kullanıcıda.
 - 2026-12-23 AD-ARAMA: 6. turun tamamı için de "hiçbiri". Liste üretimi durduruldu; kullanıcıya Byzantion'u tutup ilk çıkışta AB ve İngiltere'yi kapatma yolu soruldu. Karar kullanıcıda.
+- 2026-12-23 KARAR (kullanıcı: "Evet, Byzantion kalsın"): oyunun adı Byzantion kalıyor; ilk çıkışta 27 AB ülkesi ve İngiltere kapalı.
+TESLIM_HAZIR: ULKE-AYARI-2026-12-23 — App Store Connect'te 146 ülke açık, 29 kapalı (27 AB, İngiltere, Çin); ai_review_evidence/AD-ARAMA-2026-12-23/RAPOR.md; Vietnam ve Brezilya kararı kullanıcıda.

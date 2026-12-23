@@ -95,3 +95,8 @@ Not: TMview yavaşladığı için kalan marka aramaları yapılamadı; seçilen 
 | Kasvet, Çetrefil | BAKILMADI |
 
 Elenen: Meret (9. sınıfta Almanya, ABD ve Slovakya'da tescilli), Angarya (aynı adlı uygulamalar), Obruk ("Obruko" oyunu), Seyfettin, Garez, Eziyet, Sisifos.
+
+## KARAR — 23 Aralık 2026
+Kullanıcı: "Evet, Byzantion kalsın". Ad değişmedi; ilk çıkışta 27 AB ülkesi ve İngiltere kapalı.
+App Store Connect > App Availability'de uygulandı ve sayfa yeniden açılıp okundu: 146 açık, 29 kapalı (27 AB + İngiltere + önceden kapalı Çin). Türkiye açık. İncelemeye gönderilmedi.
+Kalan risk: aynı kişinin Kanada'da bekleyen başvurusu, ABD'de doğrulanmamış başvurusu. AB/İngiltere açılmadan önce marka vekili görüşü.
