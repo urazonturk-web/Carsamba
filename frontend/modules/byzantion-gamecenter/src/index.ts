@@ -59,6 +59,11 @@ export async function authenticate(): Promise<GameCenterPlayer> {
   }
 }
 
+/** Düğmeden giriş: en çok 8 sn beklenir (Apple giriş penceresi açılmazsa sonsuza dek bekleme olmasın). */
+export function authenticateSureli(): Promise<GameCenterPlayer> {
+  return Promise.race([authenticate(), new Promise<GameCenterPlayer>((res) => setTimeout(() => res(NOT_SIGNED_IN), 8000))]);
+}
+
 export async function submitScore(score: number, leaderboardId: string): Promise<boolean> {
   if (!native || score <= 0) return false;
   try {

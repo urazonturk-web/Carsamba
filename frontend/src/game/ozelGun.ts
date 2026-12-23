@@ -6,8 +6,8 @@
 // Dinî bayramlar (Şeker/Kurban) tarihleri doğrulanmadan eklenmedi.
 
 export const OZEL_GUN_ON = true as boolean;
-// GEÇİCİ (App Store öncesi kapanacak): menüde BYZANTION başlığına dokununca özel günler sırayla önizlenir.
-export const OZEL_GUN_TEST_TAP = true as boolean;
+// Kapalı (2026-12-23, App Store öncesi). Denemek için geçici true: menüde BYZANTION başlığına dokununca özel günler sırayla önizlenir.
+export const OZEL_GUN_TEST_TAP = false as boolean;
 
 export type HatBox = { x: number; y: number; w: number; h: number }; // 516 px poz tuvalinde
 export type EventHat = { source: any; box: HatBox; keepCaps?: boolean; dusus?: string }; // dusus: FALL_BOXES anahtarı // keepCaps: gözlük gibi; bere/kasket kalır

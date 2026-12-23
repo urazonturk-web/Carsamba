@@ -87,6 +87,7 @@ final class RealMatchHandler: NSObject, GKMatchmakerViewControllerDelegate, GKMa
 public class ByzantionGameCenterModule: Module {
   private var pendingAuth: [Promise] = []
   private var handlerInstalled = false
+  private var authAnswered = false
   private let matchmakerDelegate = TurnMatchmakerDelegate()
   private let turnListener = TurnListener()
   private var listenerRegistered = false
@@ -268,6 +269,7 @@ public class ByzantionGameCenterModule: Module {
   }
 
   private func flushAuth() {
+    authAnswered = true
     registerListenerIfNeeded()
     let info = playerInfo()
     let waiting = pendingAuth
@@ -717,6 +719,11 @@ public class ByzantionGameCenterModule: Module {
 
     AsyncFunction("authenticate") { (promise: Promise) in
       if GKLocalPlayer.local.isAuthenticated {
+        promise.resolve(self.playerInfo())
+        return
+      }
+      // Apple, giriş reddedildikten sonra işleyiciyi yeniden çağırmaz: beklemek yerine hemen "girişsiz" dön.
+      if self.authAnswered {
         promise.resolve(self.playerInfo())
         return
       }

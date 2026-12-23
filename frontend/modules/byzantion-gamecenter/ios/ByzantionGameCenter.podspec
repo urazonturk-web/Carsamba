@@ -19,6 +19,8 @@ Pod::Spec.new do |s|
   s.frameworks = 'GameKit', 'StoreKit'
 
   s.source_files = "**/*.{h,m,swift}"
+  # Ayarlar > Byzantion > Açık kaynak lisansları (üretici: scripts/lisans-topla.py)
+  s.resources = "Settings.bundle"
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
     'SWIFT_COMPILATION_MODE' => 'wholemodule'

@@ -5394,3 +5394,17 @@ CHANGED: Yalnız rapor: ai_review_evidence/YAYIN-HUKUK-2026-12-23/. Oyun kodu ve
 EVIDENCE: 5 editör, 4 hukuk araştırması. Ana oturum EUIPO 019228572, TMview 019198657, Apple DSA ve Vietnam sayfalarını okudu; koddaki bulguları satırdan doğruladı.
 OPEN_ISSUES: "Byzantion" AB'de tescilli marka; Sıralama düğmesi, özel gün deneme dokunuşu, Cadı küresi, paylaşım kartı hava atfı ve lisans metinleri build 51 ister; Teksas yaş API'si yok; vergi istisna belgesinin alındığına dair kayıt yok.
 NEXT: ad ve ülke kararı, build 51 düzeltmeleri (onay).
+
+## BUILD51-DUZELTME — 2026-12-23
+TASK: YAYIN-HUKUK raporundaki 5 düzeltme (kullanıcı onayı: "Evet, başla").
+CHANGED:
+- Sıralama ve arkadaş listesi: Game Center girişi en çok 8 sn beklenir (`authenticateSureli`), giriş yoksa uyarı yazısı çıkar. Swift: ilk cevaptan sonra yeniden sorulunca hemen "girişsiz" döner. canliAra aynı ortak fonksiyona geçti.
+- `OZEL_GUN_TEST_TAP = false`: başlığa dokununca deneme günü açılmaz.
+- endRace/endCanli Cadı küresini siler.
+- Paylaşım kartında hava yok, yalnız tarih ve İstanbul.
+- Ayarlar > Uygulamalar > Byzantion > Açık kaynak lisansları: 86 kütüphane, 42 metin. Üretici scripts/lisans-topla.py.
+EVIDENCE: tsc temiz; eslint 433 (önce de 433); oyunsonu-sozu testi geçti; Release simülatör paketi. Simülatörde: başlık dokunuşu etkisiz, Sıralama uyarısı, lisans sayfası, paylaşım kartı görüldü. Küre: yarışı düşüşte bitiren geçici paketle eski kodda kart örtülü (BUILD51-DUZELTME-2026-12-23/kure-once.jpg), yeni kodda açık (kure-sonra.jpg).
+Dosya: modules/byzantion-gamecenter/ios/Settings.bundle. Ölçü/pivot: yok. Katman: iOS Ayarlar, oyun ekranı değişmez.
+Risk: gerçek telefonda denenmedi. Paket eklenince lisans betiği yeniden çalışmalı. 2 dakikalık yarış (endRace) ekranda ayrıca denenmedi.
+OPEN_ISSUES: canlı yarış sonuç kartında "Tekrar yarış" yazısı düğmenin sağına kayıp taşıyor (bu işten önce de vardı, düzeltilmedi).
+NEXT: build 51 yüklemesi (onay).

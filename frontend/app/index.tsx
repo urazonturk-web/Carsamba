@@ -2319,11 +2319,13 @@ export default function Game() {
   const openLeaderboard = useCallback(async () => {
     let p = gcPlayer;
     if (!p?.authenticated) {
-      p = await GameCenter.authenticate();
-      setGcPlayer(p);
+      showToast("Game Center'a bağlanılıyor…");
+      p = await GameCenter.authenticateSureli();
+      if (p.authenticated) setGcPlayer(p);
     }
     if (p.authenticated) GameCenter.showLeaderboard(HAFTALIK_ON ? HAFTALIK_ID : LEADERBOARD_ID);
-  }, [gcPlayer]);
+    else showToast("Sıralama için Game Center'a giriş yap (Ayarlar > Game Center).");
+  }, [gcPlayer, showToast]);
 
   // ------------------------------------------------------------------------
   // Load persisted best score once.
@@ -3375,6 +3377,7 @@ export default function Game() {
     setStopBanner(null);
     setBridgeStrip(null);
     setArrivalCard(null);
+    setCadiSupurge(null); cadiAtildi.current = false; // yarışta gameOver olmaz; küre sonuç kartını örtmesin
     if (KURUKAFA_ON) setSkullHud(null);
     if (SFX_ON && FART_TRIAL) stopFart();
     if (SFX_ON) playSfx("record");
@@ -3412,6 +3415,7 @@ export default function Game() {
     setStopBanner(null);
     setBridgeStrip(null);
     setArrivalCard(null);
+    setCadiSupurge(null); cadiAtildi.current = false; // yarışta gameOver olmaz; küre sonuç kartını örtmesin
     if (KURUKAFA_ON) setSkullHud(null);
     if (SFX_ON && FART_TRIAL) stopFart();
     if (SFX_ON) playSfx("record");
@@ -3561,10 +3565,8 @@ export default function Game() {
   const canliAra = async (mode: "invite" | "auto") => {
     let p = gcPlayer;
     if (!p?.authenticated) {
-      // Giriş en çok 8 sn beklenir (Apple giriş penceresi açılmazsa sonsuza dek bekleme olmasın).
       setCanliLobi({ asama: "secim", kalan: 0, not: "Game Center'a bağlanılıyor…" });
-      const zamanAsimi = new Promise<GameCenter.GameCenterPlayer>((res) => setTimeout(() => res({ authenticated: false, displayName: "", underage: false }), 8000));
-      p = await Promise.race([GameCenter.authenticate(), zamanAsimi]);
+      p = await GameCenter.authenticateSureli();
       if (p.authenticated) setGcPlayer(p);
     }
     if (!p.authenticated) { setCanliLobi({ asama: "secim", kalan: 0, not: "Canlı yarış için Game Center'a giriş yap (Ayarlar > Game Center)." }); return; }
@@ -3840,7 +3842,7 @@ export default function Game() {
     setFriendsMsg("Arkadaşların yükleniyor…");
     setFriends([]);
     let p = gcPlayer;
-    if (!p?.authenticated) { p = await GameCenter.authenticate(); setGcPlayer(p); }
+    if (!p?.authenticated) { p = await GameCenter.authenticateSureli(); if (p.authenticated) setGcPlayer(p); }
     if (!p.authenticated) { setFriendsMsg("Arkadaşlarını görmek için Game Center'a gir."); return; }
     const r = await GameCenter.loadFriends(LEADERBOARD_ID);
     if (r.status !== "ok") { setFriendsMsg(r.status === "error" ? "Arkadaş listesi açılamadı. Ayarlar'dan Game Center arkadaş izni verilmiş mi?" : "Arkadaş listesi açılamadı."); return; }
@@ -6932,7 +6934,8 @@ export default function Game() {
             place={reachedLine(k)}
             photo={POSTCARDS_ON && k >= 1 && k <= POSTCARDS.length ? POSTCARDS[k - 1].source : PC_STAMP}
             sticker={mafya ? MAFYA_ETIKET : cadi ? CADI_ETIKET : korsan ? KORSAN_ETIKET : disko ? DISKO_ETIKET : goInfo.newRecord ? PC_STICKER.rec : score === 0 || score < best * 0.3 ? PC_STICKER.low : PC_STICKER.mid}
-            stamp={shownWeather && !shownWeather.test ? weatherStamp(shownWeather, TR_MONTHS_TITLE) : `${trNow.getUTCDate()} ${TR_MONTHS_TITLE[trNow.getUTCMonth()]}, İstanbul`}
+            // Hava yazılmaz: Apple Weather verisi paylaşılan görselde de atıf ister.
+            stamp={`${trNow.getUTCDate()} ${TR_MONTHS_TITLE[trNow.getUTCMonth()]}, İstanbul`}
             time={`${hh}:${mm}`}
             lakap={LAKAP_ON ? lakapText : null}
             onClose={() => setShareOpen(false)}
