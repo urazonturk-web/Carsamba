@@ -2591,3 +2591,4 @@ TESLIM_HAZIR: BUYU-KODES — Cadı kristal küre ve Mafya kodes düşüş sahnel
 TESLIM_HAZIR: TESTFLIGHT-50 — build 50 yüklendi, push yapıldı (31248fe); Arkadaşlar grubunda, durum Testing.
 TESLIM_HAZIR: MAGAZA-TASLAK — mağaza sayfası App Store Connect'te taslak (3 dil, 14 görsel, build 50), incelemeye gönderilmedi; telif adı, iletişim bilgisi, yaş anketi, içerik hakları, fiyat ve ülkeler bekliyor.
 TESLIM_HAZIR: MAGAZA-YAS-FIYAT — yaş 13+, içerik hakları, ücretsiz fiyat ve Çin hariç 174 ülke App Store Connect'te taslak; Mac/Vision Pro kararı, Digital Services Act beyanı, telif adı ve iletişim bilgisi kullanıcıda.
+TESLIM_HAZIR: MAC-VISION-KAPALI — Mac ve Vision Pro satışı App Store Connect'te kapatıldı; Digital Services Act beyanı, telif adı ve iletişim bilgisi kullanıcıda.

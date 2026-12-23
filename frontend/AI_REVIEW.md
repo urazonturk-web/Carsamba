@@ -5373,3 +5373,10 @@ CHANGED: App Store Connect: yaş 13+; içerik hakları "var, haklar bende"; fiya
 EVIDENCE: Sayfalar yenilenip okundu: 13+ (172 ülke), içerik hakları cümlesi, "174 Available, 1 Not Available". Kaba mizah "Frequent": gaz her zıplayışta. Silah "None": MafyaTabanca yalnız banknot çiziyor. Kod aramasında sigara, içki, kılıç yok.
 OPEN_ISSUES: Digital Services Act beyanı yapılmamış (AB'de satış durabilir). Mac ve Vision Pro varsayılan olarak açık, denenmedi. Telif adı ve inceleme iletişim bilgisi boş. "Add for Review" basılmadı.
 NEXT: kullanıcı beyan ve bilgileri → 28-30 Aralık gönderim (ayrı onay).
+
+## MAC-VISION-KAPALI — 2026-12-23
+TASK: Mac ve Vision Pro satışını kapat (kullanıcı: "Evet, kapat").
+CHANGED: App Store Connect'te iki kutunun işareti kaldırıldı. Oyun kodu değişmedi.
+EVIDENCE: Sayfa yenilendi, iki kutu da boş; ülkeler 174.
+OPEN_ISSUES: Digital Services Act beyanı, telif adı ve inceleme iletişim bilgisi bekliyor.
+NEXT: 28-30 Aralık gönderim (ayrı onay).
