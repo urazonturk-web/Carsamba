@@ -11,4 +11,4 @@
 - EN-US: aynı, "humor".
 
 **Kalan:** iPad 02'de düşüşten kalan çok soluk bulut parçaları görünüyor; oyunun gerçek hâli bu. Düşüşten sonra bulutların sönmeyip havada kalması küçük bir görüntü hatası olabilir (kod incelenmedi). Amca'nın bulutla zıpladığı kare yok. Apple'ın kararı bilinemez; bu yalnız riski azaltır.
-**Bekleyen karar:** 5 görselin ve üç açıklamanın App Store Connect taslağına girilmesi.
+**Durum (23.12.2026):** Kullanıcı onayıyla ("Evet, gir") 5 görsel ve üç açıklama App Store Connect taslağına girildi, sayfa yenilenip kontrol edildi. İncelemeye gönderilmedi. Çıkarılan 5 eski görsel Apple'ın Asset Library bölümünde duruyor.

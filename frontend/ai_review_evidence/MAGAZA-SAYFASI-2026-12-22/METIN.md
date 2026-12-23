@@ -59,6 +59,6 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 - Kapatıldı (kullanıcı onayı): Apple Silicon Mac ve Vision Pro satışı; oyun ikisinde de denenmedi.
 - Gönderimde eklenecek: 5 satın alma ve 2 sıralama tablosu (hepsi Prepare for Submission).
 
-## Gaz bulutu düzeltmesi (2026-12-23) — HAZIR, App Store Connect'e GİRİLMEDİ
-- Üç açıklamaya bir dürüst satır eklendi (aciklama-tr/en/en-us.txt). App Store Connect'te hâlâ eski açıklama var.
-- Yeni 5 görsel ../MAGAZA-GAZ-2026-12-23/ içinde (iPhone 01, 03; iPad 01, 02, 03). Yukarıdaki tablodaki gazsız karelerin yerine geçecek; onaya kadar appstore/ klasörüne kopyalanmadı.
+## Gaz bulutu düzeltmesi (2026-12-23) — App Store Connect taslağına GİRİLDİ
+- Üç açıklamaya bir dürüst satır eklendi (aciklama-tr/en/en-us.txt). Üçü de kaydedildi; sayfa yenilenince kalan karakter sayıları dosyalarla uyuştu.
+- Yeni 5 görsel ../MAGAZA-GAZ-2026-12-23/ içinde (iPhone 01, 03; iPad 01, 02, 03). Yukarıdaki tablodaki gazsız karelerin yerine geçti; appstore/ klasörüne de kopyalandı (eskiler git geçmişinde). İngilizce sayfalar Türkçe görselleri kullanıyor.

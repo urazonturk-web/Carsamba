@@ -5431,3 +5431,9 @@ Açık risk: hukukçu görmedi; Gmail'in KVKK m.9 yurt dışı aktarım durumu b
 2. Ölçü/pivot: 1320x2868, 1206x2622, 2064x2752 RGB, betikle doğrulandı. Pivot yok (mağaza görseli).
 3. Katman: oyuna bağlanmadı; yalnız başlık bandı ekli.
 4. Risk: iPad 02de soluk bulut parçaları; Apple sonucu bilinmiyor; App Store Connect hâlâ eski görsel ve metinde. app/ ve src/ git diff boş.
+
+## MAGAZA-GAZ-ASC — 2026-12-23
+1. Dosya: MAGAZA-GAZ-2026-12-23 görselleri TANITIM-GORSEL-2026-12-15/appstore/ içine kopyalandı ve App Store Connect taslağına yüklendi.
+2. Ölçü/pivot: iPhone 1206x2622 (iphone-6.3), iPad 2064x2752. Pivot yok.
+3. Katman: oyuna bağlanmadı. Mağaza sırası 01-07 korundu.
+4. Risk: Apple sonucu bilinmiyor; iPad 02de soluk bulut parçaları var. İncelemeye gönderilmedi.
