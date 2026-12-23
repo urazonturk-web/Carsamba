@@ -5366,3 +5366,10 @@ CHANGED: ASC 1.0 sürümü: tr, en-GB, en-US metinleri, 14 ekran görüntüsü, 
 EVIDENCE: Kayıttan sonra sayfalar yenilenip okundu: üç dilin metni, 7 iPhone görseli, build 50, not, elle yayın ve Game Center yerinde. iPad'de sayaç 7/10.
 OPEN_ISSUES: Telif adı, iletişim bilgisi, yaş anketi, içerik hakları, fiyat ve ülkeler boş; 5 satın alma ve 2 sıralama tablosu gönderime eklenmedi. Destek sayfası eski. "Add for Review" basılmadı.
 NEXT: kullanıcı bilgileri ve onayları → 28-30 Aralık gönderim (ayrı onay).
+
+## MAGAZA-YAS-FIYAT — 2026-12-23
+TASK: Yaş anketi, içerik hakları, ücretsiz fiyat ve Çin hariç ülkeler, taslak (kullanıcı: "Evet, gir").
+CHANGED: App Store Connect: yaş 13+; içerik hakları "var, haklar bende"; fiyat 0; 174 ülke. Depoda yalnız METIN.md. Oyun kodu değişmedi.
+EVIDENCE: Sayfalar yenilenip okundu: 13+ (172 ülke), içerik hakları cümlesi, "174 Available, 1 Not Available". Kaba mizah "Frequent": gaz her zıplayışta. Silah "None": MafyaTabanca yalnız banknot çiziyor. Kod aramasında sigara, içki, kılıç yok.
+OPEN_ISSUES: Digital Services Act beyanı yapılmamış (AB'de satış durabilir). Mac ve Vision Pro varsayılan olarak açık, denenmedi. Telif adı ve inceleme iletişim bilgisi boş. "Add for Review" basılmadı.
+NEXT: kullanıcı beyan ve bilgileri → 28-30 Aralık gönderim (ayrı onay).

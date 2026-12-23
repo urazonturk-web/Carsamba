@@ -28,9 +28,10 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 - Telif: "© 2026 [ADIN]" — adı sen yazarsın.
 - App Review notu: inceleme-notu-en.txt.
 - Kategori: Games > Action + Casual (Apple listesinde Arcade yok). Girildi.
-- Yaş: Profanity or Crude Humor = Infrequent/Mild (gaz sesi ve bulutu her zıplayışta, fazla basınca 💩: sıklığı ankette dürüst cevapla), Cartoon Violence = Infrequent/Mild (düşüş, yıldırım), diğerleri None, Loot Box yok. Sonucu anket belirler (basamaklar 4+, 9+, 13+, 16+, 18+).
+- Yaş: girildi, sonuç 13+ (Vietnam ve Kore 12+, Brezilya A12; iOS 26 öncesi 12+). Profanity or Crude Humor = Frequent (Amca her zıplayışta gaz çıkarıyor, Apple tanımı bedensel işlev şakalarını sayıyor), Cartoon or Fantasy Violence = Infrequent (düşüş, yıldırım), Contests = Infrequent (canlı yarış, haftalık sıralama), diğerleri None/No.
 - App Privacy: Data Not Collected (12 Aralık'tan beri yayımlanmış durumda).
-- Ülke: Çin hariç tümü.
+- Ülke: Çin (mainland) hariç 174 ülke girildi. Yaş sonucu yüzünden Apple Afganistan ve Fas'ta satmıyor.
+- Fiyat: 0 (taban ABD). İçerik hakları: üçüncü taraf içerik var, hakları var (Pixabay, ElevenLabs).
 - Yayın: Manually release.
 
 ## Ekran görüntüleri (TANITIM-GORSEL-2026-12-15/appstore, 2. tur 2026-12-23)
@@ -52,5 +53,7 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 
 ## App Store Connect durumu (2026-12-23)
 - Girildi: üç dilde ad, alt başlık, tanıtım, açıklama, anahtar kelime, destek adresi; 7 iPhone + 7 iPad görseli (İngilizce sayfalar Türkçe başlıklı görselleri kullanıyor); build 50; inceleme notu; giriş gerekmiyor; elle yayın; Game Center açık.
-- Boş: telif adı, inceleme iletişim bilgisi, yaş anketi, içerik hakları (Content Rights), fiyat, ülkeler.
+- Yaş anketi, içerik hakları, fiyat ve ülkeler de girildi.
+- Boş: telif adı, inceleme iletişim bilgisi, Digital Services Act beyanı (App Compliance sayfası; kullanıcı doldurur, yoksa AB'de satış durabilir), Vietnam oyun lisansı ve Kore RCN (yok).
+- Açık bırakıldı (Apple varsayılanı): Apple Silicon Mac ve Vision Pro; ikisinde de oyun denenmedi.
 - Gönderimde eklenecek: 5 satın alma ve 2 sıralama tablosu (hepsi Prepare for Submission).
