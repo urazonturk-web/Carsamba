@@ -26,3 +26,16 @@ Neden: "BYZANTION" AB'de mobil uygulamaları da kapsayan tescilli marka (YAYIN-H
 
 ## Ad seçilince değişecekler
 Ana ekran adı, açılış ekranı, oyun içi başlık, paylaşım kartı, mağaza metni ve görüntüleri, destek sayfası; yeni build (52). Paket kimliği ve ürün kimlikleri aynı kalır.
+
+## 2. tur — "insanı sinir edici bir ismi olmalı" (kullanıcı, 23 Aralık)
+Yön: adın kendisi oyuncuya laf atar. Kullanıcının daha önce kabul ettiği "Sil bu oyunu. Sana göre değil." lafından çıkıldı.
+
+| Ad | Marka (TMview) | App Store tr/us/gb/de | Steam / Play |
+|---|---|---|---|
+| **Sil Bu Oyunu** (öneri) | Sınıf 9/28/41'de "bu oyunu" içeren 10 TR kaydı okundu; aynı ad yok. Yakın kalıp: "bozarım bu oyunu", "ben bu oyunu bozarım" (başvuru) | Yok | Yok |
+| **Beceremedin** | Hiçbir sınıfta kayıt yok | Yok | Yok |
+| **Yine Olmadı** | Hiçbir sınıfta kayıt yok | Yok | Yok |
+| **Sana Göre Değil** | "göre değil" aramasında yalnız bir kahve markası (35, 43) | Yok | Yok |
+
+Elenen: Ben Demiştim (iki uygulama var). Marka araması ayıklanmayan: Sende O İş Yok (275 ilgisiz sonuç). Yalnız mağazada bakılan: Yapamadın, Yine Düştün, Olmadı Baştan, Sakin Ol, Sinirlenme, Bu Muydu, Çok Kolay.
+Risk: Apple'ın "Sil Bu Oyunu" adına itiraz edip etmeyeceği bilinmiyor. "Sana Göre Değil" 15 karakter, ana ekranda kesilebilir.
