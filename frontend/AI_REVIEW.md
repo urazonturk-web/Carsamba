@@ -5359,3 +5359,10 @@ CHANGED: Build numarası 49 → 50 (ios/ git dışında). Push: origin/main = 31
 EVIDENCE: Arşiv çıkış 0, imza geçerli; pakette 5 yeni görsel ve yeni metin var, "BÜYÜ HATASI" ve "Tutuklusun" yok. "Upload succeeded". App Store Connect'te 50: Testing, gruplar Ekip ve Arkadaşlar.
 OPEN_ISSUES: Gerçek telefonda 50 henüz denenmedi.
 NEXT: kullanıcı denemesi → App Store Connect mağaza sayfası girişi (ayrı onay).
+
+## MAGAZA-TASLAK — 2026-12-23
+TASK: Mağaza sayfasını App Store Connect'e taslak olarak gir (kullanıcı: "50 tamam, mağaza sayfasını taslak olarak gir").
+CHANGED: ASC 1.0 sürümü: tr, en-GB, en-US metinleri, 14 ekran görüntüsü, build 50, inceleme notu, elle yayın, Game Center; uygulama adı ve kategori (Games: Action, Casual). Depoda METIN.md ve appstore/iphone-6.3 (6,9 inç görsellerin 1206x2622 hâli). Oyun kodu değişmedi.
+EVIDENCE: Kayıttan sonra sayfalar yenilenip okundu: üç dilin metni, 7 iPhone görseli, build 50, not, elle yayın ve Game Center yerinde. iPad'de sayaç 7/10.
+OPEN_ISSUES: Telif adı, iletişim bilgisi, yaş anketi, içerik hakları, fiyat ve ülkeler boş; 5 satın alma ve 2 sıralama tablosu gönderime eklenmedi. Destek sayfası eski. "Add for Review" basılmadı.
+NEXT: kullanıcı bilgileri ve onayları → 28-30 Aralık gönderim (ayrı onay).

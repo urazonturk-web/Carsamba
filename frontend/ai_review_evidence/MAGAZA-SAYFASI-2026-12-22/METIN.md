@@ -1,6 +1,6 @@
-# Mağaza sayfası metinleri — taslak (2026-12-22)
+# Mağaza sayfası metinleri — App Store Connect'e taslak olarak girildi (2026-12-23)
 
-Kaynak: PAZARLAMA-2026-12-12/APP-STORE-METIN.md güncellendi (Gölge, canlı yarış, kartpostal, kediler, gerçek hava eklendi; "pijama" çıkarıldı). App Store Connect'e henüz girilmedi.
+Kaynak: PAZARLAMA-2026-12-12/APP-STORE-METIN.md güncellendi (Gölge, canlı yarış, kartpostal, kediler, gerçek hava eklendi; "pijama" çıkarıldı). App Store Connect'e 2026-12-23'te taslak olarak girildi; incelemeye GÖNDERİLMEDİ.
 Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz; yalnız oyunda olan anlatılır (2.3.1).
 
 ## Türkçe (ana dil)
@@ -27,9 +27,9 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 - Destek ve gizlilik adresi: https://urazonturk-web.github.io/byzantion-destek/ (açılıyor, 200). Sayfada güncellenecekler: İngilizce bölümde "tea card" → "Character"; Open-Meteo artık telefonda kullanılmıyor. Ayrı depo (byzantion-destek); değişiklik ve yayın senin onayınla.
 - Telif: "© 2026 [ADIN]" — adı sen yazarsın.
 - App Review notu: inceleme-notu-en.txt.
-- Kategori: Oyunlar > Arcade (ikinci: Gündelik) — öneri.
-- Yaş: Profanity or Crude Humor = Infrequent/Mild (gaz sesi ve bulutu her zıplayışta, fazla basınca 💩: sıklığı ankette dürüst cevapla), Cartoon Violence = Infrequent/Mild (Mafya/polis, yıldırım), diğerleri None, Loot Box yok. Sonucu anket belirler (basamaklar 4+, 9+, 13+, 16+, 18+).
-- App Privacy: Data Not Collected.
+- Kategori: Games > Action + Casual (Apple listesinde Arcade yok). Girildi.
+- Yaş: Profanity or Crude Humor = Infrequent/Mild (gaz sesi ve bulutu her zıplayışta, fazla basınca 💩: sıklığı ankette dürüst cevapla), Cartoon Violence = Infrequent/Mild (düşüş, yıldırım), diğerleri None, Loot Box yok. Sonucu anket belirler (basamaklar 4+, 9+, 13+, 16+, 18+).
+- App Privacy: Data Not Collected (12 Aralık'tan beri yayımlanmış durumda).
 - Ülke: Çin hariç tümü.
 - Yayın: Manually release.
 
@@ -48,3 +48,9 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 - 01 ve 03 (iki cihaz) ile iPad 02 geçici çekim paketinden: oyun botu oynadı, hava denemeye alındı (iPhone yaz, iPad sonbahar) ve Amca'nın gaz bulutu ÇİZİLMEDİ. Gerçek oyunda Amca zıplarken bu bulut görünür. Çekim kodu geri alındı, depoda yok.
 - iPad 01, 02, 03 ve 07 ile iPhone 02 oyun ekranından yakınlaştırılmış kesit.
 - Karakter kartında fiyat düğmesi yerine "Seç" yazıyor (test paketi).
+- iPhone yuvası artık 6,3" istiyor: iphone-6.9 görselleri 1206x2622'ye küçültülüp appstore/iphone-6.3 klasöründen yüklendi; Apple bunları diğer iPhone boylarında da kullanıyor.
+
+## App Store Connect durumu (2026-12-23)
+- Girildi: üç dilde ad, alt başlık, tanıtım, açıklama, anahtar kelime, destek adresi; 7 iPhone + 7 iPad görseli (İngilizce sayfalar Türkçe başlıklı görselleri kullanıyor); build 50; inceleme notu; giriş gerekmiyor; elle yayın; Game Center açık.
+- Boş: telif adı, inceleme iletişim bilgisi, yaş anketi, içerik hakları (Content Rights), fiyat, ülkeler.
+- Gönderimde eklenecek: 5 satın alma ve 2 sıralama tablosu (hepsi Prepare for Submission).
