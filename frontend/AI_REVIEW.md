@@ -5415,3 +5415,6 @@ Yeni oyun adı için ön tarama: iTunes Search API (tr/us/gb/de), TMview (sını
 
 ## ULKE-AYARI — 2026-12-23
 App Store Connect ülke ayarı değişti, kod değişmedi. Kanıt: sayfa yeniden yüklendi, "Availability (146 Countries or Regions)"; 27 AB ülkesi + İngiltere "Not Available", Türkiye "Available on App Release". Gönderim yapılmadı.
+
+## ULKE-AYARI-2 — 2026-12-23
+Vietnam ve Brezilya App Store Connect'te kapatıldı. Kanıt: sayfa yeniden yüklendi, "Availability (144 Countries or Regions)", ikisi de "Not Available". Kod değişmedi, gönderim yapılmadı.
