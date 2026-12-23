@@ -2602,3 +2602,4 @@ TESLIM_HAZIR: AD-ARAMA-2026-12-23 — yeni ad ön taraması, ai_review_evidence/
 - 2026-12-23 AD-ARAMA 4. tur: 3. turun hiçbiri tutmadı; kullanıcı yön olarak "Byzantion gibi" seçti. Kısa liste Hebdomon (öneri), Sebastokrator, Psamathia; seçim kullanıcıda.
 - 2026-12-23 AD-ARAMA 5. tur (kullanıcı: "daha farklı 10 seçenek sun"): Tekfur (öneri), Anemas, Drungarios, Heptapyrgion, Tzykanisterion, Boukoleon, Kontoskalion, Vlanga, Müneccimbaşı, Mukadderat. Marka araması yalnız Tekfur'da tamam; seçim kullanıcıda.
 - 2026-12-23 AD-ARAMA 6. tur (kullanıcı: "bizansla alakalı olacak diye birşey yok"): Husumet (öneri), Muhittin, Feridun, Tantalos, Musibet, İllet, Nobran, Kasvet, Çetrefil; seçim kullanıcıda.
+- 2026-12-23 AD-ARAMA: 6. turun tamamı için de "hiçbiri". Liste üretimi durduruldu; kullanıcıya Byzantion'u tutup ilk çıkışta AB ve İngiltere'yi kapatma yolu soruldu. Karar kullanıcıda.
