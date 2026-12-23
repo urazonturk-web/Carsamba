@@ -5326,3 +5326,10 @@ CHANGED: aciklama-tr/en/en-us, inceleme-notu-en, METIN.md (anahtar kelimeler 100
 EVIDENCE: ai_review_evidence/MAGAZA-SAYFASI-2026-12-22/editor/ (BRIF, BRIF-2, kivilcim, kivilcim-2, SONUC). 2. tur puanları 9, 9, 9, 8.
 OPEN_ISSUES: SONUC.md'deki 5 kullanıcı kararı; oyun kodu değişmedi.
 NEXT: kararlar → build 49 → App Store Connect'e giriş.
+
+## YAYIN-ONCESI-UC-DUZELTME — 2026-12-23
+TASK: Editörlerin oyunda bulduğu üç yanlışı düzelt (kullanıcı onayı: "Evet, düzelt").
+CHANGED: src/game/karakter.ts Cadı satırı "Düşerse ekranı büyüler."; app.json + ios/frontend/Info.plist arkadaş izni metni; CFBundleDevelopmentRegion ve CFBundleLocalizations = tr. ios/ git dışında, kalıcı kaynak app.json.
+EVIDENCE: tsc temiz, Release sim build8 BUILD SUCCEEDED, derlenen Info.plist'te tr ve yeni metin okundu. Kart iki simülatörde görüldü. 05 görselleri yeniden çekildi (ham/*/12-karakterler.png).
+OPEN_ISSUES: App Store'da dilin "Türkçe" görünmesi ve izin penceresi build 49 yüklenmeden görülemez.
+NEXT: build 49 (ayrı onay).

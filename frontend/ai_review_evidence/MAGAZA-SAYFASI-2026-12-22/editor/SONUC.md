@@ -11,8 +11,8 @@ Kıvılcım'dan alınmayanlar: "Game Center" adını çıkarmak (Apple'ın kendi
 2. turdan sonraki son küçük düzeltmeler yeniden okutulmadı (üç editör yeni tur gerekmez dedi).
 
 ## Kullanıcı kararı bekleyen (build 49 gerektirir ya da ayrı onay)
-1. Oyun içi Cadı satırı: "Fazla basarsan ekranı büyüler." → "Düşerse ekranı büyüler." (karakter.ts; 05 görseli de yeniden çekilir)
-2. Arkadaş listesi izin metni kapalı özelliği (meydan okuma) anlatıyor (app.json, Info.plist).
-3. Xcode'da Türkçe dil kaydı yok; mağaza dili İngilizce görünebilir.
+1. Oyun içi Cadı satırı: "Fazla basarsan ekranı büyüler." → "Düşerse ekranı büyüler." (karakter.ts; 05 görseli de yeniden çekilir) — YAPILDI 2026-12-23 (kodda; build 49 ile telefona gider)
+2. Arkadaş listesi izin metni kapalı özelliği (meydan okuma) anlatıyor (app.json, Info.plist). — YAPILDI 2026-12-23 (kodda; build 49 ile telefona gider)
+3. Xcode'da Türkçe dil kaydı yok; mağaza dili İngilizce görünebilir. — YAPILDI 2026-12-23 (kodda; build 49 ile telefona gider)
 4. Destek sayfası eski (ayrı depo, herkese açık).
 5. Gaz bulutu gizlenen kareler (iki cihaz 01, 03; iPad 02): kalsın mı, gerçek andan mı çekilsin.

@@ -12,8 +12,10 @@
       "bundleIdentifier": "com.urazonturk.carsamba",
       "infoPlist": {
         "CFBundleDisplayName": "Byzantion",
+        "CFBundleDevelopmentRegion": "tr",
+        "CFBundleLocalizations": ["tr"],
         "ITSAppUsesNonExemptEncryption": false,
-        "NSGKFriendListUsageDescription": "Arkadaşlarına meydan okuyabilmen için Game Center arkadaş listeni gösteriyoruz.",
+        "NSGKFriendListUsageDescription": "Arkadaşlarının rekorlarını oyunda göstermek için Game Center arkadaş listeni kullanıyoruz.",
         "UISupportedInterfaceOrientations~ipad": [
           "UIInterfaceOrientationPortrait",
           "UIInterfaceOrientationPortraitUpsideDown"
