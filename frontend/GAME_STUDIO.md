@@ -2599,3 +2599,4 @@ TESLIM_HAZIR: TESTFLIGHT-51 — build 51 yüklendi, Arkadaşlar grubunda, durum 
 TESLIM_HAZIR: AD-ARAMA-2026-12-23 — yeni ad ön taraması, ai_review_evidence/AD-ARAMA-2026-12-23/RAPOR.md; kısa liste Maalesef (öneri), Damdan Düşen, Stamboul, Çatıda Amca; ad seçimi kullanıcıda.
 - 2026-12-23 AD-ARAMA 2. tur: kullanıcı "insanı sinir edici bir ismi olmalı" dedi; kısa liste Sil Bu Oyunu (öneri), Beceremedin, Yine Olmadı, Sana Göre Değil. Rapor aynı dosyada; seçim kullanıcıda.
 - 2026-12-23 AD-ARAMA: "Sil Bu Oyunu" reddedildi ("bir çocuk bile söylemeyeceği kadar kötü"). 3. tur kalibrasyon: Müstahak, Beyhude, Sen Bilirsin, Evrak Eksik, Gayet Basit; yön seçimi kullanıcıda.
+- 2026-12-23 AD-ARAMA 4. tur: 3. turun hiçbiri tutmadı; kullanıcı yön olarak "Byzantion gibi" seçti. Kısa liste Hebdomon (öneri), Sebastokrator, Psamathia; seçim kullanıcıda.

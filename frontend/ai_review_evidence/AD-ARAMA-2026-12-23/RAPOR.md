@@ -47,3 +47,16 @@ Kullanıcı "Sil Bu Oyunu" için: "bir çocuk bile söylemeyeceği kadar kötü 
 - Devlet dairesi: Evrak Eksik
 - Yalan söyleyen ad: Gayet Basit
 App Store tr/us/gb/de: beşinde de aynı ad yok. Neyse ve Peki elendi (aynı adlı uygulamalar var). Bu turda marka, Steam ve Google Play araması YAPILMADI.
+
+## 4. tur — "Byzantion gibi" (kullanıcı seçimi; dil fark etmez), 23 Aralık
+3. tur için kullanıcı: "hiçbiri". Sonra yön sorusunda "Byzantion gibi: ağır, ciddi, tarihî tek sözcük" seçildi.
+
+| Ad | Nedir | Marka (TMview, tüm sınıflar) | App Store tr/us/gb/de, Steam, Play |
+|---|---|---|---|
+| **Hebdomon** (öneri) | Bakırköy'ün Bizans adı, "yedinci" (Milion'dan 7 Roma mili). Bakırköy'deki ruh sağlığı hastanesi nedeniyle "Bakırköylük etmek" şakası | Kayıt yok | Aynı ad yok |
+| **Sebastokrator** | I. Aleksios'un ağabeyi için çıkardığı saray unvanı (yaklaşık 1081) | Kayıt yok | Aynı ad yok |
+| **Psamathia** | Samatya'nın eski adı, "kumlu" | Kayıt yok | Aynı ad yok |
+
+Elenen: Magnaura (14 marka kaydı; 2014-110693 TR 28/41 sona ermiş, Kanada'da yeni başvuru sınıf 14; geri kalanı okunmadı). Yalnız mağazada bakılan: Boukoleon, Xerolophos, Kontoskalion, Anemas, Strategion, Autokrator, Kynegion.
+Risk: Bakırköy şakası mağaza metninde ya da reklamda açıkça kurulursa ruh sağlığıyla alay sayılabilir; ad tek başına yalnız tarihî yer adıdır.
+Kaynak: en.wikipedia.org Hebdomon, Sebastokrator, Samatya.
