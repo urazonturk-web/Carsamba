@@ -5437,3 +5437,7 @@ Açık risk: hukukçu görmedi; Gmail'in KVKK m.9 yurt dışı aktarım durumu b
 2. Ölçü/pivot: iPhone 1206x2622 (iphone-6.3), iPad 2064x2752. Pivot yok.
 3. Katman: oyuna bağlanmadı. Mağaza sırası 01-07 korundu.
 4. Risk: Apple sonucu bilinmiyor; iPad 02de soluk bulut parçaları var. İncelemeye gönderilmedi.
+
+## SON-KONTROL — 2026-12-23
+Altı editör puanladı (SON-KONTROL-2026-12-23/RAPOR.md). Destek sayfası taslağı koda göre düzeltildi: MEYDAN_ON=false (meydan.ts:6), rakip kaydı (skor.ts, index.tsx:3431), sessiz mod (sfx.ts:121), son oynananlar (Swift:537). HTML etiketleri dengeli, telefon görüntüsü yenilendi. Oyun kodu ve App Store Connect değişmedi.
+Açık risk: gerçek iade ve build 51 telefonda denenmedi; KVKK m.9 dayanağı belirsiz; avukat görmedi. Canlı destek sayfası eski hâlinde.

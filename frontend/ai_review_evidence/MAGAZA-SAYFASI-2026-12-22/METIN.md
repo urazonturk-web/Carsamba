@@ -24,13 +24,13 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 İngilizce (ABD) dili de açılır: aynı metinler, açıklama aciklama-en-us.txt (ABD yazımı).
 
 ## Diğer alanlar
-- Destek ve gizlilik adresi: https://urazonturk-web.github.io/byzantion-destek/ (açılıyor, 200). Sayfada güncellenecekler: İngilizce bölümde "tea card" → "Character"; Open-Meteo artık telefonda kullanılmıyor. Ayrı depo (byzantion-destek); değişiklik ve yayın senin onayınla.
+- Destek ve gizlilik adresi: https://urazonturk-web.github.io/byzantion-destek/ (açılıyor, 200). Yeni metin ../DESTEK-SAYFASI-2026-12-23/index.html içinde hazır, YAYIMLANMADI. Ayrı depo (byzantion-destek); yayın kullanıcı onayıyla.
 - Telif: "© 2026 [ADIN]" — adı sen yazarsın.
 - App Review notu: inceleme-notu-en.txt.
 - Kategori: Games > Action + Casual (Apple listesinde Arcade yok). Girildi.
 - Yaş: girildi, sonuç 13+ (Vietnam ve Kore 12+, Brezilya A12; iOS 26 öncesi 12+). Profanity or Crude Humor = Frequent (Amca her zıplayışta gaz çıkarıyor, Apple tanımı bedensel işlev şakalarını sayıyor), Cartoon or Fantasy Violence = Infrequent (düşüş, yıldırım), Contests = Infrequent (canlı yarış, haftalık sıralama), diğerleri None/No.
 - App Privacy: Data Not Collected (12 Aralık'tan beri yayımlanmış durumda).
-- Ülke: Çin (mainland) hariç 174 ülke girildi. Yaş sonucu yüzünden Apple Afganistan ve Fas'ta satmıyor.
+- Ülke: 144 ülke açık (23 Aralık); 27 AB ülkesi, İngiltere, Çin, Vietnam ve Brezilya kapalı. Yaş sonucu yüzünden Apple Afganistan ve Fas'ta satmıyor.
 - Fiyat: 0 (taban ABD). İçerik hakları: üçüncü taraf içerik var, hakları var (Pixabay, ElevenLabs).
 - Yayın: Manually release.
 
@@ -52,7 +52,7 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 - iPhone yuvası artık 6,3" istiyor: iphone-6.9 görselleri 1206x2622'ye küçültülüp appstore/iphone-6.3 klasöründen yüklendi; Apple bunları diğer iPhone boylarında da kullanıyor.
 
 ## App Store Connect durumu (2026-12-23)
-- Girildi: üç dilde ad, alt başlık, tanıtım, açıklama, anahtar kelime, destek adresi; 7 iPhone + 7 iPad görseli (İngilizce sayfalar Türkçe başlıklı görselleri kullanıyor); build 50; inceleme notu; giriş gerekmiyor; elle yayın; Game Center açık.
+- Girildi: üç dilde ad, alt başlık, tanıtım, açıklama, anahtar kelime, destek adresi; 7 iPhone + 7 iPad görseli (İngilizce sayfalar Türkçe başlıklı görselleri kullanıyor); build 51 (23 Aralık); inceleme notu; giriş gerekmiyor; elle yayın; Game Center açık.
 - Yaş anketi, içerik hakları, fiyat ve ülkeler de girildi.
 - Telif adı girildi: "2026 Bekir Uraz Öntürk" (Apple © işaretini kendisi ekler).
 - Boş: inceleme iletişim bilgisi, Digital Services Act beyanı (App Compliance sayfası; kullanıcı doldurur, yoksa AB'de satış durabilir), Vietnam oyun lisansı ve Kore RCN (yok).
