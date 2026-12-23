@@ -5418,3 +5418,6 @@ App Store Connect ülke ayarı değişti, kod değişmedi. Kanıt: sayfa yeniden
 
 ## ULKE-AYARI-2 — 2026-12-23
 Vietnam ve Brezilya App Store Connect'te kapatıldı. Kanıt: sayfa yeniden yüklendi, "Availability (144 Countries or Regions)", ikisi de "Not Available". Kod değişmedi, gönderim yapılmadı.
+
+## MAGAZA-BUILD51 — 2026-12-23
+1.0 taslağındaki build 50 -> 51. Kanıt: Save sonrası sayfa yeniden yüklendi, Build bölümünde "51 / 1.0.0", durum "Prepare for Submission". Kod değişmedi. Build 51 gerçek telefonda denenmedi.
