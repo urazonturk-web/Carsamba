@@ -2611,3 +2611,4 @@ TESLIM_HAZIR: DESTEK-SAYFASI-2026-12-23 — destek ve gizlilik sayfasının yeni
 TESLIM_HAZIR: MAGAZA-GAZ-2026-12-23 — gaz bulutu kapatılmış 5 mağaza görselinin yerine bulut açık oyundan yeni kareler ve üç dilde dürüst açıklama satırı, ai_review_evidence/MAGAZA-GAZ-2026-12-23/RAPOR.md; App Store Connect'e giriş için kullanıcı onayı bekliyor.
 TESLIM_HAZIR: MAGAZA-GAZ-ASC-2026-12-23 — 5 yeni görsel ve üç dilde açıklama satırı App Store Connect taslağına girildi ve yenilenip kontrol edildi, ai_review_evidence/MAGAZA-GAZ-2026-12-23/RAPOR.md; incelemeye gönderilmedi, gönderim ayrı onay ister.
 TESLIM_HAZIR: DESTEK-SAYFASI-SURE-2026-12-23 — kullanıcı kararı: destek e-postaları konu kapandıktan en geç 6 ay sonra silinir; taslak (TR+EN) güncellendi, YAYIMLANMADI. Bekleyen: yazılacak il, yayın onayı.
+TESLIM_HAZIR: DESTEK-SAYFASI-IL-2026-12-23 — taslağa il olarak Samsun yazıldı (kullanıcı önerdi, yayın onayıyla kesinleşecek); telefon görüntüsü yenilendi. YAYIMLANMADI.
