@@ -2588,3 +2588,4 @@ TESLIM_HAZIR: MAGAZA-METIN-ONAY — metinler dört editörden geçti (9, 9, 9, 8
 TESLIM_HAZIR: YAYIN-ONCESI-UC-DUZELTME — Cadı satırı, arkadaş izni metni, Türkçe dil kaydı ve yeni 05 görselleri; build 49 onayı bekliyor.
 TESLIM_HAZIR: TESTFLIGHT-49 — build 49 yüklendi, push yapıldı (5abba24); Arkadaşlar grubunda, durum Testing.
 TESLIM_HAZIR: BUYU-KODES — Cadı kristal küre ve Mafya kodes düşüş sahneleri oyunda, mağaza metni ve 05 görselleri yenilendi (ai_review_evidence/BUYU-KODES-2026-12-23); build 50 onayı bekliyor.
+TESLIM_HAZIR: TESTFLIGHT-50 — build 50 yüklendi, push yapıldı (31248fe); Arkadaşlar grubunda, durum Testing.

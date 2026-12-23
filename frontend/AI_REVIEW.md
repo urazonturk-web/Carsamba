@@ -5352,3 +5352,10 @@ RİSK: Kart Cadı ve Mafya'da yaklaşık 1 sn geç açılır. Gerçek telefonda 
 EVIDENCE: tsc temiz, Release sim derlemesi BUILD SUCCEEDED; iPhone 6.9 ve iPad 13 simülatöründe iki düşüş ve iPhone'da iki önizleme görüldü. config/jump/landing/course dosyaları değişmedi.
 OPEN_ISSUES: Kullanılmayan eski dosyalar duruyor (MafyaAdamlar.tsx, CadiSapka.tsx, mafya-polis.ts, mafya-polis.png, cadi-sapka.png); silme onayı yok.
 NEXT: build 50 (ayrı onay).
+
+## TESTFLIGHT-50 — 2026-12-23
+TASK: Push ve build 50 (kullanıcı: "Evet, 50'yi yükle").
+CHANGED: Build numarası 49 → 50 (ios/ git dışında). Push: origin/main = 31248fe.
+EVIDENCE: Arşiv çıkış 0, imza geçerli; pakette 5 yeni görsel ve yeni metin var, "BÜYÜ HATASI" ve "Tutuklusun" yok. "Upload succeeded". App Store Connect'te 50: Testing, gruplar Ekip ve Arkadaşlar.
+OPEN_ISSUES: Gerçek telefonda 50 henüz denenmedi.
+NEXT: kullanıcı denemesi → App Store Connect mağaza sayfası girişi (ayrı onay).
