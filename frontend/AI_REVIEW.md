@@ -5338,5 +5338,6 @@ NEXT: build 49 (ayrı onay).
 TASK: Push ve build 49 (kullanıcı: "Push et, TestFlight 49").
 CHANGED: Build numarası 48 → 49 (ios/ git dışında). Push: origin/main = 5abba24.
 EVIDENCE: Arşiv çıkış 0, imza geçerli, pakette yeni Cadı satırı ve tr dil kaydı var. "Upload succeeded", EXPORT SUCCEEDED. dSYM uyarıları (React, ReactNativeDependencies, hermesvm) yalnız çökme raporu simgeleriyle ilgili.
-OPEN_ISSUES: App Store Connect oturumu kapalıydı; Apple'ın işlemesi ve test grubu henüz görülmedi.
-NEXT: kullanıcı giriş yapınca durum kontrolü, Arkadaşlar grubu.
+GÜNCELLEME: Kullanıcı "Giriş yaptım, ekle" dedi; 49 Arkadaşlar grubuna eklendi, durum Testing (8 testçi).
+OPEN_ISSUES: Gerçek telefonda 49 henüz denenmedi.
+NEXT: App Store Connect mağaza sayfası girişi (ayrı onay).
