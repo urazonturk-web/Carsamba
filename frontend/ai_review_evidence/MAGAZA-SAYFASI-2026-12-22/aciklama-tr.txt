@@ -2,25 +2,24 @@ Reklamsız, tek dokunuş, İstanbul.
 
 Eşofmanlı, bıyıklı, terlikli Amca İstanbul çatılarında. Ekrana basılı tut, bırak, zıpla. Az basarsan düşersin, fazla basarsan uçar gidersin.
 
-Her oyunda kuleler yeniden dizilir. Tam ortaya inersen seri başlar, puan katlanır.
+Her oyunda kuleler yeniden dizilir. Art arda tam ortaya in, seri yap. Tek zıplayışta birden çok kule geçersen o zıplayışın puanı ikiye katlanır.
 
 OYUNDA NE VAR
-• Tek dokunuş: basılı tut, bırak, zıpla.
-• Kırmızı iksir önündeki kuleleri daraltır, mavi genişletir.
+• İksir renk değiştirir: kırmızıyken alırsan önündeki kuleler daralır, maviyken genişler.
 • Bulutlu çatıda oyalanma, yıldırım düşer.
 • Gökyüzü İstanbul'un o günkü havasına göre değişir: kar, yağmur, sis, lodos, poyraz. Mevsim de değişir.
-• Semt semt ilerle, 12 kartpostal topla. Çatılardaki 12 kediyi bul.
-• Her gün yeni bir hedef.
-• Game Center: rekor ve haftalık sıralama, arkadaşının rekorunu geç. Canlı yarışta 25. kuleye ilk varan kazanır.
+• Semt semt ilerle, 12 kartpostal topla. Mahalledeki 12 kediyi bul.
+• Her gün bir hedef.
+• Game Center: genel ve haftalık sıralama. Arkadaşının rekorunu geç. Canlı yarışta 25. kuleye ilk varan kazanır.
 • Skorunu kartpostal yapıp paylaş.
 
-KARAKTERLER (ayrı satılır, yalnız görünüş)
+EK KARAKTERLER VE BİR DÜŞÜŞ SAHNESİ (ayrı satılır)
 • Mafya Babası: çantası bileğine kelepçeli. Düşerse paralar cama yapışır, polis gelir.
-• Süpürgeli Cadı: basılı tutunca çalısı döner. Fazla basarsan ekranı büyüler.
+• Süpürgeli Cadı: basılı tutunca çalısı döner. Düşerse ekranı büyüler.
 • Korsan: düşerse hazine haritası cama yapışır. X tam düştüğü yerde.
 • Diskodan Çıkamayan Dansçı: fazla basarsan peruk havada kalır.
-• Gölge İşi Bıraktı: sen düşersin, gölgen karşı çatıya iner, valizini alıp gider.
+• Gölge İşi Bıraktı: sen düşersin, gölgen karşı çatıya iner, valizini alıp gider. Yalnız Amca ile.
 
 Zıplama ve puan herkes için aynı. Satın alınanlar yalnız görünüşü değiştirir.
 
-Üyelik yok. Kişisel veri toplanmaz. İnternet olmadan da oynanır.
+Ayrı üyelik gerekmez. Kişisel veri toplanmaz. İnternetsiz de oynanır; sıralama, canlı yarış ve güncel hava için internet gerekir.

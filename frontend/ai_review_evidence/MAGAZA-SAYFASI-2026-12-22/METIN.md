@@ -8,25 +8,27 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 |---|---|---|
 | Ad | Byzantion: Çatıda Amca | 22/30 |
 | Alt başlık | İstanbul çatılarında zıpla | 26/30 |
-| Anahtar kelimeler | oyun,tek,dokunuş,atlama,kule,rekor,komik,absürt,eşofman,terlik,iksir,yıldırım,boğaz,mahalle,arcade | 98/100 |
-| Tanıtım metni | Amca yine çatıda. Basılı tut, bırak, zıpla. Mafya, Cadı, Korsan, Dansçı da sırada; gölgen bile işi bıraktı. Kaç kule gidebileceksin? | 132/170 |
-| Açıklama | aciklama-tr.txt | 1335/4000 |
+| Anahtar kelimeler | atlama,kule,rekor,komik,absürt,eşofman,terlik,iksir,yıldırım,boğaz,mahalle,kedi,semt,yarış | 90/100 (98 bayt) |
+| Tanıtım metni | Amca yine çatıda. Basılı tut, bırak, zıpla. Mafya, Cadı, Korsan, Dansçı da çatıya çıktı (ayrı satılır). Gölge bile işi bıraktı. Kaç kule gidersin? | 146/170 |
+| Açıklama | aciklama-tr.txt | 1463/4000 |
 
 ## English (U.K.)
 | Alan | Metin | Uzunluk |
 |---|---|---|
 | Name | Byzantion: Rooftop Uncle | 24/30 |
 | Subtitle | Jump across Istanbul roofs | 26/30 |
-| Keywords | tap,hop,tower,arcade,funny,casual,tracksuit,slippers,potion,lightning,turkey,cats,score,race | 92/100 |
-| Promotional text | An uncle in a tracksuit jumps across Istanbul rooftops. Hold, release, jump. A mafia boss, a witch, a pirate and a dancer are waiting. How far can you go? | 154/170 |
-| Description | aciklama-en.txt (sonunda "The game is in Turkish.") | 1514/4000 |
+| Keywords | tap,hop,tower,funny,tracksuit,slippers,potion,lightning,turkey,turkish,cat,race,skyline,weather | 95/100 (95 bayt) |
+| Promotional text | An uncle in a tracksuit jumps across Istanbul's rooftops. Hold, release, jump. Play as a mafia boss, witch, pirate or dancer too (sold separately). How far can you go? | 167/170 |
+| Description | aciklama-en.txt | 1705/4000 |
+
+İngilizce (ABD) dili de açılır: aynı metinler, açıklama aciklama-en-us.txt (ABD yazımı).
 
 ## Diğer alanlar
 - Destek ve gizlilik adresi: https://urazonturk-web.github.io/byzantion-destek/ (açılıyor, 200). Sayfada güncellenecekler: İngilizce bölümde "tea card" → "Character"; Open-Meteo artık telefonda kullanılmıyor. Ayrı depo (byzantion-destek); değişiklik ve yayın senin onayınla.
 - Telif: "© 2026 [ADIN]" — adı sen yazarsın.
 - App Review notu: inceleme-notu-en.txt.
 - Kategori: Oyunlar > Arcade (ikinci: Gündelik) — öneri.
-- Yaş: Profanity or Crude Humor = Infrequent/Mild, Cartoon Violence = Infrequent/Mild (Mafya/polis, yıldırım), diğerleri None, Loot Box yok. Beklenen 9+ ya da 12+ (yeni ankete göre).
+- Yaş: Profanity or Crude Humor = Infrequent/Mild (gaz sesi ve bulutu her zıplayışta, fazla basınca 💩: sıklığı ankette dürüst cevapla), Cartoon Violence = Infrequent/Mild (Mafya/polis, yıldırım), diğerleri None, Loot Box yok. Sonucu anket belirler (basamaklar 4+, 9+, 13+, 16+, 18+).
 - App Privacy: Data Not Collected.
 - Ülke: Çin hariç tümü.
 - Yayın: Manually release.
@@ -36,11 +38,11 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 |---|---|---|---|
 | 01 | Basılı tut, bırak, zıpla. | Amca havada (YENİ) | Amca havada (YENİ) |
 | 02 | Düşersin, gölgen işi bırakır. | Gölge valiziyle yürüyor | Gölge valizini alıyor (YENİ) |
-| 03 | Kırmızı daraltır, mavi genişletir. | Amca iksiri almış, "Dar kuleler!" (YENİ) | Amca iksiri almış (YENİ) |
+| 03 | Kırmızı iksir daraltır, mavisi genişletir. | Amca iksiri almış, "Dar kuleler!" (YENİ) | Amca iksiri almış (YENİ) |
 | 04 | Bulutun altında oyalanma. | Amca kömür | Korsan, sis |
 | 05 | Dört karakter, bir gölge. | Karakter kartı | Karakter kartı |
-| 06 | Kar, yağmur, sonbahar. | Mafya, kar | Korsan, kar |
-| 07 | iPhone: Çatılarda 12 kedi var. Hepsini bul. / iPad: 12 semt, 12 kartpostal. | Kedi defteri (YENİ) | Kartpostallar (YENİ) |
+| 06 | İstanbul'da kar varsa oyunda da var. | Mafya, kar | Korsan, kar |
+| 07 | iPhone: Mahallede 12 kedi var. Hepsini bul. / iPad: 12 semt, 12 kartpostal. | Kedi defteri (YENİ) | Kartpostallar (YENİ) |
 
 - Satın alınan şey görünen karelerde küçük "Ayrı satılır" notu var (Apple 2.3.2). Fiyat yazmıyor.
 - 01 ve 03 (iki cihaz) ile iPad 02 geçici çekim paketinden: oyun botu oynadı, hava denemeye alındı (iPhone yaz, iPad sonbahar) ve Amca'nın gaz bulutu ÇİZİLMEDİ. Gerçek oyunda Amca zıplarken bu bulut görünür. Çekim kodu geri alındı, depoda yok.

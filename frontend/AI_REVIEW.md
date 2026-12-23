@@ -5319,3 +5319,10 @@ CHANGED:
 EVIDENCE: 14 görselin ölçüsü betikle doğrulandı (1320x2868, 2064x2752, RGB). Metinlerde "2 dakika/2-minute" kalmadı. app/ ve src/ git diff boş.
 OPEN_ISSUES: 01 ve 03 (iki cihaz) ile iPad 02 geçici çekim paketinden; Amca'nın gaz bulutu bu karelerde çizilmedi, gerçek oyunda var. Telif adı ve destek sayfası bekliyor. Canlı yarış notu iki cihazla yeniden denenmedi, koddan yazıldı.
 NEXT: kullanıcı onayı → App Store Connect'e giriş.
+
+## MAGAZA-METIN-ONAY — 2026-12-23
+TASK: Mağaza metinlerini dört bağımsız editöre onaylat (kullanıcı sordu).
+CHANGED: aciklama-tr/en/en-us, inceleme-notu-en, METIN.md (anahtar kelimeler 100 bayt altına indi: TR 98), görsel başlıkları 03, 06, iPhone 07.
+EVIDENCE: ai_review_evidence/MAGAZA-SAYFASI-2026-12-22/editor/ (BRIF, BRIF-2, kivilcim, kivilcim-2, SONUC). 2. tur puanları 9, 9, 9, 8.
+OPEN_ISSUES: SONUC.md'deki 5 kullanıcı kararı; oyun kodu değişmedi.
+NEXT: kararlar → build 49 → App Store Connect'e giriş.
