@@ -5380,3 +5380,10 @@ CHANGED: App Store Connect'te iki kutunun işareti kaldırıldı. Oyun kodu değ
 EVIDENCE: Sayfa yenilendi, iki kutu da boş; ülkeler 174.
 OPEN_ISSUES: Digital Services Act beyanı, telif adı ve inceleme iletişim bilgisi bekliyor.
 NEXT: 28-30 Aralık gönderim (ayrı onay).
+
+## TELIF-ADI — 2026-12-23
+TASK: Telif satırı (kullanıcı: "Bekir Uraz Öntürk").
+CHANGED: App Store Connect 1.0 Copyright = "2026 Bekir Uraz Öntürk". Oyun kodu değişmedi.
+EVIDENCE: Kaydedildi, sayfa yenilendi, alan dolu.
+OPEN_ISSUES: Digital Services Act beyanı ve inceleme iletişim bilgisi kullanıcıda.
+NEXT: 28-30 Aralık gönderim (ayrı onay).

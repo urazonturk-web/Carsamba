@@ -54,6 +54,7 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 ## App Store Connect durumu (2026-12-23)
 - Girildi: üç dilde ad, alt başlık, tanıtım, açıklama, anahtar kelime, destek adresi; 7 iPhone + 7 iPad görseli (İngilizce sayfalar Türkçe başlıklı görselleri kullanıyor); build 50; inceleme notu; giriş gerekmiyor; elle yayın; Game Center açık.
 - Yaş anketi, içerik hakları, fiyat ve ülkeler de girildi.
-- Boş: telif adı, inceleme iletişim bilgisi, Digital Services Act beyanı (App Compliance sayfası; kullanıcı doldurur, yoksa AB'de satış durabilir), Vietnam oyun lisansı ve Kore RCN (yok).
+- Telif adı girildi: "2026 Bekir Uraz Öntürk" (Apple © işaretini kendisi ekler).
+- Boş: inceleme iletişim bilgisi, Digital Services Act beyanı (App Compliance sayfası; kullanıcı doldurur, yoksa AB'de satış durabilir), Vietnam oyun lisansı ve Kore RCN (yok).
 - Kapatıldı (kullanıcı onayı): Apple Silicon Mac ve Vision Pro satışı; oyun ikisinde de denenmedi.
 - Gönderimde eklenecek: 5 satın alma ve 2 sıralama tablosu (hepsi Prepare for Submission).
