@@ -3,7 +3,7 @@
 // düştüğü yerden gelir, yaklaştıkça büyür, camı çatlatır, sonra kayıp düşer. Çatlak kart açıkken de kalır.
 // Yalnız ekran katmanında çizim; fizik/kamera/puan değişmez. Görseller: assets/terlik (Kıvılcım, kullanıcı kabulü 2026-12-05).
 import React, { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import { Image } from "expo-image";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSequence, withTiming } from "react-native-reanimated";
 
@@ -33,6 +33,7 @@ const SIYRIL_MS = 160; // camda yapışık yavaş kayma
 // MAFYA (2026-12-11): Mafya Babası seçiliyse terlik yerine keman kutusu fırlar (img/oran); boy aynı.
 // KORSAN (2026-12-12): `yapisir` -> harita camdan düşmez, yapışık kalır (X çatlağın ortasında), kart açılınca çatlakla birlikte solar.
 // DISKO (2026-12-12): `img2` -> çarpmadan sonra iki kare değişerek döner (disko topu), kart açılınca durur.
+// CADI (2026-12-23): `buyu` -> cam çatlamaz, parlama mor; büyüyü CadiKure çizer.
 export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, img2, oran = ORAN, boy = BOY, silinir = false, yapisir = false, buyu = false, startY, sc0 = 0.12 }: { startX: number; startY?: number; sc0?: number; buyu?: boolean; W: number; H: number; img?: number; img2?: number; oran?: number; boy?: number; silinir?: boolean; yapisir?: boolean }) {
   const [kare2, setKare2] = useState(false);
   useEffect(() => {
@@ -48,7 +49,6 @@ export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, img2, oran = ORAN
   const ez = useSharedValue(0); // çarpma ezilmesi 0..1..0
   const dus = useSharedValue(0); // çarptıktan sonra camdan sıyrılıp düşme
   const flas = useSharedValue(0); // çarpma anı beyaz parlama
-  const gl = useSharedValue(0); // CADI büyü ekranı: çarpmada kısa parazit kayması
   const cx = W * CAT_MX, cy = H * CAT_MY;
 
   useEffect(() => {
@@ -60,13 +60,12 @@ export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, img2, oran = ORAN
       : withSequence(withTiming(1, { duration: 30 }), withDelay(TERLIK_KART_MS - TERLIK_UCUS_MS - 30, withTiming(0, { duration: 300 }))));
     flas.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(0.5, { duration: 30 }), withTiming(0, { duration: 200 })));
     sars.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 40 }), withTiming(-0.7, { duration: 60 }), withTiming(0.4, { duration: 60 }), withTiming(0, { duration: 80 })));
-    if (buyu) gl.value = withDelay(TERLIK_UCUS_MS, withSequence(...[1, -0.6, 0.8, -1, 0.4, -0.3, 0].map((v) => withTiming(v, { duration: 60 }))));
     ez.value = withDelay(TERLIK_UCUS_MS, withSequence(withTiming(1, { duration: 35 }), withTiming(0, { duration: 90, easing: Easing.out(Easing.quad) })));
     if (!yapisir) dus.value = withDelay(TERLIK_UCUS_MS + HIT_STOP_MS, withSequence(
       withTiming(0.03, { duration: SIYRIL_MS, easing: Easing.linear }),
       withTiming(1, { duration: 620, easing: Easing.in(Easing.quad) }),
     ));
-  }, [t, cat, sars, ez, dus, flas, gl, silinir, yapisir, buyu]);
+  }, [t, cat, sars, ez, dus, flas, silinir, yapisir]);
 
   const terlikStil = useAnimatedStyle(() => {
     const u = t.value;
@@ -92,24 +91,11 @@ export function TerlikFirlat({ startX, W, H, img = TERLIK_IMG, img2, oran = ORAN
   const flasStil = useAnimatedStyle(() => ({ opacity: flas.value }));
   const sarsStil = useAnimatedStyle(() => ({ transform: [{ translateX: sars.value * 10 }, { translateY: sars.value * -6 }] }));
   const catlakStil = useAnimatedStyle(() => ({ opacity: cat.value }));
-  const serit = (k: number) => useAnimatedStyle(() => ({ transform: [{ translateX: gl.value * 60 * k }] })); // eslint-disable-line react-hooks/rules-of-hooks
-  const seritler = [serit(1), serit(-1.4), serit(0.8)];
 
   // Katman sırası: terlik (camın arkasında) → çatlak (camın üstünde) → beyaz parlama. Sarsıntı ikisine birlikte.
   return (
     <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, width: W, height: H, zIndex: 95 }}>
       <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H }, sarsStil]}>
-        {buyu && (
-          // CADI (2026-12-15, kullanıcı: "cam kırılması olmasın, ekran büyülensin … mavi ekran … o hale gelse"):
-          // cam çatlamaz; ekran mavi hata ekranına döner, çarpmada şeritler kayar. Süpürge önünde düşer.
-          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: W, height: H, backgroundColor: "#2337b8", justifyContent: "center", paddingHorizontal: 28 }, catlakStil]}>
-            <Text style={{ color: "#fff", fontFamily: "Menlo", fontSize: 30, fontWeight: "700", marginBottom: 18 }}>BÜYÜ HATASI</Text>
-            <Text style={{ color: "#fff", fontFamily: "Menlo", fontSize: 15, lineHeight: 22 }}>{"Ekranınız bir cadı tarafından büyülendi.\n\nSüpürge kodu: 0xCADI\nDurum: kurbağaya dönüştürülüyor... %13\n\nYeniden başlatmak için bir daha zıplayın."}</Text>
-            {[0.22, 0.5, 0.71].map((y, i) => (
-              <Animated.View key={i} style={[{ position: "absolute", left: -40, top: H * y, width: W + 80, height: 10 + 8 * i, backgroundColor: ["#7a2fd0", "#3fd06a", "#e04fd0"][i], opacity: 0.55 }, seritler[i]]} />
-            ))}
-          </Animated.View>
-        )}
         <Animated.View style={[{ position: "absolute", left: 0, top: 0 }, terlikStil]}>
           <Image source={kare2 && img2 ? img2 : img} style={{ width: boy * oran, height: boy }} contentFit="contain" cachePolicy="memory-disk" transition={0} />
         </Animated.View>

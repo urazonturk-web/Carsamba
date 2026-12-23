@@ -5,6 +5,8 @@ import { Text, View } from "react-native";
 import { NoClipImage as Image } from "./NoClipImage";
 import type { Karakter } from "./karakter";
 import { MAFYA_REPLIK } from "./karakter";
+import { KURE_YUZ } from "./CadiKure";
+import { KODES_HUCRE, KODES_PATRON, Parmaklik } from "./MafyaKodes";
 
 type Kare = { img: number; ms: number; y: number };
 const W = 240, H = 190, BOY = 120;
@@ -34,8 +36,6 @@ const KARELER: Record<Exclude<Karakter, "amca">, { sarj: number[]; ucus: number[
     dusus: [require("@/assets/characters/disko/disko-kel-dusus-1.png"), require("@/assets/characters/disko/disko-kel-dusus-2.png")],
   },
 };
-const POLIS = require("@/assets/characters/mafya/mafya-polis.png");
-const BANKNOT = [require("@/assets/characters/mafya/mafya-banknot-1.png"), require("@/assets/characters/mafya/mafya-banknot-2.png")];
 const HARITA = require("@/assets/characters/korsan/korsan-harita.png");
 const PERUK = require("@/assets/characters/disko/disko-peruk-cam.png");
 
@@ -67,20 +67,19 @@ export function KarakterOnizle({ id }: { id: Exclude<Karakter, "amca"> }) {
   return (
     <View testID={`karakter-onizle-${id}`} style={{ width: W, height: H, alignSelf: "center", borderRadius: 14, overflow: "hidden", backgroundColor: "#7fb3d8" }}>
       <View style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 34, backgroundColor: "#a5512f" }} />
-      {!(saka && id === "cadi") && (
+      {!(saka && (id === "cadi" || id === "mafya")) && (
         <Image source={k.img} fadeDuration={0} resizeMode="contain"
           style={{ position: "absolute", width: BOY, height: BOY, left: (W - BOY) / 2, top: H - 34 - BOY + 8 + k.y }} />
       )}
       {saka && id === "mafya" && (<>
-        <Image source={BANKNOT[0]} fadeDuration={0} resizeMode="contain" style={{ position: "absolute", width: 44, height: 30, left: 18, top: 24, transform: [{ rotate: "-14deg" }] }} />
-        <Image source={BANKNOT[1]} fadeDuration={0} resizeMode="contain" style={{ position: "absolute", width: 44, height: 30, left: 70, top: 58, transform: [{ rotate: "11deg" }] }} />
-        <Image source={POLIS} fadeDuration={0} resizeMode="contain" style={{ position: "absolute", width: 56, height: 145, right: 14, bottom: 26 }} />
-        <Text style={[yazi, { position: "absolute", right: 8, top: 8, backgroundColor: "#1d2b4a", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 }]}>{MAFYA_REPLIK}</Text>
+        <Image source={KODES_HUCRE} fadeDuration={0} resizeMode="cover" style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} />
+        <Image source={KODES_PATRON[1]} fadeDuration={0} resizeMode="contain" style={{ position: "absolute", width: 123, height: 164, left: (W - 123) / 2, bottom: 6 }} />
+        <Parmaklik W={W} H={H} ust={0.03} />
+        <Text style={[yazi, { position: "absolute", right: 8, top: 8, color: "#2b2320", backgroundColor: "#fffdf6", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, overflow: "hidden" }]}>{MAFYA_REPLIK}</Text>
       </>)}
       {saka && id === "cadi" && (
-        <View style={{ flex: 1, backgroundColor: "#2337b8", justifyContent: "center", paddingHorizontal: 14 }}>
-          <Text style={{ color: "#fff", fontFamily: "Menlo", fontSize: 18, fontWeight: "700", marginBottom: 8 }}>BÜYÜ HATASI</Text>
-          <Text style={{ color: "#fff", fontFamily: "Menlo", fontSize: 10, lineHeight: 14 }}>{"Ekranınız bir cadı tarafından büyülendi.\n\nDurum: kurbağaya dönüştürülüyor... %13"}</Text>
+        <View style={{ flex: 1, backgroundColor: "#3d1c69", alignItems: "center" }}>
+          <Image source={KURE_YUZ} fadeDuration={0} resizeMode="contain" style={{ width: 170, height: 255, marginTop: -38 }} />
         </View>
       )}
       {saka && id === "korsan" && (

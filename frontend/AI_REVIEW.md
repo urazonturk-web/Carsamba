@@ -5341,3 +5341,14 @@ EVIDENCE: Arşiv çıkış 0, imza geçerli, pakette yeni Cadı satırı ve tr d
 GÜNCELLEME: Kullanıcı "Giriş yaptım, ekle" dedi; 49 Arkadaşlar grubuna eklendi, durum Testing (8 testçi).
 OPEN_ISSUES: Gerçek telefonda 49 henüz denenmedi.
 NEXT: App Store Connect mağaza sayfası girişi (ayrı onay).
+
+## BUYU-KODES — 2026-12-23
+TASK: Cadı'nın mavi hata ekranı yerine kristal küre, Mafya'da polis yerine karanlık kodes (kullanıcı: "Evet, girsin").
+CHANGED: Yeni src/game/CadiKure.tsx, src/game/MafyaKodes.tsx; TerlikFirlat (mavi ekran çıktı), KarakterOnizle, karakter.ts (Mafya satırı "Düşerse soluğu kodeste alır.", replik "Çanta bende."), app/index.tsx (bağlama, ön yükleme, kart beklemesi Cadı 2700 ms, Mafya 2900 ms; önceden 1700). Mağaza açıklamaları tr/en/en-us ve 05 görselleri.
+DOSYA: assets/characters/cadi/cadi-kure-yuz.webp, cadi-kure-cam.webp; assets/characters/mafya/mafya-kodes-1.webp, mafya-kodes-2.webp, mafya-hucre.webp. Kaynak bu görevin kanıt klasörü, kesim scripts/buyu-kodes-kes.py.
+ÖLÇÜ/PİVOT: yüz 1024x1536, cam 660x1434 (ekrana gerilir), patron pozları 768x1024 aynı kutuda (alt orta), hücre 1024x1536 (cover).
+KATMAN: küre zIndex 97 (süpürge 95'in önünde), kodes 96; kart açılınca 250 ms'de söner.
+RİSK: Kart Cadı ve Mafya'da yaklaşık 1 sn geç açılır. Gerçek telefonda takılma ve titreşim denenmedi; canlı yarış iki cihazla denenmedi.
+EVIDENCE: tsc temiz, Release sim derlemesi BUILD SUCCEEDED; iPhone 6.9 ve iPad 13 simülatöründe iki düşüş ve iPhone'da iki önizleme görüldü. config/jump/landing/course dosyaları değişmedi.
+OPEN_ISSUES: Kullanılmayan eski dosyalar duruyor (MafyaAdamlar.tsx, CadiSapka.tsx, mafya-polis.ts, mafya-polis.png, cadi-sapka.png); silme onayı yok.
+NEXT: build 50 (ayrı onay).

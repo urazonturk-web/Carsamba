@@ -9,3 +9,7 @@
 - Kıvılcım 3 çağrı, hepsi ilk denemede: cadi-yuz/cadi-yuz.png (1024×1536 şeffaf), patron/patron-kodes.png (1536×1024 şeffaf, 2 poz), hucre/hucre.png (1024×1536).
 - Kusurlar: patronun 2. pozu kameraya değil sağa bakıyor; pencerede 3 yerine 2 çubuk; patronun ayak altı boşluğu 2-3 px.
 - Taslak: onizle.py → onizleme.mp4 (2,9 sn sahne), onizleme.jpg. Oyuna BAĞLANMADI; kullanıcı kabulü bekleniyor.
+
+## Oyuna bağlandı (kullanıcı: "Evet, girsin")
+- CadiKure.tsx, MafyaKodes.tsx; kesim scripts/buyu-kodes-kes.py. iPhone 18 Pro Max ve iPad 13 simülatöründe iki düşüş de görüldü (oyunda.jpg).
+- Taslaktan fark: çatılar küre içinde küçülmez, aynı boyda mor görünür.

@@ -130,8 +130,8 @@ import * as GameCenter from "../modules/byzantion-gamecenter/src";
 import { oyunBittiPuan } from "@/src/game/puanIste";
 import { KARAKTER_ON, KARAKTER_KEY, KARAKTER_SAHIP_KEY, KARAKTERLER, KARAKTER_URUNLER, MAFYA_TEST_ACIK, GOLGE_URUN, GOLGE_ACIK_KEY, type Karakter } from "../src/game/karakter";
 import { GolgeIsBirakti, GOLGE_KART_MS, GOLGE_ON_YUKLE } from "../src/game/GolgeIsBirakti";
-import { CadiSapka } from "../src/game/CadiSapka";
-import { CADI_SAPKA, CADI_ETIKET, CADI_SUPURGE, CADI_SUPURGE_ORAN } from "../src/game/cadi-pozlar";
+import { CadiKure, KURE_KART_MS, KURE_ON_YUKLE } from "../src/game/CadiKure";
+import { CADI_ETIKET, CADI_SUPURGE, CADI_SUPURGE_ORAN } from "../src/game/cadi-pozlar";
 import { PapaganKacis } from "../src/game/KorsanPapagan";
 import { MafyaIsik, MafyaPara, MafyaTabanca } from "../src/game/MafyaCanta";
 import { type CaliDurum } from "../src/game/CadiCali";
@@ -143,7 +143,7 @@ import { UcanPeruk } from "../src/game/DiskoPeruk";
 import { DISKO_PERUK, DISKO_PERUK_CAM, DISKO_PERUK_CAM_ORAN } from "../src/game/disko-peruk";
 import { DISKO_ETIKET } from "../src/game/disko-pozlar";
 import { KarakterKart } from "../src/game/KarakterKart";
-import { MafyaAdamlar, MAFYA_ON_YUKLE } from "../src/game/MafyaAdamlar";
+import { MafyaKodes, KODES_KART_MS, KODES_ON_YUKLE } from "../src/game/MafyaKodes";
 import { MAFYA_ETIKET } from "../src/game/mafya-pozlar";
 const SATIS_SIRA = ["cadi", "mafya", "korsan", "disko"] as const;
 const SATIS_AD: Record<(typeof SATIS_SIRA)[number], string> = { cadi: "Cadı", mafya: "Mafya Babası", korsan: "Korsan", disko: "Dansçı" };
@@ -621,7 +621,7 @@ const PRELOAD_MODULES: number[] = [
   ...(KURUKAFA_ON ? (IKSIR_ON ? [IKSIR_KIRMIZI, IKSIR_MAVI] : [SKULL_SOURCE]) : []),
   ...GOLGE_ON_YUKLE,
   ...(TERLIK_FIRLAT_ON ? TERLIK_ON_YUKLE : []), // KASILMA-DUSUS: ilk düşüşte çözme olmasın
-  ...(KARAKTER_ON ? [...MAFYA_ON_YUKLE, MAFYA_BANKNOT_1, CADI_SUPURGE, CADI_SAPKA, KORSAN_HARITA, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, DISKO_PERUK, DISKO_PERUK_CAM] : []), // MAFYA: düşüş sahnesi ilk seferde takılmasın (küçük görseller)
+  ...(KARAKTER_ON ? [...KODES_ON_YUKLE, ...KURE_ON_YUKLE, MAFYA_BANKNOT_1, CADI_SUPURGE, KORSAN_HARITA, KORSAN_PAPAGAN_1, KORSAN_PAPAGAN_2, DISKO_PERUK, DISKO_PERUK_CAM] : []), // MAFYA: düşüş sahnesi ilk seferde takılmasın (küçük görseller)
   ...(KC_ARKA_ON ? [CARSI_UZAK, CARSI_SERIT, ...Object.values(KC_VARIANTS).flatMap((v) => [v.uzak, v.serit])] : []),
   ...(MARTI_ON && BOLUM_TEMA === "carsi" ? [CARSI_UZAK, CARSI_SERIT, ...CARSI_PARCA.map((q) => q.src)] : []),
 ];
@@ -3065,7 +3065,7 @@ export default function Game() {
           if (!(KARAKTER_ON && karakterRef.current === "cadi")) setTimeout(() => { if (SFX_ON) playSfx("terlik"); if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}); }, TERLIK_UCUS_MS); // Cadı: ses süpürge bırakılınca
         }
         setGoBekle(true);
-        goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, golgeOyna ? GOLGE_KART_MS : TERLIK_FIRLAT_ON ? TERLIK_KART_MS : 600);
+        goBekleTimer.current = setTimeout(() => { setGoBekle(false); goAtRef.current = Date.now(); }, golgeOyna ? GOLGE_KART_MS : !TERLIK_FIRLAT_ON ? 600 : KARAKTER_ON && karakterRef.current === "cadi" ? KURE_KART_MS : KARAKTER_ON && karakterRef.current === "mafya" ? KODES_KART_MS : TERLIK_KART_MS);
         // EDITOR-INCELEME TUR 6 (3/3): 0,9 sn'de kayboluyordu, kare tam sönerken yakalanıyordu. ~1,6 sn kalır.
         setTimeout(() => setFallMsg(null), 1600);
       } else setGoBekle(false);
@@ -6726,13 +6726,13 @@ export default function Game() {
         ? <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} img={DISKO_PERUK_CAM} oran={1 / DISKO_PERUK_CAM_ORAN} boy={120} yapisir />
         : <TerlikFirlat key={`terlik-${terlik.k}`} startX={terlik.x} W={W} H={H} />)}
       {TERLIK_FIRLAT_ON && cadi && cadiSupurge && <TerlikFirlat key={`supurge-${cadiSupurge.k}`} startX={cadiSupurge.x} startY={cadiSupurge.y} sc0={cadiSupurge.y == null ? 0.12 : 0.55} W={W} H={H} img={CADI_SUPURGE} oran={1 / CADI_SUPURGE_ORAN} boy={110} buyu />}
-      {/* CADI: süpürge ekranı büyüler (mavi hata ekranı), şapka süzülüp üstüne iner */}
-      {TERLIK_FIRLAT_ON && terlik && gameOver && cadi && <CadiSapka key={`cadi-${terlik.k}`} W={W} H={H} />}
+      {/* CADI: süpürge çarpınca ekran kristal küreye döner, Cadı yüzünü cama dayar */}
+      {TERLIK_FIRLAT_ON && cadi && cadiSupurge && <CadiKure key={`kure-${cadiSupurge.k}`} W={W} H={H} kapan={gameOver && !goBekle} />}
       {/* KORSAN: harita cama yapışır (X çatlağın ortasında), papağan kaçar */}
       {/* DİSKO: peruk cama yapışır, camda renkli ışıklar döner (DISKO-PERUK) */}
       {TERLIK_FIRLAT_ON && terlik && gameOver && disko && <DiskoIsik key={`disko-${terlik.k}`} W={W} H={H} />}
-      {/* MAFYA: adamlar camı siler -> kart arkasında çatlak izi kalmaz */}
-      {TERLIK_FIRLAT_ON && terlik && gameOver && mafya && <MafyaAdamlar key={`mafya-${terlik.k}`} W={W} H={H} />}
+      {/* MAFYA: patron kodese düşer; kart arkasında çatlak izi kalmaz */}
+      {TERLIK_FIRLAT_ON && terlik && gameOver && mafya && <MafyaKodes key={`mafya-${terlik.k}`} W={W} H={H} kapan={!goBekle} />}
       {TERLIK_FIRLAT_ON && terlik && gameOver && !mafya && !cadi && <TerlikCatlakIz key={`terlik-iz-${terlik.k}`} W={W} H={H} />}
       {golge && gameOver && (
         <GolgeIsBirakti key={`golge-${golge.k}`}
