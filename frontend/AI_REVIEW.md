@@ -5425,3 +5425,9 @@ Vietnam ve Brezilya App Store Connect'te kapatıldı. Kanıt: sayfa yeniden yük
 ## DESTEK-SAYFASI — 2026-12-23
 Taslak metin koddan doğrulandı: canlı yarış H/E mesajları (canli-ag.ts), meydan okuma yükü (seed, score, from, race), skor+kule (submitScoreTower), arkadaş listesi (loadFriends), WeatherKit; Open-Meteo yalnız simülatör. Dış bağlantılar 200, HTML etiketleri kapalı, 390 px görünüm: ai_review_evidence/DESTEK-SAYFASI-2026-12-23/telefon-gorunumu.png.
 Açık risk: hukukçu görmedi; Gmail'in KVKK m.9 yurt dışı aktarım durumu belirsiz (turkiye.md 3.2), sayfada açıklanıyor. Japonya için adres/telefon cümlesi eklenmedi. Canlı sayfa eski hâlinde.
+
+## MAGAZA-GAZ — 2026-12-23
+1. Dosya: MAGAZA-GAZ-2026-12-23/{ham,iphone-6.9,iphone-6.3,ipad-13}; kaynak simülatör ekran kaydı.
+2. Ölçü/pivot: 1320x2868, 1206x2622, 2064x2752 RGB, betikle doğrulandı. Pivot yok (mağaza görseli).
+3. Katman: oyuna bağlanmadı; yalnız başlık bandı ekli.
+4. Risk: iPad 02de soluk bulut parçaları; Apple sonucu bilinmiyor; App Store Connect hâlâ eski görsel ve metinde. app/ ve src/ git diff boş.

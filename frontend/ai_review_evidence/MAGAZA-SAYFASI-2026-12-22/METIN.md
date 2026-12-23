@@ -10,7 +10,7 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 | Alt başlık | İstanbul çatılarında zıpla | 26/30 |
 | Anahtar kelimeler | atlama,kule,rekor,komik,absürt,eşofman,terlik,iksir,yıldırım,boğaz,mahalle,kedi,semt,yarış | 90/100 (98 bayt) |
 | Tanıtım metni | Amca yine çatıda. Basılı tut, bırak, zıpla. Mafya, Cadı, Korsan, Dansçı da çatıya çıktı (ayrı satılır). Gölge bile işi bıraktı. Kaç kule gidersin? | 146/170 |
-| Açıklama | aciklama-tr.txt | 1463/4000 |
+| Açıklama | aciklama-tr.txt | 1521/4000 |
 
 ## English (U.K.)
 | Alan | Metin | Uzunluk |
@@ -19,7 +19,7 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 | Subtitle | Jump across Istanbul roofs | 26/30 |
 | Keywords | tap,hop,tower,funny,tracksuit,slippers,potion,lightning,turkey,turkish,cat,race,skyline,weather | 95/100 (95 bayt) |
 | Promotional text | An uncle in a tracksuit jumps across Istanbul's rooftops. Hold, release, jump. Play as a mafia boss, witch, pirate or dancer too (sold separately). How far can you go? | 167/170 |
-| Description | aciklama-en.txt | 1705/4000 |
+| Description | aciklama-en.txt | 1783/4000 |
 
 İngilizce (ABD) dili de açılır: aynı metinler, açıklama aciklama-en-us.txt (ABD yazımı).
 
@@ -58,3 +58,7 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 - Boş: inceleme iletişim bilgisi, Digital Services Act beyanı (App Compliance sayfası; kullanıcı doldurur, yoksa AB'de satış durabilir), Vietnam oyun lisansı ve Kore RCN (yok).
 - Kapatıldı (kullanıcı onayı): Apple Silicon Mac ve Vision Pro satışı; oyun ikisinde de denenmedi.
 - Gönderimde eklenecek: 5 satın alma ve 2 sıralama tablosu (hepsi Prepare for Submission).
+
+## Gaz bulutu düzeltmesi (2026-12-23) — HAZIR, App Store Connect'e GİRİLMEDİ
+- Üç açıklamaya bir dürüst satır eklendi (aciklama-tr/en/en-us.txt). App Store Connect'te hâlâ eski açıklama var.
+- Yeni 5 görsel ../MAGAZA-GAZ-2026-12-23/ içinde (iPhone 01, 03; iPad 01, 02, 03). Yukarıdaki tablodaki gazsız karelerin yerine geçecek; onaya kadar appstore/ klasörüne kopyalanmadı.

@@ -1,0 +1,5 @@
+**Kıvılcım — En düşük ret riski C.** Beş görseli, efekt açıkken gönderilecek sürümden yeniden çekin. Amca’nın çatı kenarında sıçramaya hazırlandığı veya inişi tamamladığı, bulutun doğal olarak görünmediği kareler çatıdan çatıya zıplama deneyimini gösterir. A’da çekim için kapatılan efekt sorunu kalır. B’deyse küçük bir bulut bile gaz şakası olarak okunursa 2.3.8’deki 4+ şartı açısından risk doğurur. [Apple App Review Guidelines, 2.3](https://developer.apple.com/app-store/review/guidelines/#accurate-metadata)
+
+**TR ve EN-GB satırları** brifteki davranışı doğru anlatıyor. EN-GB’de karakterin oyun içindeki adını kullanın. Açıklamada önce çatıdan çatıya zıplamayı anlatın, gaz efektini sonraki cümlede belirtin.
+
+**Gözden kaçan risk** 4.3(b) kapsamında gaz şakasının oyunun ana vaadi gibi algılanması. Başlıklarda ve ilk görsellerde zamanlama ile çatıdan çatıya ilerlemeyi öne çıkarın. Mağaza önizleme videosu varsa 4+ uygunluğunu görüntü ve ses birlikte değerlendirin. [Apple App Review Guidelines, 4.3 ve 2.3.8](https://developer.apple.com/app-store/review/guidelines/)
