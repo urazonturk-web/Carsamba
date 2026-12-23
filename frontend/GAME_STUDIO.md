@@ -2593,3 +2593,4 @@ TESLIM_HAZIR: MAGAZA-TASLAK — mağaza sayfası App Store Connect'te taslak (3 
 TESLIM_HAZIR: MAGAZA-YAS-FIYAT — yaş 13+, içerik hakları, ücretsiz fiyat ve Çin hariç 174 ülke App Store Connect'te taslak; Mac/Vision Pro kararı, Digital Services Act beyanı, telif adı ve iletişim bilgisi kullanıcıda.
 TESLIM_HAZIR: MAC-VISION-KAPALI — Mac ve Vision Pro satışı App Store Connect'te kapatıldı; Digital Services Act beyanı, telif adı ve iletişim bilgisi kullanıcıda.
 TESLIM_HAZIR: TELIF-ADI — telif satırı App Store Connect'te girildi; Digital Services Act beyanı ve inceleme iletişim bilgisi kullanıcıda.
+TESLIM_HAZIR: YAYIN-HUKUK-2026-12-23 — 5 editör yeniden puanladı (oyun 7,0; mağaza 6,4), hukuk taraması ai_review_evidence/YAYIN-HUKUK-2026-12-23/RAPOR.md; bekleyen karar: ad/marka, kapatılacak ülkeler, build 51 düzeltmeleri.

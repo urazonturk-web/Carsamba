@@ -5387,3 +5387,10 @@ CHANGED: App Store Connect 1.0 Copyright = "2026 Bekir Uraz Öntürk". Oyun kodu
 EVIDENCE: Kaydedildi, sayfa yenilendi, alan dolu.
 OPEN_ISSUES: Digital Services Act beyanı ve inceleme iletişim bilgisi kullanıcıda.
 NEXT: 28-30 Aralık gönderim (ayrı onay).
+
+## YAYIN-HUKUK — 2026-12-23
+TASK: Editörlere yeniden puanlat, yasal eksikleri araştır (kullanıcı isteği).
+CHANGED: Yalnız rapor: ai_review_evidence/YAYIN-HUKUK-2026-12-23/. Oyun kodu ve App Store Connect değişmedi.
+EVIDENCE: 5 editör, 4 hukuk araştırması. Ana oturum EUIPO 019228572, TMview 019198657, Apple DSA ve Vietnam sayfalarını okudu; koddaki bulguları satırdan doğruladı.
+OPEN_ISSUES: "Byzantion" AB'de tescilli marka; Sıralama düğmesi, özel gün deneme dokunuşu, Cadı küresi, paylaşım kartı hava atfı ve lisans metinleri build 51 ister; Teksas yaş API'si yok; vergi istisna belgesinin alındığına dair kayıt yok.
+NEXT: ad ve ülke kararı, build 51 düzeltmeleri (onay).
