@@ -5409,3 +5409,6 @@ Risk: gerçek telefonda denenmedi. Paket eklenince lisans betiği yeniden çalı
 EK: canlı yarış sonuç kartında düğmeden taşan "Tekrar yarış" yazısı düzeltildi (canli-sonuc kutusu alignSelf stretch); simülatörde görüldü.
 OPEN_ISSUES: gerçek telefonda deneme.
 NEXT: ad ve ülke kararı.
+
+## AD-ARAMA — 2026-12-23
+Yeni oyun adı için ön tarama: iTunes Search API (tr/us/gb/de), TMview (sınıf 9/28/41), Steam ve Google Play araması. Kod değişmedi. Sonuç ve sınırlar: ai_review_evidence/AD-ARAMA-2026-12-23/RAPOR.md. Açık: "çatıda" aramasındaki ikinci TR kaydı okunamadı; ses benzerliği taranmadı.
