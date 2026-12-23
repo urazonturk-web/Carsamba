@@ -79,3 +79,19 @@ App Store tr/us/gb/de, Steam ve Google Play: onunda da aynı ad çıkmadı.
 
 Elenen: Cihannüma (oyun sınıflarında 6 TR kaydı), Vakanüvis (aynı adlı uygulamalar var), Ptosis (tıbbi uygulama var).
 Not: TMview yavaşladığı için kalan marka aramaları yapılamadı; seçilen ad için tam arama şart.
+
+## 6. tur — kullanıcı: "bizansla alakalı olacak diye bir şey yok"
+"Byzantion gibi" ağırlık demekti, konu değil. Bizans dışı adlar. App Store tr/us/gb/de, Steam, Google Play: listedekilerin aynısı çıkmadı.
+
+| Ad | Marka (TMview, sınıf 9/28/41) |
+|---|---|
+| **Husumet** (öneri) | Kayıt yok |
+| Muhittin | 12 kayıt; görülen ilk satırlar kişi/işletme adları (muhittin yuşan, muhittin yıldız sunshine band...), hepsi okunmadı |
+| Feridun | 10 TR kaydı, okunmadı |
+| Tantalos | 1 TR başvurusu: "tantalos ultra trail" (18, 25, 41) |
+| Musibet | 1 TR kaydı, okunmadı |
+| İllet | Arama "Millet" ile doldu (1792), ayıklanmadı |
+| Nobran | Arama "Nobrand" ile doldu (65), ayıklanmadı |
+| Kasvet, Çetrefil | BAKILMADI |
+
+Elenen: Meret (9. sınıfta Almanya, ABD ve Slovakya'da tescilli), Angarya (aynı adlı uygulamalar), Obruk ("Obruko" oyunu), Seyfettin, Garez, Eziyet, Sisifos.
