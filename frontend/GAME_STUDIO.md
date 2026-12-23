@@ -2600,3 +2600,4 @@ TESLIM_HAZIR: AD-ARAMA-2026-12-23 — yeni ad ön taraması, ai_review_evidence/
 - 2026-12-23 AD-ARAMA 2. tur: kullanıcı "insanı sinir edici bir ismi olmalı" dedi; kısa liste Sil Bu Oyunu (öneri), Beceremedin, Yine Olmadı, Sana Göre Değil. Rapor aynı dosyada; seçim kullanıcıda.
 - 2026-12-23 AD-ARAMA: "Sil Bu Oyunu" reddedildi ("bir çocuk bile söylemeyeceği kadar kötü"). 3. tur kalibrasyon: Müstahak, Beyhude, Sen Bilirsin, Evrak Eksik, Gayet Basit; yön seçimi kullanıcıda.
 - 2026-12-23 AD-ARAMA 4. tur: 3. turun hiçbiri tutmadı; kullanıcı yön olarak "Byzantion gibi" seçti. Kısa liste Hebdomon (öneri), Sebastokrator, Psamathia; seçim kullanıcıda.
+- 2026-12-23 AD-ARAMA 5. tur (kullanıcı: "daha farklı 10 seçenek sun"): Tekfur (öneri), Anemas, Drungarios, Heptapyrgion, Tzykanisterion, Boukoleon, Kontoskalion, Vlanga, Müneccimbaşı, Mukadderat. Marka araması yalnız Tekfur'da tamam; seçim kullanıcıda.

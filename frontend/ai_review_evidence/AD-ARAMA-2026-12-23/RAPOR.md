@@ -60,3 +60,22 @@ App Store tr/us/gb/de: beşinde de aynı ad yok. Neyse ve Peki elendi (aynı adl
 Elenen: Magnaura (14 marka kaydı; 2014-110693 TR 28/41 sona ermiş, Kanada'da yeni başvuru sınıf 14; geri kalanı okunmadı). Yalnız mağazada bakılan: Boukoleon, Xerolophos, Kontoskalion, Anemas, Strategion, Autokrator, Kynegion.
 Risk: Bakırköy şakası mağaza metninde ya da reklamda açıkça kurulursa ruh sağlığıyla alay sayılabilir; ad tek başına yalnız tarihî yer adıdır.
 Kaynak: en.wikipedia.org Hebdomon, Sebastokrator, Samatya.
+
+## 5. tur — kullanıcı: "daha farklı 10 seçenek sun"
+App Store tr/us/gb/de, Steam ve Google Play: onunda da aynı ad çıkmadı.
+
+| Ad | Nedir | Marka |
+|---|---|---|
+| **Tekfur** (öneri) | Bizans valisi/beyi | Sınıf 9/28/41'de 7 TR kaydı, hepsi "Tekfur Sarayı" adlı (6 sona ermiş, 1 başvuru); tek başına "Tekfur" yok |
+| Anemas | Bizans zindanı | BAKILMADI |
+| Drungarios | Bizans'ta askerî rütbe | Sonuç yüklenmedi |
+| Heptapyrgion | Yedikule'nin Yunanca adı, "yedi kule"; Selanik'te de var | Sonuç yüklenmedi |
+| Tzykanisterion | Bizans'ta at üstünde top oyunu stadı | BAKILMADI |
+| Boukoleon | Deniz kıyısındaki Bizans sarayı | BAKILMADI |
+| Kontoskalion | Eski liman, "kısa iskele" | BAKILMADI |
+| Vlanga | Langa'nın eski adı | BAKILMADI |
+| Müneccimbaşı | Osmanlı sarayının baş müneccimi | BAKILMADI |
+| Mukadderat | Yazgı | BAKILMADI |
+
+Elenen: Cihannüma (oyun sınıflarında 6 TR kaydı), Vakanüvis (aynı adlı uygulamalar var), Ptosis (tıbbi uygulama var).
+Not: TMview yavaşladığı için kalan marka aramaları yapılamadı; seçilen ad için tam arama şart.
