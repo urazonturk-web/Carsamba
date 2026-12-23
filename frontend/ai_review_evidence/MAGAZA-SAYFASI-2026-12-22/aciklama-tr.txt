@@ -1,3 +1,5 @@
+Reklamsız, tek dokunuş, İstanbul.
+
 Eşofmanlı, bıyıklı, terlikli Amca İstanbul çatılarında. Ekrana basılı tut, bırak, zıpla. Az basarsan düşersin, fazla basarsan uçar gidersin.
 
 Her oyunda kuleler yeniden dizilir. Tam ortaya inersen seri başlar, puan katlanır.
@@ -9,10 +11,10 @@ OYUNDA NE VAR
 • Gökyüzü İstanbul'un o günkü havasına göre değişir: kar, yağmur, sis, lodos, poyraz. Mevsim de değişir.
 • Semt semt ilerle, 12 kartpostal topla. Çatılardaki 12 kediyi bul.
 • Her gün yeni bir hedef.
-• Game Center: rekor ve haftalık sıralama, arkadaşının rekorunu geç, 2 dakikalık canlı yarış.
+• Game Center: rekor ve haftalık sıralama, arkadaşının rekorunu geç. Canlı yarışta 25. kuleye ilk varan kazanır.
 • Skorunu kartpostal yapıp paylaş.
 
-KARAKTERLER (isteğe bağlı, yalnız görünüş)
+KARAKTERLER (ayrı satılır, yalnız görünüş)
 • Mafya Babası: çantası bileğine kelepçeli. Düşerse paralar cama yapışır, polis gelir.
 • Süpürgeli Cadı: basılı tutunca çalısı döner. Fazla basarsan ekranı büyüler.
 • Korsan: düşerse hazine haritası cama yapışır. X tam düştüğü yerde.
@@ -21,4 +23,4 @@ KARAKTERLER (isteğe bağlı, yalnız görünüş)
 
 Zıplama ve puan herkes için aynı. Satın alınanlar yalnız görünüşü değiştirir.
 
-Reklam yok. Üyelik yok. Kişisel veri toplanmaz. İnternet olmadan da oynanır.
+Üyelik yok. Kişisel veri toplanmaz. İnternet olmadan da oynanır.

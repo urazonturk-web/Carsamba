@@ -1,10 +1,16 @@
-Byzantion is a one-tap skill game set on the rooftops of Istanbul. Hold the screen to charge, release to jump between towers generated for each run. Systems: perfect-landing streaks, red/blue potions that narrow or widen the next towers, storm-cloud roofs where waiting too long brings lightning, live Istanbul weather (Apple WeatherKit, fixed city coordinate, no location permission) and seasons, 12 neighbourhood postcards, 12 rooftop cats, a daily goal, Game Center leaderboards (all-time and weekly), friend challenges and a 2-minute live race (GKMatch).
+Byzantion is a one-tap skill game set on the rooftops of Istanbul. Hold the screen to charge, release to jump between towers generated for each run. Systems: perfect-landing streaks, red/blue potions that narrow or widen the next towers, storm-cloud roofs where waiting too long brings lightning, live Istanbul weather (Apple WeatherKit, fixed city coordinate, no location permission) and seasons, 12 neighbourhood postcards, 12 rooftop cats, a daily goal, Game Center leaderboards (all-time and weekly), and a live race for two players (GKMatch) where the first to reach tower 25 wins.
 
 In-app purchases (5, all non-consumable, cosmetic only; gameplay and scoring are identical):
 - Menu > "Karakter değiştir" opens the character card.
 - byzantion.karakter.mafya, .cadi, .korsan, .disko: alternative characters, each with its own animations and fall scene. Tap the price button to buy; after purchase the character is selected.
 - byzantion.dusus.golge ("Gölge İşi Bıraktı"): a fall scene for the default character (Amca). After purchase the row shows "Açık ✓" and can be toggled. To see it: select Amca, play, and fall between two roofs; the shadow lands on the next roof, picks up a suitcase and walks away.
 - "Satın alımları geri yükle" on the same card restores purchases.
+
+How to test the live race (optional; needs two devices signed in to two different Game Center accounts):
+1. On both devices open Menu > "Canlı yarış" (Live race).
+2. Tap "Rastgele rakip" (Random opponent) on both within 30 seconds, or tap "Arkadaşını davet et" (Invite a friend) on one and accept on the other.
+3. The race starts on both devices with the same towers.
+With one device the search ends with "Rakip bulunamadı" (No opponent found) and returns to the menu. This is expected. The rest of the game works without Game Center.
 
 No account, no ads, no tracking, no server. The game is in Turkish; it contains light slapstick humour.
 Support and privacy: https://urazonturk-web.github.io/byzantion-destek/

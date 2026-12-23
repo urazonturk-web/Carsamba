@@ -10,7 +10,7 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 | Alt başlık | İstanbul çatılarında zıpla | 26/30 |
 | Anahtar kelimeler | oyun,tek,dokunuş,atlama,kule,rekor,komik,absürt,eşofman,terlik,iksir,yıldırım,boğaz,mahalle,arcade | 98/100 |
 | Tanıtım metni | Amca yine çatıda. Basılı tut, bırak, zıpla. Mafya, Cadı, Korsan, Dansçı da sırada; gölgen bile işi bıraktı. Kaç kule gidebileceksin? | 132/170 |
-| Açıklama | aciklama-tr.txt | 1293/4000 |
+| Açıklama | aciklama-tr.txt | 1335/4000 |
 
 ## English (U.K.)
 | Alan | Metin | Uzunluk |
@@ -19,7 +19,7 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 | Subtitle | Jump across Istanbul roofs | 26/30 |
 | Keywords | tap,hop,tower,arcade,funny,casual,tracksuit,slippers,potion,lightning,turkey,cats,score,race | 92/100 |
 | Promotional text | An uncle in a tracksuit jumps across Istanbul rooftops. Hold, release, jump. A mafia boss, a witch, a pirate and a dancer are waiting. How far can you go? | 154/170 |
-| Description | aciklama-en.txt (sonunda "The game is in Turkish.") | ~1460/4000 |
+| Description | aciklama-en.txt (sonunda "The game is in Turkish.") | 1514/4000 |
 
 ## Diğer alanlar
 - Destek ve gizlilik adresi: https://urazonturk-web.github.io/byzantion-destek/ (açılıyor, 200). Sayfada güncellenecekler: İngilizce bölümde "tea card" → "Character"; Open-Meteo artık telefonda kullanılmıyor. Ayrı depo (byzantion-destek); değişiklik ve yayın senin onayınla.
@@ -31,8 +31,18 @@ Kural: ad, alt başlık ve görsellerde gaz/osuruk yok (4.3(b)); fiyat yazılmaz
 - Ülke: Çin hariç tümü.
 - Yayın: Manually release.
 
-## Ekran görüntüleri (TANITIM-GORSEL-2026-12-15/appstore)
-- iPhone 6.9 (1320x2868): 01-tek-dokunus, 02-iksir, 03-bulut, 04-karakterler (YENİ: Gölge satırı, "Dört karakter, bir gölge."), 05-mevsim, 06-golge (YENİ: "Düşersin, gölgen işi bırakır.").
-- iPad 13 (2064x2752): 01–05; 04-karakterler yenilendi. iPad'de 06 yok: gölge küçük kalıyor, karede gaz bulutu var.
-- Karakter görüntüleri test derlemesinden alındı. Satır düğmeleri fiyat yerine "Seç" gösteriyor; fiyat yazmamak bilerek seçildi.
-- 06'da gaz bulutu yok (kırpıldı); 4.3(b) kuralına uyuyor.
+## Ekran görüntüleri (TANITIM-GORSEL-2026-12-15/appstore, 2. tur 2026-12-23)
+| Sıra | Başlık | iPhone 6.9 (1320x2868) | iPad 13 (2064x2752) |
+|---|---|---|---|
+| 01 | Basılı tut, bırak, zıpla. | Amca havada (YENİ) | Amca havada (YENİ) |
+| 02 | Düşersin, gölgen işi bırakır. | Gölge valiziyle yürüyor | Gölge valizini alıyor (YENİ) |
+| 03 | Kırmızı daraltır, mavi genişletir. | Amca iksiri almış, "Dar kuleler!" (YENİ) | Amca iksiri almış (YENİ) |
+| 04 | Bulutun altında oyalanma. | Amca kömür | Korsan, sis |
+| 05 | Dört karakter, bir gölge. | Karakter kartı | Karakter kartı |
+| 06 | Kar, yağmur, sonbahar. | Mafya, kar | Korsan, kar |
+| 07 | iPhone: Çatılarda 12 kedi var. Hepsini bul. / iPad: 12 semt, 12 kartpostal. | Kedi defteri (YENİ) | Kartpostallar (YENİ) |
+
+- Satın alınan şey görünen karelerde küçük "Ayrı satılır" notu var (Apple 2.3.2). Fiyat yazmıyor.
+- 01 ve 03 (iki cihaz) ile iPad 02 geçici çekim paketinden: oyun botu oynadı, hava denemeye alındı (iPhone yaz, iPad sonbahar) ve Amca'nın gaz bulutu ÇİZİLMEDİ. Gerçek oyunda Amca zıplarken bu bulut görünür. Çekim kodu geri alındı, depoda yok.
+- iPad 01, 02, 03 ve 07 ile iPhone 02 oyun ekranından yakınlaştırılmış kesit.
+- Karakter kartında fiyat düğmesi yerine "Seç" yazıyor (test paketi).

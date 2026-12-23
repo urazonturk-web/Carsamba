@@ -5308,3 +5308,14 @@ CHANGED:
 EVIDENCE: Release sim build7 BUILD SUCCEEDED, tsc temiz. Byz 18 Pro Max'te kart 6 satırın hepsini gösterdi. Gölge sahnesi kısa basışla boşluğa düşünce oynadı (golgess5 kareleri). iPad'de kart sığdı.
 OPEN_ISSUES: telif satırındaki ad kullanıcıda. Destek sayfası eski (ayrı depo, onay gerekli). iPad 06 yok. Fiyatlı görünüm sim'de çekilmedi. Gerçek telefonda %90 kart boyu henüz görülmedi.
 NEXT: kullanıcı onayı → ASC'ye metin ve görüntü girişi.
+
+## MAGAZA-SAYFASI-2 (editör önerileri) — 2026-12-23
+TASK: YAYIN-KARARI editör önerilerine göre mağaza taslağını düzelt (kullanıcı: "Evet, altısını da yap").
+CHANGED:
+- Görseller yeniden sıralandı, 7+7: 01 Amca zıplıyor, 02 Gölge, 03 iksir (gazsız), 04 bulut, 05 karakterler, 06 mevsim, 07 kedi defteri (iPhone) / kartpostallar (iPad). 05b yedeği ham/iphone/05d'ye taşındı.
+- Satın alınan şey görünen karelere "Ayrı satılır" notu (Apple 2.3.2). yazi-ekle.py: kaydırma, küçük not, bölünmez boşluk.
+- aciklama-tr/en: ilk satır "Reklamsız, tek dokunuş, İstanbul."; "2 dakikalık canlı yarış" YANLIŞTI (2 dakikalık meydan okuma kapalı, MEYDAN_ON=false; canlı yarışta 25. kuleye ilk varan kazanır), düzeltildi.
+- inceleme-notu-en: canlı yarışın iki cihazla denenişi, tek cihazda beklenen "Rakip bulunamadı".
+EVIDENCE: 14 görselin ölçüsü betikle doğrulandı (1320x2868, 2064x2752, RGB). Metinlerde "2 dakika/2-minute" kalmadı. app/ ve src/ git diff boş.
+OPEN_ISSUES: 01 ve 03 (iki cihaz) ile iPad 02 geçici çekim paketinden; Amca'nın gaz bulutu bu karelerde çizilmedi, gerçek oyunda var. Telif adı ve destek sayfası bekliyor. Canlı yarış notu iki cihazla yeniden denenmedi, koddan yazıldı.
+NEXT: kullanıcı onayı → App Store Connect'e giriş.
