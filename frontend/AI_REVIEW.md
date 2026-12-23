@@ -5333,3 +5333,10 @@ CHANGED: src/game/karakter.ts Cadı satırı "Düşerse ekranı büyüler."; app
 EVIDENCE: tsc temiz, Release sim build8 BUILD SUCCEEDED, derlenen Info.plist'te tr ve yeni metin okundu. Kart iki simülatörde görüldü. 05 görselleri yeniden çekildi (ham/*/12-karakterler.png).
 OPEN_ISSUES: App Store'da dilin "Türkçe" görünmesi ve izin penceresi build 49 yüklenmeden görülemez.
 NEXT: build 49 (ayrı onay).
+
+## TESTFLIGHT-49 — 2026-12-23
+TASK: Push ve build 49 (kullanıcı: "Push et, TestFlight 49").
+CHANGED: Build numarası 48 → 49 (ios/ git dışında). Push: origin/main = 5abba24.
+EVIDENCE: Arşiv çıkış 0, imza geçerli, pakette yeni Cadı satırı ve tr dil kaydı var. "Upload succeeded", EXPORT SUCCEEDED. dSYM uyarıları (React, ReactNativeDependencies, hermesvm) yalnız çökme raporu simgeleriyle ilgili.
+OPEN_ISSUES: App Store Connect oturumu kapalıydı; Apple'ın işlemesi ve test grubu henüz görülmedi.
+NEXT: kullanıcı giriş yapınca durum kontrolü, Arkadaşlar grubu.

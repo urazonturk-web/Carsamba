@@ -2586,3 +2586,4 @@ TESLIM_HAZIR: MAGAZA-SAYFASI-TASLAK — mağaza metinleri ve yeni 04/06 görünt
 TESLIM_HAZIR: MAGAZA-SAYFASI-2 — editör önerileriyle düzeltilen metinler ve 14 görsel, ai_review_evidence/MAGAZA-SAYFASI-2026-12-22/METIN.md; App Store Connect'e giriş ve telif adı için kullanıcı onayı bekliyor.
 TESLIM_HAZIR: MAGAZA-METIN-ONAY — metinler dört editörden geçti (9, 9, 9, 8), ai_review_evidence/MAGAZA-SAYFASI-2026-12-22/editor/SONUC.md; 5 küçük kullanıcı kararı bekliyor.
 TESLIM_HAZIR: YAYIN-ONCESI-UC-DUZELTME — Cadı satırı, arkadaş izni metni, Türkçe dil kaydı ve yeni 05 görselleri; build 49 onayı bekliyor.
+TESLIM_HAZIR: TESTFLIGHT-49 — build 49 yüklendi, push yapıldı (5abba24); App Store Connect girişi ve Arkadaşlar grubu onayı bekliyor.
