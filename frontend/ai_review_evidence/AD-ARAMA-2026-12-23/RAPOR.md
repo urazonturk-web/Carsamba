@@ -39,3 +39,11 @@ Yön: adın kendisi oyuncuya laf atar. Kullanıcının daha önce kabul ettiği 
 
 Elenen: Ben Demiştim (iki uygulama var). Marka araması ayıklanmayan: Sende O İş Yok (275 ilgisiz sonuç). Yalnız mağazada bakılan: Yapamadın, Yine Düştün, Olmadı Baştan, Sakin Ol, Sinirlenme, Bu Muydu, Çok Kolay.
 Risk: Apple'ın "Sil Bu Oyunu" adına itiraz edip etmeyeceği bilinmiyor. "Sana Göre Değil" 15 karakter, ana ekranda kesilebilir.
+
+## Ret ve 3. tur (kalibrasyon) — 23 Aralık
+Kullanıcı "Sil Bu Oyunu" için: "bir çocuk bile söylemeyeceği kadar kötü bir isim". Diğer 2. tur adlarına ayrıca yorum yapmadı. Sinir etmenin farklı yolları soruldu:
+- Ağır tek sözcük: Müstahak, Beyhude
+- Tartışma kapatan laf: Sen Bilirsin
+- Devlet dairesi: Evrak Eksik
+- Yalan söyleyen ad: Gayet Basit
+App Store tr/us/gb/de: beşinde de aynı ad yok. Neyse ve Peki elendi (aynı adlı uygulamalar var). Bu turda marka, Steam ve Google Play araması YAPILMADI.
