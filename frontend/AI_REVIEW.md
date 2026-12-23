@@ -5421,3 +5421,7 @@ Vietnam ve Brezilya App Store Connect'te kapatıldı. Kanıt: sayfa yeniden yük
 
 ## MAGAZA-BUILD51 — 2026-12-23
 1.0 taslağındaki build 50 -> 51. Kanıt: Save sonrası sayfa yeniden yüklendi, Build bölümünde "51 / 1.0.0", durum "Prepare for Submission". Kod değişmedi. Build 51 gerçek telefonda denenmedi.
+
+## DESTEK-SAYFASI — 2026-12-23
+Taslak metin koddan doğrulandı: canlı yarış H/E mesajları (canli-ag.ts), meydan okuma yükü (seed, score, from, race), skor+kule (submitScoreTower), arkadaş listesi (loadFriends), WeatherKit; Open-Meteo yalnız simülatör. Dış bağlantılar 200, HTML etiketleri kapalı, 390 px görünüm: ai_review_evidence/DESTEK-SAYFASI-2026-12-23/telefon-gorunumu.png.
+Açık risk: hukukçu görmedi; Gmail'in KVKK m.9 yurt dışı aktarım durumu belirsiz (turkiye.md 3.2), sayfada açıklanıyor. Japonya için adres/telefon cümlesi eklenmedi. Canlı sayfa eski hâlinde.
