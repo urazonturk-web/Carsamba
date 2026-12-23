@@ -7089,7 +7089,7 @@ export default function Game() {
                     const win = c.kazanan === BEN;
                     const rakipKazandi = c.kazanan === RAKIP;
                     return (
-                      <View testID="canli-sonuc" style={{ alignItems: "center" }}>
+                      <View testID="canli-sonuc" style={{ alignSelf: "stretch", alignItems: "center" }}>
                         <Text style={styles.pcGreetingC} numberOfLines={1} adjustsFontSizeToFit>Canlı yarış · 25. kule</Text>
                         <Text style={[styles.pcVerdict, { color: win ? "#2f7d32" : "#c0472b" }]} numberOfLines={1} adjustsFontSizeToFit>{c.ayrildi ? "Rakip ayrıldı" : win ? "Kazandın!" : `${raceResult.oppName || "Rakip"} kazandı`}</Text>
                         <View style={styles.pcMiniRow}>

@@ -5406,5 +5406,6 @@ CHANGED:
 EVIDENCE: tsc temiz; eslint 433 (önce de 433); oyunsonu-sozu testi geçti; Release simülatör paketi. Simülatörde: başlık dokunuşu etkisiz, Sıralama uyarısı, lisans sayfası, paylaşım kartı görüldü. Küre: yarışı düşüşte bitiren geçici paketle eski kodda kart örtülü (BUILD51-DUZELTME-2026-12-23/kure-once.jpg), yeni kodda açık (kure-sonra.jpg).
 Dosya: modules/byzantion-gamecenter/ios/Settings.bundle. Ölçü/pivot: yok. Katman: iOS Ayarlar, oyun ekranı değişmez.
 Risk: gerçek telefonda denenmedi. Paket eklenince lisans betiği yeniden çalışmalı. 2 dakikalık yarış (endRace) ekranda ayrıca denenmedi.
-OPEN_ISSUES: canlı yarış sonuç kartında "Tekrar yarış" yazısı düğmenin sağına kayıp taşıyor (bu işten önce de vardı, düzeltilmedi).
-NEXT: build 51 yüklemesi (onay).
+EK: canlı yarış sonuç kartında düğmeden taşan "Tekrar yarış" yazısı düzeltildi (canli-sonuc kutusu alignSelf stretch); simülatörde görüldü.
+OPEN_ISSUES: gerçek telefonda deneme.
+NEXT: ad ve ülke kararı.
