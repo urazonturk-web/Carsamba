@@ -5441,3 +5441,7 @@ Açık risk: hukukçu görmedi; Gmail'in KVKK m.9 yurt dışı aktarım durumu b
 ## SON-KONTROL — 2026-12-23
 Altı editör puanladı (SON-KONTROL-2026-12-23/RAPOR.md). Destek sayfası taslağı koda göre düzeltildi: MEYDAN_ON=false (meydan.ts:6), rakip kaydı (skor.ts, index.tsx:3431), sessiz mod (sfx.ts:121), son oynananlar (Swift:537). HTML etiketleri dengeli, telefon görüntüsü yenilendi. Oyun kodu ve App Store Connect değişmedi.
 Açık risk: gerçek iade ve build 51 telefonda denenmedi; KVKK m.9 dayanağı belirsiz; avukat görmedi. Canlı destek sayfası eski hâlinde.
+
+## BUILD52 — 2026-12-23
+Kod: app/index.tsx (2 "puan kaldı", "İlk rekorun", loadRakipler yalnız kayıtlı rekor > 0 ise açılışta), copy.ts (hariç listeleri), Swift playerScope .global. Test: scripts/test/oyunsonu-sozu.test.mjs, tsc temiz; Release simülatörde üç kart görüldü (BUILD52-2026-12-23).
+Açık risk: Game Center sıralama ekranı ve arkadaş izni simülatörde denenemedi. Fizik, kule, puan, kamera değişmedi.

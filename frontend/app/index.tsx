@@ -159,7 +159,7 @@ const DESTEK_URL = "https://urazonturk-web.github.io/byzantion-destek/";
 const HAFTALIK_ID = "byzantion.haftalik";
 const HAFTALIK_ON = true as boolean; // App Store Connect: "Bu Hafta" (byzantion.haftalik), 7 günde bir, ilk dönem 7 Aralık 2026 pazartesi 00:00
 // ARKADAŞ BAYRAKLARI (2026-12-03): Game Center arkadaşlarının rekor kulelerinde adlı bayrak +
-// bitiş kartında "X'i geçtin! / Y'ye N kule kaldı". Yalnız serbest koşu (günün haritası ve yarış hariç).
+// bitiş kartında "X'i geçtin! / Y'ye N puan kaldı". Yalnız serbest koşu (günün haritası ve yarış hariç).
 const ARKADAS_BAYRAK_ON = true as boolean;
 const ARKADAS_BAYRAK_MAX = 3;
 /** EDITOR-INCELEME TUR 5: skorun altındaki zar şeridi kapalı (aynı sayı baş üstü rozette). */
@@ -2291,7 +2291,8 @@ export default function Game() {
     GameCenter.authenticate().then((p) => {
       if (!alive) return;
       setGcPlayer(p);
-      if (ARKADAS_BAYRAK_ON && p.authenticated) loadRakipler();
+      // Arkadaş izni ilk zıplayıştan önce sorulmasın; ilk oyunun sonunda skor gönderilince sorulur.
+      if (ARKADAS_BAYRAK_ON && p.authenticated) storage.getItem<number>(BEST_SCORE_KEY, 0).then((b) => { if (alive && Number(b) > 0) loadRakipler(); });
       if (MEYDAN_ON && p.authenticated) {
         GameCenter.loadChallenges().then((r) => {
           if (!alive) return;
@@ -2988,11 +2989,11 @@ export default function Game() {
         const sonraki = rs.filter((r) => r.score >= sc).sort((a, b) => a.score - b.score)[0];
         const parca: string[] = [];
         if (gecilen) { parca.push(`${adEki(gecilen.ad, "i")} geçtin!`); gecilenAd = gecilen.ad; }
-        if (sonraki) parca.push(sonraki.score === sc ? `${adEki(sonraki.ad, "le")} berabere!` : `${adEki(sonraki.ad, "e")} ${sonraki.score - sc + 1} kule kaldı`);
+        if (sonraki) parca.push(sonraki.score === sc ? `${adEki(sonraki.ad, "le")} berabere!` : `${adEki(sonraki.ad, "e")} ${sonraki.score - sc + 1} puan kaldı`);
         setRakipSonuc(parca.length ? parca.join(" · ") : null);
         if (gecilen) bayraklariKur();
       }
-      if (QUIP_ON) setQuip(oyunSonuSozu(sc, prevBest, gecilenAd));
+      if (QUIP_ON) setQuip(oyunSonuSozu(sc, prevBest, gecilenAd, ipucuSayRef.current < IPUCU_MAX));
       const rec = sc > prevBest && sc > 0;
       const stopsNow = DURAK_SEFER ? stopsPassed(lastTowerRef.current) : 0;
       setLakapText(LAKAP_ON ? lakap(runStatsRef.current, sc, stopsNow, rec, KARAKTER_ON ? karakterRef.current : "amca") : null);
@@ -6767,8 +6768,8 @@ export default function Game() {
                 <CountUp to={score} style={[styles.pcScore, styles.goScore]} />
                 <Text style={[styles.pcBest, styles.goSmBest]} testID="final-best">
                   {goInfo.newRecord
-                    ? `Önceki rekor ${goInfo.prevBest}`
-                    : best - score > 0 ? `Rekora ${best - score} kule kaldı · Rekor ${best}` : `Rekor ${best}${best === score && score > 0 ? " · rekora eşitledin" : ""}`}
+                    ? goInfo.prevBest > 0 ? `Önceki rekor ${goInfo.prevBest}` : "İlk rekorun"
+                    : best - score > 0 ? `Rekora ${best - score} puan kaldı · Rekor ${best}` : `Rekor ${best}${best === score && score > 0 ? " · rekora eşitledin" : ""}`}
                 </Text>
                 {golge && (
                   <Text style={{ color: "#6e4632", fontSize: 13, fontWeight: "700", textAlign: "center", marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit testID="golge-satiri">Ben {score}, gölgem {score + 1}.</Text>

@@ -57,19 +57,24 @@ export const ARKADAS: readonly ((ad: string) => string)[] = [
 
 // Son kullanılanlar: havuzun yarısı dolmadan aynı cümle tekrar gelmez.
 const son = new Map<string, number[]>();
-function sec(havuz: string, n: number): number {
+function sec(havuz: string, liste: readonly unknown[], haric: readonly unknown[] = []): number {
+  const n = liste.length;
   const gecmis = son.get(havuz) ?? [];
-  const bos = Array.from({ length: n }, (_, i) => i).filter((i) => !gecmis.includes(i));
+  const bos = Array.from({ length: n }, (_, i) => i).filter((i) => !gecmis.includes(i) && !haric.includes(liste[i]));
   const i = bos[Math.floor(Math.random() * bos.length)];
   son.set(havuz, [...gecmis, i].slice(-Math.floor(n / 2)));
   return i;
 }
 
-/** Oyun sonu sözü: arkadaş geçildiyse o, rekorsa övgü, yoksa iğne. */
-export function oyunSonuSozu(score: number, prevBest: number, gecilenAd?: string): string {
-  if (gecilenAd) return ARKADAS[sec("arkadas", ARKADAS.length)](gecilenAd);
-  if (score > prevBest && prevBest > 0) return REKOR[sec("rekor", REKOR.length)];
-  return IGNE[sec("igne", IGNE.length)];
+// Build 52: yeni oyuncuya "sil" denmesin; ilk rekora "sonunda" uymaz.
+export const ACEMIYE_YOK: readonly string[] = ["Sil bu oyunu. Sana göre değil.", "Hadi kanka, sil şunu.", "Bunu ilk kez oynayan da yapar."];
+export const ILK_REKORA_YOK: readonly string[] = ["Sonunda be. Rekor."];
+
+/** Oyun sonu sözü: arkadaş geçildiyse o, rekorsa övgü, yoksa iğne. acemi: ilk birkaç oyun. */
+export function oyunSonuSozu(score: number, prevBest: number, gecilenAd?: string, acemi = false): string {
+  if (gecilenAd) return ARKADAS[sec("arkadas", ARKADAS)](gecilenAd);
+  if (score > prevBest && score > 0) return REKOR[sec("rekor", REKOR, prevBest > 0 ? [] : ILK_REKORA_YOK)];
+  return IGNE[sec("igne", IGNE, acemi ? ACEMIYE_YOK : [])];
 }
 
 // FAZ1: emoji under the "+N" of a multi-tower jump. 2026-11-11 user: the word

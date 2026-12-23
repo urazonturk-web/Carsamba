@@ -808,7 +808,7 @@ public class ByzantionGameCenterModule: Module {
       // (video: "Liderlik Tabloları" bildirimi + oyun sonu kartı tepkisiz). iOS 18+ Apple'ın önerdiği
       // GKAccessPoint ile açılır; hiçbir pencere sunulmaz, oyun kendi ekranında kalır.
       if #available(iOS 18.0, *) {
-        GKAccessPoint.shared.trigger(leaderboardID: leaderboardId, playerScope: .friendsOnly, timeScope: .allTime) {}
+        GKAccessPoint.shared.trigger(leaderboardID: leaderboardId, playerScope: .global, timeScope: .allTime) {}
         promise.resolve(true)
         return
       }
@@ -816,7 +816,7 @@ public class ByzantionGameCenterModule: Module {
         promise.resolve(false)
         return
       }
-      let vc = GKGameCenterViewController(leaderboardID: leaderboardId, playerScope: .friendsOnly, timeScope: .allTime)
+      let vc = GKGameCenterViewController(leaderboardID: leaderboardId, playerScope: .global, timeScope: .allTime)
       vc.gameCenterDelegate = GameCenterDismisser.shared
       presenter.present(vc, animated: true)
       promise.resolve(true)
